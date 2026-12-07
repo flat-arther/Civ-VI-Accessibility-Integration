@@ -126,3 +126,5 @@
 [ ] Add support for top panel extension pro, prehistoric era
 [ ] You keep forgetting about the online pause panel. Stop forgetting
 [ ] Look in to coastal raide yield reporting
+[ ] alerts on ; and ' say at here, rather than just here
+[ ] closing popups should have a speech interrupt so that it doesn't read the popup under it. for example when you pick religions and it reads the underlying popup even though it's already closed

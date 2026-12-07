@@ -1,0 +1,68 @@
+﻿diff --git "a/decompiled/Assets\\UI\\FiraxisLive\\FiraxisLiveMessaging.lua" "b/C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sid Meier's Civilization VI/Base\\Assets\\UI\\FiraxisLive\\FiraxisLiveMessaging.lua"
+index eac19fd..b257388 100644
+--- "a/decompiled/Assets\\UI\\FiraxisLive\\FiraxisLiveMessaging.lua"
++++ "b/C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sid Meier's Civilization VI/Base\\Assets\\UI\\FiraxisLive\\FiraxisLiveMessaging.lua"	
+@@ -7,6 +7,7 @@ include( "InstanceManager" );
+ -- ===========================================================================
+ --	DEFINES
+ -- ===========================================================================
++
+ local DIALOG_TIME_IN_SECONDS	=	10;
+ local DIALOG_BUFFER_IN_PIXELS	=	17;
+ local DIALOG_ICON_WIDTH			=	48;
+diff --git "a/decompiled/Assets\\UI\\InGame.lua" "b/C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sid Meier's Civilization VI/Base\\Assets\\UI\\InGame.lua"
+index 82925ae..6bda9ba 100644
+--- "a/decompiled/Assets\\UI\\InGame.lua"
++++ "b/C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sid Meier's Civilization VI/Base\\Assets\\UI\\InGame.lua"	
+@@ -99,6 +99,7 @@ end
+ ----------------------------------------------------------------        
+ function OnInputHandler( pInputStruct )
+ 	local uiMsg = pInputStruct:GetMessageType();
++
+ 	if DefaultMessageHandler[uiMsg] ~= nil then
+ 		return DefaultMessageHandler[uiMsg]( pInputStruct );
+ 	end
+diff --git "a/decompiled/Assets\\UI\\Popups\\AdvisorPopup.lua" "b/C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sid Meier's Civilization VI/Base\\Assets\\UI\\Popups\\AdvisorPopup.lua"
+index 856fc41..5e6af81 100644
+--- "a/decompiled/Assets\\UI\\Popups\\AdvisorPopup.lua"
++++ "b/C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sid Meier's Civilization VI/Base\\Assets\\UI\\Popups\\AdvisorPopup.lua"	
+@@ -388,7 +388,7 @@ function IsBlockingInput()
+ 	local isContextVisible	:boolean = (not ContextPtr:IsHidden());
+ 	local isAdvisorVisible	:boolean = (not Controls.AdvisorBase:IsHidden());
+ 	local isMetaVisible		:boolean = (not Controls.MetaBase:IsHidden());
+-print("Context "..tostring(isContextVisible).." advisor "..tostring(isAdvisorVisible).." meta "..tostring(isMetaVisible))
++
+ 	return isContextVisible and (isAdvisorVisible or isMetaVisible) and (m_isDiplomacyUp==false);
+ end
+ 
+diff --git "a/decompiled/Assets\\UI\\TutorialUIRoot.lua" "b/C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sid Meier's Civilization VI/Base\\Assets\\UI\\TutorialUIRoot.lua"
+index dc96457..8847731 100644
+--- "a/decompiled/Assets\\UI\\TutorialUIRoot.lua"
++++ "b/C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sid Meier's Civilization VI/Base\\Assets\\UI\\TutorialUIRoot.lua"	
+@@ -1632,7 +1632,7 @@ function DeActivateItem( item:TutorialItem )
+ 	end
+ 
+ 	if item.IsEndOfChain then
+-		if #m_queue > 0 then
++		if 0 < #m_queue then
+ 			if isDebugVerbose then
+ 				print("activating queued item: "..m_queue[1].ID)
+ 			end
+diff --git "a/decompiled/DLC\\Expansion2\\UI\\Additions\\WorldCongressBetweenTurns.lua" "b/C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sid Meier's Civilization VI/DLC\\Expansion2\\UI\\Additions\\WorldCongressBetweenTurns.lua"
+index 206afbd..9878a12 100644
+--- "a/decompiled/DLC\\Expansion2\\UI\\Additions\\WorldCongressBetweenTurns.lua"
++++ "b/C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sid Meier's Civilization VI/DLC\\Expansion2\\UI\\Additions\\WorldCongressBetweenTurns.lua"	
+@@ -4,12 +4,12 @@
+ include("LeaderIcon");
+ include("InstanceManager");
+ include("PopupPriorityLoader_", true);
++
+ -- ===========================================================================
+ -- Constants
+ -- ===========================================================================
+ local RELOAD_ID:string = "WorldCongressBetweenTurns";
+ 
+-
+ local LOC_PROPOSAL_WAITING:string = Locale.Lookup("LOC_WORLD_CONGRESS_BETWEEN_TURNS_WAITING");
+ local LOC_PROPOSAL_SUBMITTED:string = Locale.Lookup("LOC_WORLD_CONGRESS_BETWEEN_TURNS_SUBMITTED");
+ local LOC_PROPOSAL_READY:string = Locale.Lookup("LOC_WORLD_CONGRESS_BETWEEN_TURNS_READY");

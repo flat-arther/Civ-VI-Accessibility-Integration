@@ -2,11 +2,12 @@
 
 ### Added
 
+- Added English audio descriptions to opening, tutorial, victory and defeat cinematics
 - Coastal raid interface information announces the target's pillage reward type without amounts.
 
 ### Changed
 
-- Message buffer entries introduce other locations with "at" or its equivalent in every supported UI language, and say "here" for the current plot.
+- Message buffer entries introduce locations with "at" or its equivalent in every supported language.
 
 ### Fixed
 

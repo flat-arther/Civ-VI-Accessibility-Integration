@@ -831,6 +831,34 @@ end
 -- ============================================================================
 -- Lifecycle wraps
 -- ============================================================================
+--#Described movie selection
+local DESCRIBED_MOVIES = {
+    ["XP2Victory_BlackDeath.bk2"] = "CAI_BlackDeath_en_US.bk2",
+    ["XP2Victory_WarMachine.bk2"] = "CAI_WarMachine_en_US.bk2",
+}
+
+View = WrapFunc(View, function(orig, data)
+    local describedMovie = DESCRIBED_MOVIES[data.RibbonStyle.Movie]
+    if describedMovie then
+        local audioLanguage = Options.GetAppOption("Language", "AudioLanguage")
+        for _, language in ipairs(Locale.GetAudioLanguages()) do
+            if language.AudioLanguage == audioLanguage and language.Locale == "en_US" then
+                -- Styles are shared with vanilla/scenario callers. Override this
+                -- view only, leaving their original movie and sound callbacks intact.
+                local viewData = {}
+                for key, value in pairs(data) do viewData[key] = value end
+                local style = {}
+                for key, value in pairs(data.RibbonStyle) do style[key] = value end
+                style.Movie = describedMovie
+                viewData.RibbonStyle = style
+                return orig(viewData)
+            end
+        end
+    end
+    return orig(data)
+end)
+--#End of described movie selection
+
 OnShow = WrapFunc(OnShow, function(orig, ...)
     local result = orig(...)
 
