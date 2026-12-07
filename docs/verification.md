@@ -2,6 +2,14 @@
 
 Run from PowerShell on Windows. No game deployment or global PATH change is required.
 
+## Message-buffer current-plot wording (2026-12-07)
+
+GetEntryLocationText now supplies the complete location phrase: localized "here" for matching live cursor coordinates, otherwise localized "at" plus direction/distance. Speech and Notification Center history templates consume the same phrase in all six UI languages.
+
+Full Verify-Repository.ps1 passes; final XML/localization static checks pass (57 XML, 389 VFS, 93 replacements, 12 locale directories). A focused temporary harness loading the real MessageBuffer and six XML translations passes 32 assertions for current/other plots, speech, history composition and entries without locations. git diff --check passes.
+
+Pending in game: read a located message from its plot using buffer speech and Notification Center history; confirm "here" alone, then move the cursor away and confirm the normal direction prefix.
+
 ## UI priority experiment (2026-10-07)
 
 Full repository verification passed with 120,074 assertions, 57 XML files,

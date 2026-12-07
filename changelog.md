@@ -6,7 +6,7 @@
 
 ### Changed
 
-- Message buffer entries introduce locations with "at" or its equivalent in every supported UI language.
+- Message buffer entries introduce other locations with "at" or its equivalent in every supported UI language, and say "here" for the current plot.
 
 ### Fixed
 

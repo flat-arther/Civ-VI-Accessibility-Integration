@@ -304,7 +304,11 @@ function MessageBuffer:GetEntryLocationText(entry)
         return nil
     end
 
-    return CAIHexCoordUtils.directionString(cursorX, cursorY, loc.x, loc.y)
+    local direction = CAIHexCoordUtils.directionString(cursorX, cursorY, loc.x, loc.y)
+    if cursorX == loc.x and cursorY == loc.y then
+        return direction
+    end
+    return Locale.Lookup("LOC_CAI_MESSAGE_BUFFER_LOCATION", direction)
 end
 
 function MessageBuffer:SpeakEntry()
