@@ -1,0 +1,944 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <!-- GERMAN -->
+    <!-- Shared tutorial interface -->
+    <Replace Tag="LOC_CAI_TUTORIAL_SHOW_TUTORIALS" Language="de_DE">
+      <Text>Mod-Tutorials anzeigen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_SHOW_TUTORIALS_TOOLTIP" Language="de_DE">
+      <Text>Noch nicht gesehene Barrierefreiheits-Tutorials anzeigen, wenn die zugehörigen Ereignisse auftreten.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESET" Language="de_DE">
+      <Text>Mod-Tutorials zurücksetzen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESET_TOOLTIP" Language="de_DE">
+      <Text>Alle Barrierefreiheits-Tutorials wieder verfügbar machen, sodass sie erneut erscheinen können.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIALS_RESET" Language="de_DE">
+      <Text>Tutorials zurückgesetzt</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_SAVE_FAILED" Language="de_DE">
+      <Text>Die Tutorial-Einstellung konnte nicht gespeichert werden.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESCAPE_BLOCKED" Language="de_DE">
+      <Text>Nutzt Weiter, um das Tutorial zu schließen</Text>
+    </Replace>
+
+    <!-- Main Menu -->
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_TITLE" Language="de_DE">
+      <Text>Oberfläche der Barrierefreiheits-Mod</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_INTERFACE" Language="de_DE">
+      <Text>Willkommen bei Civilization VI. Diese kurzen Tutorials erklären, wie Ihr jeden barrierefreien Bildschirm nutzt, wenn Ihr ihm zum ersten Mal begegnet. Um sie auszuschalten, deaktiviert Mod-Tutorials anzeigen in einem der Tutorial-Dialoge oder schaltet sie später in den Mod-Einstellungen unter dem Abschnitt Oberfläche aus.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_NESTING" Language="de_DE">
+      <Text>Die Oberfläche ist aus verschachtelten Steuerelementen aufgebaut. Die meisten Bildschirme sind Bereiche mit Steuerelementen und weiteren Containern wie Listen, Bäumen, Tabellen, Rastern, Graphen, Tabs und Dialogen. Wenn Ihr in einen Container wechselt, wird er zum Fokuspfad hinzugefügt, und beim Verlassen kehrt Ihr zu seinem übergeordneten Element zurück.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_FOCUS_SPEECH" Language="de_DE">
+      <Text>Während der Fokus wandert, spricht die Mod Bezeichnung, Rolle, Wert, Position, Zustand und Tooltip des Steuerelements entsprechend Euren Einstellungen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_NAVIGATION" Language="de_DE">
+      <Text>Nutzt Tab und Umschalt plus Tab, um zwischen Gruppen von Steuerelementen zu wechseln. In Listen, Baumansichten, Tabellen, Rastern und Graphen nutzt Ihr die Pfeiltasten für die Bewegung zwischen Einträgen sowie Pos1 und Ende für die Grenzen. In Dialogen springen Pos1 und Ende zum ersten und letzten Steuerelement. Listen und Bäume unterstützen außerdem Bild auf und Bild ab.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_ACTIVATION" Language="de_DE">
+      <Text>Nutzt Eingabe oder die Leertaste, um das fokussierte Steuerelement zu aktivieren.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_SEARCH" Language="de_DE">
+      <Text>In Listen, Bäumen, Tabellen, Rastern und Graphen könnt Ihr einfach lostippen, um einen Eintrag zu finden. Tabellen durchsuchen Zeilenbeschriftungen, während Raster jede Zelle und Graphen jeden sichtbaren Knoten durchsuchen. Die Rücktaste löscht das zuletzt eingegebene Zeichen, und Escape leert die Suche. Drückt dort, wo verfügbar, Strg plus F, um das Suchfeld für eine genauere Suche zu öffnen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_FOCUSED_WIDGET_READER" Language="de_DE">
+      <Text>Mit dem Fokus-Detail-Leser könnt Ihr detaillierte Informationen zum aktuell fokussierten Steuerelement abschnittsweise anhören. Nutzt Alt plus Pfeiltaste Oben und Alt plus Pfeiltaste Unten, um zum vorherigen oder nächsten Abschnitt zu wechseln und ihn vorzulesen. Nutzt Alt plus Pos1 und Alt plus Ende, um zum ersten oder letzten Abschnitt zu springen und ihn vorzulesen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_HELP" Language="de_DE">
+      <Text>Drückt Strg plus H für kontextbezogene Eingabehilfe. Drückt Umschalt plus F1, um die verfügbaren Befehle für das fokussierte Steuerelement zu hören.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_SETTINGS" Language="de_DE">
+      <Text>Drückt F12, um die Einstellungen der Barrierefreiheits-Mod zu öffnen. Dort könnt Ihr Sprach- und Navigationsvorlieben ändern, Mod-Tutorials deaktivieren oder sie zurücksetzen.</Text>
+    </Replace>
+
+    <!-- Shared screen guidance -->
+    <Replace Tag="LOC_CAI_TUTORIAL_SCREEN_TITLE" Language="de_DE">
+      <Text>{1_Name}-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_SCREEN_FALLBACK" Language="de_DE">
+      <Text>Bildschirm</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARIES_TITLE" Language="de_DE">
+      <Text>Ruhmeshalle-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARY_DETAILS_TITLE" Language="de_DE">
+      <Text>Tutorial: Spieldetails der Ruhmeshalle</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_SCREEN_TITLE" Language="de_DE">
+      <Text>Tutorial: Zusätzliche Inhalte</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_TITLE" Language="de_DE">
+      <Text>Stadtübersicht-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_TITLE" Language="de_DE">
+      <Text>Stadtstaaten-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_CHOOSER_TITLE" Language="de_DE">
+      <Text>Tutorial: Ausrichtung wählen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_TITLE" Language="de_DE">
+      <Text>Ausrichtungsbaum-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA_TITLE" Language="de_DE">
+      <Text>Zivilopädie-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE_SCREEN_TITLE" Language="de_DE">
+      <Text>Klima-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_VIEW_TITLE" Language="de_DE">
+      <Text>Diplomatie-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_DEAL_VIEW_TITLE" Language="de_DE">
+      <Text>Verhandlungs-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME_TITLE" Language="de_DE">
+      <Text>Spielergebnisse-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ERA_PROGRESS_TITLE" Language="de_DE">
+      <Text>Zeitalterfortschritt-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_TITLE" Language="de_DE">
+      <Text>Tutorial: Spionagemission wählen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_OVERVIEW_TITLE" Language="de_DE">
+      <Text>Spionageübersicht-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES_TITLE" Language="de_DE">
+      <Text>Tutorial: Globale Ressourcen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_SCREEN_TITLE" Language="de_DE">
+      <Text>Regierungs-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNOR_PANEL_TITLE" Language="de_DE">
+      <Text>Gouverneure-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNOR_ASSIGNMENT_TITLE" Language="de_DE">
+      <Text>Gouverneur-Zuweisung-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_TITLE" Language="de_DE">
+      <Text>Tutorial: Große Persönlichkeiten</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS_OVERVIEW_TITLE" Language="de_DE">
+      <Text>Tutorial: Große Werke</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORK_SHOWCASE_TITLE" Language="de_DE">
+      <Text>Tutorial: Großes Werk ansehen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_HISTORIC_MOMENTS_TITLE" Language="de_DE">
+      <Text>Tutorial: Historische Momente</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_LIST_TITLE" Language="de_DE">
+      <Text>Landkartennadeln-Liste-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_EDITOR_TITLE" Language="de_DE">
+      <Text>Landkartennadel-Editor-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NOTIFICATION_CENTER_TITLE" Language="de_DE">
+      <Text>Benachrichtigungen-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_PANEL_TITLE" Language="de_DE">
+      <Text>Produktions-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SCREEN_TITLE" Language="de_DE">
+      <Text>Religions-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_SCREEN_TITLE" Language="de_DE">
+      <Text>Berichte-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESEARCH_CHOOSER_TITLE" Language="de_DE">
+      <Text>Tutorial: Forschung wählen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_TITLE" Language="de_DE">
+      <Text>Technologiebaum-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW_TITLE" Language="de_DE">
+      <Text>Handelsübersicht-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ROUTE_CHOOSER_TITLE" Language="de_DE">
+      <Text>Handelsweg-Auswahl-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ORIGIN_CHOOSER_TITLE" Language="de_DE">
+      <Text>Handelsweg-Ursprung-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS_TITLE" Language="de_DE">
+      <Text>Einheitenbeförderungen-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_RANKINGS_TITLE" Language="de_DE">
+      <Text>Weltrangliste-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAV_LIST" Language="de_DE">
+      <Text>Nutzt in einer Liste Pfeiltaste Oben und Unten zum Bewegen um einen Eintrag, Pos1 und Ende für den ersten und letzten Eintrag sowie Bild auf und Bild ab zum seitenweisen Blättern. Eingabe oder Leertaste aktiviert Schaltflächen und Menüeinträge. Tippt los, um einen Eintrag zu finden, oder nutzt Strg plus F für das Suchfeld, wenn die Liste Suche unterstützt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAV_TREE" Language="de_DE">
+      <Text>In einem Baum bewegen Pfeiltaste Oben und Unten durch sichtbare Zeilen. Rechts klappt auf oder wechselt zu untergeordneten Einträgen; Links klappt ein oder kehrt zum übergeordneten Eintrag zurück. Pos1 und Ende bewegen innerhalb der aktuellen Ebene; Strg plus Pos1 und Strg plus Ende springen zum Anfang oder Ende des gesamten Baums. Eingabe aktiviert ein Blatt oder schaltet einen Zweig um. Bild auf und Bild ab blättern seitenweise. Tippt los, um einen Eintrag zu finden, oder drückt Strg plus F für die Suche.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAV_TABS" Language="de_DE">
+      <Text>Nutzt Tab und Umschalt plus Tab, um durch Tab-Seiten zu navigieren. Links und Rechts wechseln Tabs, solange die Tab-Leiste fokussiert ist. Strg plus Tab und Strg plus Umschalt plus Tab wechseln Tabs von überall innerhalb des Tab-Steuerelements.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GRID_NAVIGATION" Language="de_DE">
+      <Text>In einem Raster bewegen Pfeiltaste Oben und Unten innerhalb der aktuellen Stufe. Links und Rechts wechseln zur benachbarten Stufe und behalten dabei eine ähnliche Zeile bei. Pos1 und Ende springen zum ersten und letzten Eintrag in der Stufe. Strg plus Pos1 und Strg plus Ende springen zum ersten und letzten Eintrag im Raster. Strg plus Links und Strg plus Rechts springen zum vorherigen oder nächsten Zeitalter bzw. zur vorherigen oder nächsten Spalte. Tippt los, um jede Zelle zu durchsuchen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GRAPH_NAVIGATION" Language="de_DE">
+      <Text>In der Graph-Ansicht folgt Rechts der ersten Ausrichtung oder Technologie, die durch den fokussierten Eintrag freigeschaltet wird, und Links folgt seiner ersten Voraussetzung. Nach beiden Bewegungen wechseln Oben und Unten durch die weiteren Auswahlmöglichkeiten derselben Verbindung. Landet Links auf einem Eintrag ohne Voraussetzung, wechseln Oben und Unten stattdessen durch alle solchen Wurzeleinträge. Pos1 und Ende springen zur ersten und letzten aktuellen Alternative. Strg plus Pos1 und Strg plus Ende springen zum ersten und letzten Wurzeleintrag. Tippt los, um jeden Graph-Knoten zu durchsuchen.</Text>
+    </Replace>
+
+    <!-- Front-end screens -->
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GAME_SUMMARIES" Language="de_DE">
+      <Text>Ruhmeshalle</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GAME_SUMMARY_DETAILS" Language="de_DE">
+      <Text>Spieldetails der Ruhmeshalle</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_MODS" Language="de_DE">
+      <Text>Zusätzliche Inhalte</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARIES_LAYOUT" Language="de_DE">
+      <Text>Das erste Steuerelement ist ein Regelsatz-Auswahlfeld. Es filtert alle angezeigten Einträge. Danach folgt ein zweiseitiges Tab-Steuerelement mit Überblick und Verlauf.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARIES_OVERVIEW" Language="de_DE">
+      <Text>Überblick ist ein Baum. Siegfortschritt klappt in Siegarten und erreichte Anzahlen auf. Anführer-Fortschritt klappt in Anführer mit Siegen und gespielten Partien auf. Weitere Statistikkategorien folgen als aufklappbare Gruppen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARIES_HISTORY" Language="de_DE">
+      <Text>Verlauf enthält eine Liste abgeschlossener Spiele, gefolgt von einem Auswahlfeld Sortieren nach. Jedes Spiel nennt Punkte, Anführer, Zivilisation, Ergebnis und Runden. Eingabe öffnet den Detailbildschirm dieses Spiels.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARY_DETAILS_OVERVIEW" Language="de_DE">
+      <Text>Der Tab Überblick beginnt mit einem Zweig Gesamt, der spielweite Statistiken und Spielmodi enthält. Danach folgt ein Zweig pro Spieler mit Anführer, Zivilisation, Punkten, Ergebnis und den Statistikkategorien dieses Spielers.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARY_DETAILS_REPORTS" Language="de_DE">
+      <Text>Der Tab Berichte ist ein Baum. Wenn mehrere Berichtskontexte existieren, enthalten Kontextzweige die Berichtstypen. Berichtstypen enthalten Zeilen; kurze Zeilen werden zusammen vorgelesen, während Zeilen mit mehr als drei Spalten in einzelne Zellen aufklappen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARY_DETAILS_GRAPHS" Language="de_DE">
+      <Text>Der Tab Diagramme wandelt visuelle Diagrammdaten in einen Änderungsbaum um. Klappt einen Spieler auf, um nur Runden zu finden, in denen sich mindestens ein aufgezeichneter Wert geändert hat, und klappt dann eine Runde auf, um die dort geänderten Werte zu lesen. Wiederholte Werte werden bis zur nächsten Änderung ausgelassen. Stadt- und Religionswerte nennen den jeweiligen Stadt- oder Religionsnamen in der Ansage.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_OVERVIEW" Language="de_DE">
+      <Text>Dieser Bildschirm hat die Tabs Installiert und, wenn Steam verfügbar ist, Abonnements. Escape schließt den Bildschirm und übernimmt den Aktivierungszustand der aktuell gewählten Mod-Gruppe in die Spielkonfiguration.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_INSTALLED" Language="de_DE">
+      <Text>Die Seite Installiert enthält in dieser Reihenfolge: den Baum installierter Mods, das Auswahlfeld Sortieren nach, das Kontrollkästchen Offizieller Inhalt, das Kontrollkästchen Community-Inhalt, ein bedingtes Kontrollkästchen Kompatibilitätswarnung ignorieren, das Auswahlfeld Mod-Gruppe, Gruppe erstellen, Gruppe löschen, Alle aktivieren und Alle deaktivieren.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_ROWS" Language="de_DE">
+      <Text>Jede Mod ist eine Baumzeile. Ihre Beschriftung nennt Name, aktivierten oder deaktivierten Zustand, Inhaltstyp sowie eventuelle Besitz- oder Kompatibilitätswarnungen. Eingabe aktiviert oder deaktiviert diese Mod. Rechts klappt schreibgeschützte Details wie Beschreibung, Autor, Spielstand- und Multiplayer-Unterstützung sowie echte Abhängigkeiten auf; Links klappt sie ein.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_GROUPS" Language="de_DE">
+      <Text>Mod-Gruppen sind separat gespeicherte Konfigurationen aktivierter Mods. Ein Wechsel der Mod-Gruppe im Auswahlfeld ändert, welche Konfiguration Ihr bearbeitet. Gruppe erstellen fragt nach einem Namen und klont den Aktivierungszustand der aktuellen Gruppe. Gruppe löschen löscht die gewählte Gruppe sofort, sofern sie gelöscht werden darf; es gibt keine Rückfrage.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_BULK" Language="de_DE">
+      <Text>Sortieren nach bietet Name und Aktiviert. Die Kontrollkästchen Offizieller Inhalt und Community-Inhalt filtern den Baum. Strg plus F durchsucht lokalisierte Mod-Namen und Kurzbeschreibungen. Alle aktivieren und Alle deaktivieren wirken sich nur auf die aktuell gefilterte Ergebnismenge aus, einschließlich Such- und Inhaltsfiltern.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_SUBSCRIPTIONS" Language="de_DE">
+      <Text>Die Seite Abonnements ist eine reine Namensliste, gefolgt von Werkstatt durchsuchen. Der Tooltip einer Zeile enthält Status- und letzte Aktualisierungsinformationen. Der Download-Fortschritt aktualisiert sich automatisch, ohne den Fokus zu stehlen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_BINDINGS" Language="de_DE">
+      <Text>Bei einem Abonnement startet Eingabe Aktualisieren, falls verfügbar; andernfalls öffnet es Im Workshop anzeigen, falls verfügbar. Strg plus Eingabe versucht immer Anzeigen. Entf kündigt das Abonnement und entfernt die Zeile. Escape schließt den Dialog Gruppe erstellen oder den Mods-Bildschirm.</Text>
+    </Replace>
+
+    <!-- In-game screen names -->
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CITY_OVERVIEW" Language="de_DE">
+      <Text>Stadtübersicht</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CITY_STATES" Language="de_DE">
+      <Text>Stadtstaaten</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CIVICS_CHOOSER" Language="de_DE">
+      <Text>Ausrichtung wählen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CIVICS_TREE" Language="de_DE">
+      <Text>Ausrichtungsbaum</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CIVILOPEDIA" Language="de_DE">
+      <Text>Zivilopädie</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CLIMATE" Language="de_DE">
+      <Text>Klima</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_DIPLOMACY" Language="de_DE">
+      <Text>Diplomatie</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_DEAL" Language="de_DE">
+      <Text>Verhandlung</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_END_GAME" Language="de_DE">
+      <Text>Spielergebnisse</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_ERA_PROGRESS" Language="de_DE">
+      <Text>Zeitalterfortschritt</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_ESPIONAGE_CHOOSER" Language="de_DE">
+      <Text>Spionagemission wählen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_ESPIONAGE_OVERVIEW" Language="de_DE">
+      <Text>Spionageübersicht</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GLOBAL_RESOURCES" Language="de_DE">
+      <Text>Globale Ressourcen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GOVERNMENT" Language="de_DE">
+      <Text>Regierung</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GOVERNORS" Language="de_DE">
+      <Text>Gouverneure</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GOVERNOR_ASSIGNMENT" Language="de_DE">
+      <Text>Gouverneur-Zuweisung</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GREAT_PEOPLE" Language="de_DE">
+      <Text>Große Persönlichkeiten</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GREAT_WORKS" Language="de_DE">
+      <Text>Große Werke</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GREAT_WORK_SHOWCASE" Language="de_DE">
+      <Text>Großes Werk ansehen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_HISTORIC_MOMENTS" Language="de_DE">
+      <Text>Historische Momente</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_MAP_PINS" Language="de_DE">
+      <Text>Landkartennadeln-Liste</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_MAP_PIN_EDITOR" Language="de_DE">
+      <Text>Landkartennadel-Editor</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_NOTIFICATIONS" Language="de_DE">
+      <Text>Benachrichtigungen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_PRODUCTION" Language="de_DE">
+      <Text>Produktion</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_RELIGION" Language="de_DE">
+      <Text>Religion</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_REPORTS" Language="de_DE">
+      <Text>Berichte</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_RESEARCH" Language="de_DE">
+      <Text>Forschung wählen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_TECH_TREE" Language="de_DE">
+      <Text>Technologiebaum</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_TRADE_OVERVIEW" Language="de_DE">
+      <Text>Handelsübersicht</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_TRADE_ROUTE" Language="de_DE">
+      <Text>Handelsweg-Auswahl</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_TRADE_ORIGIN" Language="de_DE">
+      <Text>Handelsweg-Ursprung</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_UNIT_PROMOTIONS" Language="de_DE">
+      <Text>Einheitenbeförderungen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WORLD_RANKINGS" Language="de_DE">
+      <Text>Weltrangliste</Text>
+    </Replace>
+
+    <!-- In-game screen tutorials -->
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW" Language="de_DE">
+      <Text>Dieser Bildschirm besteht aus einem Stadtdetail-Baum, gefolgt von einer Schaltfläche Stadt umbenennen, wenn Umbenennen erlaubt ist.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_LAYOUT" Language="de_DE">
+      <Text>Die obersten Abschnitte des Baums sind Bürger, Gebäude, Religion sowie Loyalität und Energie, wenn verfügbar. Bürger enthält Nahrung, Wachstum, Wohnraum, Annehmlichkeiten, bewirtschaftete Geländefelder und Ertragsdetails. Gebäude enthält Bezirke, deren Gebäude und Wunder. Die übrigen Abschnitte enthalten ihre vollständigen aktuellen Aufschlüsselungen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_ACTIONS" Language="de_DE">
+      <Text>Klappt Abschnitte und Zeilen auf, um ihre Details zu lesen. Wechselt mit Tab nach dem Baum zu Stadt umbenennen. Das Eingabefeld zum Umbenennen bestätigt mit Eingabe und bricht mit Escape ab. Escape außerhalb des Eingabefelds schließt die Übersicht.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES" Language="de_DE">
+      <Text>Die standardmäßige Tabellenansicht hat eine Zeile für jeden bekannten Stadtstaat. Ihre Spalten vergleichen Typ, Eure Beziehung, Eure Gesandten und Bonusse, den aktuellen Suzerän, aktive Quests, Beziehungen anderer und fremden Einfluss. Das Fokussieren einer Zelle wählt diesen Stadtstaat aus und aktualisiert die Steuerelemente nach der Tabelle.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_SECTIONS" Language="de_DE">
+      <Text>Nutzt die Tabellenköpfe, um Stadtstaaten zu sortieren. Die Zelle Gesandte nennt Eure Anzahl an Gesandten, gefolgt von der Aufschlüsselung aller 1-, 3-, 6-Gesandten- und Suzerän-Bonusse. Aktive Quests nennt die Anzahl, gefolgt von jeder Questbeschreibung. Beziehungen anderer fasst jede bekannte Beziehung zu anderen Zivilisationen und Stadtstaaten zusammen, wobei jene im Krieg mit dem Stadtstaat zuerst genannt und die einzelnen Gruppen alphabetisch geordnet werden. Jede bekannte fremde Zivilisation mit Gesandten hat außerdem ihre eigene Einflussspalte, während unentdeckte Zivilisationen anonym in einer gemeinsamen Einflussspalte zusammengefasst bleiben.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_ENVOYS" Language="de_DE">
+      <Text>Auf jeder Datenzelle der Tabelle entfernt Umschalt plus Links einen vorgemerkten Gesandten und Umschalt plus Rechts fügt einen hinzu. Strg plus Eingabe bestätigt alle vorgemerkten Gesandtenänderungen. Der Gesandten-Schieberegler und die Schaltfläche Gesandte bestätigen nach der Tabelle bieten dieselben Vorgänge.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_ACTIONS" Language="de_DE">
+      <Text>Nach den Gesandten-Steuerelementen folgen Stadtstaat ansehen, Krieg erklären oder Frieden schließen, Militär ausheben falls verfügbar sowie die Schaltfläche zum Wechseln der Ansicht. Die Baumansicht beginnt mit einem Auswahlfeld Stadtstaaten ordnen nach, gefolgt von einer aufklappbaren Zeile pro Stadtstaat mit Beziehungsstatus plus Bonus, Einfluss, Quests und Beziehungsabschnitten. Das Auswahlfeld bietet die natürliche Reihenfolge sowie zwei ausdrücklich beschriebene Optionen für jede aktuelle Tabellenspalte, etwa A bis Z, Im Krieg zuerst oder Meiste zuerst. Die Tabellenköpfe nutzen dieselben Beschreibungen, und beide Ansichten teilen sich die gewählte Sortierung. Alt plus 1 wählt die Tabellenansicht und Alt plus 2 die Baumansicht; die gewählte Ansicht wird gespeichert. Eingabe aktiviert die fokussierte Schaltfläche. Escape schließt den Bildschirm.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_CHOOSER" Language="de_DE">
+      <Text>Der erste Baum enthält verfügbare Ausrichtungen. Der zweite Baum enthält die aktuelle Ausrichtung und eingereihte Ausrichtungen, wenn die Warteschlange nicht leer ist. Jede Ausrichtung klappt in ihre Freischaltungen auf. Das dritte Steuerelement öffnet den vollständigen Ausrichtungsbaum.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_CHOOSER_ACTIONS" Language="de_DE">
+      <Text>Eingabe auf einer verfügbaren Ausrichtung macht sie zur aktuellen Ausrichtung. Aktuelle und eingereihte Zeilen sind schreibgeschützt und einsehbar; diese Auswahl fügt bewusst kein Tastenkürzel für die Warteschlange hinzu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_CHOOSER_BINDINGS" Language="de_DE">
+      <Text>Umschalt plus Eingabe auf einer aufgedeckten Ausrichtung öffnet ihren Zivilopädie-Artikel. Nutzt Tab, um von den verfügbaren Ausrichtungen zum Warteschlangen-Baum und dann zu Ausrichtungsbaum öffnen zu wechseln.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_LAYOUT" Language="de_DE">
+      <Text>Die Steuerelemente erscheinen in dieser Reihenfolge: die aktive Raster-, Graph- oder Baumansicht der Ausrichtungen, eine Freischaltungen-Liste in der Raster- und Graph-Ansicht, eine Filterliste, die Liste der aktuellen und eingereihten Ausrichtungen wenn nicht leer, ein Baum für Regierung und eingesetzte Politiken sowie das Auswahlfeld Ansicht.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_VIEWS" Language="de_DE">
+      <Text>Das Auswahlfeld Ansicht enthält Raster, Graph und Baum in dieser Reihenfolge. Raster ordnet Zeitalter als Spalten, Voraussetzungsstufen von links nach rechts und Ausrichtungen vertikal innerhalb jeder Stufe an. Graph folgt Voraussetzungsverbindungen direkt. Baum stellt eine Hierarchie aus Zeitalter, Stufe und Ausrichtung dar. Alt plus 1 wählt Raster, Alt plus 2 wählt Graph und Alt plus 3 wählt Baum. Beim Wechseln der Ansicht bleibt nach Möglichkeit dieselbe Ausrichtung fokussiert, und die gewählte Ansicht wird für das nächste Öffnen des Ausrichtungsbaums gespeichert.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_TREE_VIEW" Language="de_DE">
+      <Text>Klappt in der Baumansicht ein Zeitalter auf, um seine bereits aufgeklappten Stufen und dann seine Ausrichtungen anzuzeigen. Untergeordnete Einträge einer Ausrichtung enthalten Freischaltungen, Voraussetzungen, Führt zu und den berechneten Pfad zu dieser Ausrichtung. Aktiviert einen Verweis, um dorthin zu springen. Die Rücktaste kehrt durch vorherige Verweissprünge zurück.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_ACTIONS" Language="de_DE">
+      <Text>Eingabe auf einer erforschbaren Ausrichtung macht sie zur aktuellen. Strg plus Eingabe hängt sie an die Ausrichtungswarteschlange an. Umschalt plus Eingabe öffnet ihren Zivilopädie-Artikel. Dieselben drei Befehle funktionieren in der Raster- und Graph-Ansicht sowie bei Filterergebnissen. Eingabe auf einer Warteschlangenzeile springt zu dieser Ausrichtung; Umschalt plus Eingabe öffnet ihren Artikel.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_FILTERS" Language="de_DE">
+      <Text>Eingabe auf einem Filter öffnet eine temporäre Ergebnisliste. In den Ergebnissen schließt Eingabe die Liste und springt zur Ausrichtung, Strg plus Eingabe reiht sie ein, Umschalt plus Eingabe öffnet die Zivilopädie, und Escape schließt die Ergebnisse und leert den Filter. Strg plus F durchsucht Ausrichtungen über den Suchindex des Spiels aus jeder Hauptansicht heraus.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_GOVERNMENT" Language="de_DE">
+      <Text>In der Raster- oder Graph-Ansicht baut das Fokussieren einer Ausrichtung die benachbarte Freischaltungen-Liste für diese Ausrichtung neu auf. Die Beschriftung des Regierungsbaums fasst die aktuelle Regierung und die Platzanzahlen zusammen. Klappt die Zeilen Militär, Wirtschaft, Diplomatie und Joker auf, um jeden Politikplatz und jede eingesetzte Politik zu prüfen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA" Language="de_DE">
+      <Text>Die Zivilopädie hat drei nebeneinanderliegende Steuerelemente: einen Abschnitte-Baum, einen Artikel-Baum und eine Verlaufsliste. Tab wechselt zwischen ihnen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA_LAYOUT" Language="de_DE">
+      <Text>Der Abschnitte-Baum enthält Kategorien und Seiten. Das Fokussieren einer Seite lädt sie. Der Artikel-Baum enthält Überschriften, Absätze, Statistikgruppen, Zitate und Links zu verwandten Seiten. Das Aktivieren einer verwandten Seite oder eines Verlaufseintrags lädt diesen Artikel.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA_SEARCH" Language="de_DE">
+      <Text>Strg plus F im Abschnitte-Baum führt eine Volltextsuche in der Zivilopädie mit der gesamten Anfrage durch, einschließlich Artikeltext. Suchergebnisse öffnen die passende Seite. Die Verlaufsliste zeichnet besuchte Seiten auf.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA_BINDINGS" Language="de_DE">
+      <Text>Alt plus Links geht im Artikelverlauf zurück und Alt plus Rechts geht vorwärts. Escape schließt die Zivilopädie.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE" Language="de_DE">
+      <Text>Der Klimabildschirm hat die Tabs Überblick, CO2-Konzentration und Ereignisverlauf.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE_OVERVIEW" Language="de_DE">
+      <Text>Überblick ist ein Baum mit der aktuellen Klimaphase und ihren Auswirkungen, beitragendem CO2 und Temperatur, Einstellungen zur Katastrophenintensität, Vorhersagen für jeden Katastrophentyp, Polareis sowie Meeresspiegelstatus.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE_CO2" Language="de_DE">
+      <Text>CO2-Konzentration ist ein Baum, der zuerst nach Zivilisation und dann nach Ressource gruppiert ist. Er enthält Eure Ressourcenbeiträge und bekannte globale Verursacher mit aktuellen Gesamtwerten.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE_HISTORY" Language="de_DE">
+      <Text>Ereignisverlauf ist ein chronologischer Baum. Nutzt Rechts, um eine Katastrophenzeile aufzuklappen und Details einzusehen, die genau zeigen, was hinzugefügt, beschädigt, entfernt, verändert oder verloren wurde. Drückt Eingabe auf einer Katastrophenzeile, um den Navigationscursor zum Startfeld des Ereignisses zu bewegen, selbst wenn die Zeile aufklappbare Details hat. Drückt Eingabe auf einem betroffenen Eintrag, um den Cursor zum Feld dieses Eintrags zu bewegen. Diese Sprünge schließen den Bildschirm nicht. Geortete, aufgedeckte Ereignisse nennen ihre Richtung vom Cursor aus. Links klappt eine Zeile ein, und Escape schließt den Klimabildschirm.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_OVERVIEW" Language="de_DE">
+      <Text>Die normale Übersicht enthält einen Anführer-Baum, gefolgt von einer Aktionen-Liste. Das Fokussieren eines anderen Anführers wählt diesen Anführer im Spiel aus und aktualisiert die nachfolgenden Aktionen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_FLOW" Language="de_DE">
+      <Text>Klappt einen Anführer auf, um jeden bekannten Informationsabschnitt zu prüfen, darunter Beziehung, Zugang, Agenden, Abkommen, Gerüchte, Allianzen, Notfälle, Groll, Regierung und Geheimgesellschaft-Daten, falls verfügbar. Einige Informationsabschnitte besitzen weitere aufklappbare Aufschlüsselungen und Verweiszeilen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_CONVERSATION" Language="de_DE">
+      <Text>Wenn die Diplomatie in den Gesprächsmodus wechselt, wird die Übersicht ausgeblendet und durch eine Gesprächsliste ersetzt. Sie enthält die Aussage des Anführers, den Grund und Eure verfügbaren Antworten. Eingabe oder Leertaste aktiviert eine Antwort. Während einer Anführer-Zwischensequenz wartet die Oberfläche still, bis die Gesprächs-Steuerelemente verfügbar werden.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_NAVIGATION" Language="de_DE">
+      <Text>Nutzt die vollständige Baumnavigation im Anführer-Baum und wechselt dann mit Tab zu Aktionen. Eine Aktion kann eine Schaltfläche oder ein Untermenü sein; Rechts oder Eingabe öffnet ein Untermenü, Links schließt es, und Oben oder Unten bewegt darin. Escape folgt dem normalen Beenden der Diplomatie oder dem Gesprächsverhalten des Spiels.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_LAYOUT" Language="de_DE">
+      <Text>Die Verhandlung hat die Tabs Mein Angebot und Ihr Angebot. Jede Seite enthält der Reihe nach einen Angebote-Baum, einen Inventar-Baum und eine Aktionen-Liste. Die beiden Seiten zeigen die entgegengesetzten Seiten derselben laufenden Verhandlung.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_EDITING" Language="de_DE">
+      <Text>Das Inventar ist nach Handelsobjekt-Typ gruppiert, etwa Gold, Ressourcen, Abkommen, Städte, Große Werke oder Gefangene, falls verfügbar. Eingabe auf einem Inventareintrag fügt ihn hinzu. Einträge, die eine Menge, Dauer, Stadt oder andere Auswahl benötigen, öffnen ein Eingabefeld oder eine Auswahlliste; Eingabe übernimmt und Escape bricht dieses temporäre Eingabefeld ab.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_BINDINGS" Language="de_DE">
+      <Text>In Angebote entfernt Entf den fokussierten angebotenen Eintrag. Umschalt plus Entf beendet das Anbieten eines Eintrags, den der andere Anführer von Euch verlangt hat. Rechts klappt angebotene Einträge auf, die Stadt- oder weitere Detaildaten enthalten; Links klappt sie ein. Strg plus Tab wechselt zwischen Mein Angebot und Ihr Angebot.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_ACTIONS" Language="de_DE">
+      <Text>Wechselt mit Tab nach dem Inventar zu Aktionen. Die erste deaktivierte Zeile liest die aktuelle Reaktion des Anführers vor. Die folgenden aktiven Schaltflächen können Vorschlag annehmen, Vereinbarung fordern, Macht einen gerechteren Vorschlag, Vorschlag ablehnen und Fortsetzen umfassen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_NAVIGATION" Language="de_DE">
+      <Text>Nutzt Baumnavigation in Angebote und Inventar, Listennavigation in Aktionen und Tab zwischen diesen drei Gruppen. Eingabe oder Leertaste aktiviert verfügbare Steuerelemente. Escape schließt zuerst ein temporäres Eingabefeld; andernfalls folgt es dem normalen Schließweg des Spiels für Verhandlungen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME" Language="de_DE">
+      <Text>Der Spielende-Bereich enthält Ergebnisse, Rangliste sofern unterstützt, Diagramme und Multiplayer-Chat falls verfügbar, gefolgt von den aktiven Spielende-Schaltflächen des Spiels.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME_RESULTS" Language="de_DE">
+      <Text>Ergebnisse ist eine Liste mit dem Sieges- oder Niederlage-Banner, Sieger- und Zivilisationsinformationen, Siegesbeschreibung und weiteren Ergebnistexten. Rangliste ist eine Liste mit Punkteschwellen, Eurer Punktzahl und dem Zitat sowie der passenden Aussage des historischen Anführers.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME_REPLAY" Language="de_DE">
+      <Text>Diagramme ist ein dreistufiger Baum: Spieler, Runde und dann jeder aufgezeichnete Datensatz und Wert für diese Runde. Spieler und Runden ohne Daten werden ausgelassen. Nutzt die vollständige Baumnavigation, um die gesamte Wiederholungsaufzeichnung zu prüfen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME_CHAT_ACTIONS" Language="de_DE">
+      <Text>Chat enthält ein Nachrichten-Eingabefeld, ein Ziel-Auswahlfeld und eine Verlaufsliste; Eingabe im Eingabefeld sendet die Nachricht. Nach den Tabs können verfügbare Aktionen Film erneut abspielen, Zeitleiste ansehen, Zeitleiste exportieren, Beobachten, Hauptmenü, Nächster Spieler und Noch eine Runde umfassen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ERA_PROGRESS" Language="de_DE">
+      <Text>Dieser Bildschirm ist ein einzelner Baum. Escape schließt ihn.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ERA_PROGRESS_LAYOUT" Language="de_DE">
+      <Text>Der Baum beginnt mit einer Zusammenfassung der Zeitalterpunkte sowie vorherigen Widmungs- oder Zeitalterinformationen. Danach enthält er gegebenenfalls Abschnitte zu Schwellenwerten und Widmungen für Dunkles, Normales und Goldenes Zeitalter, gefolgt von Zeitalterstatus-Informationen bekannter Zivilisationen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_MODES" Language="de_DE">
+      <Text>Die Spionagemission-Auswahl hat zwei getrennte Modi, und nur der aktuelle Modus steht zur Navigation bereit. Der Zielmodus ist ein Baum zum Zuweisen des Spions zu einer Stadt. Der Missionsmodus ist eine Liste zum Auswählen der Aktion eines bereits in einer Stadt etablierten Spions. Der Bereich sagt den aktuellen Modus an und setzt den Fokus beim Moduswechsel auf den passenden Baum oder die passende Liste.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_DESTINATIONS" Language="de_DE">
+      <Text>Im Zielmodus nennt jede Baumzeile eine Stadt und ihre Zivilisation und kennzeichnet Hauptstädte. Ihr Tooltip meldet die Reise- und Etablierungszeit, die Anzahl möglicher Missionen und die fertiggestellten Nicht-Wunder-Bezirke der Stadt. Die verfügbaren Städte folgen den laufenden Spielregeln, einschließlich Sichtbarkeit, diplomatischen Einschränkungen und der Erweiterungsbehandlung für Freie Städte.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_PREVIEWS" Language="de_DE">
+      <Text>Drückt Rechts auf einer Zielzeile, um ihre schreibgeschützten Vorschauen möglicher Missionen aufzuklappen. Diese Vorschauen nennen den Einsatz sowie gegebenenfalls Zielbezirk, Dauer, Erfolgschance, Auswirkungsdetails oder Gründe für ein Fehlschlagen. Sie dienen nur zur Information; die Auswahl eines Ziels erfolgt auf der Stadtzeile selbst.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_PLACEMENT" Language="de_DE">
+      <Text>Aktiviert eine Stadtzeile, um dieses Ziel zu wählen, die Spielkamera dorthin zu bewegen und Spion-Platzierung bestätigen zu öffnen. Prüft die Stadt- und Zeit-Zusammenfassung und wählt dann Bestätigen oder Ziel neu wählen. Bestätigen schickt den Spion auf die Reise und etabliert ihn in einer anderen Stadt. Wenn Ihr die eigene Stadt bestätigt, in der sich der Spion bereits befindet, wechselt die Auswahl stattdessen in den Missionsmodus, sodass Ihr einen Gegenspionage-Bezirk wählen könnt. Ziel neu wählen oder Escape kehrt ohne Bestätigung zum Zielbaum zurück.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_MISSIONS" Language="de_DE">
+      <Text>Der Missionsmodus enthält eine Liste aktiver Missions-Schaltflächen für die aktuelle Stadt des Spions; der Zielbaum ist ausgeblendet. Der Bereich sagt außerdem an, ob Quellen beschaffen aktiv ist und, falls aktiv, wie viele Runden verbleiben. In einer fremden Stadt nennt jede Mission ihren Einsatz, gegebenenfalls den Zielbezirk, die Dauer und die Erfolgschance, mit vollständigen Missionsdetails im Tooltip. Deaktivierte Missionen bleiben lesbar und ihre Tooltips erklären, warum sie nicht gestartet werden können.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_MISSION_ACTIONS" Language="de_DE">
+      <Text>Aktiviert eine verfügbare offensive Mission, um das separate Missionsbestätigungs-Popup des Spiels zu öffnen; das Auswählen der Listenzeile nimmt die Mission noch nicht an. Prüft Missionsbriefing, Dauer, mögliche Ergebnisse und Erfolgschancen und wählt dann Mission annehmen oder Abbrechen. In einer Eurer eigenen Städte listet der Missionsmodus stattdessen Gegenspionage einmal für jeden gültigen Bezirk auf. Das Aktivieren einer Gegenspionage-Zeile weist diesen Bezirk sofort zu und öffnet kein Bestätigungs-Popup.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_CLOSE" Language="de_DE">
+      <Text>Drückt Escape auf dem Haupt-Zielbaum oder der Missionsliste, um die Spionagemission-Auswahl ohne weitere Auswahl zu schließen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_OVERVIEW" Language="de_DE">
+      <Text>Der Tab Agenten und der Tab Missionsverlauf enthalten jeweils einen Baum. Agenten besitzt in Gathering Storm außerdem eine Schaltfläche Stadtdetails ansehen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_OVERVIEW_OPERATIVES" Language="de_DE">
+      <Text>Agenten gruppiert Spione auf Reisen, gefangene eigene Spione und Städte. Stadtzeilen enthalten zugewiesene Spione samt Details zu Mission, Beförderung und Status. Missionsverlauf gruppiert abgeschlossene Aktivitäten nach gefangenen feindlichen Agenten und Missionsort.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_OVERVIEW_BINDINGS" Language="de_DE">
+      <Text>Auf unterstützten Stadt- oder Spionzeilen öffnet Strg plus Eingabe die Details dieser Stadt. Die Schaltfläche Stadtdetails ansehen bietet dieselbe Aktion für den gewählten Ort. Auf der Zeile eines gefangenen Spions startet Eingabe einen Handel um den gefangenen Agenten. Escape schließt den Bildschirm.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES" Language="de_DE">
+      <Text>Dieser Bildschirm öffnet standardmäßig als sortierbare Vergleichstabelle. Drückt Alt plus 2 für eine Baumansicht oder Alt plus 1, um zur Tabelle zurückzukehren. Die gewählte Ansicht wird gespeichert.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES_LAYOUT" Language="de_DE">
+      <Text>Jede Tabellenzeile ist eine Ressource. Die ersten Spalten nennen ihren Namen, ihre Klasse und die Gesamtmenge, gefolgt von einer Mengenspalte für jede bekannte Zivilisation. Der Baum gruppiert dieselben Ressourcen nach Klasse und behält die Besitzerdetails bei.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES_ACTIONS" Language="de_DE">
+      <Text>Drückt in der Tabelle Eingabe oder Leertaste in der Spalte einer Zivilisation, um Globale Ressourcen zu schließen und die Diplomatie mit diesem Anführer zu öffnen. Drückt im Baum Eingabe auf einer Anführerzeile für dieselbe Aktion.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES_SORT" Language="de_DE">
+      <Text>Aktiviert einen sortierbaren Tabellenkopf, um dessen Sortierreihenfolge durchzuschalten. Die Baumansicht hat ein Auswahlfeld Ressourcen ordnen nach mit natürlicher Reihenfolge, beiden Namensrichtungen, beiden Gesamtmenge-Richtungen und beiden Mengenrichtungen für jede bekannte Zivilisation. Escape schließt den Bildschirm.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT" Language="de_DE">
+      <Text>Außerhalb des Piraten-Szenarios hat dieser Bildschirm die Tabs Regierungen und Politiken. Im Piraten-Szenario wird das Politik-Layout für die drei Reliktplätze genutzt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_GOVERNMENTS" Language="de_DE">
+      <Text>Regierungen ist eine flache Liste. Jede Zeile nennt Stufe, Politikplatz-Verteilung, Bonusse, Vermächtnis-Informationen, Freischaltbedingungen und aktuellen Status. Eingabe übernimmt eine verfügbare Regierung. Umschalt plus Eingabe öffnet ihren Zivilopädie-Artikel.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_POLICIES" Language="de_DE">
+      <Text>Politiken ist ein Baum aus Politikzeilen und Plätzen. Eingabe auf einem Platz öffnet einen temporären Politikauswahl-Baum, gruppiert nach Militär-, Wirtschafts-, Diplomatie- und Joker-Kategorien, je nach Verfügbarkeit. Eingabe auf einer Politik weist sie zu und schließt die Auswahl; Escape bricht die Auswahl ab.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_POLICY_ACTIONS" Language="de_DE">
+      <Text>Auf einem belegten Platz entfernt Entf die Politik und Umschalt plus Eingabe öffnet ihren Zivilopädie-Artikel. Einträge in der Politikauswahl unterstützen ebenfalls Umschalt plus Eingabe für die Zivilopädie. Plätze bleiben lesbar, wenn Änderungen gesperrt sind, aber die Aktivierung erklärt oder beachtet die aktive Sperre.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_BOTTOM_ACTIONS" Language="de_DE">
+      <Text>Nach dem Politikbaum folgen Politik bestätigen, Alle Politiken ansehen und gegebenenfalls freischaltungsbezogene Aktionen. Alle Politiken ansehen öffnet einen weiteren kategorisierten Baum; Escape schließt ihn. Bestätigen übernimmt die gesamte Platzbelegung und erklärt im deaktivierten Zustand leere Plätze oder unveränderte Politik-Zusammenstellungen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS" Language="de_DE">
+      <Text>Dieser Bildschirm beginnt mit einer sortierbaren Gouverneure-Tabelle, gefolgt von einem Beförderungen-Raster oder einer geheimen Gouverneur-Beförderungsliste. Alt plus 2 wählt eine Baumansicht, und Alt plus 1 kehrt zur Tabellenansicht zurück. Nur die zum fokussierten Gouverneur passende Beförderungsansicht ist sichtbar.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS_TREE" Language="de_DE">
+      <Text>Die Tabelle vergleicht Name, Status, den Etablierungszeit-Wert, den Loyalitätsdruck-Wert und Erhaltene Beförderungen. Der Tooltip der Namenszelle enthält Titel, Beschreibung und Grundfähigkeit des Gouverneurs; andere Spalten wiederholen dies nicht. Der alternative Baum beginnt mit einem Auswahlfeld Gouverneure ordnen nach und lässt Euch einen ernannten Gouverneur aufklappen, um erhaltene Beförderungen zu prüfen. Sortierte Tabellenköpfe und Auswahlfeld-Optionen beschreiben ihre tatsächliche Reihenfolge, etwa Aktiv zuerst, Schnellste zuerst oder Meiste zuerst. Beide Ansichten teilen sich dieselbe Sortierung. Das Fokussieren eines Gouverneurs in einer der Ansichten aktualisiert die benachbarte Beförderungsansicht.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS_PROMOTION_GRID" Language="de_DE">
+      <Text>Bei gewöhnlichen Gouverneuren nutzen Beförderungen ein Raster. Die erste Spalte ist die Grundfähigkeit und spätere Spalten sind Beförderungsstufen. Nutzt Rasternavigation, um dem Fortschritt über Stufen hinweg zu folgen. Verfügbare Zellen öffnen einen Bestätigungsdialog; bereits verdiente, gesperrte, Grund- und schreibgeschützte Zellen bleiben lesbar, lassen sich aber nicht aktivieren.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS_SECRET_VIEW" Language="de_DE">
+      <Text>Geheime Gouverneure nutzen eine flache Beförderungsliste, weil ihre Titel verborgen sein können statt als sichtbarer Fortschrittsbaum angeordnet zu sein. Verborgene Einträge bleiben als unentdeckt mit der aktuellen Freischalterklärung des Spiels lesbar.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS_ACTIONS" Language="de_DE">
+      <Text>Eingabe auf einer Gouverneur-Tabellenzelle oder Gouverneur-Baumzeile führt die aktuelle Aktion aus, etwa Ernennen, Zuweisen oder Neuzuweisen. Dasselbe auf einer verfügbaren Geheimgesellschaft tritt ihr bei. Tab wechselt von der Übersichtsansicht zum aktuell sichtbaren Beförderungsraster oder zur Beförderungsliste. Eingabe auf einer verfügbaren Beförderung öffnet einen Bestätigungsdialog.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNOR_ASSIGNMENT" Language="de_DE">
+      <Text>Diese Auswahl ist eine Stadtliste für den Gouverneur, der gerade zugewiesen oder neu zugewiesen wird. Jede Zeile nennt Stadt, aktuellen Gouverneursstatus, Etablierungsinformationen und Zuweisungsbeschränkungen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNOR_ASSIGNMENT_CONFIRM" Language="de_DE">
+      <Text>Eingabe wählt eine Stadt und öffnet einen Zusammenfassungsdialog mit Bestätigen und Neu wählen. Bestätigen schließt die Zuweisung ab; Neu wählen kehrt zur Stadtliste zurück; Escape bricht den Dialog oder die Auswahl ab.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE" Language="de_DE">
+      <Text>Der Bildschirm hat die Tabs Große Persönlichkeiten, Zuvor rekrutiert und, wenn Helden und Legenden aktiv ist, Helden.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_CURRENT" Language="de_DE">
+      <Text>Große Persönlichkeiten öffnet standardmäßig als Vergleichstabelle. Zivilisationen sind Zeilen und aktuelle Große Persönlichkeiten sind Spalten. Jede Spalte einer Großen Persönlichkeit nennt Person, Klasse, Zeitalter, Fähigkeiten, Ladungen, Aktivierungsbedingungen und etwaige Rekrutierungsbeschränkungen. Jede Datenzelle nennt die aktuellen Punkte dieser Zivilisation, die Rekrutierungskosten und die Punkte pro Runde. Alt plus 2 wechselt zu einer Baumansicht, in der Zivilisationen ordnen nach die natürliche Reihenfolge, Zivilisationsname von A bis Z oder Z bis A sowie jede Klasse Großer Persönlichkeiten mit niedrigstem oder höchstem Fortschritt zuerst anbietet. Sortierte Tabellenköpfe nutzen dieselben Beschreibungen. Alt plus 1 kehrt zur Tabelle zurück. Beide Ansichten teilen sich die gewählte Sortierung. Das Fokussieren einer Spalte einer Großen Persönlichkeit aktualisiert die schreibgeschützte Biografie und die Aktionsschaltflächen nach der aktuellen Ansicht.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_ACTIONS" Language="de_DE">
+      <Text>In beiden Ansichten rekrutiert Eingabe oder Leertaste auf einer rekrutierbaren Großen Persönlichkeit diese Person; andernfalls wird Euer Fortschritt vorgelesen. Entf passt, wenn Passen verfügbar ist. In der Tabelle folgen diese Befehle der fokussierten Spalte der Großen Persönlichkeit, unabhängig davon, welche Zivilisationszeile fokussiert ist. Nach der aktuellen Ansicht folgen die kontextbezogenen Aktionen Rekrutieren, Passen, Patronat mit Gold und Patronat mit Glauben, gefolgt vom Biografiefeld und der Schaltfläche zum Wechseln der Ansicht. Nicht verfügbare kontextbezogene Aktionen sind ausgeblendet.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_PAST" Language="de_DE">
+      <Text>Zuvor rekrutiert ist eine flache Liste beanspruchter Großer Persönlichkeiten, ihrer Klasse, ihres Rekrutierers und des jeweiligen Status. Sie dient nur zur Einsicht.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_HEROES" Language="de_DE">
+      <Text>Helden öffnet standardmäßig als sortierbare Tabelle mit den Spalten Name, Status, Lebensdauer, Fortbewegung, Kampfstärke, Fernkampfstärke, Angriffsreichweite, Ladungen, Passive Fähigkeiten und Befehle. Alt plus 2 wechselt zur detaillierten Liste, gefolgt vom Auswahlfeld Helden sortieren; Alt plus 1 kehrt zur Tabelle zurück, und die gewählte Ansicht wird gespeichert. Es gibt keinen Helden-Filter. Beide Ansichten teilen sich die gewählte Sortierung. Eingabe oder Leertaste führt die aktuelle Helden-Aktion aus, Umschalt plus Eingabe öffnet den Zivilopädie-Artikel des fokussierten Helden, und Mit Glauben erneut rufen folgt nach der aktuellen Ansicht, sofern verfügbar.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS" Language="de_DE">
+      <Text>Die Übersicht enthält einen Baum Große Werke, gefolgt von Großes Werk ansehen, Galerie ansehen und einem Kontrollkästchen Nach Gebäuden gruppieren.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS_GROUPING" Language="de_DE">
+      <Text>Bei ausgeschaltetem Nach Gebäuden gruppieren ist der Baum nach Stadt, Gebäude und dann Plätzen aufgebaut. Ist es eingeschaltet, ist der Baum nach Gebäudetyp, Stadt-Instanz und dann Plätzen geordnet. Gebäude-Instanzen nennen Erträge, Tourismus, Themen-Fortschritt und Richtung vom Navigationscursor.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS_SLOTS" Language="de_DE">
+      <Text>Jeder Platz nennt seinen Platztyp und das enthaltene Große Werk. Sein Tooltip enthält Werkdetails, Themen-Eignung und etwaige Bewegungssperren. Eingabe öffnet einen temporären Auswahlbaum kompatibler Werke, gruppiert nach der jeweils anderen Stadt- oder Gebäudehierarchie; Eingabe auf einem Werk verschiebt es und Escape bricht ab.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS_ACTIONS" Language="de_DE">
+      <Text>Strg plus Eingabe auf einem belegten Platz öffnet die Präsentation dieses Werks. Großes Werk ansehen öffnet den zuletzt fokussierten belegten Platz, Galerie ansehen öffnet die Galerie des Spiels, und das Kontrollkästchen baut die Hierarchie neu auf. Eingabe auf einer Gebäude-Instanz bewegt den Kartencursor dorthin, ohne die Übersicht zu schließen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORK_SHOWCASE" Language="de_DE">
+      <Text>Die Präsentation enthält eine vollständige Detailzeile, gefolgt von den Schaltflächen Vorheriges, Nächstes und Zurück, wenn diese Aktionen verfügbar sind.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORK_SHOWCASE_BINDINGS" Language="de_DE">
+      <Text>Links oder Oben wählt das vorherige Große Werk. Rechts oder Unten wählt das nächste. Die Schaltflächen führen dieselben Aktionen aus. Zurück kehrt zur Übersicht zurück und stoppt die Präsentations-Audiospur wie gewohnt im Spiel.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_HISTORIC_MOMENTS" Language="de_DE">
+      <Text>Dieser Bildschirm ist ein chronologischer Baum. Escape schließt ihn.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_HISTORIC_MOMENTS_LAYOUT" Language="de_DE">
+      <Text>Oberste Zeilen sind Zeitalter. Jedes Zeitalter enthält die Gruppen Große Momente und Kleine Momente, sofern vorhanden. Ihre untergeordneten Einträge sind schreibgeschützte Moment-Einträge mit aufgezeichnetem Titel, Beschreibung, Datum, Zeitalterpunkten und weiteren aktuellen Details.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PINS" Language="de_DE">
+      <Text>Dies ist eine Liste aller für Euch sichtbaren Landkartennadeln, einschließlich Nadeln anderer Spieler, wenn geteilte Sichtbarkeit es erlaubt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PINS_ACTIONS" Language="de_DE">
+      <Text>Eingabe bewegt den Navigationscursor zur fokussierten Landkartennadel. Bei Eurer eigenen Nadel öffnet Strg plus Eingabe den Editor und Entf öffnet eine Löschbestätigung mit Ja oder Nein. Nadeln anderer Spieler können nicht bearbeitet oder gelöscht werden.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PINS_BINDINGS" Language="de_DE">
+      <Text>Escape schließt die Nadelliste. Im Löschdialog aktiviert Eingabe die fokussierte Antwort und Escape wählt Nein.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_EDITOR" Language="de_DE">
+      <Text>Der Editor erstellt oder ändert eine Landkartennadel. Welche Felder und Schaltflächen erscheinen, hängt davon ab, ob die Nadel neu, bestehend, lokal oder geteilt ist.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_EDITOR_LAYOUT" Language="de_DE">
+      <Text>Die Steuerelemente erscheinen in dieser Reihenfolge: Name-Eingabefeld wenn bearbeitbar, Symbol-Auswahlfeld, Multiplayer-Sichtbarkeit-Auswahlfeld wenn verfügbar, Bestätigen, An Chat senden wenn verfügbar und Löschen für eine bestehende lokale Nadel.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_EDITOR_BINDINGS" Language="de_DE">
+      <Text>Eingabe übernimmt ein Eingabefeld oder aktiviert das fokussierte Steuerelement. Strg plus Eingabe bestätigt die gesamte Nadel von überall im Editor aus. Escape bricht ab und schließt. Auswahlfelder öffnen mit Eingabe, wählen mit Pfeiltasten, übernehmen mit Eingabe und schließen ohne Änderung mit Escape.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NOTIFICATIONS" Language="de_DE">
+      <Text>Der Tab Benachrichtigungen ist ein Baum. Einzelne Benachrichtigungen erscheinen direkt; mehrere Benachrichtigungen eines Typs erscheinen in einer aufklappbaren Gruppe.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NOTIFICATIONS_ACTIONS" Language="de_DE">
+      <Text>Eingabe oder Leertaste aktiviert eine Benachrichtigung mit ihrer normalen Spielaktion. Entf verwirft die fokussierte Benachrichtigung, sofern erlaubt. Entf auf einer Gruppe verwirft alle verwerfbaren Benachrichtigungen in dieser Gruppe. Tooltips nennen Typ, Verwerfbarkeit, Verfallsrunde und Ortsangaben, falls bekannt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MESSAGES" Language="de_DE">
+      <Text>Der Tab Nachrichten ist eine Verlaufsliste, gefolgt von einem Typfilter-Auswahlfeld und Nachrichtenpuffer kopieren. Nachrichtenzeilen können schreibgeschützter Text oder aktionsfähige Landkartennadel-Links sein; Eingabe auf einer aktionsfähigen Nachricht springt zu ihrem Ort.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MESSAGES_ACTIONS" Language="de_DE">
+      <Text>Ändert den Filter, um die gewünschten Nachrichtentypen anzuzeigen. Nachrichtenpuffer kopieren kopiert den aktuell gefilterten barrierefreien Verlauf in die Zwischenablage. Escape schließt das Benachrichtigungszentrum.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_OVERVIEW" Language="de_DE">
+      <Text>Dieser Bereich steuert Produktion und Käufe der gewählten Stadt. Seine Tabs sind Produktion, Mit Gold kaufen, Mit Glauben kaufen falls verfügbar und Warteschlange.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_LAYOUT" Language="de_DE">
+      <Text>Jede Seite ist ein Baum aus Kategorien und Einträgen. Das Aufklappen eines Eintrags zeigt Bonusse und Freischaltungen, falls verfügbar. Nach dem Tab-Steuerelement folgen die Stadtliste und das Auswahlfeld Sortieren nach.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_BINDINGS" Language="de_DE">
+      <Text>Eingabe auf einem Eintrag produziert oder kauft ihn. Bei Produktionseinträgen hängt Strg plus Eingabe ihn an die Warteschlange an. Umschalt plus Eingabe öffnet seinen Zivilopädie-Artikel. Alt plus Links und Alt plus Rechts wählen die vorherige oder nächste Stadt. Das Fokussieren einer Stadtzeile wählt diese Stadt aus und aktualisiert den Bereich.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION" Language="de_DE">
+      <Text>Dieser Bildschirm wechselt zwischen einem Religionsübersichts-Baum und einem Gründungs- oder Erweiterungs-Einrichtungsbereich. Nur die zum aktuellen Religionszustand passende Ansicht ist sichtbar.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_OVERVIEW" Language="de_DE">
+      <Text>Die Übersicht beginnt mit Eurer Religion, sofern gegründet, gefolgt von anderen bekannten Religionen. Jede Religionszeile enthält die Abschnitte Glaubenssätze, Städte und Religiöse Einheiten mit aktuellen Details zu Anhängern, Druck, Mehrheit, Einheiten und Glaubenssätzen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_CITY_FILTERS" Language="de_DE">
+      <Text>Innerhalb von Städte gibt es die Filterzweige Folgen dieser Religion und Religion vorhanden mit den jeweils passenden Städten. Stadtzeilen lassen sich zur vollständigen Religionsaufschlüsselung dieser Stadt aufklappen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_OPEN" Language="de_DE">
+      <Text>Die Religionseinrichtung erscheint, nachdem Ihr das Recht erworben habt, eine Religion zu gründen oder einer bestehenden Religion Glaubenssätze hinzuzufügen. Wählt Meine Religion im Übersichtsbaum, um sie zu erreichen. Pantheons werden in ihrer separaten Auswahl gewählt, nicht auf diesem Bildschirm.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_IDENTITY" Language="de_DE">
+      <Text>Bei einer Gründung ist der Einrichtungsbereich sichtbar. Sein erstes Steuerelement ist die Parameterliste. Sie enthält ein Auswahlfeld für das Religionssymbol. Öffnet es, wählt ein verfügbares Religionssymbol und bestätigt die Auswahl.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_BELIEFS" Language="de_DE">
+      <Text>Nach dem Symbol folgen die Glaubenssatzzeilen. Euer bestehender Pantheon-Glaubenssatz und alle bereits in der Religion vorhandenen Glaubenssätze sind schreibgeschützte Prüfzeilen. Jede leere erforderliche Zeile muss gefüllt werden. Der erste neue Glaubenssatz bei einer Gründung ist ausdrücklich ein Anhänger-Glaubenssatz; alle späteren Zeilen bieten nur Glaubenssatz-Klassen an, die die Religion noch nicht verwendet hat.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_PICKER" Language="de_DE">
+      <Text>Aktiviert eine leere oder gefüllte Glaubenssatzzeile, um ihren Glaubenssatz-Kategorienbaum zu öffnen. Klappt eine Kategorie auf, lest die Auswirkung jedes Glaubenssatzes im Tooltip und aktiviert den gewünschten Glaubenssatz; die Auswahl schließt sich und die Einrichtungszeile meldet die Wahl. Drückt Entf auf einer vorgemerkten Glaubenssatzzeile, um sie zu leeren, oder Escape in der Auswahl, um ohne Änderung dieser Zeile zurückzukehren.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_ENHANCE" Language="de_DE">
+      <Text>Beim Erweitern einer bestehenden Religion bleiben ihr Symbol, Name, Pantheon und ausgerüstete Glaubenssätze schreibgeschützt. Arbeitet nur mit den neuen leeren Glaubenssatzzeilen. Eine Glaubenssatz-Klasse, die bereits durch einen ausgerüsteten oder vorgemerkten Glaubenssatz vertreten ist, steht in den anderen Auswahlen nicht zur Verfügung, sodass jede neue Wahl eine zulässige Klasse nutzen muss.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_CONFIRM" Language="de_DE">
+      <Text>Nach der Parameterliste folgt ein Namens-Eingabefeld. Wenn das gewählte Religionssymbol einen eigenen Namen zulässt, wird dieses Feld bearbeitbar. Das letzte Steuerelement ist Religion gründen oder Änderungen bestätigen. Es bleibt deaktiviert, bis das erforderliche Symbol, ein gültiger eigener Name und jeder neue Glaubenssatz vollständig sind; sein Tooltip listet alles noch Fehlende auf. Aktiviert es, um den Zusammenfassungsdialog zu öffnen, prüft Symbol, Namen und Glaubenssätze und wählt dann Ja zur Übernahme oder Nein, um ohne Gründung oder Erweiterung zurückzukehren.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS" Language="de_DE">
+      <Text>Der Berichte-Bildschirm hat die Tabs Erträge, Ressourcen, Stadtstatus und, sofern unterstützt, Gerüchte. Erträge und Ressourcen sind Bäume, Stadtstatus hat Tabellen- und detaillierte Listenansichten, und Gerüchte ist eine Liste.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_YIELDS" Language="de_DE">
+      <Text>Erträge enthält Stadteinkommen und Reichswirtschaft. Stadtzweige enthalten Aufschlüsselungen nach Bezirken, Gebäuden, Großen Werken, Handelswegen, Wundern und weiteren Erträgen. Reichswirtschaft enthält Ertragssummen und detaillierte Quellen; unter Gold klappen Handelseinnahmen und -kosten in einzelne Goldabkommen auf.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_RESOURCES" Language="de_DE">
+      <Text>Ressourcen enthält eine aufklappbare Zeile pro Ressource. Sie zeigt Vorrat oder Gesamtmenge, Sammel- und Förderquellen, Stadtstaat-Quellen, Verbrauch, diplomatische Import- und Exportabkommen sowie weitere regelsatzspezifische Details.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_CITY_STATUS" Language="de_DE">
+      <Text>Stadtstatus öffnet standardmäßig als sortierbare Tabelle mit Stadtname, Richtung und Entfernung vom Navigationscursor, Bevölkerung, Wohnraum, Wachstum, Annehmlichkeiten, Zufriedenheit, Kriegsmüdigkeit, Verteidigung, Schaden, jedem verfügbaren Ertrag und erweiterungsspezifischer Loyalität. Die Zeilenbeschriftung einer Stadt nennt außerdem einen abweichenden Status und ihren Gouverneursstatus, falls verfügbar. Aktiviert einen sortierbaren Tabellenkopf, um dessen Sortierreihenfolge durchzuschalten; der fokussierte Kopf nennt die Sortierung, etwa A bis Z, Nächste zuerst, Stärkste zuerst oder Höchste zuerst. Eingabe oder Leertaste in einer beliebigen Datenzelle wählt die Stadt aus und schließt Berichte. Alt plus 2 wechselt zur detaillierten Stadtschaltflächen-Liste, deren Auswahlfeld-Einträge ebenfalls die genaue Sortierung für Entfernung, Stadtwerte oder Erträge nennen; Alt plus 1 kehrt zur Tabelle zurück. Die gewählte Ansicht wird gespeichert.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_GOSSIP" Language="de_DE">
+      <Text>Gerüchte enthält eine flache chronologische Liste aller passenden sichtbaren Gerüchteeinträge, gefolgt von den Filter-Auswahlfeldern Spieler und Typ. Ändert eines der Auswahlfelder, um die Liste neu aufzubauen. Escape schließt Berichte.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESEARCH" Language="de_DE">
+      <Text>Der erste Baum enthält verfügbare Technologien. Der zweite Baum enthält aktuelle und eingereihte Technologien, wenn die Warteschlange nicht leer ist. Jede Technologie klappt in ihre Freischaltungen auf. Das dritte Steuerelement öffnet den vollständigen Technologiebaum.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESEARCH_ACTIONS" Language="de_DE">
+      <Text>Eingabe auf einer verfügbaren Technologie macht sie zur aktuellen. Aktuelle und eingereihte Zeilen sind schreibgeschützt und einsehbar; diese Auswahl fügt bewusst kein Tastenkürzel für die Warteschlange hinzu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESEARCH_BINDINGS" Language="de_DE">
+      <Text>Umschalt plus Eingabe auf einer aufgedeckten Technologie öffnet ihren Zivilopädie-Artikel. Nutzt Tab, um von den verfügbaren Technologien zum Warteschlangen-Baum und dann zu Technologiebaum öffnen zu wechseln.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_LAYOUT" Language="de_DE">
+      <Text>Die Steuerelemente erscheinen in dieser Reihenfolge: die aktive Raster-, Graph- oder Baumansicht der Technologien, eine Freischaltungen-Liste in der Raster- und Graph-Ansicht, eine Filterliste, die Liste der aktuellen und eingereihten Technologien wenn nicht leer sowie das Auswahlfeld Ansicht.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_VIEWS" Language="de_DE">
+      <Text>Das Auswahlfeld Ansicht enthält Raster, Graph und Baum in dieser Reihenfolge. Raster ordnet Zeitalter als Spalten, Voraussetzungsstufen von links nach rechts und Technologien vertikal innerhalb jeder Stufe an. Graph folgt Voraussetzungsverbindungen direkt. Baum stellt eine Hierarchie aus Zeitalter, Stufe und Technologie dar. Alt plus 1 wählt Raster, Alt plus 2 wählt Graph und Alt plus 3 wählt Baum. Beim Wechseln der Ansicht bleibt nach Möglichkeit dieselbe Technologie fokussiert, und die gewählte Ansicht wird für das nächste Öffnen des Technologiebaums gespeichert.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_TREE_VIEW" Language="de_DE">
+      <Text>Klappt in der Baumansicht ein Zeitalter auf, um seine bereits aufgeklappten Stufen und dann seine Technologien anzuzeigen. Untergeordnete Einträge einer Technologie enthalten Freischaltungen, Voraussetzungen, Führt zu und den berechneten Pfad zu dieser Technologie. Aktiviert einen Verweis, um dorthin zu springen. Die Rücktaste kehrt durch vorherige Verweissprünge zurück.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_ACTIONS" Language="de_DE">
+      <Text>Eingabe auf einer erforschbaren Technologie macht sie zur aktuellen. Strg plus Eingabe hängt sie an die Forschungswarteschlange an. Umschalt plus Eingabe öffnet ihren Zivilopädie-Artikel. Dieselben drei Befehle funktionieren in der Raster- und Graph-Ansicht sowie bei Filterergebnissen. Eingabe auf einer Warteschlangenzeile springt zu dieser Technologie; Umschalt plus Eingabe öffnet ihren Artikel.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_FILTERS" Language="de_DE">
+      <Text>Eingabe auf einem Filter öffnet eine temporäre Ergebnisliste. In den Ergebnissen schließt Eingabe die Liste und springt zur Technologie, Strg plus Eingabe reiht sie ein, Umschalt plus Eingabe öffnet die Zivilopädie, und Escape schließt die Ergebnisse und leert den Filter. Strg plus F durchsucht den Technologien-Index des Spiels aus jeder Hauptansicht heraus.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_UNLOCKS" Language="de_DE">
+      <Text>In der Raster- oder Graph-Ansicht baut das Fokussieren einer Technologie die benachbarte Freischaltungen-Liste für diese Technologie neu auf. Tab erreicht sie unmittelbar nach der aktiven Ansicht, gefolgt von den Filtern, der nicht leeren Warteschlange und dem Auswahlfeld Ansicht.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW" Language="de_DE">
+      <Text>Die Handelsübersicht hat die Tabs Meine Wege, Wege zu meinen Städten und Verfügbare Wege. Jede Seite ist ein Baum, gruppiert nach Zivilisation, Stadtstaat oder einer anderen aktuellen Wegekategorie.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW_ACTIVE" Language="de_DE">
+      <Text>Meine Wege nennt genutzte und verfügbare Wegkapazität. Wegzeilen enthalten Ursprung, Ziel, Dauer oder Runden, Handelsposten- und Ertragsinformationen. Klappt einen Weg auf für getrennte Aufschlüsselungen der Ursprungs- und Zielerträge.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW_AVAILABLE" Language="de_DE">
+      <Text>Wege zu meinen Städten zeigt eintreffende Händler anderer Zivilisationen. Verfügbare Wege zeigt wählbare Händler und Ziele. Einige Zeilen sind Weg-wählen-Aktionen; Händler-erstellen-Zeilen dienen der Information, wenn kein Händler verfügbar ist.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW_ACTIONS" Language="de_DE">
+      <Text>Eingabe auf einem aktiven Weg wählt seinen Händler aus und kann den Cursor dorthin bewegen. Eingabe auf Weg wählen wählt diesen Händler aus und öffnet die Wegauswahl. Escape schließt die Übersicht.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ROUTE" Language="de_DE">
+      <Text>Diese Auswahl ist ein Zielbaum, gefolgt von einem Wegfilter-Auswahlfeld.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ROUTE_LAYOUT" Language="de_DE">
+      <Text>Ziele sind gruppiert in Eure Städte, Andere Zivilisationen und Stadtstaaten. Jede Wegzeile nennt Ziel und Gesamterträge; das Aufklappen zeigt getrennte Ursprungs- und Zielertragsdetails. Das Filter-Auswahlfeld ändert, welche Wegerträge hervorgehoben oder einbezogen werden.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ROUTE_ACTIONS" Language="de_DE">
+      <Text>Eingabe auf einem Weg öffnet einen Zusammenfassungsdialog mit Bestätigen und Abbrechen. Bestätigen richtet den Weg ein; Abbrechen oder Escape kehrt zur Auswahl zurück. Escape in der Auswahl folgt dem normalen Schließweg des Spiels.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ORIGIN" Language="de_DE">
+      <Text>Dieser Bildschirm ist eine flache Liste der Städte, die als Ursprung des gewählten Händlers dienen können.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ORIGIN_ACTIONS" Language="de_DE">
+      <Text>Jede Zeile nennt die Stadt sowie relevante Wegkapazitäts- oder Händlerinformationen. Eingabe verlegt den Ursprung des Händlers über die normale Spielaktion in diese Stadt und schließt die Auswahl.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS" Language="de_DE">
+      <Text>Dieser Bildschirm hat wechselnde Raster- und Baumansichten, gefolgt von einer Schaltfläche Ansicht wechseln. Er öffnet in der Rasteransicht.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS_VIEWS" Language="de_DE">
+      <Text>Die Rasteransicht nutzt eine Spalte pro Beförderungsstufe und ordnet alternative Beförderungen vertikal innerhalb dieser Stufe an. Beim Wechsel zur Baumansicht bleibt nach Möglichkeit dieselbe Beförderung fokussiert.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS_TREE" Language="de_DE">
+      <Text>Die Baumansicht gruppiert Beförderungen nach bereits aufgeklappten Stufen. Klappt eine Beförderung auf, um die Zweige Voraussetzungen und Führt zu zu prüfen; das Aktivieren eines Verweises springt zur zugehörigen Beförderung.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS_ACTIONS" Language="de_DE">
+      <Text>Eingabe oder Leertaste wendet eine verfügbare Beförderung über die normale Beförderungsanfrage des Spiels an. Gesperrte Beförderungen bleiben lesbar, lassen sich aber nicht aktivieren. Nutzt die Schaltfläche Ansicht wechseln, um die Darstellung zu ändern.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_RANKINGS" Language="de_DE">
+      <Text>Die Weltrangliste erstellt einen Tab für jede im aktuellen Regelsatz verfügbare Ranglistenseite. Sie öffnet standardmäßig in der Tabellenansicht und speichert eine gemeinsame Ansichtswahl für den gesamten Bildschirm. Die Schaltfläche Ansicht wechseln, Alt plus 1 für Tabellen und Alt plus 2 für Bäume ändern alle unterstützten Tabs gemeinsam.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_RANKINGS_LAYOUT" Language="de_DE">
+      <Text>Gesamt, Punkte, Wissenschaft, Kultur, Herrschaft, Religion und Diplomatiesieg nutzen sortierbare Tabellen, sofern ihre strukturierten Daten verfügbar sind. Narrative Szenario-Seiten und beliebige benutzerdefinierte Siege bleiben Bäume; wird auf einem dieser Tabs die Tabellenansicht gewählt, wird angesagt, dass stattdessen der Baum angezeigt wird.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_RANKINGS_CONTENT" Language="de_DE">
+      <Text>Jede Tabelle hat eine Zeile pro Mitbewerber: eine Zivilisation wenn sie allein antritt oder ein Team wenn mehrere Zivilisationen gemeinsam antreten. Der Mitbewerber-Tooltip listet die Teammitglieder auf. Kennzahlzellen zeigen das Teamergebnis, und ihre Tooltips liefern die Aufschlüsselung pro Zivilisation. Bäume behalten die aufklappbaren Team-, Zivilisations-, Ziel- und Beraterdetails bei. Escape schließt den Bildschirm.</Text>
+    </Replace>
+
+    <!-- Production queue -->
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_QUEUE_TITLE" Language="de_DE">
+      <Text>Produktionswarteschlange-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_QUEUE_LAYOUT" Language="de_DE">
+      <Text>Die Warteschlange ist eine geordnete Liste. Die aktuelle Produktion steht an erster Stelle, wenn die Stadt bereits etwas baut, gefolgt von jedem eingereihten Eintrag in der Reihenfolge, in der die Stadt ihn beginnen wird.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_QUEUE_ADD" Language="de_DE">
+      <Text>Um etwas hinzuzufügen, kehrt zum Tab Produktion zurück und drückt Strg plus Eingabe auf einer Produktionsauswahl. Eingabe allein ersetzt oder startet die normale Produktion, statt an die Warteschlange anzuhängen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_QUEUE_BINDINGS" Language="de_DE">
+      <Text>Drückt in der Warteschlange Umschalt plus Oben oder Umschalt plus Unten, um den fokussierten Eintrag zu verschieben, oder Entf, um ihn zu entfernen. Der aktuelle Eintrag kann ebenfalls entfernt werden, wodurch der nächste eingereihte Eintrag aktuell wird.</Text>
+    </Replace>
+
+    <!-- World Congress action stages -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_TITLE" Language="de_DE">
+      <Text>Über Resolutionen abstimmen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_LAYOUT" Language="de_DE">
+      <Text>Der Stimmzettel beginnt mit Eurer verbleibenden Diplomatischen Gunst, gefolgt von einer aufklappbaren Zeile für jede Resolution. Lest Beschreibung und Informationen zur vorherigen Sitzung einer Zeile und klappt sie dann auf. Ihre untergeordneten Elemente sind das Auswahlfeld Ergebnis, Stimme hinzufügen, Stimme entfernen und das Auswahlfeld Ziel.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_OUTCOME" Language="de_DE">
+      <Text>Öffnet das Auswahlfeld Ergebnis und wählt Option A oder Option B, nachdem Ihr beide Auswirkungen gelesen habt. Das Bestätigen einer Option gibt dieser Resolution automatisch ihre kostenlose erste Stimme. Wenn Ihr das Ergebnis wechselt, wandert die Stimme zum neuen Ergebnis, statt für eine weitere Stimme zu zahlen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_TARGET" Language="de_DE">
+      <Text>Öffnet das Auswahlfeld Ziel und wählt die Zivilisation, den Anführer, die Einheitenklasse, den Bezirk, die Ressource oder das sonstige Ziel, für das die gewählte Auswirkung gelten soll. Ihr könnt das Ziel vor oder nach dem Ergebnis wählen, und es bleibt ausgewählt, wenn Ihr zwischen Option A und Option B wechselt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_FAVOR" Language="de_DE">
+      <Text>Aktiviert nach der Wahl eines Ergebnisses Stimme hinzufügen, um es über die kostenlose Stimme hinaus zu verstärken. Jede zusätzliche Stimme verbraucht Diplomatische Gunst und wird schrittweise teurer. Stimme entfernen erstattet die Gunst der entfernbaren Stimme zurück. Die Schaltflächen-Tooltips melden die aktuelle Stimmenzahl und die Kosten, während der erste Eintrag auf dem Stimmzettel Eure verbleibende Gunst angibt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_COMPLETE" Language="de_DE">
+      <Text>Wiederholt die Ergebnis- und Zielwahl für jede Resolution; zusätzliche bezahlte Stimmen sind optional. Weiter bleibt deaktiviert, solange einer Resolution eine der beiden Wahlen fehlt. Fokussiert Weiter, um eine Liste zu hören, die jede unvollständige Resolution nennt und angibt, ob Ergebnis oder Ziel fehlt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SUBMIT" Language="de_DE">
+      <Text>Aktiviert Weiter, wenn der Stimmzettel vollständig ist. Ein Bestätigungsdialog listet jedes gewählte Ergebnis, Ziel, Stimmenzahl und Kosten auf. Wählt Zurück, um zum bearbeitbaren Stimmzettel zurückzukehren, oder Einreichen, um alle Stimmen abzugeben und Eure Kongressrunde zu beenden. Nach dem Einreichen meldet der Wartebildschirm, welche Mitglieder abgestimmt haben; verarbeitete Ergebnisse erscheinen später in der Weltkongress-Übersicht.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_TITLE" Language="de_DE">
+      <Text>Über einen Sondersitzungsvorschlag abstimmen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_LAYOUT" Language="de_DE">
+      <Text>Der Stimmzettel beginnt mit der verbleibenden Diplomatischen Gunst und dann einer aufklappbaren Zeile für jeden Vorschlag. Der Zeilen-Tooltip beschreibt Notfall, Ziel, Teilnehmer, Belohnungen und Ergebnis. Klappt sie auf, um Unterstützen, Ablehnen und etwaige Informationen zu verbleibenden Runden zu erreichen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_DIRECTION" Language="de_DE">
+      <Text>Aktiviert Unterstützen oder Ablehnen, um ausdrücklich eine erste Stimme in diese Richtung abzugeben. Um die Richtung umzukehren, nutzt das entgegengesetzte Steuerelement: Solange Stimmen verbleiben, wird es als Stimme entfernen angesagt. Entfernt die aktuellen Stimmen auf null und aktiviert dann das nun verfügbare Steuerelement Unterstützen oder Ablehnen, um für die andere Seite zu stimmen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_FAVOR" Language="de_DE">
+      <Text>Aktiviert die gewählte Richtung erneut, um weitere Stimmen hinzuzufügen. Zusätzliche Stimmen verbrauchen schrittweise mehr Diplomatische Gunst; das entgegengesetzte Steuerelement entfernt Stimmen und erstattet ihre entfernbaren Kosten. Tooltips melden die aktive Richtung, die aktuelle Stimmenzahl und die Kosten, und der erste Eintrag des Stimmzettels nennt die verbleibende Gunst.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_COMPLETE" Language="de_DE">
+      <Text>Anders als bei einer gewöhnlichen Resolution erfordert jeder abstimmbare Vorschlag, dass Ihr ausdrücklich eine Stimme hinzufügt. Wiederholt dies für alle Vorschlagszeilen. Weiter bleibt deaktiviert, bis jeder erforderliche Vorschlag mindestens eine Unterstützen- oder Ablehnen-Stimme hat; fokussiert Weiter, um zu hören, welcher Vorschlag unvollständig ist.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_TITLE" Language="de_DE">
+      <Text>Einen Sondersitzungsvorschlag einreichen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_LAYOUT" Language="de_DE">
+      <Text>Verfügbare Vorschläge ist eine Seite der Weltkongress-Übersicht. Sie listet Notfälle auf, die Ihr derzeit für eine künftige Sondersitzung vorschlagen dürft. Diese Seite wählt aus, was vorgeschlagen wird; sie ist noch nicht die spätere Abstimmung mit Unterstützen oder Ablehnen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_DETAILS" Language="de_DE">
+      <Text>Bewegt Euch durch die Vorschlagsliste und lest den Tooltip jeder Kontrollkästchen-Zeile. Er enthält die Vorschlagsbeschreibung, Krisendetails, Belohnungen sowie jede aktuelle Einschränkung oder Kosten, die das Spiel meldet. Kategorienamen werden vor dem Vorschlagstitel gesprochen, wenn die Seite mehrere Notfalltypen gruppiert.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_SELECT" Language="de_DE">
+      <Text>Aktiviert ein Vorschlags-Kontrollkästchen, um es auszuwählen oder abzuwählen. Geht weiter durch die Liste und prüft den aktivierten Zustand des Vorschlags, den Ihr absenden möchtet. Deaktivierte oder nicht verfügbare Vorschläge bleiben lesbar, können aber nicht ausgewählt werden.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_SUBMIT" Language="de_DE">
+      <Text>Nach der Vorschlagsliste folgen die aktive Einreichen-Schaltfläche und Verzichten. Aktiviert die Einreichen-Schaltfläche, um den angehakten Vorschlag abzusenden. Aktiviert Verzichten nur, wenn Ihr keinen Vorschlag einreichen möchtet. Wenn die Sondersitzung beginnt, verlangt ihr separater Stimmzettel später von jedem Mitglied, mit Unterstützen oder Ablehnen abzustimmen.</Text>
+    </Replace>
+
+    <!-- World Builder screen names -->
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WORLD_BUILDER" Language="de_DE">
+      <Text>Weltenbauer</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WORLD_BUILDER_TOOLS" Language="de_DE">
+      <Text>Weltenbauer-Werkzeuge</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WB_MAP_EDITOR" Language="de_DE">
+      <Text>Karten-Editor</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WB_PLAYER_EDITOR" Language="de_DE">
+      <Text>Spieler-Editor</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WB_PLOT_EDITOR" Language="de_DE">
+      <Text>Feld-Editor</Text>
+    </Replace>
+
+    <!-- World Builder screen titles -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_TITLE" Language="de_DE">
+      <Text>Weltenbauer-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_TOOLS_TITLE" Language="de_DE">
+      <Text>Weltenbauer-Werkzeuge-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_MAP_EDITOR_TITLE" Language="de_DE">
+      <Text>Karten-Editor-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLAYER_EDITOR_TITLE" Language="de_DE">
+      <Text>Spieler-Editor-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLOT_EDITOR_TITLE" Language="de_DE">
+      <Text>Feld-Editor-Tutorial</Text>
+    </Replace>
+
+    <!-- World Builder main interface -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_OVERVIEW" Language="de_DE">
+      <Text>Mit dem Weltenbauer könnt Ihr die Karte direkt bearbeiten. Ihr befindet Euch auf der Karte selbst; bewegt den Kartencursor wie gewohnt, und Änderungen wirken auf das Feld unter dem Cursor.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLACE" Language="de_DE">
+      <Text>Drückt Eingabe, um den Eintrag des scharfgestellten Werkzeugs auf dem Cursorfeld zu platzieren. Drückt Entf, um ihn zu entfernen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_LOCK" Language="de_DE">
+      <Text>Drückt M, um die Platzierung auf dem aktuellen Feld zu sperren, sodass der Cursor frei wandern und andere Felder prüfen kann, während Änderungen weiterhin auf dem gesperrten Feld landen. Drückt M erneut, um die Sperre aufzuheben.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLOT_EDITOR" Language="de_DE">
+      <Text>Drückt F3, um den Feld-Editor für das Cursorfeld oder das gesperrte Feld, falls eines gesetzt ist, zu öffnen und alles auf diesem einzelnen Feld zu ändern.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_UNDO" Language="de_DE">
+      <Text>Drückt Strg plus Z, um die letzte Bearbeitung rückgängig zu machen, und Strg plus Y, um sie wiederherzustellen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_GOTO" Language="de_DE">
+      <Text>Drückt Strg plus G, um ein Eingabefeld zu öffnen, das den Cursor zu eingegebenen Koordinaten bewegt, entweder absolut oder relativ zum Cursor.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_EDITORS" Language="de_DE">
+      <Text>Drückt F1, um den Karten-Editor zu öffnen, und F2, um den Spieler-Editor zu öffnen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_TOOLS_PANEL" Language="de_DE">
+      <Text>Um Werkzeuge zu wechseln, drückt Tab und öffnet den Werkzeugbereich, in dem Ihr jedes Werkzeug und seine Einstellungen durchsuchen könnt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_TOOL_NUMBERS" Language="de_DE">
+      <Text>Ihr könnt ein Werkzeug auch direkt auswählen, ohne den Bereich zu öffnen. Die Zifferntasten 1 bis 0 wählen die ersten zehn Werkzeuge, und Umschalt plus 1 bis Umschalt plus 6 wählen die übrigen sechs.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLACEMENT" Language="de_DE">
+      <Text>Das Platzieren funktioniert, indem Ihr ein Werkzeug mit einem Eintragstyp und Einstellungen wie der Pinselgröße scharfstellt und dann Eingabe drückt, um es auf dem Cursorfeld anzuwenden. Ein größerer Pinsel erfasst einen Ring von Feldern um den Cursor statt nur ein einzelnes Feld.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_QUICKNAV" Language="de_DE">
+      <Text>Ihr könnt das scharfgestellte Werkzeug wechseln und seine Parameter direkt von der Karte aus anpassen, ohne den Bereich zu öffnen. Links und Rechts wechseln zwischen Parametern; der erste Parameter ist das Werkzeug selbst, und die übrigen sind die Einstellungen des scharfgestellten Werkzeugs. Oben und Unten ändern den Wert des fokussierten Parameters, sodass sie auf dem ersten Parameter das scharfgestellte Werkzeug umschalten. Haltet Umschalt zusammen mit diesen Tasten gedrückt, um zum ersten oder letzten Parameter bzw. zum ersten oder letzten Wert zu springen.</Text>
+    </Replace>
+
+    <!-- World Builder tools panel -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_OVERVIEW" Language="de_DE">
+      <Text>Im Werkzeugbereich wählt Ihr aus, welches Werkzeug scharfgestellt ist, und legt seine Optionen fest. Er öffnet mit dem Fokus auf dem aktuell scharfgestellten Werkzeug.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_LIST" Language="de_DE">
+      <Text>Das erste Steuerelement ist eine Liste der sechzehn Platzierungswerkzeuge, etwa Gelände, Geländearten, Wunder, Flüsse, Klippen, Ressourcen, Städte, Bezirke und Modernisierungen. Das Bewegen auf ein Werkzeug stellt es scharf. Drückt Eingabe auf einem Werkzeug, um den Bereich zu schließen und zur Karte zurückzukehren.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_SETTINGS" Language="de_DE">
+      <Text>Nach der Werkzeugliste folgt ein Einstellungsbereich, der sich passend zum scharfgestellten Werkzeug ändert. Er beginnt immer mit der Auswahl des Eintragstyps, gefolgt von den Zusatzoptionen dieses Werkzeugs, die Pinselgröße, Geländeart-Ausrichtung, Ressourcenmenge, Besitzer, Spieler, Kontinent oder ein Kontrollkästchen Geplündert umfassen können.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_DROPDOWNS" Language="de_DE">
+      <Text>Jede Option ist ein Auswahlfeld oder ein Eingabefeld, sodass das Durchgehen der Optionen niemals versehentlich etwas verändert. Erst das Öffnen eines Auswahlfelds und Aktivieren einer Option oder das Übernehmen eines Eingabefelds wendet die Änderung an.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_SCANNER" Language="de_DE">
+      <Text>Solange der Weltenbauer aktiv ist, erhält der Weltscanner die Kategorie Weltenbauer. Sie hat den Abschnitt Startpositionen mit jeder platzierten Startposition nach Typ gruppiert sowie den Abschnitt Besitz mit Feldern im Besitz nach Besitzer gruppiert.</Text>
+    </Replace>
+
+    <!-- World Builder Map Editor -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_MAP_EDITOR_OVERVIEW" Language="de_DE">
+      <Text>Der Karten-Editor verwaltet kartenweite Einstellungen und Texte in einem zweiseitigen Tab-Steuerelement: Allgemein und Text.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_MAP_EDITOR_GENERAL" Language="de_DE">
+      <Text>Der Tab Allgemein beginnt mit einer Liste Karten-Metadaten. Ihre Zeilen sind Karten-ID, Breite und Höhe; die Karten-ID-Zeile ist eine Schaltfläche, die beim Drücken eine neue ID erzeugt, während Breite und Höhe schreibgeschützt sind. Nach der Liste folgen das Kontrollkästchen Karte als Mod verpacken sowie Eingabefelder für Regelsatz, Kartenskript, Referenzkarte und Referenz-Alpha.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_MAP_EDITOR_TEXT" Language="de_DE">
+      <Text>Der Tab Text ist der Lokalisierungseditor der Karte. Er beginnt mit einem Sprach-Auswahlfeld, dann einer Liste von Texteinträgen und danach einer Schaltfläche Hinzufügen unter der Liste.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_MAP_EDITOR_TEXT_ACTIONS" Language="de_DE">
+      <Text>In der Eintragsliste öffnet Eingabe einen Editor mit einem Tag und einer Zeichenkette, und seine Schaltfläche OK speichert. Entf entfernt den fokussierten Eintrag, außer die ersten vier Systemeinträge, die nicht entfernt werden können. Die Schaltfläche Hinzufügen öffnet denselben Editor für einen neuen Eintrag.</Text>
+    </Replace>
+
+    <!-- World Builder Player Editor -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_OVERVIEW" Language="de_DE">
+      <Text>Der Spieler-Editor verwaltet die Spieler im Spiel. Er besitzt eine Spielerliste, gefolgt von einem vierseitigen Tab-Steuerelement, und die Tabs wirken immer auf den in der Liste gewählten Spieler.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_LIST" Language="de_DE">
+      <Text>Die Spielerliste hat eine Zeile pro Spieler. Das Bewegen auf einen Spieler wählt ihn aus und aktualisiert die Tabs. Unten in der Liste stehen die Zeilen Spieler hinzufügen und KI hinzufügen, und Entf entfernt den fokussierten Spieler. Tab wechselt von der Liste zu den Tabs.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_GENERAL" Language="de_DE">
+      <Text>Der Tab Allgemein legt die Auswahlfelder Zivilisation, Anführer, Zivilisationsstufe und Zeitalter sowie die Zahlenfelder Gold und Glauben des gewählten Spielers fest. Einige Felder bleiben deaktiviert, bis der Spieler initialisiert ist, oder wenn sie nicht gelten, wie Gold und Glauben für den Barbaren-Spieler.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_TECHS" Language="de_DE">
+      <Text>Der Tab Technologien ist eine Kontrollkästchen-Liste jeder Technologie. Das Anhaken eines Kästchens verleiht dem Spieler diese Technologie, und das Abhaken entfernt sie.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_CIVICS" Language="de_DE">
+      <Text>Der Tab Ausrichtungen ist eine Kontrollkästchen-Liste jeder Ausrichtung und funktioniert genauso wie der Tab Technologien.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_CITIES" Language="de_DE">
+      <Text>Der Tab Städte ist ein Baum der Städte des gewählten Spielers. Jede Stadt klappt in einen Bevölkerungswert sowie Unterbäume für Bezirke und Gebäude auf.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_CITIES_DETAIL" Language="de_DE">
+      <Text>Eingabe auf Bevölkerung öffnet ein direktes Eingabefeld für die Stadtgröße. Unter Bezirke und Gebäude liest jeder Eintrag seinen aktuellen Zustand als hinzugefügt, nicht hinzugefügt oder geplündert. Eingabe auf einem nicht hinzugefügten Eintrag fügt ihn hinzu, und Entf entfernt ihn.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_CITIES_PLACEMENT" Language="de_DE">
+      <Text>Das Hinzufügen einer Stadt oder eines Bezirks, der ein Feld benötigt, übergibt an die Karte: Der Editor schließt sich und stellt das passende Werkzeug scharf, damit Ihr es auf einem Feld platzieren könnt. Gebäude benötigen kein Feld und werden direkt hinzugefügt. Die Schaltfläche Stadt hinzufügen befindet sich unter dem Städtebaum.</Text>
+    </Replace>
+
+    <!-- World Builder Plot Editor -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLOT_EDITOR_OVERVIEW" Language="de_DE">
+      <Text>Der Feld-Editor ändert alles auf einem einzelnen Feld, dem Cursorfeld oder dem gesperrten Feld, für das Ihr ihn geöffnet habt. Er ist eine einzige Liste, und Escape schließt ihn und kehrt zur Karte zurück.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLOT_EDITOR_ROWS" Language="de_DE">
+      <Text>Die Liste enthält in dieser Reihenfolge: Gelände, Geländearten, Ressourcen, Modernisierungen, Bezirke, Straßen, Startpositionen, Besitzer und, in Gathering Storm, Tiefland.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLOT_EDITOR_SUBMENUS" Language="de_DE">
+      <Text>Gelände und Besitzer sind einzelne Auswahlfelder. Die übrigen sind aufklappbare Zeilen, deren Beschriftung das Feld zusammenfasst: Geländearten fügt eine Geländeart und ihre Ausrichtung hinzu; Ressourcen fügt eine Ressource und bei strategischen Ressourcen eine Menge hinzu; Modernisierungen, Bezirke und Straßen fügen jeweils ihren Typ mit einem Kontrollkästchen Geplündert hinzu; Startpositionen legt eine Startart und ihren Spieler, Anführer oder ihre Zivilisation fest.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLOT_EDITOR_COMMIT" Language="de_DE">
+      <Text>Die Wahl eines Werts schreibt ihn direkt auf das Feld, sodass jede Spielregel greift, etwa wenn eine Geländeänderung eine ungültige Geländeart entfernt oder Küstenanpassungen auslöst. Macht Änderungen mit Strg plus Z rückgängig, falls eine Änderung unerwünschte Folgewirkungen hat.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_BRUSH_LOCK" Language="de_DE">
+      <Text>Drückt L, um die Pinselsperre ein- oder auszuschalten. Solange sie aktiv ist, wendet jede Cursorbewegung sofort das gewählte Werkzeug mit den aktuellen Einstellungen und der aktuellen Pinselgröße an den neuen Koordinaten an, selbst wenn M ein anderes Feld gesperrt hat. Drückt L erneut, um die automatische Platzierung zu beenden.</Text>
+    </Replace>
+  </LocalizedText>
+</GameData>

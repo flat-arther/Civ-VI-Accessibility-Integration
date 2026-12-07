@@ -1,0 +1,921 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <!-- GERMAN -->
+    <!-- Civilopedia structure -->
+    <Replace Tag="LOC_CAI_PEDIA_ACCESSIBILITY_SECTION_NAME" Language="de_DE">
+      <Text>Barrierefreiheits-Mod</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SCREEN_TUTORIALS_GROUP_NAME" Language="de_DE">
+      <Text>Bildschirm-Tutorials</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_UI_WIDGETS_GROUP_NAME" Language="de_DE">
+      <Text>UI-Steuerelemente</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_GROUP_NAME" Language="de_DE">
+      <Text>Gameplay</Text>
+    </Replace>
+
+    <!-- Gameplay: navigation cursor -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_TITLE" Language="de_DE">
+      <Text>Navigationscursor</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_OVERVIEW_TITLE" Language="de_DE">
+      <Text>Überblick</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_OVERVIEW" Language="de_DE">
+      <Text>Der Navigationscursor ist ein unabhängiger Kartencursor. Er ermöglicht es Euch, Geländefelder zu erkunden und auf ihnen zu handeln, ohne die ausgewählte Stadt oder Einheit zu ersetzen. Civilization VI verwendet sechs angrenzende Richtungen auf seiner sechseckigen Karte, daher verfügt der Cursor über Bewegungsbefehle nach Nordwesten, Nordosten, Westen, Osten, Südwesten und Südosten. Beim Bewegen des Cursors bewegt sich auch die Kamera mit und die wichtigsten bekannten Informationen über das Zielfeld werden angesagt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_VISIBILITY" Language="de_DE">
+      <Text>Cursor-Informationen richten sich nach der Sichtbarkeit des lokalen Spielers. Ein unaufgedecktes Feld wird als unerforscht angesagt, statt seine Inhalte preiszugeben; ein aufgedecktes Feld kann bekannte Geografie beibehalten, während verborgene Einheiten und andere derzeit unsichtbare Informationen verborgen bleiben. Cursorposition, gemerkte Geografiezonen und der Zustand des Vermessers sind in Hot-Seat-Spielen zwischen lokalen Spielern getrennt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_MOVING_TITLE" Language="de_DE">
+      <Text>Den Cursor bewegen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_MOVING" Language="de_DE">
+      <Text>Die Standard-Bewegungstasten sind Q oder Zahlenblock 7 für Nordwesten, E oder Zahlenblock 9 für Nordosten, A oder Zahlenblock 4 für Westen, D oder Zahlenblock 6 für Osten, Z oder Zahlenblock 1 für Südwesten und C oder Zahlenblock 3 für Südosten. Diese Befehle können unter Tastenbelegung geändert werden. Die Bewegung folgt den Umbruch- und Randregeln der aktuellen Karte.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_JUMPS" Language="de_DE">
+      <Text>Drückt Schrägstrich, um zur ausgewählten Einheit zu springen, oder zur ausgewählten Stadt, wenn keine Einheit ausgewählt ist. Drückt Strg plus S, um zu Eurer Hauptstadt zu springen. Zu Spielbeginn startet der Cursor ebenfalls bei einer verfügbaren Auswahl oder Eurer Hauptstadt. Sprünge aus Scanner-Ergebnissen, Nachrichten, Benachrichtigungen, Landkartennadeln oder Lesezeichen bewegen sowohl den Cursor als auch die Kamera. Spätere Richtungsansagen verwenden die neue Cursorposition.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_READING_TITLE" Language="de_DE">
+      <Text>Das aktuelle Feld abfragen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_READING_PRIMARY" Language="de_DE">
+      <Text>Drückt S oder Zahlenblock 5 für Einheiten. Drückt W oder Zahlenblock 8 für Erträge, Arbeiterstatus, Süßwasser und Besitz. Drückt X oder Zahlenblock 2 für Kontamination, Bewegungskosten, Verteidigungsmodifikator und Anziehungskraft. Drückt Umschalt plus S oder Umschalt plus Zahlenblock 5 für Koordinaten relativ zu Eurer ursprünglichen Hauptstadt. Diese Ansagen geben den aktuellen Zustand des Geländefelds und Eurer Zivilisation wieder.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_READING_GEOGRAPHY" Language="de_DE">
+      <Text>Drückt B für Geografie und gebaute Inhalte. Das Ergebnis kann Straßen, Küsten-Tiefland, Vulkan- und Katastrophenstatus, Kontinent, politisches Territorium, Klippen, Flüsse, Nationalparks, Bezirke, Gebäude und Große Werke umfassen. Szenariospezifische öffentliche Karteninformationen werden einbezogen, wenn deren Offenlegungsregeln es zulassen. Die normale Bewegungsansage ist absichtlich kürzer als diese Abfragen auf Abruf.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_INTERFACE" Language="de_DE">
+      <Text>Drückt die Leertaste für Informationen zum aktiven Interface-Ziel am Cursor. Dies ist besonders nützlich für Bewegung, Kampfvorschauen, Stadtverwaltung, Geländefeldkauf, Platzierung und andere Zielmodi. Drückt Eingabe für die primäre Aktion des Modus. Drückt Strg plus Eingabe für seine sekundäre Aktion, sofern eine existiert, etwa das Tauschen eines Felds in der Stadtverwaltung. Die Zulässigkeit eines Ziels stammt aus der aktiven Vanilla-Operation oder dem Vanilla-Befehl und nicht aus Vermutungen der Barrierefreiheit.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_BANNERS_TITLE" Language="de_DE">
+      <Text>Stadt-, Bezirks-, Barbaren- und Industriebanner abfragen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_BANNERS" Language="de_DE">
+      <Text>Wenn der Cursor auf einem sichtbaren Stadt- oder Bezirksbanner steht, lesen die Befehle der Ziffernreihe dessen verfügbare Abschnitte vor. Der Identitätsbefehl deckt auch unterstützte Barbarenclan-, Industrie- und Korporationsbanner ab. Informationen, die zu einer Erweiterung gehören, entfallen, wenn diese Erweiterung nicht aktiv ist.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_BANNER_KEYS" Language="de_DE">
+      <Text>Drückt 1 für Identität, Gesundheit und Status; 2 für Wachstum und Produktion; 3 für Religion; 4 für Besitz, Diplomatie, Quests und Handelsposten-Status; 5 für Loyalität; 6 für Gouverneure und 7 für Energie. Loyalität und Gouverneure erfordern Daten aus Rise and Fall oder Gathering Storm, während Energie Gathering Storm erfordert.</Text>
+    </Replace>
+
+    <!-- Gameplay: Surveyor -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_TITLE" Language="de_DE">
+      <Text>Vermesser</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_OVERVIEW_TITLE" Language="de_DE">
+      <Text>Gebiet und Radius</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_OVERVIEW" Language="de_DE">
+      <Text>Der Vermesser fasst den kreisförmigen Sechseckbereich um den Navigationscursor zusammen. Sein Radius ist auf eins bis fünf Geländefelder begrenzt und wird für jeden lokalen Spieler getrennt gespeichert. Drückt Umschalt plus W, um den Radius zu vergrößern, und Umschalt plus X, um ihn zu verkleinern; die gesprochene Antwort nennt den neuen Radius sowie das Erreichen des Minimums oder Maximums.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_PRIVACY" Language="de_DE">
+      <Text>Der Vermesser meldet nur Informationen, die Eure Zivilisation kennen darf. Unaufgedeckte Felder tragen nur zur Zahl der unerforschten Felder bei. Unentdeckte strategische Ressourcen, verborgene feindliche Einheiten, unbekannte Identitäten und andere verdeckte Informationen werden nicht offengelegt. Die meisten Ergebnisse werden als Anzahlen zusammengefasst, während einzelne Städte und Einheiten nach Entfernung und Richtung vom Cursor geordnet werden.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_BASIC_TITLE" Language="de_DE">
+      <Text>Grundabfragen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_BASIC" Language="de_DE">
+      <Text>Drückt Umschalt plus Q für die Gesamterträge; Umschalt plus A für Ressourcen, die für Euren Spieler sichtbar sind; Umschalt plus Z für Gelände, Geländearten, Höhenlage, Süßwasserfelder und unerforschte Felder; Umschalt plus E für eigene Einheiten; Umschalt plus D für derzeit sichtbare Feinde und Umschalt plus C für bekannte Städte und Barbaren-Außenposten.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_COUNTS_TITLE" Language="de_DE">
+      <Text>Zusätzliche Zählungen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_COUNTS" Language="de_DE">
+      <Text>Drückt Strg plus Umschalt plus A oder Strg plus Umschalt plus Zahlenblock 4 für Modernisierungen. Verwendet dieselben Zusatztasten mit D oder Zahlenblock 6 für sichtbare neutrale Einheiten, Z oder Zahlenblock 1 für Feldbesitz, Q oder Zahlenblock 7 für Bezirke und X oder Zahlenblock 2 für Anziehungskraft. Modernisierungen schließen Barbarenlager, Stammesdörfer und Straßen aus. Bezirke schließen Stadtzentren aus. Anziehungskraft zählt aufgedeckte Landfelder nach den Stufen des Spiels von Atemberaubend bis Abstoßend und ist nicht verfügbar, wenn die Linse Anziehungskraft im aktuellen Spiel nicht vorhanden ist.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_DETAILS_TITLE" Language="de_DE">
+      <Text>Klassifizierung der Ergebnisse</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_DETAILS" Language="de_DE">
+      <Text>Die Besitzabfrage gruppiert Felder als Euer Eigentum, Unbeansprucht, Adjektiv einer bekannten Zivilisation oder Unbekannter Besitzer, ohne eine nicht getroffene Zivilisation zu verraten. Neutrale Einheiten müssen einem bekannten Nicht-Barbaren-Spieler gehören, der weder befreundet noch im Krieg mit Euch ist; fremde religiöse Einheiten werden gegebenenfalls anhand theologischer Beziehungen eingeordnet. Ressourcen werden erst berücksichtigt, nachdem Eure Zivilisation sie entdeckt hat.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_TERRAIN" Language="de_DE">
+      <Text>Geländeergebnisse trennen nützliche Fakten, ohne denselben Sachverhalt doppelt zu zählen. Hügel zählen sowohl das zugrunde liegende flache Gelände als auch Hügel. Gewöhnliche Berge zählen nur als Berge, und Naturwunder zählen nur mit ihrem Wundernamen. Wenn eine Geländeart immer ein bestimmtes Gelände oder eine bestimmte Höhenlage bedingt, lässt der Vermesser diese redundante Angabe weg. Süßwasser wird unabhängig gezählt, selbst wenn eine andere Geländeart die Geländebeschreibung dominiert.</Text>
+    </Replace>
+
+    <!-- Gameplay: World Scanner -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_TITLE" Language="de_DE">
+      <Text>Weltscanner</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_OVERVIEW_TITLE" Language="de_DE">
+      <Text>Überblick</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_OVERVIEW" Language="de_DE">
+      <Text>Der Weltscanner findet bekannte Kartenobjekte, ohne Feld für Feld zu ziehen. Ergebnisse haben vier Ebenen: Kategorie, Unterkategorie, Gruppe und Eintrag. Eingebaute Quellen umfassen Städte, Einheiten, Gelände- und Geografieregionen, Ressourcen, Bezirke und Wunder, Modernisierungen, Landkartennadeln und andere Kartenobjekte. Kontextbezogene Quellen erscheinen für aktive Linsen, gültige Ziele, Empfehlungen, Stadtverwaltung, geplante Pfade und unterstützte Szenarien. Leere Kategorien und leere Unterkategorien werden übersprungen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_LIVE_DATA" Language="de_DE">
+      <Text>Der Scanner aktualisiert seine Ergebnisse beim Durchsuchen. Objekte, die nicht mehr existieren oder nicht mehr sichtbar sind, verschwinden automatisch, während neu verfügbare Objekte bei der nächsten Aktualisierung ihrer Kategorie erscheinen. Er folgt den normalen Regeln für Erkundung, Diplomatie, Einheitensichtbarkeit und Ressourcenentdeckung, sodass er keine Informationen preisgibt, die Eure Zivilisation nicht kennen darf.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_NAVIGATION_TITLE" Language="de_DE">
+      <Text>Durch Ergebnisse navigieren</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_NAVIGATION" Language="de_DE">
+      <Text>Drückt Strg plus Bild auf oder Bild ab für die vorherige oder nächste Kategorie. Drückt Umschalt plus Bild auf oder Bild ab für Unterkategorien, Bild auf oder Bild ab für Gruppen und Alt plus Bild auf oder Bild ab für Einträge. Jede Ebene springt am Ende um und gibt an ihrer Grenze ein Klicken wieder. Jede gewöhnliche Kategorie beginnt mit der Unterkategorie Alle, die alle Einträge dieser Kategorie enthält.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_LOCATION" Language="de_DE">
+      <Text>Ergebnisse behalten die Reihenfolge bei, die sie zu Beginn des Durchsuchens hatten, sodass das Prüfen oder Springen die Liste unter Euch nicht neu sortiert. Richtung und Entfernung werden immer von der aktuellen Position des Navigationscursors aus gemessen. Drückt Pos1, um den Cursor zum aktuellen Eintrag oder zum nächsten Feld einer Regionsgruppe zu bewegen, Rücktaste, um zur Position vor dem letzten Scanner-Sprung zurückzukehren, und Ende, um die aktuelle Richtung zu wiederholen. Einstellungen können Koordinaten voranstellen oder anhängen und den Cursor jedem ausgewählten Eintrag nach dessen Ansage folgen lassen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_SEARCH_TITLE" Language="de_DE">
+      <Text>Suchen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_SEARCH" Language="de_DE">
+      <Text>Drückt Strg plus F, um die Scanner-Suche zu öffnen. Die Eingabe eines Suchbegriffs durchsucht die aktuelle Welt und ordnet Namen nach Ganzwort-, Präfix-, Wortpräfix-, Teilstring- und Abkürzungstreffern. Identische Namen werden mit den nächstgelegenen Instanzen zuerst gruppiert, und ihre ursprünglichen Scanner-Kategorien werden zu Ergebnis-Unterkategorien. Setzt zwei Bindestriche vor einen Begriff, um passende Namen auszuschließen. Bild auf und Bild ab im Eingabefeld rufen frühere Scanner-Suchanfragen auf.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_MANAGEMENT_TITLE" Language="de_DE">
+      <Text>Scanner-Kategorien verwalten</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_MANAGEMENT" Language="de_DE">
+      <Text>Drückt F12, öffnet die Weltscanner-Einstellungen und aktiviert Scanner-Kategorien verwalten. Jede Zeile nennt ihren Namen, ihren Typ und den Zustand Aktiviert oder Deaktiviert. Drückt Umschalt plus Oben oder Umschalt plus Unten, um die Reihenfolge zu ändern. Öffnet das Untermenü der Zeile, um Aktiviert umzuschalten, eine benutzerdefinierte Kategorie aus einer vollständigen eingebauten oder kontextbezogenen Kategorie zu erstellen oder sie an ihre Standardposition zurückzusetzen. Änderungen werden automatisch gespeichert und bleiben spielübergreifend erhalten.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_TYPES" Language="de_DE">
+      <Text>Eingebaute Kategorien sind normale dauerhafte Quellen. Kontextbezogene Kategorien existieren nur, solange ihre Spielinformationen relevant sind, und können eine Einstellung für automatischen Fokus anbieten. Benutzerdefinierte Kategorien kombinieren ausgewählte Quellen und Namensregeln. Deaktivierte Kategorien bleiben konfiguriert, werden aber bei der Navigation übersprungen. Zurücksetzen stellt die eingebaute Reihenfolge und den Aktivierungszustand wieder her, ohne benutzerdefinierte Kategorien zu löschen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_CUSTOM_TITLE" Language="de_DE">
+      <Text>Benutzerdefinierte Kategorien</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_CUSTOM" Language="de_DE">
+      <Text>Aktiviert Benutzerdefinierte Kategorie hinzufügen, um eine aktivierte Zeile Benutzerdefiniert N anzulegen. Benennt sie um, wählt die vollständige Ansicht Alle oder einzelne Unterkategorien einer Quelle und fügt Begriffe für Namen einschließen oder Namen ausschließen hinzu. Jede ausgewählte Quelle oder jeder Einschlussbegriff wird zu einer Unterkategorie im benutzerdefinierten Ergebnis. Löschen entfernt die benutzerdefinierte Kategorie nach Bestätigung; Entf auf ihrer Verwaltungszeile öffnet dieselbe Bestätigung.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_MATCHING" Language="de_DE">
+      <Text>Der Namensabgleich ignoriert Groß- und Kleinschreibung und erkennt ganze Wörter, Präfixe, Teilwörter und Abkürzungen. Ein Einschlussbegriff kann passende Einträge selbst dann hinzufügen, wenn deren ursprüngliche Quelle nicht ausgewählt war. Ausschlussbegriffe werden auf das kombinierte Ergebnis angewendet. Derselbe Eintrag kann unter mehr als einer ausgewählten Unterkategorie erscheinen.</Text>
+    </Replace>
+
+    <!-- Gameplay: lenses -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_TITLE" Language="de_DE">
+      <Text>Linsen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_OVERVIEW_TITLE" Language="de_DE">
+      <Text>Überblick</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_OVERVIEW" Language="de_DE">
+      <Text>Linsen zeigen jeweils eine Art von Karteninformationen an, etwa Religion, Anziehungskraft, politische Grenzen oder Energie. Drückt Strg plus J, um die Linsenliste zu öffnen, geht zur gewünschten Linse und drückt Eingabe. Drückt Escape, oder öffnet die Liste und aktiviert die aktive Linse erneut, um sie auszuschalten. Welche Linsen verfügbar sind, hängt von Eurem Regelwerk und Euren Erweiterungen ab.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_ACTIVATION" Language="de_DE">
+      <Text>Wenn Ihr den Navigationscursor bei aktiver unterstützter Linse bewegt, werden Informationen für das aktuelle Feld gesprochen. Drückt die Leertaste für eine ausführlichere Ansage, sofern verfügbar. Der Weltscanner kann außerdem die Kategorie Aktive Linse hinzufügen, damit Ihr passende Felder in der gesamten bekannten Welt durchsuchen könnt. Manche Spielaktionen schalten eine Linse automatisch ein.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_RELIGION_TITLE" Language="de_DE">
+      <Text>Linse Religion</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_RELIGION" Language="de_DE">
+      <Text>Die Linse Religion zeigt den religiösen Druck in Städten und dem von ihnen beeinflussten Gebiet. Auf einem Stadtfeld oder einem seiner gekauften Felder nennt die Cursor-Information die Mehrheitsreligion und deren Anhängerzahl und listet dann die Anhänger anderer Religionen auf. Eine Stadt ohne Mehrheit wird als ohne Mehrheitsreligion gemeldet. Der Aktive-Linse-Scanner gruppiert Städte nach ihrer Mehrheitsreligion.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_CONTINENT_TITLE" Language="de_DE">
+      <Text>Linse Kontinent</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_CONTINENT" Language="de_DE">
+      <Text>Die Linse Kontinent unterteilt aufgedecktes Land nach Kontinenten. Die normale Geografie-Abfrage des Navigationscursors nennt den Kontinent darunter. Der Aktive-Linse-Scanner gruppiert aufgedeckte Felder nach Kontinent und fasst verbundene Felder zu Regionen zusammen, sodass Ihr zum nächsten Teil jedes Kontinents springen könnt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_APPEAL_TITLE" Language="de_DE">
+      <Text>Linse Anziehungskraft</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_APPEAL" Language="de_DE">
+      <Text>Die Linse Anziehungskraft stuft aufgedecktes Land als Atemberaubend, Bezaubernd, Durchschnitt, Unattraktiv oder Abstoßend ein. Die Cursor-Information gibt sowohl die Stufe als auch den genauen Anziehungskraftwert an. Der Aktive-Linse-Scanner gruppiert Felder nach diesen fünf Stufen. Anziehungskraft beeinflusst den Wohnraum von Wohnvierteln, Seebädern, Nationalparks sowie mehrere andere Fähigkeiten und Modernisierungen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_SETTLER_TITLE" Language="de_DE">
+      <Text>Linse Siedler</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_SETTLER" Language="de_DE">
+      <Text>Die Linse Siedler bewertet Land für eine Stadtgründung. Die Cursor-Information nennt Süßwasser, Küstengewässer, Kein Wasser oder Kann nicht siedeln. Mit Rise and Fall oder Gathering Storm gibt sie außerdem die erwartete Loyalitätsänderung für eine neue Stadt an. Mit Gathering Storm nennt sie Überschwemmungs-, Vulkan- und Küsten-Tiefland-Risiken.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_SETTLER_SCANNER" Language="de_DE">
+      <Text>Der Aktive-Linse-Scanner trennt Wasserverfügbarkeit, Loyalität und Katastrophenwarnungen in Unterkategorien. Wassergruppen sind Süßwasser, Küstengewässer, Kein Wasser und Kann nicht siedeln. Loyalitätsgruppen verwenden die genaue erwartete Loyalitätsänderung. Katastrophengruppen unterscheiden Schwemmland, Vulkane und die drei Küsten-Tiefland-Stufen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_GOVERNMENT_TITLE" Language="de_DE">
+      <Text>Linse Regierung</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_GOVERNMENT" Language="de_DE">
+      <Text>Die Linse Regierung benennt die aktuelle Regierung der Zivilisation, der jedes aufgedeckte Feld gehört. Anarchie wird genannt, sofern zutreffend. Der Aktive-Linse-Scanner trennt eigenes Gebiet, befreundetes Gebiet, neutrales Gebiet und feindliches Gebiet und gruppiert die Ergebnisse anschließend nach Regierung. Zusammenhängendes Gebiet verschiedener Zivilisationen oder Städte bleibt getrennt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_POLITICAL_TITLE" Language="de_DE">
+      <Text>Linse Politisch</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_POLITICAL" Language="de_DE">
+      <Text>Die Linse Politisch zeigt, wem aufgedecktes Territorium gehört. Die Cursor-Feldinformation nennt den bekannten Besitzer. Der Aktive-Linse-Scanner trennt eigenes Gebiet, befreundetes Gebiet, neutrales Gebiet und feindliches Gebiet, gruppiert es nach Zivilisation und fasst verbundene Felder zu Regionen zusammen. Nicht getroffene Zivilisationen werden nicht identifiziert.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_TOURISM_TITLE" Language="de_DE">
+      <Text>Linse Tourismus</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_TOURISM" Language="de_DE">
+      <Text>Die Linse Tourismus markiert Tourismus erzeugende Felder in Euren Städten. Die Cursor-Information nennt den Tourismuswert, dessen Stärke Hoch, Mittel oder Niedrig sowie die Anzahl der Auswärtstouristen. Hoch bedeutet mindestens 16 Tourismus, Mittel bedeutet mindestens 8, und kleinere positive Werte sind Niedrig.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_TOURISM_DETAILS" Language="de_DE">
+      <Text>Drückt auf einem Tourismusbanner die Leertaste für eine vollständige Aufschlüsselung einschließlich der vom Spiel gezeigten Quellen und Modifikatoren. Der Aktive-Linse-Scanner enthält einen Eintrag pro Tourismusbanner und gruppiert Banner nach der Stärke Hoch, Mittel oder Niedrig. Bei einem Feld ohne Tourismusbanner wird gemeldet, dass kein Banner vorhanden ist, wenn Ihr detaillierte Informationen anfordert.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_EMPIRE_TITLE" Language="de_DE">
+      <Text>Linse Reich</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_EMPIRE" Language="de_DE">
+      <Text>Die Linse Reich ist in der barrierefreien Linsenliste unter Strg plus J absichtlich weggelassen. Ihre nützlichen Informationen über Eure Städte, Bezirke, Wunder und bewirtschafteten Gebiete sind bereits in den Informationen des Navigationscursors sowie in den Stadt- und Bezirksbanner-Abfragen enthalten. Die normalen Weltscanner-Kategorien bieten zudem direkte Navigation zu diesen Objekten, sodass eine zusätzliche Reich-Linse dieselben Angaben nur wiederholen würde.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_LOYALTY_TITLE" Language="de_DE">
+      <Text>Linse Loyalität</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_LOYALTY" Language="de_DE">
+      <Text>Die Linse Loyalität ist mit Rise and Fall oder Gathering Storm verfügbar. Auf einem Stadtfeld oder einem seiner gekauften Felder nennt die Cursor-Information die Loyalitätsstufe der Stadt, die aktuelle Loyalität von ihrem Maximum, die Loyalitätsänderung pro Runde sowie ob die Stadt Loyalität gewinnt, verliert, gefährdet ist oder immer loyal bleibt. Der Aktive-Linse-Scanner gruppiert Städte nach diesen Loyalitätszuständen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_POWER_TITLE" Language="de_DE">
+      <Text>Linse Energie</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_POWER" Language="de_DE">
+      <Text>Die Linse Energie ist in Gathering Storm verfügbar. Die Cursor-Information identifiziert Energiequellen-Felder und ob die besitzende Stadt mit Energie versorgt oder unversorgt ist. Der Aktive-Linse-Scanner bietet Energiequellen, Energiereichweite, Versorgte Stadtfelder und Unversorgte Stadtfelder. Energiereichweiten bleiben nach der Stadt gruppiert, die regionale Energie bereitstellt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_PLAGUE_TITLE" Language="de_DE">
+      <Text>Linse Pest</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_PLAGUE" Language="de_DE">
+      <Text>Die Linse Pest erscheint nur im Szenario Der Schwarze Tod. Sie kennzeichnet Felder, die derzeit von der Pest betroffen sind, sowie die verbleibenden Pestrunden. Der Aktive-Linse-Scanner gruppiert betroffene Felder nach ihrer verbleibenden Dauer. In gewöhnlichen Spielen ist diese Linse nicht vorhanden.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_SCANNER_TITLE" Language="de_DE">
+      <Text>Scanner-Kategorie Aktive Linse</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_SCANNER" Language="de_DE">
+      <Text>In dieser kontextbezogenen Scanner-Kategorie erscheint nur die aktive Linse. Leere Ergebnisse werden übersprungen. Standardmäßig verschiebt das Einschalten einer Linse den Scanner-Fokus nicht; in den Weltscanner-Einstellungen könnt Ihr den automatischen Fokus für Aktive Linse aktivieren. Scanner-Ergebnisse enthalten nur Informationen, die Euer Spieler kennen darf.</Text>
+    </Replace>
+
+    <!-- Gameplay: map tacs -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_TITLE" Language="de_DE">
+      <Text>Landkartennadeln</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_OVERVIEW_TITLE" Language="de_DE">
+      <Text>Überblick</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_OVERVIEW" Language="de_DE">
+      <Text>Landkartennadeln sind die spielinternen beschrifteten Kartenmarkierungen von Civilization VI. Sichtbare Nadeln erscheinen in den Geländefeld-Informationen des Navigationscursors und in der Weltscanner-Kategorie Landkartennadeln. Nadeln anderer Spieler werden mit ihrem Besitzer genannt, wenn sie für Euch sichtbar sind. Drückt M am Navigationscursor, um dort eine Nadel zu erstellen oder Eure vorhandene Nadel auf diesem Feld zu bearbeiten.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_LIST" Language="de_DE">
+      <Text>Drückt Strg plus M, um die barrierefreie Liste der Landkartennadeln zu öffnen oder zu schließen. Das Aktivieren einer Zeile lässt den Navigationscursor zu dieser aktuellen Nadel springen. Eure eigenen Zeilen können nach Bestätigung mit Entf gelöscht werden; das Löschen nutzt die normale Aktualisierung der Spielerkonfiguration und leert jeden Lesezeichen-Platz, der auf die Nadel verwies.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_BOOKMARKS_TITLE" Language="de_DE">
+      <Text>Lesezeichen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_BOOKMARKS" Language="de_DE">
+      <Text>Zehn Lesezeichen-Plätze speichern die IDs Eurer Landkartennadeln in der gespeicherten Konfiguration des aktuellen Spielers. Das Zuweisen auf einem Feld mit eigener Nadel benennt diese um und verwendet sie weiter. Das Zuweisen auf einem Feld ohne Nadel erstellt eine neue Nadel. Eine manuell gelöschte oder anderweitig fehlende Nadel macht ihren gespeicherten Platz beim nächsten Auflösen leer.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_BOOKMARK_RULES" Language="de_DE">
+      <Text>Das Neubelegen eines bereits genutzten Platzes löscht dessen vorherige Nadel. Das Zuweisen derselben Nadel zu einem anderen Platz leert den vorherigen Platz, sodass eine Nadel nicht für zwei Lesezeichen stehen kann. Da Plätze und Nadelbesitz spielerspezifisch sind, teilen lokale Spieler im selben Spielstand keine Lesezeichen-Zuordnungen, sofern sie die zugrunde liegende Nadel nicht über normale Mehrspieler-Sichtbarkeit teilen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_KEYS_TITLE" Language="de_DE">
+      <Text>Lesezeichen-Befehle</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_KEYS" Language="de_DE">
+      <Text>Drückt Strg plus Umschalt plus 1 bis 0, um die Lesezeichen 1 bis 10 am Cursor zuzuweisen. Drückt Strg plus 1 bis 0, um zu einem Lesezeichen zu springen, und Alt plus 1 bis 0, um seine aktuelle Richtung vom Cursor zu hören. Ziffer 0 steht für Platz 10. Diese Befehle lösen die Nadel vor der Verwendung erneut auf, statt ihren angezeigten Namen oder ihre Koordinaten zwischenzuspeichern.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_SHARING_TITLE" Language="de_DE">
+      <Text>Sichtbarkeit im Mehrspielermodus</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_SHARING" Language="de_DE">
+      <Text>Im Mehrspielermodus spiegelt der barrierefreie Nadel-Editor die Optionen für Sichtbar für im Spiel wider und aktualisiert die Nadel sofort. Netzwerk-Mehrspielerpartien können außerdem An Chat senden für eine nicht-private Nadel anbieten, die für das aktuelle Chat-Ziel sichtbar ist. Hot-Seat unterstützt Sichtbarkeitsziele für Nadeln, jedoch nicht die Echtzeit-Schaltfläche An Chat senden.</Text>
+    </Replace>
+
+    <!-- Gameplay: empire information -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_TITLE" Language="de_DE">
+      <Text>Reichsinformationen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_OVERVIEW_TITLE" Language="de_DE">
+      <Text>Überblick</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_OVERVIEW" Language="de_DE">
+      <Text>Befehle für Reichsinformationen lesen häufig benötigte Gesamtwerte und Fortschritte vor, ohne deren vollständige Bildschirme zu öffnen. Die Werte werden beim Tastendruck abgefragt und geben daher den aktuellen Spielstand wieder. Ein Wert entfällt oder wird als nicht verfügbar gemeldet, wenn das Regelwerk dieses System nicht verwendet oder Ihr es noch nicht freigeschaltet habt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_PROGRESS_TITLE" Language="de_DE">
+      <Text>Zeit, Forschung und Kultur</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_PROGRESS" Language="de_DE">
+      <Text>Drückt T für die aktuelle Runde, Uhrzeit, das Spieldatum und einen aktiven Rundentimer. Drückt R für Wissenschaft pro Runde und den aktuellen Technologiefortschritt. Drückt P für Kultur pro Runde und den aktuellen Ausrichtungsfortschritt; während Anarchie meldet dies Anarchie und deren verbleibende Runden statt einer Meldung zur Regierungsfreischaltung. Drückt Y für Zeitalterpunkte, Zeitalter, Schwellenwerte und aktive Widmungen, sofern das Zeitaltersystem aktiv ist.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_YIELDS_TITLE" Language="de_DE">
+      <Text>Schatzkammer, Erträge und Ressourcen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_YIELDS" Language="de_DE">
+      <Text>Drückt G für Goldvorrat, Gold pro Runde und Handelsweg-Kapazität. Drückt F für Glaubensvorrat und Glauben pro Runde. Drückt I für Tourismus pro Runde. Diese Abfragen behalten die offizielle Formatierung des aktiven Regelwerks bei und öffnen weder Berichte noch ein anderes Fenster.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_DIPLOMACY_TITLE" Language="de_DE">
+      <Text>Diplomatie und Regierung</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_DIPLOMACY" Language="de_DE">
+      <Text>Drückt V für verfügbare Gesandte, aktuellen Einfluss und Fortschritt bis zum nächsten Gesandten. Drückt K für Einkommen an diplomatischer Gunst sowie Timing oder Sitzungsinformationen des Weltkongresses. Drückt O für verfügbare und ausgegebene Gouverneur-Titel. Drückt N für vorhandene Nuklear- und Thermonuklearwaffen. Ein Befehl meldet Nicht verfügbar, wenn das aktuelle Szenario das jeweilige Reichssystem nicht verwendet.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_RULESETS_TITLE" Language="de_DE">
+      <Text>Regelwerkspezifische Abfragen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_RULESETS" Language="de_DE">
+      <Text>Szenario-Abfragen ersetzen Informationen, die auf dieses Szenario nicht zutreffen. In Roter Tod liest T auch Zeitangaben zur Sicherheitszone, Fallout-Schaden, Waffen, gefährdete Siedler und den Status der Fraktionsfähigkeit vor. In Piraten liest T auch die Moral der Besatzung vor. Normale Angaben zu Wissenschaft, Kultur, Regierung oder Diplomatie bleiben in Szenarien nicht verfügbar, die diese Systeme entfernen.</Text>
+    </Replace>
+
+    <!-- Gameplay: ending the turn -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_TITLE" Language="de_DE">
+      <Text>Die Runde beenden</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_OVERVIEW_TITLE" Language="de_DE">
+      <Text>Was vor Rundenende geschehen muss</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_OVERVIEW" Language="de_DE">
+      <Text>Das Spiel verfolgt die nächste erforderliche Aktion, bevor Eure Runde enden kann. Es kann Euch auffordern, einer Einheit Befehle zu erteilen, eine Produktion zu wählen, Forschung oder eine Ausrichtung auszuwählen, auf eine Benachrichtigung zu reagieren, einen anderen Blocker zu klären oder die Runde zu beenden, wenn nichts mehr aussteht.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_AUTOMATIC" Language="de_DE">
+      <Text>Standardmäßig wird eine geänderte nächste Aktion automatisch gesprochen, und zwischen den Runden wird die Wartemeldung angesagt. Getrennte Einstellungen unter Ereignisse steuern diese beiden Ansagen. Drückt jederzeit Umschalt plus Leertaste, um den aktuellen Blocker oder die Wartemeldung zu wiederholen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_ACTIONS_TITLE" Language="de_DE">
+      <Text>Die nächste Aktion ausführen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_ACTIONS" Language="de_DE">
+      <Text>Drückt Strg plus Leertaste, um die aktuelle nächste Aktion auszuführen. Wenn die Runde bereit ist, beendet dies die Runde. Wenn etwas die Runde blockiert, wählt der Befehl aus, wechselt dorthin oder öffnet das, was Ihr erledigen müsst. Der Befehl prüft beim Drücken erneut und verwendet daher die aktuelle Anforderung, selbst wenn sich der Spielzustand seit der letzten Ansage geändert hat.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_LIST_TITLE" Language="de_DE">
+      <Text>Rundenblocker-Liste</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_LIST" Language="de_DE">
+      <Text>Drückt Strg plus Umschalt plus Leertaste, um eine Liste mit der aktuellen nächsten Aktion gefolgt von den übrigen unterschiedlichen aktiven Blockern zu öffnen. Nutzt die gewöhnliche Listennavigation und aktiviert eine Zeile, um dorthin zu wechseln oder sie zu lösen. Die Liste aktualisiert sich, sobald Anforderungen erfüllt sind. Escape schließt sie.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_TUTORIAL" Language="de_DE">
+      <Text>Während des eingebauten Civilization-VI-Tutorials folgen diese Tastenkombinationen dem aktuellen Tutorial-Schritt und können nicht vorspringen, solange das Beenden der Runde noch nicht erlaubt ist. Szenariospezifische Anforderungen werden automatisch berücksichtigt.</Text>
+    </Replace>
+
+    <!-- Gameplay: notifications and history -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_TITLE" Language="de_DE">
+      <Text>Benachrichtigungen und Nachrichtenverlauf</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_OVERVIEW_TITLE" Language="de_DE">
+      <Text>Überblick</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_OVERVIEW" Language="de_DE">
+      <Text>Die Benachrichtigungszentrale und der Nachrichtenpuffer lösen unterschiedliche Aufgaben. Die Benachrichtigungszentrale zeigt derzeit aktive Spielbenachrichtigungen und deren Aktionen. Der Nachrichtenpuffer speichert einen begrenzten spielerbezogenen Verlauf gesprochener Ereignisse, darunter Benachrichtigungen, Entdeckungen, Kämpfe, Gerüchte, Bewegungen und Chat. Nutzt die Zentrale zum Handeln und den Verlauf zum Nachhören oder erneuten Aufsuchen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_CENTER_TITLE" Language="de_DE">
+      <Text>Benachrichtigungszentrale</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_CENTER" Language="de_DE">
+      <Text>Neue sichtbare Benachrichtigungen werden gesprochen und dem Verlauf angehängt. Drückt Strg plus N, um die Zentrale mit dem Fokus auf der neuesten Benachrichtigung zu öffnen. Mehrere Benachrichtigungen desselben Typs bilden einen aufklappbaren Baumzweig. Die Zentrale liest Zusammenfassung und Beschreibung jeder aktiven Benachrichtigung und kann einen gültigen Ort nennen, ohne den Cursor automatisch zu bewegen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_CENTER_ACTIONS" Language="de_DE">
+      <Text>Drückt Eingabe oder Leertaste, um die normale Aktion der Benachrichtigung auszuführen. Drückt Entf, um sie zu verwerfen, wenn das Spiel ein Verwerfen erlaubt; Entf auf einer Gruppe verwirft jede verwerfbare Benachrichtigung dieser Gruppe. Eine Ortsaktion bewegt bei Bedarf auch den Navigationscursor. Escape schließt die Zentrale.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_REVEALS_TITLE" Language="de_DE">
+      <Text>Entdeckungsansagen zur Sichtbarkeit</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_REVEALS" Language="de_DE">
+      <Text>Sichtbarkeitsansagen fassen Änderungen daran zusammen, was Eure Zivilisation sehen kann. Sie können nach der Bewegung Eurer Einheiten, zu Beginn Eurer Runde und während anderer Spielerzüge angesagt werden. Drückt F12 und öffnet die Einstellungen unter Ereignisse, um diese drei Zeitpunkte getrennt einzustellen. Neu erforschte Felder werden gezählt. Neu entdeckte fremde Städte, sichtbare Ressourcen, Bezirke, Modernisierungen, feindliche Einheiten und andere fremde Einheiten werden genannt, sobald das Spiel sie bekannt macht. Mehrfache Nennungen werden zu Anzahlen zusammengefasst.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_REVEALS_LINES" Language="de_DE">
+      <Text>Eine Zeile Aufgedeckt enthält neu erforschte Felder und neu gesehene Objekte. Eine Zeile Verborgen nennt fremde Einheiten, die noch existieren, aber aus Eurer Sicht verschwunden sind. Eine Zeile Verschwunden meldet Barbaren-Außenposten oder Stammesdörfer, die zuvor bekannt waren und nun sichtbar fehlen. Naturwunder, neu gefundene Außenposten und neu gefundene Stammesdörfer nutzen ihre eigenen Spielansagen und werden in der normalen Zeile Aufgedeckt nicht wiederholt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_REVEALS_SETTINGS" Language="de_DE">
+      <Text>Unter F12 in den Einstellungen für Ereignisse sind Sichtbarkeitsänderungen zu Zugbeginn ansagen und Sichtbarkeitsänderungen beim Bewegen ansagen standardmäßig aktiviert. Sichtbarkeitsänderungen außerhalb des Zuges ansagen ist standardmäßig deaktiviert und wird im Hot-Seat-Modus stets verzögert. Erzeugte Ansagen werden in der Kategorie Aufdeckungen des Nachrichtenpuffers gespeichert. Unter F12 in den Einstellungen für Nachrichtenpuffer steuert Aufdeckungs-Meldungen vorlesen, ob diese neuen Verlaufseinträge automatisch gesprochen werden; beim Deaktivieren bleiben die Einträge zum Nachlesen erhalten.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_BUFFER_TITLE" Language="de_DE">
+      <Text>Nachrichtenpuffer</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_BUFFER" Language="de_DE">
+      <Text>Der Nachrichtenpuffer gehört dem aktuellen lokalen Spieler und bewahrt neue Einträge bis zum in den Einstellungen gewählten Verlaufslimit auf. Er unterstützt Alle sowie die nicht-leeren Filter Benachrichtigung, Entdeckung, Kampf, Gerüchte, Bewegung und Chat. Ein Kategoriewechsel überspringt leere Filter und liest die neueste passende Nachricht vor. Eine Nachricht kann Kartenkoordinaten auch dann behalten, wenn der Bildschirm, der sie erzeugt hat, bereits geschlossen wurde.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_BUFFER_KEYS" Language="de_DE">
+      <Text>Drückt Semikolon oder Apostroph für die vorherige oder nächste Nachricht, Strg plus Semikolon für die älteste und Strg plus Apostroph für die neueste. Drückt Umschalt plus Semikolon oder Umschalt plus Apostroph für die vorherige oder nächste nicht-leere Kategorie. Drückt Umschalt plus Umgekehrter Schrägstrich, um den Navigationscursor zum Ort der aktuellen Nachricht zu bewegen, sofern einer existiert.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_MOVEMENT_TITLE" Language="de_DE">
+      <Text>Bewegungsverlauf und Sprachausgabe</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_MOVEMENT" Language="de_DE">
+      <Text>Sichtbare Einheitenbewegungen zeichnen den beobachteten Richtungspfad und das zuletzt bekannte Feld auf. Der Sprungbefehl kehrt daher zur zuletzt beobachteten Position zurück, statt einer Einheit zu folgen, die nicht mehr sichtbar ist. Hot-Seat-Bewegungen, die für einen anderen lokalen Beobachter gesammelt wurden, werden erst angesagt, wenn der nächste Zug dieses Beobachters beginnt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_SETTINGS" Language="de_DE">
+      <Text>Navigationseinstellungen legen unabhängig fest, ob eigene Einheiten, Teammitglieder, feindselige Zivilisationen, neutrale Zivilisationen, Stadtstaaten und Barbaren Militäreinheiten, Zivileinheiten, beides oder keine ansagen. Standardmäßig sind nur Barbarenbewegungen aktiviert. Die Einstellungen des Nachrichtenpuffers legen getrennt fest, welche Kategorien automatisch gesprochen werden und wie viele Einträge maximal behalten werden; das Abschalten der Sprache entfernt keine Verlaufseinträge.</Text>
+    </Replace>
+
+    <!-- Gameplay: world actions -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_TITLE" Language="de_DE">
+      <Text>Weltaktionen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_OVERVIEW_TITLE" Language="de_DE">
+      <Text>Überblick</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_OVERVIEW" Language="de_DE">
+      <Text>Weltaktionen sind Befehle, die direkt auf der Hauptkarte verfügbar sind. Sie funktionieren ohne Öffnen eines separaten Barrierefreiheitsmenüs und können unter Optionen, Tastenbelegung geändert werden.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_SAVES_TITLE" Language="de_DE">
+      <Text>Schnellspeichern und Schnellladen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_SAVES" Language="de_DE">
+      <Text>Drückt F5 zum Schnellspeichern. Drückt F6, um ein Schnellladen anzufordern; die Barrierefreiheit bittet um Bestätigung, bevor die aktuelle Sitzung ersetzt wird. Die Verfügbarkeit folgt weiterhin den Speicherbeschränkungen für Mehrspieler, Tutorial und Szenarien im Spiel.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_MAP_TITLE" Language="de_DE">
+      <Text>Kartenaktion</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_MAP" Language="de_DE">
+      <Text>Drückt M, um eine Landkartennadel am Navigationscursor zu erstellen oder Eure dortige Nadel zu bearbeiten. Im normalen Editor wählt Ihr Symbol, Beschriftung und Mehrspieler-Sichtbarkeit aus.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_TURN_TITLE" Language="de_DE">
+      <Text>Rundenaktionen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_TURN" Language="de_DE">
+      <Text>Drückt Strg plus Leertaste, um die aktuelle nächste Aktion auszuführen, Umschalt plus Leertaste, um den aktuellen Blocker oder Wartestatus vorzulesen, und Strg plus Umschalt plus Leertaste, um die Rundenblocker-Liste zu öffnen. Der Artikel Die Runde beenden erklärt diese Befehle im Detail.</Text>
+    </Replace>
+
+    <!-- Gameplay: selection -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_TITLE" Language="de_DE">
+      <Text>Auswahl</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_OVERVIEW_TITLE" Language="de_DE">
+      <Text>Überblick</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_OVERVIEW" Language="de_DE">
+      <Text>In Civilization VI kann entweder eine Einheit oder eine Stadt ausgewählt sein. Die Auswahl des einen ersetzt das andere und ändert die verfügbaren Aktionen, Informationen und Ziele. Die Auswahl ist vom Navigationscursor getrennt, sodass Ihr entfernte Felder inspizieren könnt, ohne das ausgewählte Objekt zu verlieren.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_ACTION_LIST" Language="de_DE">
+      <Text>Drückt Tab bei ausgewählter Stadt oder Einheit, um deren barrierefreie Aktionsliste zu öffnen. Die Zeilen werden aus den aktuellen Vanilla-Stadtaktionen, Einheitenoperationen und Einheitenbefehlen aufgebaut, einschließlich ihrer aktuellen Deaktivierungsgründe und belegten Tasten. Aktiviert eine Zeile, um die vorhandene Aktion auszuführen. Drückt im Kartenbereich Strg plus H für die aktuell verfügbaren Befehle, oder prüft und ändert sie unter Optionen, Tastenbelegung.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_MOVING_TITLE" Language="de_DE">
+      <Text>Auswahlbefehle</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_MOVING" Language="de_DE">
+      <Text>Drückt Komma oder Punkt, um die vorherige oder nächste befehlsbereite Einheit auszuwählen. Haltet Umschalt dazu, um auch Einheiten ohne verbleibende Befehle einzuschließen. Drückt Linke eckige Klammer oder Rechte eckige Klammer für die vorherige oder nächste Stadt sowie Umgekehrter Schrägstrich für Eure Hauptstadt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_SUMMARY_TITLE" Language="de_DE">
+      <Text>Auswahlinformationen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_SUMMARY" Language="de_DE">
+      <Text>Drückt Gravis, normalerweise links von 1, für eine kurze Zusammenfassung der Auswahl und ihrer Richtung vom Navigationscursor. Drückt Umschalt plus 1 bis Umschalt plus 0 für einzelne Informationsbereiche. Jeder Bereich liest das ausgewählte Objekt neu aus, sodass Gesundheit, Bewegung, Produktion, Wachstum, Ladungen und andere veränderliche Werte aktuell sind.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_CITY_TITLE" Language="de_DE">
+      <Text>Abfragen für ausgewählte Städte</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_CITY" Language="de_DE">
+      <Text>Bei einer Stadt liest Umschalt plus 1 Identität und Gesundheit vor; 2 Produktion; 3 Wachstum; 4 Grenzerweiterung; 5 Religion; 6 Bevölkerung, Wohnraum und Gebäude oder Loyalität; 7 Erträge; 8 normale Ertragsfokus-Einträge; 9 bevorzugte Ertragsfokus-Einträge und 0 ignorierte Ertragsfokus-Einträge. Die Zusammenfassung verbindet Stadtname, Bevölkerung, Gesundheit, Produktion und Wachstum.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_UNIT_TITLE" Language="de_DE">
+      <Text>Abfragen für ausgewählte Einheiten</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_UNIT" Language="de_DE">
+      <Text>Bei einer Einheit liest Umschalt plus 1 Identität und Gesundheit vor; 2 Bewegung; 3 Aktivität; 4 Ladungen; 5 Beförderungen; 6 Werte; 7 Fähigkeiten; 8 Sonderinformationen; 9 den geplanten Pfad und 0 die Anzahl sichtbarer feindlicher Einheiten auf angrenzenden Feldern. Aktivität meldet In Bewegung, wenn die Einheit ein geplantes Ziel hat. Die Einheitenzusammenfassung enthält Werte, sofern vorhanden, lässt Fähigkeiten weg und endet mit der Anzahl benachbarter Feinde. Diese Ansagen umfassen Formation, Besitzer, Sichtbarkeit, Kampfvorschau und alle Details zur gegenwärtigen Aktivität der Einheit.</Text>
+    </Replace>
+
+    <!-- Gameplay: user interfaces -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_TITLE" Language="de_DE">
+      <Text>Benutzeroberflächen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_OVERVIEW_TITLE" Language="de_DE">
+      <Text>Bildschirmaufbau</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_OVERVIEW" Language="de_DE">
+      <Text>Die meisten barrierefreien Spielbildschirme sind Bereiche, deren Hauptteil ein Baum, eine Liste oder eine Tabelle ist. Verwendet die normalen Navigationsbefehle dieses Containers. Tab und Umschalt plus Tab wechseln zwischen dem Hauptteil und den Aktionsschaltflächen außerhalb davon. Die Fokusansage nennt den verschachtelten Pfad, die Rolle, den Zustand, die Position und nützliche Tooltip-Informationen des jeweiligen Bildschirms.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_TABS" Language="de_DE">
+      <Text>Mehrseitige Bildschirme wie Weltrangliste, Produktion, Berichte und Weltklima verwenden Registerkarten-Steuerelemente. Drückt Strg plus Tab oder Strg plus Umschalt plus Tab an beliebiger Stelle im Steuerelement für die nächste oder vorherige Seite. Auf der Registerkartenleiste wechseln auch Links und Rechts zwischen den Seiten. Nur die aktive Seite nimmt an Fokus und Suche teil. Die Gruppe Bildschirm-Tutorials dokumentiert bildschirmspezifische Layouts und Befehle.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_RESEARCH_TITLE" Language="de_DE">
+      <Text>Forschung, Ausrichtungen und Regierung</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_RESEARCH" Language="de_DE">
+      <Text>Die Standardbefehle zum Öffnen sind Strg plus R für Forschungsauswahl, Strg plus C für Ausrichtungsauswahl, Strg plus Umschalt plus R für Technologiebaum, Strg plus Umschalt plus C für Ausrichtungsbaum, Strg plus P für Regierung, Strg plus O für Gouverneure und Strg plus L für Religion.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_EMPIRE_TITLE" Language="de_DE">
+      <Text>Städte und Reichsverwaltung</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_EMPIRE" Language="de_DE">
+      <Text>Drückt F2 für Reichsberichte, Strg plus V für Stadtstaaten, Strg plus T für Handelswege, Strg plus E für Spionage, Strg plus U für Eure Einheitenliste und Strg plus Q für Globale Ressourcen bekannter Zivilisationen. Die Einheitenliste öffnet standardmäßig als sortierbare Tabelle mit aktueller Gesundheit, aktuellen und maximalen Bewegungspunkten, getrennter Nahkampf-, Fernkampf-, Bombardierungs-, Religions- und Flugabwehrstärke, Reichweite, Ladungen, Beförderungen und angrenzenden Feinden. Zahlenfelder mit dem Wert null werden als null gesprochen. Ihr Kategoriefilter gilt für beide Ansichten. Alt plus 2 wechselt zu einer flachen Liste mit Sortier-Auswahlfeld, und Alt plus 1 kehrt zur Tabelle zurück.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_WORLD_TITLE" Language="de_DE">
+      <Text>Weltinformationen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_WORLD" Language="de_DE">
+      <Text>Drückt F1 für die Zivilopädie, F3 für Große Persönlichkeiten, F7 für Große Werke, F8 für die Weltrangliste, F9 für Weltklima, F10 für Zeitalterfortschritt und F11 für Historische Momente. Drückt F4 für die Diplomatieleiste, Strg plus K für den Weltkongress, Strg plus W für aktive Notfälle und Wettkämpfe sowie Strg plus Umschalt plus T für aktuelle Tutorial-Ziele.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_MAP_TITLE" Language="de_DE">
+      <Text>Karte und Kommunikation</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_MAP" Language="de_DE">
+      <Text>Drückt Strg plus J für die Linsenliste, Strg plus M für Landkartennadeln, Strg plus Umschalt plus F für die Kartensuche, Strg plus Schrägstrich für den Spielchat und Strg plus N für die Benachrichtigungszentrale. Kartensuche und Scanner-Suche sind getrennt: Die Kartensuche durchsucht bekannte Kartenbegriffe und Orte, während die Scanner-Suche die aktuell aktiven Scanner-Quellen durchsucht.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_AVAILABILITY_TITLE" Language="de_DE">
+      <Text>Verfügbarkeit und Neubelegung</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_AVAILABILITY" Language="de_DE">
+      <Text>Dies sind Standardbelegungen und können unter Optionen, Tastenbelegung geändert werden. Szenarien können Wissenschaft, Kultur, Regierung, Diplomatie, Religion, Klima, Kongress oder die Zivilopädie entfernen. Wenn ein Bildschirm im aktuellen Spiel nicht existiert, meldet sein Befehl, dass er nicht verfügbar ist.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_FAMILY_LEAF_TITLE" Language="de_DE">
+      <Text>Einfache Steuerelemente</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_FAMILY_VALUE_TITLE" Language="de_DE">
+      <Text>Wert-Steuerelemente</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_FAMILY_CONTAINER_TITLE" Language="de_DE">
+      <Text>Container-Steuerelemente</Text>
+    </Replace>
+
+    <!-- General reference -->
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_TITLE" Language="de_DE">
+      <Text>Tastenbelegungs-Referenz</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_USING_TITLE" Language="de_DE">
+      <Text>Befehle verwenden</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_COMMON" Language="de_DE">
+      <Text>Die folgenden Befehle stehen auf jedem fokussierten Barrierefreiheits-Steuerelement zur Verfügung. Drückt F12, um die Einstellungen des Barrierefreiheits-Mods zu öffnen. Drückt Strg plus I, um den fokussierten Eintrag in der Zivilopädie nachzuschlagen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_HELP" Language="de_DE">
+      <Text>Drückt Strg plus H, um die kontextsensitive Eingabehilfe zu öffnen. Sie sammelt die aktuell verfügbaren Befehle des fokussierten Steuerelements und seiner übergeordneten Container; das Aktivieren eines Befehls in der Eingabehilfe führt ihn direkt aus. Drückt Umschalt plus F1, um dieselben verfügbaren Befehle ohne Öffnen der Hilfeansicht vorzulesen. Drückt Umschalt plus F2, um den vollständigen Fokuspfad vom Bildschirm bis zum fokussierten Steuerelement vorzulesen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_FOCUSED_WIDGET_READER" Language="de_DE">
+      <Text>Mit dem Fokus-Detail-Leser könnt Ihr detaillierte Informationen über das aktuell fokussierte Steuerelement Abschnitt für Abschnitt anhören. Drückt Alt plus Oben oder Alt plus Unten, um zum vorherigen oder nächsten Abschnitt zu wechseln und ihn vorzulesen. Drückt Alt plus Pos1 oder Alt plus Ende, um zum ersten oder letzten Abschnitt zu springen und ihn vorzulesen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_NAVIGATION" Language="de_DE">
+      <Text>Tab und Umschalt plus Tab wechseln normalerweise zwischen Gruppen oder Steuerelementen. Listen verwenden Oben und Unten; Tabellen verwenden alle vier Pfeiltasten; Bäume verwenden Oben und Unten zwischen sichtbaren Einträgen und Links und Rechts für die Hierarchie. Pos1, Ende, Bild auf und Bild ab bieten größere Sprünge, wo das fokussierte Steuerelement sie unterstützt. Registerkarten-Steuerelemente unterstützen außerdem Strg plus Tab und Strg plus Umschalt plus Tab.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_ACTIVATION" Language="de_DE">
+      <Text>Schaltflächen und Kontrollkästchen reagieren auf Eingabe oder Leertaste. Ein Baumeintrag mit Aktion reagiert auf Eingabe; bei einem Baumzweig ohne Aktion schaltet Eingabe das Auf- oder Zuklappen um. Deaktivierte Steuerelemente bleiben lesbar, wenn ein Bildschirm nützliche Informationen bereitstellt, ihre Aktionen werden jedoch nicht ausgeführt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CONTEXT" Language="de_DE">
+      <Text>Bildschirme können Befehle für eigene Aktionen hinzufügen, und die spielbare Welt verwendet die normalen gebundenen Gameplay-Aktionen von Civilization VI. Nutzt Strg plus H oder Umschalt plus F1 auf dem jeweiligen Steuerelement für den aktuell verfügbaren Befehlssatz. Die Gruppe Bildschirm-Tutorials dokumentiert den Aufbau und die kontextbezogenen Befehle jedes unterstützten Bildschirms.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_REMAPPING_TITLE" Language="de_DE">
+      <Text>Tastenbelegung ändern</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_REMAPPING_OPEN" Language="de_DE">
+      <Text>Öffnet das Spielmenü mit Escape, wählt Optionen und wählt den Tab Tastenbelegung. Ihr könnt Optionen auch vom Hauptmenü aus erreichen. Die Befehle sind unter denselben Kategorienamen angeordnet, die in den folgenden Abschnitten verwendet werden.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_REMAPPING_CHANGE" Language="de_DE">
+      <Text>Jeder Befehl hat eine primäre Belegung und eine alternative Belegung. Wählt eine der beiden Belegungen und drückt dann die gewünschte Taste oder Tastenkombination. Während das Spiel auf eine Taste wartet, wählt Belegung löschen, um den Platz frei zu lassen, oder drückt Escape, um ohne Änderung abzubrechen. Wählt Bestätigen, wenn Ihr fertig seid, damit die neuen Belegungen gespeichert werden.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_REMAPPING_CONFLICTS" Language="de_DE">
+      <Text>Prüft vor der Wiederverwendung einer Taste, ob sie bereits neben einem anderen Befehl steht. Eine gemeinsam genutzte Taste kann nützlich sein, wenn die Befehle in verschiedenen Situationen verfügbar sind, kann aber mehrdeutig werden, wenn beide Befehle gleichzeitig verfügbar sind. Löscht oder ändert eine der Belegungen, falls der falsche Befehl ausgeführt wird. Standard zurücksetzen auf anderen Optionen-Tabs ersetzt nicht die auf dem Tab Tastenbelegung gezeigten Belegungen.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_MESSAGE_BUFFER_TITLE" Language="de_DE">
+      <Text>Nachrichtenpuffer</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_MESSAGE_BUFFER" Language="de_DE">
+      <Text>Drückt Semikolon oder Apostroph für die vorherige oder nächste Nachricht. Haltet Strg dazu, um zur ältesten oder neuesten Nachricht zu springen, oder Umschalt, um zur vorherigen oder nächsten Nachrichtenkategorie zu wechseln. Drückt Umschalt plus Umgekehrter Schrägstrich, um den Navigationscursor zu dem Ort zu bewegen, der an die aktuelle Nachricht angehängt ist.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_NAVIGATION_CURSOR_TITLE" Language="de_DE">
+      <Text>Navigationscursor</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_NAVIGATION_CURSOR_MOVEMENT" Language="de_DE">
+      <Text>Bewegt nach Nordwesten mit Q oder Zahlenblock 7, Nordosten mit E oder Zahlenblock 9, Westen mit A oder Zahlenblock 4, Osten mit D oder Zahlenblock 6, Südwesten mit Z oder Zahlenblock 1 und Südosten mit C oder Zahlenblock 3.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_NAVIGATION_CURSOR_ACTIONS" Language="de_DE">
+      <Text>Drückt Eingabe für die primäre Aktion auf dem Cursorfeld und Strg plus Eingabe für dessen sekundäre Aktion. Drückt Schrägstrich, um zur aktuellen Auswahl zu springen, Strg plus S, um zu Eurer Hauptstadt zu springen, und Entf, um Eure eigene Landkartennadel am Cursor zu entfernen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_NAVIGATION_CURSOR_BOOKMARKS" Language="de_DE">
+      <Text>Drückt Strg plus Umschalt plus eine Ziffer von 1 bis 0, um dieses Lesezeichen zuzuweisen. Drückt Strg plus die Ziffer, um dorthin zurückzukehren. Drückt Alt plus die Ziffer, um Richtung und Entfernung des Lesezeichens ohne Bewegung zu hören.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_WORLD_SCANNER_TITLE" Language="de_DE">
+      <Text>Weltscanner</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_WORLD_SCANNER" Language="de_DE">
+      <Text>Drückt Strg plus Bild auf oder Bild ab für Kategorien, Umschalt plus Bild auf oder Bild ab für Unterkategorien, Bild auf oder Bild ab für Gruppen und Alt plus Bild auf oder Bild ab für einzelne Ergebnisse. Drückt Pos1, um zum aktuellen Ergebnis zu springen, Rücktaste, um zur vorherigen Cursorposition zurückzukehren, Ende, um Richtung und Entfernung zu hören, und Strg plus F, um Scanner-Ergebnisse zu durchsuchen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_SURVEYOR_TITLE" Language="de_DE">
+      <Text>Vermesser</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_SURVEYOR_BASIC" Language="de_DE">
+      <Text>Drückt Umschalt plus W oder Umschalt plus X, um den Vermessungsradius zu vergrößern oder zu verkleinern. Drückt Umschalt plus Q für Erträge, Umschalt plus A für Ressourcen, Umschalt plus Z für Gelände, Umschalt plus E für Eure Einheiten, Umschalt plus D für feindliche Einheiten und Umschalt plus C für Städte.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_SURVEYOR_ADDITIONAL" Language="de_DE">
+      <Text>Drückt Strg plus Umschalt plus A oder Zahlenblock 4 für Modernisierungen, Strg plus Umschalt plus D oder Zahlenblock 6 für neutrale Einheiten, Strg plus Umschalt plus Z oder Zahlenblock 1 für Besitz, Strg plus Umschalt plus Q oder Zahlenblock 7 für Bezirke und Strg plus Umschalt plus X oder Zahlenblock 2 für Anziehungskraft.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_INFORMATION_TITLE" Language="de_DE">
+      <Text>Informationen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_INFORMATION_SELECTION" Language="de_DE">
+      <Text>Drückt Gravis, auch Tilde genannt, für eine Zusammenfassung der ausgewählten Einheit oder Stadt. Drückt Umschalt plus eine Ziffer von 1 bis 0 für einen bestimmten Abschnitt der Auswahl. Drückt die Leertaste für Informationen über die aktuelle Weltinteraktion.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_INFORMATION_EMPIRE" Language="de_DE">
+      <Text>Drückt Y für Epoche und Zeitalter, O für Gouverneur-Titel, T für Zeit und Runde, R für Wissenschaft, P für Kultur, G für Gold, F für Glauben, I für Tourismus, V für Einfluss, N für Atomwaffen, Strg plus Y für die Ertragsinformationsliste und K für Weltkongress oder diplomatische Gunst.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_INFORMATION_PLOT" Language="de_DE">
+      <Text>Drückt am Navigationscursor S oder Zahlenblock 5 für Einheiten; W oder Zahlenblock 8 für Erträge, Arbeiter, Süßwasser und Besitz; X oder Zahlenblock 2 für Feldwerte; Umschalt plus S oder Umschalt plus Zahlenblock 5 für Koordinaten relativ zu Eurer ursprünglichen Hauptstadt und B für Geografie.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_INFORMATION_BANNERS" Language="de_DE">
+      <Text>Die Zifferntasten 1 bis 7 lesen die entsprechenden am Cursor verfügbaren Bannerinformationen für Stadt, Bezirk, Lager, Luftwaffenstützpunkt, Raketensilo, Modernisierung oder Dorf und Außenposten vor.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_CITY_TITLE" Language="de_DE">
+      <Text>Stadt</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_CITY" Language="de_DE">
+      <Text>Drückt Alt plus Rechte eckige Klammer für die Stadtübersicht, Alt plus Linke eckige Klammer für die Bürgerverwaltung und Alt plus Umgekehrter Schrägstrich für die Produktion. Kauf mit Gold, Kauf mit Glauben und Ertragsfokus ändern haben keine Standardbelegung; weist ihnen auf dem Tab Tastenbelegung Tasten zu, wenn Ihr direkte Befehle dafür möchtet.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UI_TITLE" Language="de_DE">
+      <Text>Benutzeroberfläche</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UI_CORE" Language="de_DE">
+      <Text>Drückt F1 für die Zivilopädie, F2 für Berichte, F3 für Große Persönlichkeiten, F4 für Diplomatie, F7 für Große Werke, F8 für Ranglisten, F9 für Klima, F10 für Zeitalterfortschritt und F11 für die Zeitleiste Historische Momente.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UI_RESEARCH" Language="de_DE">
+      <Text>Drückt Strg plus R für Forschung wählen, Strg plus C für Ausrichtung wählen, Strg plus Umschalt plus R für den Technologiebaum, Strg plus Umschalt plus C für den Ausrichtungsbaum, Strg plus P für Regierung, Strg plus L für Religion und Strg plus O für Gouverneure.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UI_WORLD" Language="de_DE">
+      <Text>Drückt Strg plus V für Stadtstaaten, Strg plus E für Spionage, Strg plus T für Handelswege, Strg plus U für Einheiten, Strg plus K für den Weltkongress, Strg plus W für Notfälle und Wettkämpfe und Strg plus Q für Globale Ressourcen. In Einheiten wählt Alt plus 1 die Tabelle und Alt plus 2 die flache Liste.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UI_MAP" Language="de_DE">
+      <Text>Drückt Strg plus N für die Benachrichtigungszentrale, Strg plus Umschalt plus T für Tutorial-Ziele, Strg plus J für die barrierefreie Linsenliste, Strg plus M für Landkartennadeln und Strg plus Umschalt plus F für Kartensuche. Berichte für Ressourcen, Stadtstatus und Gerüchte haben keine Standardbelegungen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UNIT_TITLE" Language="de_DE">
+      <Text>Einheit</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UNIT_MOVEMENT" Language="de_DE">
+      <Text>Haltet Alt und drückt Q, E, A, D, Z oder C, um die ausgewählte Einheit ein Feld in diese Richtung zu bewegen. Die entsprechenden Zahlenblock-Tasten 7, 9, 4, 6, 1 und 3 funktionieren ebenfalls. Drückt Alt plus M für An Ort bewegen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UNIT_ACTIONS" Language="de_DE">
+      <Text>Drückt Alt plus B für Stadt gründen, F für Verschanzen, H für Bis zur Heilung verschanzen, R für Fernangriff, X für Erkundung automatisieren, Leertaste für Runde überspringen, S für Ausruhen, V für Bereitschaft, U für Aufwerten, P für Befördern, W für Wecken, Entf für Einheit löschen und Rücktaste für aktuellen Befehl abbrechen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UNIT_OTHER" Language="de_DE">
+      <Text>Weitere Standardbelegungen sind Alt plus Y für Einsetzen, J für Ernten, I für Handelsweg beginnen, L für Plünderung, K für Geländeart entfernen, O für Modernisierung entfernen, N für Reparatur, G für Religion verbreiten, T für Spionagereise oder Teleport und Schrägstrich für das Auflisten von Einheitenfähigkeiten. Viele spezialisierte Einheitenaktionen haben keine Standardbelegung; drückt Tab, um die aktuell für die ausgewählte Einheit verfügbaren Aktionen durchzugehen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_GLOBAL_TITLE" Language="de_DE">
+      <Text>Global</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_GLOBAL_SELECTION" Language="de_DE">
+      <Text>Drückt Tab, um Auswahlaktionen durchzugehen. Drückt Komma oder Punkt für die vorherige oder nächste befehlsbereite Einheit, oder haltet Umschalt dazu, um alle Einheiten einzuschließen. Drückt Linke eckige Klammer oder Rechte eckige Klammer für die vorherige oder nächste Stadt sowie Umgekehrter Schrägstrich für Eure Hauptstadt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_GLOBAL_WORLD" Language="de_DE">
+      <Text>Drückt Strg plus Leertaste, um die nächste erforderliche Aktion auszuführen oder die Runde zu beenden. Drückt Umschalt plus Leertaste, um den aktuellen Blocker oder Wartestatus zu hören, und Strg plus Umschalt plus Leertaste für die vollständige Blocker-Liste. Drückt M für Landkartennadeln, F5 für Schnellspeichern und F6 für Schnellladen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_ONLINE_TITLE" Language="de_DE">
+      <Text>Online</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_ONLINE" Language="de_DE">
+      <Text>Drückt Strg plus Schrägstrich, um den Spielchat zu öffnen oder zu schließen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_LENSES_TITLE" Language="de_DE">
+      <Text>Linsen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_LENSES" Language="de_DE">
+      <Text>In der Kategorie Linsen gibt es derzeit keine Befehle mit Standardbelegung. Die barrierefreie Linsenliste liegt unter Benutzeroberfläche auf Strg plus J. Linsenspezifische Einzelheiten stehen im Artikel Linsen in der Gruppe Gameplay.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_TITLE" Language="de_DE">
+      <Text>Suche und Direkteingabe</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_TYPEAHEAD" Language="de_DE">
+      <Text>Listen, Bäume, Tabellen und Raster unterstützen die Direkteingabe. Beginnt zu tippen, während ein Eintrag fokussiert ist, um den zugehörigen Container zu durchsuchen. Treffer werden nach Beschriftung gereiht: Text am Anfang eines ganzen Worts, ein Anfangspräfix, ein vollständiges Wort, ein Wortpräfix, ein Teilstring und danach eine Wortpräfix-Abkürzung. Listen und Bäume beziehen verschachtelte Zeileninformationen ein. Tabellen durchsuchen ihre primären Zeilenbeschriftungen, während Raster jede Zelle durchsuchen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_CYCLING" Language="de_DE">
+      <Text>Wenn die aktive Suche aus einem Buchstaben besteht, springt ein erneutes Drücken desselben Buchstabens zum nächsten Eintrag mit diesem Anfangsbuchstaben weiter, statt eine Anfrage aus zwei gleichen Buchstaben zu erzeugen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_RESULTS" Language="de_DE">
+      <Text>Standardmäßig behält die aktive Direkteingabe-Anfrage eine nach Relevanz geordnete Ergebnisliste bei. Oben und Unten bewegen sich durch diese Ergebnisse und springen an den Enden um. Treffer, die nur im Tooltip stehen, folgen auf Beschriftungstreffer, wenn die Einstellung Tooltips in Direktsuche einbeziehen aktiviert ist.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_CLEARING" Language="de_DE">
+      <Text>Rücktaste entfernt das zuletzt getippte Zeichen. Escape leert eine nicht-leere Direkteingabe-Anfrage und sagt an, dass sie geleert wurde. Das Verlassen des zugehörigen Containers oder das erfolgreiche Aktivieren oder Ändern eines Steuerelements leert sie still. Wenn die dauerhafte Ergebnisnavigation deaktiviert ist, läuft die Anfrage stattdessen nach der konfigurierten Suchzeitüberschreitung ab.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_PANEL" Language="de_DE">
+      <Text>Drückt Strg plus F auf einem durchsuchbaren Container, um dessen Suchfeld zu öffnen. Listen und Bäume sind standardmäßig durchsuchbar; einige Bildschirme aktivieren die Suche auch auf anderen Containern oder stellen einen eigenen Suchindex bereit. Die Standardsuche indiziert untergeordnete Beschriftungen, Werte und Tooltips und kann den Fokus auf das ausgewählte Ergebnis setzen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_QUERY" Language="de_DE">
+      <Text>Im Standard-Suchmodus sind getrennte Wörter Pflichtbegriffe: Jeder eingegebene Begriff muss zutreffen. Setzt zwei Bindestriche vor einen Begriff, um dessen Treffer auszuschließen, zum Beispiel kavallerie --leicht. Ein Bildschirm mit einem Volltext-Suchanbieter kann stattdessen die gesamte Anfrage direkt weitergeben und behält dessen Phrasenbewertung und Vorschau bei.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_PANEL_KEYS" Language="de_DE">
+      <Text>Tippt im Suchfeld in das Eingabefeld, um die Ergebnisse zu aktualisieren. Tab und Umschalt plus Tab wechseln zwischen Eingabefeld und Ergebnissen. Eingabe im Eingabefeld aktiviert das erste Ergebnis; Eingabe auf einem Ergebnis aktiviert dieses Ergebnis. Bild auf und Bild ab im Eingabefeld blättern durch bis zu zehn frühere Suchen für diesen Suchkontext. Escape schließt das Suchfeld, und Tippen oder Rücktaste während des Prüfens der Ergebnisse wird an das Eingabefeld weitergeleitet.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_SETTINGS" Language="de_DE">
+      <Text>Einstellungen des Barrierefreiheits-Mods legen fest, ob die Direkteingabe Tooltips einbezieht, ob Oben und Unten durch dauerhafte Ergebnisse navigieren, wie lang das Zeitlimit für nicht-dauerhafte Suchen ist und ob das erste Ergebnis von Strg plus F automatisch den Fokus erhält.</Text>
+    </Replace>
+
+    <!-- UI widgets -->
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_BUTTON_TITLE" Language="de_DE">
+      <Text>Schaltfläche</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_BUTTON_FUNCTION" Language="de_DE">
+      <Text>Eine Schaltfläche steht für eine Aktion. Die Fokusansage kann Beschriftung, Schaltflächenrolle, Deaktivierungsstatus, Position und Tooltip umfassen. Drückt Eingabe oder Leertaste, um die Aktion auszuführen. Eine deaktivierte Schaltfläche bleibt lesbar, kann aber nicht aktiviert werden.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_BUTTON_KEYS" Language="de_DE">
+      <Text>Drückt Eingabe oder Leertaste zum Aktivieren. Eine deaktivierte Schaltfläche fängt die Aktivierung ab, ohne ihre Aktion auszuführen.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_CHECKBOX_TITLE" Language="de_DE">
+      <Text>Kontrollkästchen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_CHECKBOX_FUNCTION" Language="de_DE">
+      <Text>Ein Kontrollkästchen steht für eine Wahr/Falsch-Einstellung oder Option und sagt Aktiviert oder Nicht aktiviert als Wert an. Eine Änderung aktualisiert den zugrunde liegenden Bildschirmwert und sagt den neuen Wert an.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_CHECKBOX_KEYS" Language="de_DE">
+      <Text>Drückt Eingabe oder Leertaste, um das Kontrollkästchen umzuschalten. Ein deaktiviertes Kontrollkästchen bleibt lesbar, ändert sich aber nicht.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DIALOG_TITLE" Language="de_DE">
+      <Text>Dialog</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DIALOG_FUNCTION" Language="de_DE">
+      <Text>Ein Dialog ist eine modale Gruppe aus Inhaltszeilen, gefolgt von einer Aktionsschaltflächenzeile. Die Schaltflächenzeile ist eine Navigationshilfe und wird nicht als zusätzlicher Container angesagt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DIALOG_NAVIGATION" Language="de_DE">
+      <Text>Nutzt Tab oder Unten, um zur nächsten Dialogzeile zu wechseln, und Umschalt plus Tab oder Oben für die vorherige Zeile. Drückt Pos1 für den Sprung zum ersten Steuerelement und Ende für den Sprung zum letzten Steuerelement. Die Schaltflächenzeile des Dialogs fasst die verfügbaren Aktionen am Ende seines Inhalts zusammen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DIALOG_ACTIONS" Language="de_DE">
+      <Text>Drückt Eingabe aus dem Dialoginhalt heraus, um die festgelegte Standardschaltfläche auszuführen, sofern sie sichtbar und aktiviert ist. Eingabe oder Leertaste auf einer fokussierten Schaltfläche führt diese Schaltfläche aus. Escape schließt die meisten Dialoge, wobei ein einzelner Dialog es reservieren oder sperren kann, wenn Schließen nicht erlaubt ist.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DROPDOWN_TITLE" Language="de_DE">
+      <Text>Auswahlfeld</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DROPDOWN_FUNCTION" Language="de_DE">
+      <Text>Ein geschlossenes Auswahlfeld sagt seine Beschriftung und die übernommene Option an. Das Öffnen stellt die Optionen als Liste dar und fokussiert zunächst die übernommene Option, oder die erste Option, wenn kein übernommener Eintrag verfügbar ist.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DROPDOWN_KEYS" Language="de_DE">
+      <Text>Drückt Eingabe auf dem geschlossenen Auswahlfeld, um es zu öffnen. Verwendet in der offenen Liste Oben, Unten, Pos1, Ende, Bild auf, Bild ab oder Direkteingabe, um eine Option zu finden. Drückt Escape, um zu schließen, ohne den übernommenen Wert zu ändern.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DROPDOWN_COMMIT" Language="de_DE">
+      <Text>Drückt Eingabe auf einer Option, um sie zu übernehmen, den zugrunde liegenden Wert zu aktualisieren, die Liste zu schließen und den Fokus zum Auswahlfeld zurückzuführen. Versteckte Optionen werden übersprungen. Deaktivierte Optionen bleiben lesbar, können aber nicht übernommen werden. Das Verlassen des Auswahlfelds schließt eine offene Liste, ohne den Fokus zu verändern.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_TITLE" Language="de_DE">
+      <Text>Eingabefeld</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_FUNCTION" Language="de_DE">
+      <Text>Ein Eingabefeld enthält Text und verwaltet einen Bearbeitungspuffer, Cursor und eine Auswahl. Die Fokusansage liest die aktuelle Auswahl oder die Zeile mit dem Cursor vor, statt einen gesamten mehrzeiligen Wert zu wiederholen. Passwortfelder sprechen Maskierungszeichen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_ENTRY" Language="de_DE">
+      <Text>Eingabefelder haben zwei Interaktionsarten. Ein immer aktives Eingabefeld wechselt sofort bei Fokuserhalt in die Bearbeitung und bleibt aktiv, sodass Ihr direkt tippen könnt. Ein Eingabefeld mit erforderlicher Aktivierung wird ohne Bearbeitung vorgelesen, bis Ihr Eingabe drückt; drückt erneut Eingabe zum Übernehmen oder Escape zum Abbrechen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_HINT" Language="de_DE">
+      <Text>Der Tooltip kennzeichnet die Interaktionsart. Ein immer aktives Eingabefeld beginnt seinen Tooltip mit Text eingeben. Ein inaktives Eingabefeld mit erforderlicher Aktivierung beginnt seinen Tooltip mit Eingabe drücken zum Bearbeiten. Sobald dieses Feld aktiv bearbeitet wird, entfällt der Aktivierungshinweis.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_MOVEMENT" Language="de_DE">
+      <Text>Links und Rechts bewegen zeichenweise; Strg plus Links oder Rechts bewegt wortweise. Oben und Unten wechseln zwischen Zeilen. Pos1 und Ende springen zum Anfang oder Ende der aktuellen Zeile; Strg plus Pos1 oder Ende springt zum Anfang oder Ende des Textes.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_SELECTION" Language="de_DE">
+      <Text>Fügt Umschalt zu Links, Rechts, Oben, Unten, Pos1 oder Ende hinzu, um die Auswahl um diese Bewegung zu erweitern. Strg plus Umschalt plus Links oder Rechts markiert wortweise, und Strg plus Umschalt plus Pos1 oder Ende markiert bis zum Anfang oder Ende des Textes. Strg plus A markiert den gesamten Text.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_EDITING" Language="de_DE">
+      <Text>Rücktaste und Entf entfernen ein Zeichen oder die Auswahl. Strg plus Rücktaste und Strg plus Entf entfernen wortweise. Strg plus C kopiert die Auswahl, oder das Zeichen am Cursor, wenn nichts markiert ist. Strg plus V fügt ein, wenn das Feld beschreibbar ist. Schreibgeschützte Eingabefelder erlauben Bewegung, Markieren und Kopieren, nehmen aber keine Änderungen an.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GAMEVIEW_TITLE" Language="de_DE">
+      <Text>Spielansicht</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GAMEVIEW_FUNCTION" Language="de_DE">
+      <Text>Die Spielansicht ist der barrierefreie Fokushalt für die spielbare Weltkarte. Das Betreten schaltet die Eingabe von den Menüsteuerungen auf den Welt-Eingabekontext von Civilization VI um; das Verlassen gibt die Eingabe wieder an den Shell-Kontext der Barrierefreiheit zurück.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GAMEVIEW_KEYS" Language="de_DE">
+      <Text>Die Spielansicht fügt selbst keine Navigationstasten hinzu. Verwendet während ihres Fokus die normalen gebundenen Gameplay-Aktionen und die kontextbezogenen Steuerelemente innerhalb der Weltansicht. Nutzt Strg plus H oder Umschalt plus F1 für die an diesem Fokusort aktuell verfügbaren Befehle.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_INTERFACEMODE_TITLE" Language="de_DE">
+      <Text>Interface-Modus</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_INTERFACEMODE_FUNCTION" Language="de_DE">
+      <Text>Ein Interface-Modus steht für eine vorübergehende Aufgabe auf der Weltkarte, etwa das Wählen eines Ziels, Bestimmungsorts oder Bauplatzes. Verwendet während seines Fokus die normalen Weltsteuerungen, um diese Aufgabe abzuschließen oder abzubrechen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_INTERFACEMODE_KEYS" Language="de_DE">
+      <Text>Das Steuerelement selbst fügt keine allgemeinen Aktionstasten hinzu. Seine untergeordneten Elemente und der aktive Spielmodus legen Bestätigungs-, Abbruch-, Ziel- oder Platzierungsbefehle fest. Nutzt Strg plus H oder Umschalt plus F1 für den aktuellen Befehlssatz.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_LIST_TITLE" Language="de_DE">
+      <Text>Liste</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_LIST_FUNCTION" Language="de_DE">
+      <Text>Eine Liste stellt eine vertikale Folge sichtbarer Einträge dar. Versteckte Einträge werden übersprungen. Deaktivierte Einträge können in der Folge bleiben, damit ihre Informationen und ihr Deaktivierungsstatus vorgelesen werden können.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_LIST_KEYS" Language="de_DE">
+      <Text>Nutzt Oben und Unten, um einen Eintrag weiterzugehen, Pos1 und Ende für den ersten oder letzten Eintrag und Bild auf oder Bild ab für einen Sprung um die konfigurierte Seitengröße der Liste. Listen springen an den Enden standardmäßig um, wobei ein Bildschirm diesen Umbruch abschalten kann.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_LIST_SEARCH" Language="de_DE">
+      <Text>Listen aktivieren Direkteingabe und die Suche mit Strg plus F standardmäßig. Die Direkteingabe untersucht jede Zeile und ihre verschachtelten Zeileninformationen. Solange eine dauerhafte Anfrage aktiv ist, bewegen sich Oben und Unten durch gereihte Treffer statt durch gewöhnliche benachbarte Einträge.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_PANEL_TITLE" Language="de_DE">
+      <Text>Bereich</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_PANEL_FUNCTION" Language="de_DE">
+      <Text>Ein Bereich gruppiert zusammengehörige untergeordnete Steuerelemente und bildet typischerweise den Hauptcontainer eines Bildschirms. Bereiche können auch verschachtelt sein, um einen Bildschirm in kleinere Gruppen zu unterteilen. Beim Betreten mit Tab beginnt ein Bereich bei seinem ersten sichtbaren Kind; beim rückwärtigen Betreten mit Umschalt plus Tab beginnt er bei seinem letzten. Ein programmgesteuertes erneutes Betreten kann sein gemerktes Kind wiederherstellen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_PANEL_KEYS" Language="de_DE">
+      <Text>Nutzt Tab und Umschalt plus Tab, um zwischen den sichtbaren Kindern des Bereichs zu navigieren; dies ist die übliche Navigation auf oberster Ebene in barrierefreien Bildschirmen. Bereiche springen an ihren Enden standardmäßig um, sofern ein Bildschirm dies nicht abschaltet. Ein reiner Layout-Bereich ohne eigene Rolle erzeugt keine zusätzliche Sprachausgabe.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SEARCHPANEL_TITLE" Language="de_DE">
+      <Text>Suchfeld</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SEARCHPANEL_FUNCTION" Language="de_DE">
+      <Text>Das Suchfeld ist die Überlagerung, die durch Strg plus F auf einem durchsuchbaren Container geöffnet wird. Es enthält ein immer aktives Such-Eingabefeld und eine Ergebnisliste. Standardsuchen indizieren untergeordnete Beschriftungen, Werte und Tooltips; ein Bildschirm kann einen spezialisierten Suchanbieter bereitstellen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SEARCHPANEL_QUERY" Language="de_DE">
+      <Text>Standardsuchen erfordern jeden durch Leerzeichen getrennten Begriff und schließen Begriffe aus, denen zwei Bindestriche vorangestellt sind. Ergebnisse aktualisieren sich, sobald sich der Bearbeitungspuffer ändert. Das Aktivieren eines Ergebnisses schließt das Suchfeld und bewegt entweder den Fokus zum gefundenen Steuerelement oder führt die vom Bildschirm festgelegte Aktion des Ergebnisses aus.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SEARCHPANEL_KEYS" Language="de_DE">
+      <Text>Nutzt Tab und Umschalt plus Tab zwischen dem Eingabefeld und den Ergebnissen. Eingabe im Eingabefeld aktiviert das erste Ergebnis; Eingabe auf einem Ergebnis aktiviert dieses Ergebnis. Bild auf und Bild ab im Eingabefeld blättern durch ältere und neuere Suchen. Escape schließt das Suchfeld. Druckbare Zeichen und Rücktaste, die in der Ergebnisliste getippt werden, werden an das Eingabefeld weitergeleitet.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SLIDER_TITLE" Language="de_DE">
+      <Text>Schieberegler</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SLIDER_FUNCTION" Language="de_DE">
+      <Text>Ein Schieberegler steht für einen Zahlenwert mit Minimum, Maximum, normalem Schritt und Seitenschritt. Jede Änderung wird auf den zulässigen Bereich begrenzt, in den zugrunde liegenden Bildschirmwert geschrieben und angesagt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SLIDER_KEYS" Language="de_DE">
+      <Text>Nutzt Links und Rechts zum Verringern oder Erhöhen um einen Schritt. Bild ab und Bild auf verringern oder erhöhen um den Seitenschritt. Pos1 setzt das Minimum und Ende setzt das Maximum. Diese Tasten werden auch dann abgefangen, wenn der Wert bereits an einer Grenze liegt.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_STATICTEXT_TITLE" Language="de_DE">
+      <Text>Statischer Text</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_STATICTEXT_FUNCTION" Language="de_DE">
+      <Text>Statischer Text ist ein schreibgeschützter Fokushalt für Überschriften, Beschreibungen, Statuszeilen und andere Informationen. Seine Rolle wird absichtlich nicht gesprochen. Wenn ein Bildschirm sowohl Text als auch einen Tooltip liefert, wird der Tooltip als weitere Zeile an den Text angehängt, statt einen getrennten Tooltip-Kanal zu bilden.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_STATICTEXT_KEYS" Language="de_DE">
+      <Text>Statischer Text hat keine eigenen Aktivierungs- oder Navigationstasten. Verwendet den umgebenden Bereich, die Liste, den Baum, die Tabelle, die Registerkartenseite oder den Dialog, um zum nächsten Eintrag zu wechseln.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SUBMENU_TITLE" Language="de_DE">
+      <Text>Untermenü</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SUBMENU_FUNCTION" Language="de_DE">
+      <Text>Ein Untermenü ist eine einklappbare Menügruppe. Eingeklappt ist es ein einzelner Fokushalt und seine untergeordneten Elemente werden nicht betreten. Ausgeklappt legt es seine untergeordneten Steuerelemente frei und kann beim erneuten Betreten ein zuvor fokussiertes Kind wiederherstellen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SUBMENU_KEYS" Language="de_DE">
+      <Text>Drückt Eingabe oder Rechts, um auszuklappen und das erste Kind zu betreten. Drückt Links von beliebiger Stelle im ausgeklappten Untermenü aus, um den gesamten untergeordneten Teilbaum einzuklappen und den Fokus zum Untermenü zurückzuführen. Im ausgeklappten Zustand navigiert Ihr mit Oben, Unten, Pos1, Ende, Bild auf und Bild ab durch seine Kinder.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TAB_TITLE" Language="de_DE">
+      <Text>Registerkarte</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TAB_FUNCTION" Language="de_DE">
+      <Text>Eine Registerkarte ist eine fokussierbare Überschrift, die in einem Registerkarten-Steuerelement mit einer Seite gekoppelt ist. Das Fokussieren einer Registerkarte macht deren Seite sofort aktiv; ein eigener Aktivierungsbefehl ist nicht nötig.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TAB_KEYS" Language="de_DE">
+      <Text>Nutzt auf der Registerkartenleiste Links und Rechts, um die vorherige oder nächste Registerkarte zu fokussieren und Seiten zu wechseln. Pos1 und Ende springen zur ersten oder letzten Registerkarte, und Bild auf oder Bild ab bewegen sich um die Seitengröße der Leiste. Tab betritt die aktive Seite; Umschalt plus Tab verlässt das Registerkarten-Steuerelement rückwärts.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABCONTROL_TITLE" Language="de_DE">
+      <Text>Registerkarten-Steuerelement</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABCONTROL_FUNCTION" Language="de_DE">
+      <Text>Ein Registerkarten-Steuerelement besitzt eine Registerkartenleiste und mehrere gekoppelte Seiten. Nur die aktive Seite ist im barrierefreien Baum eingehängt, sodass Navigation und Suche keine verborgenen Seiten betreten. Das Bewegen des Fokus auf eine Registerkarte wechselt sofort die aktive Seite.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABCONTROL_KEYS" Language="de_DE">
+      <Text>Drückt Strg plus Tab für die nächste Seite und Strg plus Umschalt plus Tab für die vorherige Seite von beliebiger Stelle im Steuerelement aus. Der Seitenwechsel springt von der letzten Seite zur ersten und von der ersten zur letzten um.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABCONTROL_TRAVERSAL" Language="de_DE">
+      <Text>Vorwärtiges Betreten mit Tab landet auf der Registerkartenleiste. Tab von der Leiste betritt das erste Steuerelement auf der aktiven Seite. Umschalt plus Tab von der Seite kehrt zu ihrer aktiven Registerkarte zurück. Tab vom letzten Steuerelement der Seite verlässt das Registerkarten-Steuerelement vorwärts, und Umschalt plus Tab von der Leiste verlässt es rückwärts.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABPAGE_TITLE" Language="de_DE">
+      <Text>Registerkartenseite</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABPAGE_FUNCTION" Language="de_DE">
+      <Text>Eine Registerkartenseite ist der Container für die Steuerelemente einer Registerkarte. Sie ist nur verfügbar, solange ihre zugehörige Registerkarte aktiv ist. Die Seite sagt keine Position unter Geschwisterseiten an, weil inaktive Seiten außerhalb des aktuellen barrierefreien Baums liegen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABPAGE_KEYS" Language="de_DE">
+      <Text>Nutzt Tab und Umschalt plus Tab zwischen den sichtbaren Kindern der Seite. Vorwärtiges Betreten beginnt beim ersten Kind und rückwärtiges Betreten beim letzten. Die Seite springt nicht um: Randbewegungen werden an das Registerkarten-Steuerelement weitergeleitet, damit der Fokus zur Registerkartenleiste zurückkehren oder das Steuerelement verlassen kann.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_TITLE" Language="de_DE">
+      <Text>Tabellen und Raster</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GRAPH_TITLE" Language="de_DE">
+      <Text>Graph</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GRAPH_FUNCTION" Language="de_DE">
+      <Text>Ein Graph stellt gerichtete Beziehungen zwischen Einträgen dar. In der Graph-Ansicht von Technologie und Ausrichtungen führt jede Verbindung von einer Voraussetzung zu einem Eintrag, den sie freischaltet. Zeitaltergruppen sind Teil des Fokuspfads, sodass das Betreten eines anderen Zeitalters dieses automatisch ansagt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GRAPH_KEYS" Language="de_DE">
+      <Text>Drückt Rechts, um der ersten ausgehenden Verbindung zu folgen, und Links, um der ersten eingehenden Verbindung zu folgen. Nach jeder dieser Bewegungen wechseln Oben und Unten durch die übrigen Alternativen derselben Verbindung und springen an den Enden um. Wenn Links auf einer Wurzel ohne eingehende Verbindung landet, werden alle sichtbaren Wurzeln zu den Alternativen. Pos1 und Ende springen zur ersten und letzten aktuellen Alternative. Strg plus Pos1 und Strg plus Ende springen zur ersten und letzten sichtbaren Wurzel.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GRAPH_SEARCH" Language="de_DE">
+      <Text>Beginnt zu tippen, um sichtbare Graph-Knoten zu suchen, einschließlich Tooltip-Text, wenn diese Einstellung aktiviert ist. Solange eine Anfrage aktiv ist, durchsuchen Oben und Unten gereihte Suchtreffer vor gewöhnlichen Graph-Alternativen. Suche, Fokuswiederherstellung und Direktsprünge bewegen alle den normalen Fokus des UI-Managers; der nächste Graph-Befehl setzt beim tatsächlich fokussierten Eintrag fort.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_FUNCTION" Language="de_DE">
+      <Text>Tabellen und Raster ordnen Informationen in Zellen an, unterstützen Richtungsbewegung, überspringen versteckte Zellen, springen bei normaler Navigation nicht um und unterstützen Direkteingabe mit gereihten Ergebnissen über Oben und Unten. Ihr Unterschied liegt in der dargestellten Struktur.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_TABLES" Language="de_DE">
+      <Text>Eine Tabelle enthält gleichförmige Datensätze, die als Zeilen und beschriftete Spalten angeordnet sind. Oben und Unten bewegen zwischen Datensätzen in der aktuellen Spalte; Links und Rechts wechseln die Spalte. Pos1 und Ende springen zum ersten oder letzten Datensatz in der Spalte. Umschalt plus Pos1 und Umschalt plus Ende springen zur ersten oder letzten Spalte der aktuellen Zeile, während Strg plus Pos1 oder Strg plus Ende zur ersten oder letzten Zelle springen. Eine Tabelle kann sortierbare Spaltenköpfe anbieten: drückt Eingabe oder Leertaste darauf, um ihre verfügbaren Sortierreihenfolgen durchzuschalten. Ein sortierter Spaltenkopf nennt die aktuelle Reihenfolge, etwa A bis Z, Nächste zuerst oder Höchste zuerst. Die Direkteingabe durchsucht nur primäre Zeilenbeschriftungen und behält die aktuelle Spalte bei.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_GRIDS" Language="de_DE">
+      <Text>Ein Raster stellt ein visuelles oder Fortschrittslayout dar, dessen Spalten mehrere nebeneinander liegende Stufen enthalten können und dessen Zellen unterschiedliche Rollen haben können. Oben und Unten bewegen innerhalb einer Stufe; Links und Rechts wechseln Stufen unter Beibehaltung der nächstgelegenen Zeilenposition. Pos1 und Ende springen an Stufengrenzen. Strg plus Links oder Strg plus Rechts springt zwischen Spalten, während Strg plus Pos1 oder Strg plus Ende zur ersten oder letzten Zelle im Raster springt. Das Überqueren einer Spalte sagt deren Überschrift an. Raster bieten keine Sortierung.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_TYPEAHEAD" Language="de_DE">
+      <Text>Beginnt zu tippen, um Inhalte zu finden. Eine Tabelle durchsucht Zeilenbeschriftungen, ohne einzelne Werte, Zustände, Überschriften oder Tooltips zu durchsuchen. Ein Raster durchsucht jede Zelle und bezieht Nur-Tooltip-Treffer ein, wenn diese Einstellung aktiviert ist. Solange eine Anfrage aktiv ist, bewegen Oben und Unten durch gereihte Treffer und springen an den Enden um. Das Wiederholen eines einzelnen Anfangsbuchstabens wechselt zwischen seinen Treffern, Rücktaste bearbeitet die Anfrage und Escape leert sie.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_TITLE" Language="de_DE">
+      <Text>Baum</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_FUNCTION" Language="de_DE">
+      <Text>Ein Baum stellt hierarchische Zeilen als eine sichtbare Vorlaufreihenfolge dar. Eingeklappte Nachkommen werden ausgeschlossen. Zweigzeilen melden Eingeklappt, oder Ausgeklappt samt Anzahl ihrer sichtbaren Kinder; Blattzeilen haben keinen Aufklappzustand.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_KEYS" Language="de_DE">
+      <Text>Nutzt Oben und Unten, um zwischen sichtbaren Zeilen zu wechseln, und Bild auf oder Bild ab für einen Seitensprung. Rechts klappt einen eingeklappten Zweig auf oder steigt in einen ausgeklappten Zweig ab. Links klappt einen ausgeklappten Zweig zu oder geht zu seinem übergeordneten Element. Baumnavigation springt an den Enden nicht um.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_EDGES" Language="de_DE">
+      <Text>Pos1 und Ende springen zur ersten oder letzten Zeile der aktuellen Tiefe, wenn die Einstellung Pos1 und Ende auf aktueller Tiefe aktiviert ist; andernfalls springen sie zur ersten oder letzten Zeile des gesamten Baums. Strg plus Pos1 und Strg plus Ende springen immer an die Grenzen des gesamten Baums.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_SEARCH" Language="de_DE">
+      <Text>Bäume aktivieren Direkteingabe und die Suche mit Strg plus F standardmäßig und untersuchen dabei verschachtelte Informationen. Solange eine dauerhafte Anfrage aktiv ist, bewegen Oben und Unten durch gereihte Treffer. Eingabe wird vom fokussierten Baumeintrag aufgelöst: es aktiviert einen ausführbaren Eintrag oder schaltet einen Zweig ohne Aktion um.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_TITLE" Language="de_DE">
+      <Text>Baumeintrag</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_FUNCTION" Language="de_DE">
+      <Text>Ein Baumeintrag ist eine Zeile in einem Baum und kann ein Zweig oder ein Blatt sein. Ein Zweig sagt an, ob er ausgeklappt ist; ein ausgeklappter Zweig sagt zusätzlich die Anzahl seiner sichtbaren Kinder an. Das Einklappen eines Zweigs klappt seine Nachkommen rekursiv ein, sodass ein späteres Aufklappen mit einer sauberen Ebene beginnt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_KEYS" Language="de_DE">
+      <Text>Die Hierarchiebewegung gehört zum umgebenden Baum: Rechts klappt auf oder tritt ein, Links klappt zu oder steigt auf, und Oben oder Unten bewegt durch sichtbare Zeilen. Diese Befehle bleiben selbst dann verfügbar, wenn ein Zweig ebenfalls eine Aktion hat.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_ACTION" Language="de_DE">
+      <Text>Drückt Eingabe auf einem Baumeintrag mit bildschirmspezifischer Aktion, um diese Aktion auszuführen. Andernfalls wandert Eingabe weiter an den Baum und schaltet den Zweig um. Dadurch wird ein ausführbarer Zweig mit Eingabe aktiviert und mit Rechts und Links auf- oder zugeklappt. Deaktivierte ausführbare Einträge werden nicht ausgeführt.</Text>
+    </Replace>
+  </LocalizedText>
+</GameData>
