@@ -328,6 +328,11 @@
     <File>Text/de_DE/TutorialText_CAI.xml</File>
     <File>Text/de_DE/hotkey_symbol_names.sql</File>
     <File>Text/de_DE/tutorial_advisor_text_CAI.sql</File>
+    <File>Text/it_IT/cai_text_ui.xml</File>
+    <File>Text/it_IT/AccessibilityPediaText_CAI.xml</File>
+    <File>Text/it_IT/TutorialText_CAI.xml</File>
+    <File>Text/it_IT/hotkey_symbol_names.sql</File>
+    <File>Text/it_IT/tutorial_advisor_text_CAI.sql</File>
     <File>Text/en_US/LeaderDescStrings_CAI.xml</File>
     <File>Text/en_US/GreatworkDescStrings_CAI.xml</File>
     <File>Text/en_US/WonderDescStrings_CAI.xml</File>
@@ -356,6 +361,10 @@
     <File>Text/de_DE/GreatworkDescStrings_CAI.xml</File>
     <File>Text/de_DE/WonderDescStrings_CAI.xml</File>
     <File>Text/de_DE/ReligionIconDescStrings_CAI.xml</File>
+    <File>Text/it_IT/LeaderDescStrings_CAI.xml</File>
+    <File>Text/it_IT/GreatworkDescStrings_CAI.xml</File>
+    <File>Text/it_IT/WonderDescStrings_CAI.xml</File>
+    <File>Text/it_IT/ReligionIconDescStrings_CAI.xml</File>
     <!-- Localized mod metadata (Name/Teaser/Description/Authors) -->
     <File>Text/en_US/modinfo_CAI.xml</File>
     <File>Text/de_DE/modinfo_CAI.xml</File>
@@ -401,6 +410,10 @@
       <File>Text/de_DE/AccessibilityPediaText_CAI.xml</File>
       <File>Text/de_DE/TutorialText_CAI.xml</File>
       <File>Text/de_DE/hotkey_symbol_names.sql</File>
+      <File>Text/it_IT/cai_text_ui.xml</File>
+      <File>Text/it_IT/AccessibilityPediaText_CAI.xml</File>
+      <File>Text/it_IT/TutorialText_CAI.xml</File>
+      <File>Text/it_IT/hotkey_symbol_names.sql</File>
       <File>Text/en_US/LeaderDescStrings_CAI.xml</File>
       <File>Text/zh_Hans_CN/LeaderDescStrings_CAI.xml</File>
       <File>Text/es_ES/LeaderDescStrings_CAI.xml</File>
@@ -408,6 +421,7 @@
       <File>Text/pt_BR/LeaderDescStrings_CAI.xml</File>
       <File>Text/pl_PL/LeaderDescStrings_CAI.xml</File>
       <File>Text/de_DE/LeaderDescStrings_CAI.xml</File>
+      <File>Text/it_IT/LeaderDescStrings_CAI.xml</File>
       <File>Text/en_US/modinfo_CAI.xml</File>
       <File>Text/de_DE/modinfo_CAI.xml</File>
       <File>Text/es_ES/modinfo_CAI.xml</File>
@@ -563,6 +577,11 @@
       <File>Text/de_DE/TutorialText_CAI.xml</File>
       <File>Text/de_DE/hotkey_symbol_names.sql</File>
       <File>Text/de_DE/tutorial_advisor_text_CAI.sql</File>
+      <File>Text/it_IT/cai_text_ui.xml</File>
+      <File>Text/it_IT/AccessibilityPediaText_CAI.xml</File>
+      <File>Text/it_IT/TutorialText_CAI.xml</File>
+      <File>Text/it_IT/hotkey_symbol_names.sql</File>
+      <File>Text/it_IT/tutorial_advisor_text_CAI.sql</File>
       <File>Text/en_US/LeaderDescStrings_CAI.xml</File>
       <File>Text/en_US/GreatworkDescStrings_CAI.xml</File>
       <File>Text/en_US/WonderDescStrings_CAI.xml</File>
@@ -591,6 +610,10 @@
       <File>Text/de_DE/GreatworkDescStrings_CAI.xml</File>
       <File>Text/de_DE/WonderDescStrings_CAI.xml</File>
       <File>Text/de_DE/ReligionIconDescStrings_CAI.xml</File>
+      <File>Text/it_IT/LeaderDescStrings_CAI.xml</File>
+      <File>Text/it_IT/GreatworkDescStrings_CAI.xml</File>
+      <File>Text/it_IT/WonderDescStrings_CAI.xml</File>
+      <File>Text/it_IT/ReligionIconDescStrings_CAI.xml</File>
       <File>Text/en_US/modinfo_CAI.xml</File>
       <File>Text/de_DE/modinfo_CAI.xml</File>
       <File>Text/es_ES/modinfo_CAI.xml</File>
