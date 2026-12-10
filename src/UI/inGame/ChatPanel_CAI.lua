@@ -600,8 +600,8 @@ end
 
 local function CAI_PopPanel()
     if mgr then
-        CAI_RemoveKickVoteDialog()
         mgr:RemoveFromStack(CHAT_PANEL_ROOT_ID)
+        CAI_RemoveKickVoteDialog()
     end
     m_caiPanel = nil
     m_caiChatInput = nil

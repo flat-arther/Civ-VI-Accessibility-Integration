@@ -448,10 +448,10 @@ local function PushPanel()
 end
 
 local function PopPanel()
-    CloseDeleteDialog()
     if mgr and m_panel then
         mgr:RemoveFromStack(PANEL_ID)
     end
+    CloseDeleteDialog()
     m_panel = nil
     m_list = nil
 end

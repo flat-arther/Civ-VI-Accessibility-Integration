@@ -138,9 +138,9 @@ local function RemovePanel()
         ContextPtr:ClearUpdate()
         m_tutorialUpdateArmed = false
     end
+    if m_panel then mgr:RemoveFromStack(PANEL_ID) end
     DismissConfirmDialog()
     if not m_panel then return end
-    mgr:RemoveFromStack(PANEL_ID)
     m_panel = nil
     m_leadersList = nil
     m_body = nil

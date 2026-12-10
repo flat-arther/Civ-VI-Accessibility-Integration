@@ -1483,12 +1483,12 @@ local function PushPanel()
 end
 
 local function PopPanel()
-    PopBeliefPicker()
-    CloseConfirmDialog()
-    ResetPendingSelections()
     if mgr and m_ui.panel then
         mgr:RemoveFromStack(PANEL_ID)
     end
+    PopBeliefPicker()
+    CloseConfirmDialog()
+    ResetPendingSelections()
     m_ui = { panel = nil, tree = nil, setupPanel = nil, nameEdit = nil, beliefList = nil, dialog = nil }
 end
 

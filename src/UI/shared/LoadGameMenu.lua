@@ -669,11 +669,11 @@ local function OnCAIInputActionStarted(actionId)
 end
 
 local function ClosePanel()
-	CloseQuickLoadDialog()
 	if CAI_Panel then
 		mgr:RemoveFromStack(CAI_Panel:GetId())
         CAI_Panel = nil
 	end
+	CloseQuickLoadDialog()
 	CAI_LoadingFiles = false
     CAI_SaveTree = nil
     CAI_DirList = nil

@@ -672,10 +672,10 @@ local function PushPanel()
 end
 
 local function PopPanel()
-    CloseConfirmDialog()
     if mgr and m_panel then
         mgr:RemoveFromStack(PANEL_ID)
     end
+    CloseConfirmDialog()
     m_panel = nil
     m_destTree = nil
     m_sort = nil

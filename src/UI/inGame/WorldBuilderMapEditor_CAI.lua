@@ -410,12 +410,12 @@ end
 
 local function ClosePanel()
     if not m_panel then return end
+    mgr:RemoveFromStack(PANEL_ID)
     CloseEntryDialog()
     m_tabs     = nil
     m_idButton = nil
     m_textList = nil
     m_langType = nil
-    mgr:RemoveFromStack(PANEL_ID)
     m_panel = nil
 end
 

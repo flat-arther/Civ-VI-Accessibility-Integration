@@ -11,6 +11,7 @@
 
 ### Fixed
 
+- Starting a trade route or closing a screen with its dialog open skips speech for the closing screen.
 - The production panel loads Heroes support only when the Babylon pack and Heroes mode are active.
 - Closing Settings or scanner category management restores usable focus when the original item has been rebuilt or removed.
 - Map tack labels remain available if Detailed Map Tacks fails to supply its extra information.

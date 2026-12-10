@@ -104,8 +104,8 @@ local function OpenConfirmDialog(city)
     })
     confirmBtn:SetFocusSound(HOVER_SOUND)
     confirmBtn:On("activate", function()
-        CloseConfirmDialog()
         Controls.BeginRouteButton:DoLeftClick()
+        CloseConfirmDialog()
     end)
 
     local cancelBtn = mgr:CreateWidget(mgr:GenerateWidgetId("CAITradeRoute_Cancel"), "Button", {
@@ -293,10 +293,10 @@ local function PushPanel()
 end
 
 local function PopPanel()
-    CloseConfirmDialog()
     if mgr and m_panel then
         mgr:RemoveFromStack(PANEL_ID)
     end
+    CloseConfirmDialog()
     m_panel = nil
     m_filter = nil
     m_tree = nil

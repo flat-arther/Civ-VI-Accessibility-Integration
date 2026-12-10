@@ -2,6 +2,14 @@
 
 Run from PowerShell on Windows. No game deployment or global PATH change is required.
 
+## Popup return focus (2026-12-10)
+
+Full repository verification passed. The 94-assertion trade suite checks successful confirmation, Cancel, rejection and owner teardown in both implementations. The prior trade adapters fail the new final-screen speech check. All 11 modified in-game adapters compile.
+
+- [ ] Start a trade route in the base game and Better Trade Screen. Confirm that only the surviving view is announced. Cancel a route confirmation and confirm it returns to the chooser.
+- [ ] Close an owner while its confirmation is active, for example from a turn or screen transition in Congress, Governor Assignment, a chooser, or Advanced Setup. Confirm that focus goes directly to the surviving screen and that ordinary Cancel still returns to the owner.
+- [ ] Confirm a religion and listen for any stale announcement during the founding result. This stage covers Religion teardown when the owner closes with its dialog still open. The operation-driven event order still needs verification in game.
+
 ## Message-buffer current-plot wording (2026-12-07)
 
 GetEntryLocationText now supplies the complete location phrase: localized "here" for matching live cursor coordinates, otherwise localized "at" plus direction/distance. Speech and Notification Center history templates consume the same phrase in all six UI languages.

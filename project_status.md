@@ -2,6 +2,8 @@
 
 ## Current focus
 
+- Popup return focus, first stage (2026-12-10): affected screen wrappers remove the owner before the dialog on teardown. Base and Better Trade Screen route confirmation now let the native request reach that path before dismissing the dialog. The trade harness verifies surviving-screen speech, cancel, and request rejection in both variants. In-game checks are in `docs/verification.md`. Next stage: audit acceptance paths that replace or refresh screens, including shared native popups, against their screen-specific completion hooks. See `docs/game-api.md`.
+
 - Message-buffer location wording fixed (2026-12-07): current cursor plot says localized "here" without "at" in speech and Notification Center history; other locations retain the localized prefix in all six UI languages. Full repository suite and 32 focused multilingual checks pass. In-game listening remains unverified; see docs/verification.md.
 
 - Consistent 18 dB cinematic effects ducking installed (2026-12-07): all 13 WEM M&E tracks and both described Bink soundtracks now use 18 dB, with previous short fade timing. Description levels and all 20 speech assets are unchanged, including base vocal dips at 68-94/123-149 s. Gain masks, four embedded/cached entries, bank metadata, movie video packets/audio and installed hashes pass. Pre-commit full repository verification passes 120,117 assertions (389 VFS); audio and video checks also pass. Output: Downloads/CivVI-cinematic-duck18; movie reports in obj/cinematic-audio-investigation/consistent18/movies. Pending restarted listening checks in docs/verification.md. Original game files untouched.

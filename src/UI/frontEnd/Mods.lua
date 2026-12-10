@@ -1932,10 +1932,10 @@ local function CAI_OpenPanel()
 end
 
 local function CAI_ClosePanel()
-	CAI_RemoveGroupDialog()
 	if CAI_Panel then
 		mgr:RemoveFromStack(CAI_Panel:GetId())
 	end
+	CAI_RemoveGroupDialog()
 	CAI_Panel = nil
 	CAI_Tabs = nil
 	CAI_InstalledPage = nil

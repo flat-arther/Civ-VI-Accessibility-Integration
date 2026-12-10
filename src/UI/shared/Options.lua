@@ -2979,10 +2979,10 @@ local function BuildOptionsRoot()
 end
 
 CloseOptions = function()
-    CloseKeysResetDialog()
     if rootPushed and optionsRoot then
         mgr:RemoveFromStack(optionsRoot:GetId())
     end
+    CloseKeysResetDialog()
     rootPushed   = false
     optionsRoot  = nil
     tabs         = nil

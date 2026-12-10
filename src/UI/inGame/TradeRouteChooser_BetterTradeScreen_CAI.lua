@@ -190,8 +190,6 @@ function OpenConfirmDialog(routeInfo, bestSorted)
         local traderUnit = UI.GetHeadSelectedUnit()
         local traderID = traderUnit and traderUnit:GetID() or nil
 
-        CloseConfirmDialog()
-
         -- Drive automation ourselves so "repeat best route" uses the CAI sort,
         -- not BTS's visual sort bar. Clear the vanilla checkboxes so
         -- RequestTradeRoute does not also apply its own automation.
@@ -199,6 +197,7 @@ function OpenConfirmDialog(routeInfo, bestSorted)
         if Controls.FromTopSortEntryCheckbox then Controls.FromTopSortEntryCheckbox:SetCheck(false) end
 
         RequestTradeRoute()
+        CloseConfirmDialog()
 
         if traderID then
             if bestSorted then
@@ -457,10 +456,10 @@ local function PushPanel()
 end
 
 local function PopPanel()
-    CloseConfirmDialog()
     if mgr and m_panel then
         mgr:RemoveFromStack(PANEL_ID)
     end
+    CloseConfirmDialog()
     m_panel = nil
     m_filter = nil
     m_tree = nil

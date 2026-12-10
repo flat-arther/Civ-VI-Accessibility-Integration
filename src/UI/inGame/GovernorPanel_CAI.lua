@@ -1261,11 +1261,11 @@ local function PushPanel()
 end
 
 local function PopPanel()
-    RemoveAppointmentDialog()
-    RemovePromoDialog()
     if mgr and m_ui.panel then
         mgr:RemoveFromStack(PANEL_ID)
     end
+    RemoveAppointmentDialog()
+    RemovePromoDialog()
     m_ui = {
         panel = nil,
         tableView = nil,

@@ -3030,21 +3030,19 @@ end)
 -- Close: pop panel from stack
 -- ---------------------------------------------------------------------------
 local function ClosePanel()
-	RemoveConflictDialog()
-	mgr.WidgetHelpers.RemoveLeaderPickerPanel("CAISetup_LeaderPicker")
 	if CAI_Panel then
 		mgr:RemoveFromStack(CAI_Panel:GetId())
 	end
+	mgr.WidgetHelpers.RemoveLeaderPickerPanel("CAISetup_LeaderPicker")
+	RemoveConflictDialog()
 end
 
 -- ---------------------------------------------------------------------------
 -- Lifecycle hooks
 -- ---------------------------------------------------------------------------
 OnShow = WrapFunc(OnShow, function(orig)
-	RemoveConflictDialog()
-	mgr.WidgetHelpers.RemoveLeaderPickerPanel("CAISetup_LeaderPicker")
+	ClosePanel()
 	if CAI_Panel then
-		mgr:RemoveFromStack(CAI_Panel:GetId())
 		CAI_Panel:Destroy()
 	end
 	CAI_Panel = nil
@@ -3103,10 +3101,11 @@ OnBackButton = WrapFunc(OnBackButton, function(orig)
 end)
 
 OnHide = WrapFunc(OnHide, function(orig)
-	RemoveConflictDialog()
 	if m_intentionalClose then
 		ClosePanel()
 		m_intentionalClose = false
+	else
+		RemoveConflictDialog()
 	end
 	orig()
 end)
