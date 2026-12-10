@@ -466,7 +466,7 @@ do
     local starts = 0
     local noop = function() end
     local env = setmetatable({
-        include = noop, testPanel = setup,
+        include = noop,
         Initialize = noop, OnHide = noop,
         ContextPtr = { SetInputHandler = noop },
         OnStartButton = function() starts = starts + 1 end,
@@ -475,20 +475,35 @@ do
     local file = assert(io.open(path, "rb"))
     local source = assert(file:read("a"):match("%-%-#Accessibility integration(.-)%-%-#End of accessibility integration"))
     file:close()
-    assert(load(source .. "\nCAI_Panel = testPanel", "@" .. path, "t", env))()
+    local setPanel = assert(load(source .. "\nreturn function(panel) CAI_Panel = panel end", "@" .. path, "t", env))()
+    setPanel(setup)
     env.Initialize()
     env.OnStartButton()
     env.OnStartButton()
     check(starts == 1 and mgr:GetTop() == setup, "scenario Start launches once while native setup is still visible")
+    LuaEvents.MainMenu_LaunchError()
+    env.OnHide()
+    check(CAI:GetUIManager() == mgr and mgr:GetTop() == menu, "an aborted launch permits ordinary focus restoration")
+
+    setup = mgr:CreateWidget("CAIScenarioSetup_Panel", "Panel", { Label = "Scenario Setup" })
+    mgr:Push(setup, PopupPriority.Current)
+    setPanel(setup)
+    env.OnStartButton()
     local before = #Harness.Speech
     env.OnHide()
-    local wait = mgr:GetTop()
-    check(wait:GetId() == "CAIScenarioSetup_LaunchWait" and not mgr:GetWidgetById(setup:GetId()),
-        "hiding a launched scenario leaves the loading status above Main Menu")
-    check(table.concat(Harness.Speech, " ", before + 1) == "LOC_LOADING_PLEASE_WAIT",
-        "scenario launch announces loading directly")
-    LuaEvents.MainMenu_LaunchError()
-    check(mgr:GetTop() == menu, "a failed scenario launch clears the wait view")
+    check(starts == 2 and CAI:GetUIManager() == nil, "hiding a launched scenario shuts down the frontend manager")
+    check(#Harness.Speech == before, "scenario launch does not announce Main Menu or a wait widget")
+
+    local menuPath = "src/UI/frontEnd/MainMenu.lua"
+    file = assert(io.open(menuPath, "rb"))
+    local menuSource = file:read("a"):gsub("\r\n", "\n"); file:close()
+    local shutdownSource = assert(menuSource:match("(OnShutdown = WrapFunc%(OnShutdown, function%(orig, %.%.%.%)\n.-\nend%))"))
+    local menuEnv = setmetatable({ mgr = mgr, OnShutdown = noop }, { __index = _G })
+    assert(load(shutdownSource, "@" .. menuPath, "t", menuEnv))()
+    local loadingManager = mgr:New()
+    CAI.UIManager = loadingManager
+    menuEnv.OnShutdown()
+    check(CAI:GetUIManager() == loadingManager, "late Main Menu shutdown leaves the loading manager active")
 end
 
 print("UI layering: " .. count .. " assertions passed")

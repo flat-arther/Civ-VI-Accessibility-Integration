@@ -836,7 +836,6 @@ local CAI_AdvancedList = nil ---@type ListWidget
 local CAI_PlayerSection = nil ---@type SubMenuWidget
 local CAI_Sections = {} ---@type table<string, SubMenuWidget>
 local CAI_Launching = false
-local CAI_LaunchWait = nil
 
 local kFixedBasicParameters = {
 	{ id = "Ruleset",       container = function() return Controls.CreateGame_RulesetContainer end },
@@ -1517,11 +1516,13 @@ local function CAI_BuildPanel()
 end
 
 local function CAI_ClosePanel()
-	if mgr and mgr.WidgetHelpers then
-		mgr.WidgetHelpers.RemoveLeaderPickerPanel("CAIScenario_LeaderPicker")
-	end
-	if mgr and mgr:GetWidgetById("CAIScenarioSetup_Panel") then
-		mgr:RemoveFromStack("CAIScenarioSetup_Panel")
+	if mgr and CAI:GetUIManager() == mgr then
+		if mgr.WidgetHelpers then
+			mgr.WidgetHelpers.RemoveLeaderPickerPanel("CAIScenario_LeaderPicker")
+		end
+		if mgr:GetWidgetById("CAIScenarioSetup_Panel") then
+			mgr:RemoveFromStack("CAIScenarioSetup_Panel")
+		end
 	end
 	CAI_Panel = nil
 	CAI_Tabs = nil
@@ -1533,12 +1534,8 @@ local function CAI_ClosePanel()
 	CAI_Sections = {}
 end
 
-local function CAI_ClearLaunchWait()
+local function CAI_ResetLaunch()
 	CAI_Launching = false
-	if CAI_LaunchWait and mgr:GetWidgetById(CAI_LaunchWait:GetId()) then
-		mgr:RemoveFromStack(CAI_LaunchWait:GetId())
-	end
-	CAI_LaunchWait = nil
 end
 
 RefreshPlayerSlots = WrapFunc(RefreshPlayerSlots, function(orig, ...)
@@ -1579,24 +1576,17 @@ OnStartButton = WrapFunc(OnStartButton, function(orig, ...)
 end)
 
 OnShow = WrapFunc(OnShow, function(orig, ...)
+	CAI_ResetLaunch()
 	CAI_ClosePanel()
 	local result = orig(...)
 	CAI_BuildPanel()
 	mgr:Push(CAI_Panel, { priority = PopupPriority.Current })
-	CAI_ClearLaunchWait()
 	return result
 end)
 
 OnHide = WrapFunc(OnHide, function(orig, ...)
-	if CAI_Launching and CAI_Panel then
-		-- The frontend manager shuts down before the loading screen takes over.
-		-- Keep focus on a launch status instead of the menu beneath Scenario Setup.
-		CAI_LaunchWait = mgr:CreateWidget("CAIScenarioSetup_LaunchWait", "Panel", {
-			Label = function() return Locale.Lookup("LOC_LOADING_PLEASE_WAIT") end,
-			SpeechSettings = { Role = false },
-			TrapInput = true,
-		})
-		mgr:Push(CAI_LaunchWait, PopupPriority.Current)
+	if CAI_Launching and mgr and CAI:GetUIManager() == mgr then
+		mgr:ShutDown()
 	end
 	CAI_ClosePanel()
 	return orig(...)
@@ -1604,13 +1594,13 @@ end)
 
 OnBeforeMultiplayerInviteProcessing = WrapFunc(OnBeforeMultiplayerInviteProcessing, function(orig, ...)
 	CAI_ClosePanel()
-	CAI_ClearLaunchWait()
+	CAI_ResetLaunch()
 	return orig(...)
 end)
 Initialize = WrapFunc(Initialize, function(orig)
 	orig()
-	Events.MultiplayerGameLaunchFailed.Add(CAI_ClearLaunchWait)
-	LuaEvents.MainMenu_LaunchError.Add(CAI_ClearLaunchWait)
+	Events.MultiplayerGameLaunchFailed.Add(CAI_ResetLaunch)
+	LuaEvents.MainMenu_LaunchError.Add(CAI_ResetLaunch)
 	ContextPtr:SetInputHandler(function(input)
 		if mgr and not ContextPtr:IsHidden() and mgr:HandleInput(input) then return true end
 		if input:GetMessageType() == KeyEvents.KeyUp and input:GetKey() == Keys.VK_ESCAPE then

@@ -2335,7 +2335,10 @@ function OnAppRegainedFocusHandler()
 	mgr:TouchAppRegainedFocusTimer()
 end
 
-OnShutdown = WrapFunc(OnShutdown, function(orig, ...) orig(...) mgr:ShutDown() end)
+OnShutdown = WrapFunc(OnShutdown, function(orig, ...)
+	orig(...)
+	if mgr and CAI:GetUIManager() == mgr then mgr:ShutDown() end
+end)
 ContextPtr:SetShutdown(OnShutdown)
 ContextPtr:SetAppRegainedFocusHandler( OnAppRegainedFocusHandler );
 --#End of accessibility integration
