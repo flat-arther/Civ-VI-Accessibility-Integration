@@ -63,9 +63,9 @@ local function cloud(options)
     env.OnFinishedGameplayContentConfigure = function(event)
         if not state.hidden and event.Success then env.CheckTransitionToStagingRoom() end
     end
-    env.TestLeaveComplete = block("src/UI/frontEnd/Multiplayer/JoiningRoom.lua", env, [[
+    env.TestLeaveComplete, env.TestStagingReady = block("src/UI/frontEnd/Multiplayer/JoiningRoom.lua", env, [[
         m_CAI_Dialog = { GetId = function() return "joining" end }
-        return CAI_OnLeaveGameComplete
+        return CAI_OnLeaveGameComplete, CAI_OnStagingRoomReady
     ]])
     return env, state
 end
@@ -93,9 +93,13 @@ check(state.transitions==0 and state.pops==0, "must retain joining dialog/focus 
 check(state.enabled and state.adds==1 and state.mods[1].Handle==7, "must preserve save mods")
 env.TestLeaveComplete()
 env.DoTransitionToStagingRoom()
+env.TestStagingReady()
 check(state.adds==1 and state.transitions==0, "late preparatory leave and duplicate join must not bypass barrier")
 env.OnFinishedGameplayContentConfigure({Success=true})
-check(state.transitions==1 and state.pops==1, "successful configure must open staging once")
+check(state.transitions==1 and state.pops==0, "successful configure opens staging and keeps the wait dialog")
+env.TestStagingReady()
+env.TestStagingReady()
+check(state.pops==1, "staging readiness removes the wait dialog once")
 env.OnFinishedGameplayContentConfigure({Success=true})
 check(state.transitions==1, "late completion must not reopen staging")
 
@@ -234,6 +238,7 @@ local api = block(arg[1] or "src/UI/frontEnd/Multiplayer/StagingRoom.lua", stagi
         trace=CAI_TracePlayerSetup,
         setChat=function(widget, fn) CAI_ChatTarget=widget; CAI_RebuildChatTarget=fn end,
         showExit=CAI_ShowStagingExitDialog,
+        pushRoom=CAI_PushPanel,
     }
 ]])
 local panel=mgr:CreateWidget("staging-test", "Panel", {})
@@ -356,6 +361,47 @@ local beforeSpeech = #h.Speech
 stagingEnv.OnLeaveGameComplete()
 check(mgr:GetTop()==lobby and #h.Speech==beforeSpeech+1 and h.Speech[#h.Speech]=="Lobby",
     "leave completion announces the lobby without announcing the closing room")
+
+local joiningHidden, transitions = false, 0
+local noop = function() end
+local joinEnv = {
+    Controls = { TitleLabel = control("Please wait"), JoiningLabel = control("Joining room"), CancelButton = control("Cancel") },
+    ContextPtr = { IsHidden = function() return joiningHidden end, SetInputHandler = noop, SetShutdown = noop },
+    OnShow = function() joiningHidden = false end,
+    OnBeforeMultiplayerInviteProcessing = function() joiningHidden = true end,
+    Initialize = noop,
+    DoTransitionToStagingRoom = function()
+        transitions = transitions + 1
+        joiningHidden = true
+    end,
+}
+PopupPriority.JoiningScreen = PopupPriority.Current + 1
+block("src/UI/frontEnd/Multiplayer/JoiningRoom.lua", joinEnv)
+joinEnv.Initialize()
+joinEnv.OnShow()
+local waiting = mgr:GetTop()
+beforeSpeech = #h.Speech
+joinEnv.DoTransitionToStagingRoom()
+joinEnv.DoTransitionToStagingRoom()
+check(joiningHidden and transitions==1 and mgr:GetTop()==waiting and #h.Speech==beforeSpeech,
+    "dequeuing native Joining Room keeps the accessible wait dialog without announcing Lobby")
+check(waiting:GetActionButtons()[1]:IsDisabled() and mgr:HandleInput(h.Key(Keys.VK_ESCAPE)),
+    "input during the handoff stays in the wait dialog")
+
+room = mgr:CreateWidget("CAIStagingRoom_Panel", "Panel", { Label = "Room" })
+local players = mgr:CreateWidget("staging-joined-players", "List", { Label = "Players" })
+room:AddChild(players)
+api.setRoots(room, players)
+stagingEnv.ContextPtr.IsHidden = function() return false end
+api.pushRoom()
+check(mgr:GetTop()==room and mgr:GetFocusedWidget()==players and not mgr:GetWidgetById(waiting:GetId()),
+    "Staging Room readiness moves focus directly to its player list")
+check(table.concat(h.Speech, " ", beforeSpeech+1)=="Room Players", "only Staging Room is announced on readiness")
+
+joinEnv.OnShow()
+joinEnv.DoTransitionToStagingRoom()
+joinEnv.OnBeforeMultiplayerInviteProcessing()
+check(mgr:GetTop()==room, "a replacement invite removes the previous wait dialog")
 
 -- Compile all changed authored blocks, including the load marker handoff.
 for _, path in ipairs({"src/UI/shared/LoadGameMenu.lua", "src/UI/frontEnd/Multiplayer/JoiningRoom.lua",

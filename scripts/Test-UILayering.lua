@@ -192,6 +192,9 @@ do
             Type = "Button", Control = control, Callback = action, Command = command,
         }
     end
+    local nativeAddButton = native.AddButton
+    native.COMMAND_CONFIRM = "confirm"
+    native.COMMAND_CANCEL = "cancel"
     PopupDialog = native
     ContextPtr = { IsHidden = function() return false end }
     Harness.Run("src/UI/shared/PopupDialog.lua", function(source)
@@ -271,6 +274,66 @@ do
         hide()
         check(mgr:GetTop() == world, "later native hide leaves the surviving view in place")
     end
+
+    native.AddButton = nativeAddButton
+    local noop = function() end
+    local function onPopupOpen(id, callback)
+        title = id
+        native:AddButton("Yes", callback, native.COMMAND_CONFIRM)
+        native:AddButton("No", noop, native.COMMAND_CANCEL)
+        native:Open()
+    end
+    LuaEvents.OnRaisePopupInGame.Add(onPopupOpen)
+    local env = setmetatable({
+        include = noop, OnPopupOpen = onPopupOpen, IsTutorialRunning = function() return false end,
+        ContextPtr = { SetInputHandler = noop, SetShutdown = noop },
+    }, { __index = _G })
+    local file = assert(io.open("src/UI/inGame/InGamePopup_CAI.lua", "rb"))
+    local source = file:read("a"); file:close()
+    assert(load(source, "@src/UI/inGame/InGamePopup_CAI.lua", "t", env))()
+    local placementId = "CAIWorldInputDistrictPlacementMode"
+    local placement = mgr:CreateWidget(placementId, "Panel", { Label = "Placement" })
+    mgr:Push(placement, PopupPriority.Low)
+    LuaEvents.OnRaisePopupInGame("PlaceDistrictAt_X1_Y1", noop)
+    speech = collectSpeech(native.PopupControls[2].Callback)
+    check(mgr:GetTop() == placement and #speech == 1 and speech[1] == "Placement",
+        "declining a district confirmation returns to placement")
+
+    LuaEvents.OnRaisePopupInGame("PlaceDistrictAt_X1_Y1", noop)
+    local placementDialog = mgr:GetTop()
+    speech = collectSpeech(native.PopupControls[1].Callback)
+    check(mgr:GetTop() == placementDialog and #speech == 0 and mgr:HandleInput(Harness.Key(Keys.VK_RETURN)),
+        "accepted district confirmation waits for delayed placement teardown without accepting more input")
+    speech = collectSpeech(function()
+        mgr:RemoveFromStack(placementId)
+        LuaEvents.CAI_PlacementWidgetRemoved(placementId)
+    end)
+    check(mgr:GetTop() == world and #speech == 1 and speech[1] == "World",
+        "placement teardown takes focus directly to the world view")
+
+    placement = mgr:CreateWidget("CAIWorldInputBuildingPlacementMode", "Panel", { Label = "Wonder Placement" })
+    mgr:Push(placement, PopupPriority.Low)
+    LuaEvents.OnRaisePopupInGame("PlaceWonderAt_X1_Y1", noop)
+    placementDialog = mgr:GetTop()
+    speech = collectSpeech(native.PopupControls[1].Callback)
+    check(mgr:GetTop() == placementDialog and #speech == 0,
+        "accepted wonder confirmation waits for delayed placement teardown")
+    speech = collectSpeech(function()
+        mgr:RemoveFromStack(placement:GetId())
+        LuaEvents.CAI_PlacementWidgetRemoved(placement:GetId())
+    end)
+    check(mgr:GetTop() == world and #speech == 1 and speech[1] == "World",
+        "delayed wonder placement announces the world without re-reading placement")
+
+    placement = mgr:CreateWidget("CAIWorldInputBuildingPlacementMode", "Panel", { Label = "Wonder Placement" })
+    mgr:Push(placement, PopupPriority.Low)
+    LuaEvents.OnRaisePopupInGame("PlaceWonderAt_X1_Y1", function()
+        mgr:RemoveFromStack(placement:GetId())
+        LuaEvents.CAI_PlacementWidgetRemoved(placement:GetId())
+    end)
+    speech = collectSpeech(native.PopupControls[1].Callback)
+    check(mgr:GetTop() == world and #speech == 1 and speech[1] == "World",
+        "synchronous wonder placement removes its dialog immediately after the action")
 end
 
 for _, screen in ipairs({ "PantheonChooser", "EspionageChooser" }) do
@@ -393,4 +456,39 @@ fixtureMission:SetHiddenPredicate(function() return m_caiIsDestinationMode end)
             "spy travel announces the surviving world view")
     end
 end
+do
+    local mgr = Harness.CreateManager()
+    local menu = mgr:CreateWidget("scenario-test-menu", "Panel", { Label = "Main Menu" })
+    local setup = mgr:CreateWidget("CAIScenarioSetup_Panel", "Panel", { Label = "Scenario Setup" })
+    mgr:Push(menu, PopupPriority.Low)
+    mgr:Push(setup, PopupPriority.Current)
+    mgr.WidgetHelpers = { RemoveLeaderPickerPanel = function() end }
+    local starts = 0
+    local noop = function() end
+    local env = setmetatable({
+        include = noop, testPanel = setup,
+        Initialize = noop, OnHide = noop,
+        ContextPtr = { SetInputHandler = noop },
+        OnStartButton = function() starts = starts + 1 end,
+    }, { __index = _G })
+    local path = "src/UI/frontEnd/ScenarioSetup.lua"
+    local file = assert(io.open(path, "rb"))
+    local source = assert(file:read("a"):match("%-%-#Accessibility integration(.-)%-%-#End of accessibility integration"))
+    file:close()
+    assert(load(source .. "\nCAI_Panel = testPanel", "@" .. path, "t", env))()
+    env.Initialize()
+    env.OnStartButton()
+    env.OnStartButton()
+    check(starts == 1 and mgr:GetTop() == setup, "scenario Start launches once while native setup is still visible")
+    local before = #Harness.Speech
+    env.OnHide()
+    local wait = mgr:GetTop()
+    check(wait:GetId() == "CAIScenarioSetup_LaunchWait" and not mgr:GetWidgetById(setup:GetId()),
+        "hiding a launched scenario leaves the loading status above Main Menu")
+    check(table.concat(Harness.Speech, " ", before + 1) == "LOC_LOADING_PLEASE_WAIT",
+        "scenario launch announces loading directly")
+    LuaEvents.MainMenu_LaunchError()
+    check(mgr:GetTop() == menu, "a failed scenario launch clears the wait view")
+end
+
 print("UI layering: " .. count .. " assertions passed")

@@ -583,7 +583,7 @@ local function RemoveDialogWidget(widget)
 end
 
 -- Opt in from screens whose native button actions can close or replace their owner.
-function PopupDialog.KeepWidgetThroughButtonActions()
+function PopupDialog.KeepWidgetThroughButtonActions(holdAfterAction)
     PopupDialog.AddButton = WrapFunc(PopupDialog.AddButton, function(orig, self, label, callback, ...)
         local count = #self.PopupControls
         orig(self, label, callback, ...)
@@ -599,7 +599,9 @@ function PopupDialog.KeepWidgetThroughButtonActions()
             -- this widget on the stack until the screen has finished its action.
             local widget = TakeDialogWidget()
             local ok, err = xpcall(nativeAction, debug and debug.traceback or tostring)
-            RemoveDialogWidget(widget)
+            if not ok or not holdAfterAction or not holdAfterAction(widget, button.Command) then
+                RemoveDialogWidget(widget)
+            end
             if not ok then error(err, 0) end
         end
         button.Callback = RunAction

@@ -997,7 +997,7 @@ PanelWidget = {}
 
 ---@class DialogWidget : ContainerWidget
 DialogWidget = {}
----@param child UIWidget
+---@param child UIWidget|nil
 function DialogWidget:SetDefaultActionWidget(child) end
 
 ---Create (or replace) the action button row. The row is Transparent so focus

@@ -2,7 +2,7 @@
 
 ## Current focus
 
-- Popup return focus (2026-12-10): screen wrappers remove closing owners before their dialogs. Trade and spy travel confirmations stay active until chooser teardown. Espionage distinguishes the placement preview from active mission selection using the native destination controls. Both pause-menu exit buttons remove their CAI owner inside the native action while the dialog is retained. Pantheon follow-up limits Religion's rebuild reread to when Religion is top. Findings and pending in-game checks are in `docs/game-api.md` and `docs/verification.md`.
+- Popup return focus (2026-12-10): Joining Room holds Please Wait until Staging Room is ready. District and wonder Yes hold their confirmation until World Input removes placement. Scenario Start keeps a loading status above Main Menu until frontend teardown. Trade and spy travel retain their confirmations through chooser teardown. Findings and pending in-game checks are in `docs/game-api.md` and `docs/verification.md`.
 
 - Message-buffer location wording fixed (2026-12-07): current cursor plot says localized "here" without "at" in speech and Notification Center history; other locations retain the localized prefix in all six UI languages. Full repository suite and 32 focused multilingual checks pass. In-game listening remains unverified; see docs/verification.md.
 

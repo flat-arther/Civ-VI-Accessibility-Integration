@@ -813,9 +813,11 @@ local function OnInterfaceChanged(oldMode, newMode)
 		MovementActions_CAI:ClearReadyForCombat()
 	end
 
+	local removedWidgetId
 	if m_caiCurrentInterfaceWidget then
 		-- We explicitly remove the widget by id just in case interface mode resets while we are in some other popup
-		mgr:RemoveFromStack(m_caiCurrentInterfaceWidget:GetId())
+		removedWidgetId = m_caiCurrentInterfaceWidget:GetId()
+		mgr:RemoveFromStack(removedWidgetId)
 		m_caiCurrentInterfaceWidget:Destroy()
 		m_caiCurrentInterfaceWidget = nil
 	end
@@ -823,11 +825,14 @@ local function OnInterfaceChanged(oldMode, newMode)
 	CAICursor:InvalidateCityScope()
 
 	local mode = interfaceModes.Build(newMode)
-	if not mode then return end
-
-	m_caiCurrentInterfaceWidget = mode
-	mgr:Push(mode)
-	CAICursor:EnsureCityScopePosition()
+	if mode then
+		m_caiCurrentInterfaceWidget = mode
+		mgr:Push(mode)
+		CAICursor:EnsureCityScopePosition()
+	end
+	if removedWidgetId and (oldMode == InterfaceModeTypes.DISTRICT_PLACEMENT or oldMode == InterfaceModeTypes.BUILDING_PLACEMENT) then
+		LuaEvents.CAI_PlacementWidgetRemoved(removedWidgetId)
+	end
 end
 
 local function OnCityScopeStateChanged()

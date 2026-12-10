@@ -4,7 +4,7 @@ Run from PowerShell on Windows. No game deployment or global PATH change is requ
 
 ## Popup return focus (2026-12-10)
 
-Full repository verification passed with 120,152 assertions. Focused checks cover trade confirmation with delayed closure, native dialog replacement and refresh, pantheon and spy handoffs, both pause-menu exits, and delayed Staging Room exit. The prior implementations fail the corresponding trade-delay, spy-preview, and pause-menu ordering checks.
+Full repository verification passed with 120,168 assertions. Focused checks cover trade confirmation with delayed closure, native dialog replacement and refresh, pantheon and spy handoffs, both pause-menu exits, delayed Staging Room entry and exit, delayed district and wonder placement, and Scenario Setup launch. The prior implementations fail the corresponding trade-delay, spy-preview, and pause-menu ordering checks.
 
 - [ ] Start a trade route in the base game and Better Trade Screen. Confirm that only the surviving view is announced. Cancel a route confirmation and confirm it returns to the chooser.
 - [ ] Close an owner while its confirmation is active, for example from a turn or screen transition in Congress, Governor Assignment, a chooser, or Advanced Setup. Confirm that focus goes directly to the surviving screen and that ordinary Cancel still returns to the owner.
@@ -13,6 +13,9 @@ Full repository verification passed with 120,152 assertions. Focused checks cove
 - [ ] Exercise the shared native confirmation paths for Government, governor replacement, Congressional proposals and district/wonder placement. Confirm, cancel and open any follow-up prompt. Check that focus reaches the surviving screen once and that the replacement is still interactive.
 - [ ] Leave the multiplayer Staging Room with its confirmation active. Verify that the next view is announced without re-reading the room. Also check a native frontend confirmation that opens another prompt or starts loading.
 - [ ] Confirm Exit to Main Menu and Exit Game from the pause menu. The pause menu should stay out of the announcements after confirmation. Cancel should return focus to the menu.
+- [ ] Join or host a multiplayer game. Please Wait should give way directly to Staging Room and its player list, without announcing the Lobby or Host Game. Cancel while joining to check ordinary return focus.
+- [ ] Confirm a district placement and listen for the destination after the dialog. The placement widget should not be announced again. Verify No returns to placement. Repeat with a purchased district or wonder where available.
+- [ ] Start a single-player scenario. Please Wait or the loading screen should follow Start without announcing Main Menu. Back from Scenario Setup should still return to the menu.
 
 ## Message-buffer current-plot wording (2026-12-07)
 

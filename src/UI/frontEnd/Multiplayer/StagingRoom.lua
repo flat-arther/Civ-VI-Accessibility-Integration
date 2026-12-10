@@ -4894,9 +4894,10 @@ local function CAI_PushPanel()
 	if CAI_Panel == nil then
 		CAI_BuildPanel()
 	end
-	if CAI_Panel and mgr:GetWidgetById(CAI_PANEL_ID) ~= CAI_Panel then
+	if mgr:GetWidgetById(CAI_PANEL_ID) ~= CAI_Panel then
 		mgr:Push(CAI_Panel, { priority = PopupPriority.Current, focus = CAI_PlayerList })
 	end
+	LuaEvents.CAI_StagingRoomReady()
 end
 
 local function CAI_PopPanel()
