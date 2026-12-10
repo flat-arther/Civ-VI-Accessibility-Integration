@@ -1589,8 +1589,31 @@ end
 --#Accessibility integration
 include("textProcessing")
 include("CAIControl")
-PopupDialog.KeepWidgetThroughButtonActions()
 local mgr = CAI:GetUIManager()
+local CAI_JoinCodePending = false
+local CAI_JoinCodeDialog = nil
+
+local function CAI_FinishJoinCodeHandoff()
+	CAI_JoinCodePending = false
+	local widget = CAI_JoinCodeDialog
+	CAI_JoinCodeDialog = nil
+	if widget and mgr:GetWidgetById(widget:GetId()) then
+		mgr:RemoveFromStack(widget:GetId())
+	end
+end
+
+local function CAI_HoldJoinCodeDialog(widget)
+	if not CAI_JoinCodePending then return false end
+	-- Native Close has reset the edit box and buttons.
+	widget:ClearChildren()
+	widget:SetDefaultActionWidget(nil)
+	widget:SetLabel(function() return Locale.Lookup("LOC_MULTIPLAYER_JOINING_ROOM") end)
+	widget.TrapInput = true
+	CAI_JoinCodeDialog = widget
+	return true
+end
+
+PopupDialog.KeepWidgetThroughButtonActions(CAI_HoldJoinCodeDialog)
 
 local CAI_PANEL_ID = "CAILobbyPanel"
 
@@ -2148,6 +2171,7 @@ local function CAI_PopLobby()
 	if mgr and mgr:GetWidgetById(CAI_PANEL_ID) then
 		mgr:RemoveFromStack(CAI_PANEL_ID)
 	end
+	CAI_FinishJoinCodeHandoff()
 	CAI_Panel = nil
 	CAI_Tabs = nil
 	CAI_GamesTree = nil
@@ -2231,6 +2255,19 @@ Close = WrapFunc(Close, function(orig)
 	orig()
 end)
 
+function OnJoinCodeCommit(joinCodeString)
+	PopupDialog.KeepWidgetThroughAction(function()
+		m_kPopupDialog:Close()
+		if joinCodeString == nil or joinCodeString == "" then return end
+		CAI_JoinCodePending = true
+		local success = Network.JoinGameByJoinCode(joinCodeString)
+		if not success then
+			CAI_FinishJoinCodeHandoff()
+			LuaEvents.MultiplayerPopup("LOC_GAME_ABANDONED_JOIN_FAILED", "LOC_GAME_ABANDONED_JOIN_FAILED_TITLE")
+		end
+	end, CAI_HoldJoinCodeDialog)
+end
+
 -- I needed to replace this function because the original lays out the popup in such a way that does not allow for enter to click the join button from the edit box
 function OnJoinCodeButtonClick()
 	m_joinCodeText = "";
@@ -2259,6 +2296,7 @@ end
 
 Initialize = WrapFunc(Initialize, function(orig)
 	orig()
+	LuaEvents.CAI_JoiningRoomReady.Add(CAI_FinishJoinCodeHandoff)
 	ContextPtr:SetInputHandler(HandleInput, true)
 end)
 --#End of accessibility integration

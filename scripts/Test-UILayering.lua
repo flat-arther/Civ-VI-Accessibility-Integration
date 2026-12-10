@@ -260,8 +260,9 @@ do
             include = noop, fixtureOwner = pause,
             CAIModSupport = { IsPiratesScenarioActive = noop, IsCivRoyaleScenarioActive = noop },
             PopupDialog = { KeepWidgetThroughButtonActions = noop },
+            Events = { CloudGameQuit = { Add = noop, Remove = noop }, CloudGameKilled = { Add = noop, Remove = noop } },
             ContextPtr = { SetHideHandler = function(_, handler) hide = handler end, SetInputHandler = noop },
-            OnYes = startExit, OnExitGame = startExit,
+            OnYes = startExit, OnExitGame = startExit, OnCloudGameQuit = noop, OnCloudGameKilled = noop,
         }, { __index = _G })
         local path = "src/UI/inGame/InGameTopOptionsMenu_CAI.lua"
         local file = assert(io.open(path, "rb"))
@@ -276,7 +277,108 @@ do
     end
 
     native.AddButton = nativeAddButton
+    local pause = mgr:CreateWidget("CAIInGameTopOptionsMenu_Panel", "Panel", { Label = "Pause Menu" })
+    mgr:Push(pause, PopupPriority.High)
+    local cloudExitCalls = 0
+    local pauseEnv = setmetatable({
+        include = function() end, fixtureOwner = pause,
+        CAIModSupport = { IsPiratesScenarioActive = function() end, IsCivRoyaleScenarioActive = function() end },
+        ContextPtr = { SetHideHandler = function() end, SetInputHandler = function() end },
+        OnYes = function() end,
+        DoPBCDelete = function() title = "Deleting"; native:Open() end,
+        OnCloudGameQuit = function() end,
+    }, { __index = _G })
+    pauseEnv.OnCloudGameKilled = function(_, success)
+        cloudExitCalls = cloudExitCalls + 1
+        native:Close()
+        if success then
+            title = "Cloud game deleted"
+            native:Open()
+            pauseEnv.OnYes()
+        end
+    end
+    Events.CloudGameKilled.Add(pauseEnv.OnCloudGameKilled)
+    local pauseFile = assert(io.open("src/UI/inGame/InGameTopOptionsMenu_CAI.lua", "rb"))
+    local pauseSource = pauseFile:read("a"); pauseFile:close()
+    assert(load(pauseSource .. "\nm_Panel = fixtureOwner", "@InGameTopOptionsMenu_CAI.lua", "t", pauseEnv))()
+    pauseEnv.DoPBCDelete()
+    check(mgr:GetTop().TrapInput, "in-game cloud progress traps input")
+    speech = collectSpeech(function() Events.CloudGameKilled(42, true) end)
+    check(cloudExitCalls == 1 and #speech == 1 and speech[1] == "Cloud game deleted",
+        "in-game cloud completion announces success once without the pause menu")
+    native:Close()
+
+    native.AddButton = nativeAddButton
     local noop = function() end
+    local nativeExit
+    local room = mgr:CreateWidget("CAIStagingRoom_Panel", "Panel", { Label = "Staging" })
+    mgr:Push(room, PopupPriority.Low)
+    local stageEnv = setmetatable({
+        include = noop, ContextPtr = { ClearUpdate = noop },
+        OnQuitGame_Start = function() open("Quitting") end,
+        OnEndGame_Start = function() open("Deleting") end,
+        OnCloudGameQuit = function(_, success)
+            native:Close()
+            if success then nativeExit() else open("Cloud operation failed") end
+        end,
+        OnHandleExitRequest = noop,
+        testRoom = room,
+    }, { __index = _G })
+    stageEnv.OnCloudGameKilled = stageEnv.OnCloudGameQuit
+    local path = "src/UI/frontEnd/Multiplayer/StagingRoom.lua"
+    local file = assert(io.open(path, "rb"))
+    local source = assert(file:read("a"):match("%-%-#Accessibility integration(.-)%-%-#End of accessibility integration"))
+    file:close()
+    assert(load(source .. "\nCAI_Panel = testRoom", "@" .. path, "t", stageEnv))()
+    mgr.WidgetHelpers.RemoveLeaderPickerPanel = noop
+    nativeExit = stageEnv.OnHandleExitRequest
+    stageEnv.OnQuitGame_Start()
+    check(mgr:GetTop().TrapInput, "cloud quit progress traps input while the request is pending")
+    speech = collectSpeech(function() stageEnv.OnCloudGameQuit(42, false) end)
+    check(#speech == 2 and speech[1] == "Cloud operation failed", "cloud failure hands focus directly to the error dialog")
+    native:Close()
+    stageEnv.OnEndGame_Start()
+    speech = collectSpeech(function() stageEnv.OnCloudGameKilled(42, true) end)
+    check(mgr:GetTop() == world and #speech == 1 and speech[1] == "World",
+        "cloud delete completion skips the closing staging room")
+
+    native.AddButton = nativeAddButton
+    local lobby = mgr:CreateWidget("CAILobbyPanel", "Panel", { Label = "Lobby" })
+    mgr:Push(lobby, PopupPriority.Low)
+    local codeAccepted = true
+    local lobbyEnv = setmetatable({
+        include = noop, ContextPtr = { SetInputHandler = noop }, Initialize = noop,
+        m_kPopupDialog = native, Network = { JoinGameByJoinCode = function() return codeAccepted, true end },
+    }, { __index = _G })
+    path = "src/UI/frontEnd/Multiplayer/Lobby.lua"
+    file = assert(io.open(path, "rb"))
+    source = assert(file:read("a"):match("%-%-#Accessibility integration(.-)%-%-#End of accessibility integration"))
+    file:close()
+    assert(load(source, "@" .. path, "t", lobbyEnv))()
+    lobbyEnv.Initialize()
+    local wait, join = open("Join code", function() lobbyEnv.OnJoinCodeCommit("example") end)
+    speech = collectSpeech(join.Callback)
+    check(mgr:GetTop() == wait and #speech == 0 and wait.TrapInput,
+        "accepted join code keeps the dialog until Joining Room is ready")
+    local joining = mgr:CreateWidget("joining-test", "Panel", { Label = "Joining Room" })
+    speech = collectSpeech(function()
+        mgr:Push(joining, PopupPriority.Current)
+        LuaEvents.CAI_JoiningRoomReady()
+    end)
+    check(mgr:GetTop() == joining and #speech == 1 and speech[1] == "Joining Room" and not mgr:GetWidgetById(wait:GetId()),
+        "accepted join code hands focus directly to Joining Room")
+    mgr:RemoveFromStack(joining:GetId())
+    codeAccepted = false
+    local function showJoinFailure() open("Join failed") end
+    LuaEvents.MultiplayerPopup.Add(showJoinFailure)
+    open("Join code")
+    speech = collectSpeech(function() lobbyEnv.OnJoinCodeCommit("example") end)
+    check(#speech == 2 and speech[1] == "Join failed", "an immediately rejected join code skips the lobby")
+    LuaEvents.MultiplayerPopup.Remove(showJoinFailure)
+    native:Close()
+    mgr:RemoveFromStack(lobby:GetId())
+
+    native.AddButton = nativeAddButton
     local function onPopupOpen(id, callback)
         title = id
         native:AddButton("Yes", callback, native.COMMAND_CONFIRM)

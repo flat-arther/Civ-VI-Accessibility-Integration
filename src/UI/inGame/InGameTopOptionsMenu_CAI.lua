@@ -188,6 +188,25 @@ OnExitGame = WrapFunc(OnExitGame, function(orig)
     orig()
 end)
 
+local function WrapCloudProgress(action)
+    return WrapFunc(action, function(orig)
+        orig()
+        PopupDialog.TrapActiveWidgetInput()
+    end)
+end
+
+local function WrapCloudExitResult(action, event)
+    event.Remove(action)
+    event.Add(WrapFunc(action, function(orig, matchID, success)
+        PopupDialog.KeepWidgetThroughAction(function() orig(matchID, success) end)
+    end))
+end
+
+DoPBCQuit = WrapCloudProgress(DoPBCQuit)
+DoPBCDelete = WrapCloudProgress(DoPBCDelete)
+WrapCloudExitResult(OnCloudGameQuit, Events.CloudGameQuit)
+WrapCloudExitResult(OnCloudGameKilled, Events.CloudGameKilled)
+
 OnInput = WrapFunc(OnInput, function(orig, input)
     if Controls.PauseWindow and Controls.PauseWindow:IsHidden() then
         return false

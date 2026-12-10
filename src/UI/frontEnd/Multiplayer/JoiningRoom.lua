@@ -448,16 +448,6 @@ local function CAI_OnLeaveGameComplete()
 		.. tostring(Modding.IsModEnabled(caiId)))
 end
 
-local function CAI_ShowPendingFailurePopup()
-	local popup = m_CAI_PendingFailurePopup
-	m_CAI_PendingFailurePopup = nil
-	m_CAI_WaitingForRecoveryConfigure = false
-	if popup == nil then return end
-
-	print("CAI JoiningRoom recovery complete: raising deferred failure popup.")
-	LuaEvents.MultiplayerPopup(popup.Text, popup.Title)
-end
-
 local function CAI_GetJoinRoomFailurePopup(iExtendedError)
 	if iExtendedError == JoinGameErrorType.JOINGAME_ROOM_FULL then
 		return "LOC_MP_ROOM_FULL", "LOC_MP_ROOM_FULL_TITLE"
@@ -497,7 +487,7 @@ local function CAI_BuildDialog()
 	local cancelButton = mgr:CreateWidget(mgr:GenerateWidgetId("CAIJoiningRoomCancel"), "Button", {
 		Label = function() return CAIControl.Text(Controls.CancelButton) end,
 		FocusKey = "cancel",
-		DisabledPredicate = function() return m_CAI_WaitingForStagingRoom end,
+		DisabledPredicate = function() return m_CAI_WaitingForStagingRoom or m_CAI_PendingFailurePopup ~= nil end,
 	})
 	cancelButton:On("activate", function()
 		if Controls.CancelButton and Controls.CancelButton.DoLeftClick then
@@ -529,6 +519,24 @@ local function CAI_OnStagingRoomReady()
 	if m_CAI_WaitingForStagingRoom then CAI_PopDialog() end
 end
 
+local function CAI_ShowPendingFailurePopup()
+	local popup = m_CAI_PendingFailurePopup
+	m_CAI_PendingFailurePopup = nil
+	m_CAI_WaitingForRecoveryConfigure = false
+	if popup == nil then return end
+
+	print("CAI JoiningRoom recovery complete: raising deferred failure popup.")
+	local dialog = m_CAI_Dialog
+	LuaEvents.MultiplayerPopup(popup.Text, popup.Title)
+	if m_CAI_Dialog == dialog then CAI_PopDialog() end
+end
+
+local function CAI_ClearFailureRecovery()
+	m_CAI_RecoveryPending = false
+	m_CAI_PendingFailurePopup = nil
+	m_CAI_WaitingForRecoveryConfigure = false
+end
+
 local function CAI_DeferFailurePopup(popupText, popupTitle)
 	CAI_ClearCloudRecovery()
 	m_CAI_RecoveryPending = true
@@ -540,7 +548,8 @@ local function CAI_DeferFailurePopup(popupText, popupTitle)
 	-- Do not raise MultiplayerPopup yet. The failed remote configuration still
 	-- owns the active settings database, so FrontEndPopup would be pushed before
 	-- CAI's speech settings (including SpeakRole) exist again.
-	CAI_PopDialog()
+	m_CAI_WaitingForStagingRoom = false
+	if m_CAI_Dialog then m_CAI_Dialog.TrapInput = true end
 	UIManager:DequeuePopup(ContextPtr)
 	Network.LeaveGame()
 end
@@ -551,6 +560,7 @@ local function CAI_PushDialog()
 	if not m_CAI_Dialog then return end
 	mgr:Push(m_CAI_Dialog, { priority = PopupPriority.JoiningScreen})
 	m_CAI_LastStatusText = CAIControl.Text(Controls.JoiningLabel)
+	LuaEvents.CAI_JoiningRoomReady()
 end
 
 local function CAI_SpeakStatusIfChanged()
@@ -566,6 +576,7 @@ local function CAI_SpeakStatusIfChanged()
 end
 
 OnShow = WrapFunc(OnShow, function(orig)
+	CAI_ClearFailureRecovery()
 	orig()
 	CAI_PushDialog()
 end)
@@ -652,8 +663,14 @@ OnFinishedGameplayContentConfigure = WrapFunc(OnFinishedGameplayContentConfigure
 		return
 	end
 	orig(kEvent)
-	if m_CAI_WaitingForRecoveryConfigure and kEvent.Success == true then
-		CAI_ShowPendingFailurePopup()
+	if m_CAI_WaitingForRecoveryConfigure then
+		if kEvent.Success == true then
+			CAI_ShowPendingFailurePopup()
+		else
+			print("CAI JoiningRoom recovery failed: content configuration did not complete successfully.")
+			CAI_ClearFailureRecovery()
+			CAI_PopDialog()
+		end
 	end
 end)
 
@@ -706,6 +723,7 @@ end)
 
 OnBeforeMultiplayerInviteProcessing = WrapFunc(OnBeforeMultiplayerInviteProcessing, function(orig, ...)
 	CAI_ClearCloudRecovery()
+	CAI_ClearFailureRecovery()
 	CAI_PopDialog()
 	orig(...)
 end)

@@ -4,18 +4,18 @@ Run from PowerShell on Windows. No game deployment or global PATH change is requ
 
 ## Popup return focus (2026-12-10)
 
-Full repository verification passed with 120,169 assertions. Focused checks cover trade confirmation with delayed closure, native dialog replacement and refresh, pantheon and spy handoffs, both pause-menu exits, delayed Staging Room entry and exit, delayed district and wonder placement, and frontend manager shutdown during Scenario Start. The previous scenario wait-widget implementation fails the shutdown check.
+Full repository verification passed with 120,181 assertions. Focused checks include Play by Cloud completion and failure, join-code acceptance and rejection, and terminal join recovery, alongside the earlier popup handoffs. The previous scenario wait-widget implementation fails the shutdown check.
 
-- [ ] Start a trade route in the base game and Better Trade Screen. Confirm that only the surviving view is announced. Cancel a route confirmation and confirm it returns to the chooser.
-- [ ] Close an owner while its confirmation is active, for example from a turn or screen transition in Congress, Governor Assignment, a chooser, or Advanced Setup. Confirm that focus goes directly to the surviving screen and that ordinary Cancel still returns to the owner.
-- [ ] Confirm a religion and listen for any stale announcement during the founding result. This stage covers Religion teardown when the owner closes with its dialog still open. The operation-driven event order still needs verification in game.
-- [ ] Confirm a standalone pantheon and listen for Religion directly. Pick a spy destination and listen for placement confirmation without a premature mission announcement. Confirm travel to another city, then assign a spy in its current city and verify that the mission view receives focus. Cancel both pickers as a comparison.
-- [ ] Exercise the shared native confirmation paths for Government, governor replacement, Congressional proposals and district/wonder placement. Confirm, cancel and open any follow-up prompt. Check that focus reaches the surviving screen once and that the replacement is still interactive.
-- [ ] Leave the multiplayer Staging Room with its confirmation active. Verify that the next view is announced without re-reading the room. Also check a native frontend confirmation that opens another prompt or starts loading.
-- [ ] Confirm Exit to Main Menu and Exit Game from the pause menu. The pause menu should stay out of the announcements after confirmation. Cancel should return focus to the menu.
-- [ ] Join or host a multiplayer game. Please Wait should give way directly to Staging Room and its player list, without announcing the Lobby or Host Game. Cancel while joining to check ordinary return focus.
-- [ ] Confirm a district placement and listen for the destination after the dialog. The placement widget should not be announced again. Verify No returns to placement. Repeat with a purchased district or wonder where available.
-- [ ] Start a single-player scenario. Focus should go directly to the normal loading screen. Back from Scenario Setup should still return to the menu.
+The user reported testing Trade Route Chooser, Espionage, wonder and district placement, Governors, Government, the pause menu, Pantheon, World Congress, Staging Room, and Scenario Setup. The report identifies screens and leaves individual branches unspecified.
+
+- [ ] Found a religion or add beliefs in Religion and listen for an obsolete screen announcement during the result. Pantheon confirmation has its own path.
+- [ ] Confirm an action in Diplomacy or a deal screen. Check that focus reaches the surviving view. Include Declare War if available.
+- [ ] Confirm Load Game and Quick Load. Check the handoff to loading, and Cancel back to the owner.
+- [ ] Check frontend confirmations for Advanced Setup and Host Game warnings, Lobby join-code entry, and multiplayer kick/vote prompts.
+- [ ] Smoke-test the End Game exit confirmation, the Play by Cloud end-turn prompt, and frontend exit or launch-error popups when available.
+- [ ] In Play by Cloud, check join-code acceptance and rejection, and a failed join that triggers recovery. On a disposable test match, check Quit Game and End Game from Staging Room and the in-game pause menu. Confirm that progress goes straight to the surviving screen or result dialog, and that Escape stays within progress while the request is pending.
+- [ ] Close a screen while its dialog is active in Map Pin List, World Builder Map Editor, Chat, Options, or the Mods group editor. Check that the closing owner is skipped and ordinary Cancel still returns to it.
+- [ ] Cover any branches outside the reported tests that apply to the player's setup, including the other trade implementation, same-city counterspy versus spy travel, governor replacement versus appointment, district purchase, and joining versus leaving Staging Room.
 
 ## Message-buffer current-plot wording (2026-12-07)
 

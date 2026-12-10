@@ -3368,6 +3368,24 @@ include("CAIControl")
 include("caiUtils")
 PopupDialog.KeepWidgetThroughButtonActions()
 
+local function CAI_WrapCloudProgress(action)
+	return WrapFunc(action, function(orig)
+		orig()
+		PopupDialog.TrapActiveWidgetInput()
+	end)
+end
+
+local function CAI_WrapCloudExitResult(action)
+	return WrapFunc(action, function(orig, matchID, success)
+		PopupDialog.KeepWidgetThroughAction(function() orig(matchID, success) end)
+	end)
+end
+
+OnQuitGame_Start = CAI_WrapCloudProgress(OnQuitGame_Start)
+OnEndGame_Start = CAI_WrapCloudProgress(OnEndGame_Start)
+OnCloudGameQuit = CAI_WrapCloudExitResult(OnCloudGameQuit)
+OnCloudGameKilled = CAI_WrapCloudExitResult(OnCloudGameKilled)
+
 local mgr = CAI:GetUIManager()
 
 local CAI_PANEL_ID = "CAIStagingRoom_Panel"

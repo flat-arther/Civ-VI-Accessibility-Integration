@@ -582,6 +582,21 @@ local function RemoveDialogWidget(widget)
     end
 end
 
+function PopupDialog.KeepWidgetThroughAction(action, holdAfterAction, command)
+    local widget = TakeDialogWidget()
+    if not widget then return action() end
+
+    local ok, err = xpcall(action, debug and debug.traceback or tostring)
+    if not ok or not holdAfterAction or not holdAfterAction(widget, command) then
+        RemoveDialogWidget(widget)
+    end
+    if not ok then error(err, 0) end
+end
+
+function PopupDialog.TrapActiveWidgetInput()
+    if DialogWidget then DialogWidget.TrapInput = true end
+end
+
 -- Opt in from screens whose native button actions can close or replace their owner.
 function PopupDialog.KeepWidgetThroughButtonActions(holdAfterAction)
     PopupDialog.AddButton = WrapFunc(PopupDialog.AddButton, function(orig, self, label, callback, ...)
@@ -597,12 +612,7 @@ function PopupDialog.KeepWidgetThroughButtonActions(holdAfterAction)
 
             -- Native Close still resets the controls before the callback. Keep
             -- this widget on the stack until the screen has finished its action.
-            local widget = TakeDialogWidget()
-            local ok, err = xpcall(nativeAction, debug and debug.traceback or tostring)
-            if not ok or not holdAfterAction or not holdAfterAction(widget, button.Command) then
-                RemoveDialogWidget(widget)
-            end
-            if not ok then error(err, 0) end
+            return PopupDialog.KeepWidgetThroughAction(nativeAction, holdAfterAction, button.Command)
         end
         button.Callback = RunAction
         button.Control:RegisterCallback(Mouse.eLClick, RunAction)

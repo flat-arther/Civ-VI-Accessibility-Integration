@@ -15,6 +15,7 @@
 - Picking a spy destination announces placement confirmation without announcing mission selection. Confirming an exit from the pause menu skips reading the pause menu again.
 - Joining a multiplayer game keeps Please Wait active until the Staging Room is ready. Confirming a district or wonder skips reading the placement controls again.
 - Starting a scenario goes from setup to loading without reading the main menu in between.
+- Play by Cloud join, quit, and delete dialogs keep focus through their transitions instead of briefly reading the lobby or Staging Room.
 - The production panel loads Heroes support only when the Babylon pack and Heroes mode are active.
 - Closing Settings or scanner category management restores usable focus when the original item has been rebuilt or removed.
 - Map tack labels remain available if Detailed Map Tacks fails to supply its extra information.

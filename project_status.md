@@ -2,7 +2,9 @@
 
 ## Current focus
 
-- Popup return focus (2026-12-10): Joining Room holds Please Wait until Staging Room is ready. District and wonder Yes hold their confirmation until World Input removes placement. Scenario Start shuts down the frontend manager as setup hides so the ordinary loading screen takes over directly. Trade and spy travel retain their confirmations through chooser teardown. Findings and pending in-game checks are in `docs/game-api.md` and `docs/verification.md`.
+- Popup return focus (2026-12-10): user reports testing trade, espionage, district/wonder placement, governors, government, pause, pantheon, Congress, Staging Room, and scenarios. Religion founding, diplomacy, save loading, and secondary frontend confirmations or screen teardowns remain unreported. Screen coverage and unconfirmed branches are recorded in `docs/verification.md`.
+
+- Play By Cloud focus (2026-12-10): the live log showed quit/delete progress briefly restoring Staging Room and the join-code/failure flows returning to Lobby between dialogs. CAI now retains the dialogs through the native result, Joining Room readiness, or content recovery as appropriate. The game checks are in `docs/verification.md`.
 
 - Message-buffer location wording fixed (2026-12-07): current cursor plot says localized "here" without "at" in speech and Notification Center history; other locations retain the localized prefix in all six UI languages. Full repository suite and 32 focused multilingual checks pass. In-game listening remains unverified; see docs/verification.md.
 

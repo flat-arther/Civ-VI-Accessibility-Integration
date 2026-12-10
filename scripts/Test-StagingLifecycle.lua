@@ -363,12 +363,18 @@ check(mgr:GetTop()==lobby and #h.Speech==beforeSpeech+1 and h.Speech[#h.Speech]=
     "leave completion announces the lobby without announcing the closing room")
 
 local joiningHidden, transitions = false, 0
+local leaveRequests, recoveryRequests = 0, 0
 local noop = function() end
 local joinEnv = {
     Controls = { TitleLabel = control("Please wait"), JoiningLabel = control("Joining room"), CancelButton = control("Cancel") },
     ContextPtr = { IsHidden = function() return joiningHidden end, SetInputHandler = noop, SetShutdown = noop },
     OnShow = function() joiningHidden = false end,
     OnBeforeMultiplayerInviteProcessing = function() joiningHidden = true end,
+    OnMultiplayerMatchmakingFailed = noop, OnFinishedGameplayContentConfigure = noop,
+    UIManager = { DequeuePopup = function() joiningHidden = true end },
+    Network = { LeaveGame = function() leaveRequests = leaveRequests + 1 end },
+    Modding = { GetModHandle = function() return 42 end, IsModEnabled = function() return true end, EnableMod = noop },
+    GameConfiguration = { UpdateEnabledMods = function() recoveryRequests = recoveryRequests + 1 end },
     Initialize = noop,
     DoTransitionToStagingRoom = function()
         transitions = transitions + 1
@@ -402,6 +408,29 @@ joinEnv.OnShow()
 joinEnv.DoTransitionToStagingRoom()
 joinEnv.OnBeforeMultiplayerInviteProcessing()
 check(mgr:GetTop()==room, "a replacement invite removes the previous wait dialog")
+
+joinEnv.OnShow()
+waiting = mgr:GetTop()
+beforeSpeech = #h.Speech
+joinEnv.OnMultiplayerMatchmakingFailed()
+check(leaveRequests==1 and mgr:GetTop()==waiting and #h.Speech==beforeSpeech,
+    "a failed join keeps its dialog while the remote configuration is rolled back")
+Events.LeaveGameComplete()
+check(recoveryRequests==1 and mgr:GetTop()==waiting, "the join dialog survives content recovery")
+local failure = mgr:CreateWidget("join-failure-test", "Panel", { Label = "Join failed" })
+local function showFailure() mgr:Push(failure, PopupPriority.JoiningScreen) end
+LuaEvents.MultiplayerPopup.Add(showFailure)
+joinEnv.OnFinishedGameplayContentConfigure({Success=true})
+check(mgr:GetTop()==failure and not mgr:GetWidgetById(waiting:GetId())
+    and table.concat(h.Speech, " ", beforeSpeech+1)=="Join failed", "join failure focus goes directly to the error")
+LuaEvents.MultiplayerPopup.Remove(showFailure)
+mgr:RemoveFromStack(failure:GetId())
+
+joinEnv.OnShow()
+joinEnv.OnMultiplayerMatchmakingFailed()
+Events.LeaveGameComplete()
+joinEnv.OnFinishedGameplayContentConfigure({Success=false})
+check(mgr:GetTop()==room, "failed recovery clears the retained join dialog")
 
 -- Compile all changed authored blocks, including the load marker handoff.
 for _, path in ipairs({"src/UI/shared/LoadGameMenu.lua", "src/UI/frontEnd/Multiplayer/JoiningRoom.lua",
