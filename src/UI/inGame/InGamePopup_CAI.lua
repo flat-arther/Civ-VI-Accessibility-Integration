@@ -2,6 +2,7 @@ include("InGamePopup")
 include("Civ6Common")
 
 local mgr = CAI:GetUIManager()
+PopupDialog.KeepWidgetThroughButtonActions()
 
 OnPopupOpen = WrapFunc(OnPopupOpen, function(orig, uniqueStringName, options)
     orig(uniqueStringName, options)

@@ -585,6 +585,7 @@ function Initialize()
 end
 --#Accessibility integration
 include("caiUtils")
+PopupDialog.KeepWidgetThroughButtonActions()
 mgr = CAI:GetUIManager()
 include("LoadSaveHelpers_CAI")
 g_MenuType = LOAD_GAME
@@ -620,8 +621,8 @@ local function ShowQuickLoadDialog()
 		Label = function() return Locale.Lookup("LOC_YES") end,
 	})
 	yesButton:On("activate", function()
-		CloseQuickLoadDialog()
 		OnInputActionTriggered(m_QuickloadId)
+		CloseQuickLoadDialog()
 	end)
 
 	local noButton = mgr:CreateWidget(mgr:GenerateWidgetId("CAIQuickLoad_No"), "Button", {

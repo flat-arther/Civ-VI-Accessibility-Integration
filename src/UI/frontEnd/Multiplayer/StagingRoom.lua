@@ -3366,6 +3366,7 @@ include("CAISetupParameters")
 include("textProcessing")
 include("CAIControl")
 include("caiUtils")
+PopupDialog.KeepWidgetThroughButtonActions()
 
 local mgr = CAI:GetUIManager()
 
@@ -4719,12 +4720,12 @@ local function CAI_RebuildFriendsList()
 	mgr:RestoreFocus(CAI_FriendsList, capture)
 end
 
-function CAI_RemoveStagingExitDialog(announce)
+function CAI_RemoveStagingExitDialog()
 	if mgr then mgr:UnregisterSuspendCloser(CAI_StagingExitDialogSuspendToken) end
 	CAI_StagingExitDialogSuspendToken = nil
 	if mgr and CAI_StagingExitDialog
 		and mgr:GetWidgetById(CAI_StagingExitDialog:GetId()) then
-		mgr:RemoveFromStack(CAI_StagingExitDialog:GetId(), announce)
+		mgr:RemoveFromStack(CAI_StagingExitDialog:GetId())
 	end
 	CAI_StagingExitDialog = nil
 end
@@ -4742,16 +4743,19 @@ function CAI_ShowStagingExitDialog()
 		end,
 	})
 
+	local exitRequested = false
 	local ok = mgr:CreateWidget(mgr:GenerateWidgetId("CAIStagingRoom_ExitOK"), "Button", {
 		Label = function() return CAI_Lookup("LOC_OK_BUTTON") end,
+		DisabledPredicate = function() return exitRequested end,
 	})
 	ok:On("activate", function()
-		CAI_RemoveStagingExitDialog(false)
+		exitRequested = true
 		Close()
 	end)
 
 	local cancel = mgr:CreateWidget(mgr:GenerateWidgetId("CAIStagingRoom_ExitCancel"), "Button", {
 		Label = function() return CAI_Lookup("LOC_CANCEL_BUTTON") end,
+		DisabledPredicate = function() return exitRequested end,
 	})
 	cancel:On("activate", function() CAI_RemoveStagingExitDialog() end)
 
@@ -4762,7 +4766,7 @@ function CAI_ShowStagingExitDialog()
 		Key = Keys.VK_ESCAPE,
 		Description = "LOC_CAI_KB_CLOSE",
 		Action = function()
-			CAI_RemoveStagingExitDialog()
+			if not exitRequested then CAI_RemoveStagingExitDialog() end
 			return true
 		end,
 	})
@@ -4896,13 +4900,13 @@ local function CAI_PushPanel()
 end
 
 local function CAI_PopPanel()
-	CAI_RemoveStagingExitDialog(false)
-	if mgr and mgr.WidgetHelpers then
-		mgr.WidgetHelpers.RemoveLeaderPickerPanel("CAIStagingRoom_LeaderPicker")
-	end
 	if mgr and mgr:GetWidgetById(CAI_PANEL_ID) then
 		mgr:RemoveFromStack(CAI_PANEL_ID)
 	end
+	if mgr and mgr.WidgetHelpers then
+		mgr.WidgetHelpers.RemoveLeaderPickerPanel("CAIStagingRoom_LeaderPicker")
+	end
+	CAI_RemoveStagingExitDialog()
 	if CAI_Panel then CAI_Panel:Destroy() end
 	CAI_Panel = nil
 	CAI_PlayerList = nil

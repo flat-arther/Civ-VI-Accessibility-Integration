@@ -1750,6 +1750,7 @@ include("CAISetupParameters")
 include("textProcessing")
 include("CAIControl")
 include("caiUtils")
+PopupDialog.KeepWidgetThroughButtonActions()
 local mgr = CAI:GetUIManager()
 
 local CAI_Panel = nil ---@type PanelWidget

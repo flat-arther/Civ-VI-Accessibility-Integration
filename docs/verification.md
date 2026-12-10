@@ -4,11 +4,14 @@ Run from PowerShell on Windows. No game deployment or global PATH change is requ
 
 ## Popup return focus (2026-12-10)
 
-Full repository verification passed. The 94-assertion trade suite checks successful confirmation, Cancel, rejection and owner teardown in both implementations. The prior trade adapters fail the new final-screen speech check. All 11 modified in-game adapters compile.
+Full repository verification passed with 120,140 assertions. Focused checks cover trade confirmation and rejection in both implementations, native dialog replacement and refresh, pantheon and spy handoffs, and delayed Staging Room exit. The prior trade implementation fails the final-screen speech check. The changed Lua adapters, accessibility blocks, and tests compile.
 
 - [ ] Start a trade route in the base game and Better Trade Screen. Confirm that only the surviving view is announced. Cancel a route confirmation and confirm it returns to the chooser.
 - [ ] Close an owner while its confirmation is active, for example from a turn or screen transition in Congress, Governor Assignment, a chooser, or Advanced Setup. Confirm that focus goes directly to the surviving screen and that ordinary Cancel still returns to the owner.
 - [ ] Confirm a religion and listen for any stale announcement during the founding result. This stage covers Religion teardown when the owner closes with its dialog still open. The operation-driven event order still needs verification in game.
+- [ ] Confirm a standalone pantheon and listen for Religion directly. Confirm spy travel to another city, then assign a spy in its current city and verify that the mission view receives focus. Cancel both pickers as a comparison.
+- [ ] Exercise the shared native confirmation paths for Government, governor replacement, Congressional proposals and district/wonder placement. Confirm, cancel and open any follow-up prompt. Check that focus reaches the surviving screen once and that the replacement is still interactive.
+- [ ] Leave the multiplayer Staging Room with its confirmation active. Verify that the next view is announced without re-reading the room. Also check a native frontend confirmation that opens another prompt or starts loading.
 
 ## Message-buffer current-plot wording (2026-12-07)
 

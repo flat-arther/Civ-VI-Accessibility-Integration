@@ -20,6 +20,7 @@ local function GetInGameTopOptionsMenuIncludeName()
 end
 
 include(GetInGameTopOptionsMenuIncludeName())
+PopupDialog.KeepWidgetThroughButtonActions()
 
 local mgr             = CAI:GetUIManager()
 local isOpening       = false

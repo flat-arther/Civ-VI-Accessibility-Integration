@@ -146,6 +146,15 @@ Close = WrapFunc(Close, function(orig)
     orig()
 end)
 
+ConfirmPantheon = WrapFunc(ConfirmPantheon, function(orig)
+    -- Keep the confirmation above the chooser until vanilla opens Religion.
+    local dialog = m_dialog
+    m_dialog = nil
+    orig()
+    if dialog then mgr:RemoveFromStack(dialog:GetId()) end
+end)
+Controls.ConfirmPantheonButton:RegisterCallback(Mouse.eLClick, ConfirmPantheon)
+
 OnInputHandler = WrapFunc(OnInputHandler, function(orig, input)
     if mgr and mgr:GetWidgetById(PANEL_ID) then
         if mgr:HandleInput(input) then

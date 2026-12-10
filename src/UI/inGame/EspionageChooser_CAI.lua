@@ -832,8 +832,8 @@ OnCancel = WrapFunc(OnCancel, function(orig)
 end)
 
 OnConfirmPlacement = WrapFunc(OnConfirmPlacement, function(orig)
-    CloseConfirmDialog()
     orig()
+    CloseConfirmDialog()
 end)
 
 Refresh = WrapFunc(Refresh, function(orig)
@@ -842,7 +842,7 @@ Refresh = WrapFunc(Refresh, function(orig)
         local oldMode = m_caiIsDestinationMode
         m_caiIsDestinationMode = ReadVanillaDestinationMode()
         RebuildWidgets()
-        if oldMode ~= m_caiIsDestinationMode then
+        if oldMode ~= m_caiIsDestinationMode and not m_dialog then
             local active = GetActiveModeWidget()
             if active then mgr:SetFocus(active) end
         end

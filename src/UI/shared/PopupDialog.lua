@@ -567,27 +567,63 @@ end
 include ("caiUtils")
 local mgr = CAI:GetUIManager()
 local DialogWidget = nil ---@type UIWidget|nil
+local DialogOwner = nil
+
+local function TakeDialogWidget()
+    local widget = DialogWidget
+    DialogWidget = nil
+    DialogOwner = nil
+    return widget
+end
+
+local function RemoveDialogWidget(widget)
+    if widget and mgr:GetWidgetById(widget:GetId()) then
+        mgr:RemoveFromStack(widget:GetId())
+    end
+end
+
+-- Opt in from screens whose native button actions can close or replace their owner.
+function PopupDialog.KeepWidgetThroughButtonActions()
+    PopupDialog.AddButton = WrapFunc(PopupDialog.AddButton, function(orig, self, label, callback, ...)
+        local count = #self.PopupControls
+        orig(self, label, callback, ...)
+        if not callback or #self.PopupControls == count then return end
+
+        local button = self.PopupControls[#self.PopupControls]
+        if button.Type ~= "Button" then return end
+        local nativeAction = button.Callback
+        local function RunAction()
+            if DialogOwner ~= self then return nativeAction() end
+
+            -- Native Close still resets the controls before the callback. Keep
+            -- this widget on the stack until the screen has finished its action.
+            local widget = TakeDialogWidget()
+            local ok, err = xpcall(nativeAction, debug and debug.traceback or tostring)
+            RemoveDialogWidget(widget)
+            if not ok then error(err, 0) end
+        end
+        button.Callback = RunAction
+        button.Control:RegisterCallback(Mouse.eLClick, RunAction)
+    end)
+end
 
 PopupDialog.Open = WrapFunc(PopupDialog.Open, function(orig, self, optionalID)
     orig(self, optionalID)
     if ContextPtr:IsHidden() then return end
     
     if not mgr then return end
-    if DialogWidget then
-        mgr:RemoveFromStack(DialogWidget:GetId())
-        DialogWidget = nil
-    end
+    RemoveDialogWidget(TakeDialogWidget())
     DialogWidget = mgr.WidgetHelpers.CreatePopupDialog(self)
     if not DialogWidget then return end
+    DialogOwner = self
     mgr:Push(DialogWidget, { priority = PopupPriority.Current })
 end)
 
 
 PopupDialog.Close = WrapFunc(PopupDialog.Close, function(orig, self)
     orig(self)
-    if DialogWidget then
-        if mgr then mgr:RemoveFromStack(DialogWidget:GetId()) end
-        DialogWidget = nil
+    if DialogOwner == self then
+        RemoveDialogWidget(TakeDialogWidget())
     end
 end)
 --#End of accessibility integration

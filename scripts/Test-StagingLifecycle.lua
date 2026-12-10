@@ -158,6 +158,8 @@ end
 dofile("src/UI/shared/CAIControl.lua")
 dofile("src/UI/uiManager/helpers/CAIWidgetHelpers_LeaderPicker.lua")
 CAIWidgetHelpers_LeaderPicker.Install(mgr)
+dofile("src/UI/uiManager/helpers/CAIWidgetHelpers_DialogBuilder.lua")
+CAIWidgetHelpers_DialogBuilder.Install(mgr)
 local ids = {0,1,2,3}
 local parameters, entries, configs = {}, {}, {}
 local missingColor, failQuery = false, false
@@ -189,9 +191,13 @@ for id=0,5 do
         PlayerColorAlternate={Value=0}, PlayerDifficulty={Value={Name="Prince"}, Values={{Name="Prince"}}}}}
 end
 local update, vanillaBuild
+local exitRequests = 0
 local traceEnabled, cloudMode, traceQueries = false, false, 0
 local traceLines = {}
 local stagingEnv = {
+    PopupDialog = { KeepWidgetThroughButtonActions = function() end },
+    OnLeaveGameComplete = function() end,
+    Close = function() exitRequests = exitRequests + 1 end,
     CAILogging={ShouldLog=function() return traceEnabled end},
     DB={ConfigurationChanges=function() return 12 end, ConfigurationQuery=function()
         traceQueries=traceQueries+1; return {}
@@ -205,7 +211,7 @@ local stagingEnv = {
     GetTeamCounts=function() end,
     CachedQuery=function() if failQuery then error("injected query failure") end; return missingColor and {} or {{PlayerColor="TEST"}} end,
     UI={GetPlayerColorValues=function() return 1,2 end},
-    Network={GetLocalPlayerID=function() return 0 end},
+    Network={GetLocalPlayerID=function() return 0 end, IsGameHost=function() return false end},
     GameConfiguration={GetMultiplayerPlayerIDs=function() return ids end, IsHotseat=function() return false end,
         IsPlayByCloud=function() return cloudMode end, IsMatchMaking=function() return false end,
         GetValue=function() return false end, GetTeamName=function() return "No team" end, GetGameState=function() return 0 end,
@@ -227,6 +233,7 @@ local api = block(arg[1] or "src/UI/frontEnd/Multiplayer/StagingRoom.lua", stagi
         color=CAI_BuildColorOptions,
         trace=CAI_TracePlayerSetup,
         setChat=function(widget, fn) CAI_ChatTarget=widget; CAI_RebuildChatTarget=fn end,
+        showExit=CAI_ShowStagingExitDialog,
     }
 ]])
 local panel=mgr:CreateWidget("staging-test", "Panel", {})
@@ -331,6 +338,24 @@ parameters[0].Parameters.PlayerLeader={Domain="Players:StandardPlayers"}
 api.trace("before_update",0)
 check(traceQueries>count and table.concat(traceLines,"\n"):find("PlayerLeader=table",1,true),
     "trace must distinguish missing selected value from missing parameter")
+
+mgr:RemoveFromStack(panel:GetId())
+local lobby = mgr:CreateWidget("staging-lobby", "Panel", { Label = "Lobby" })
+mgr:Push(lobby, PopupPriority.Low)
+local room = mgr:CreateWidget("CAIStagingRoom_Panel", "Panel", { Label = "Room" })
+mgr:Push(room, PopupPriority.Current)
+api.setRoots(room, nil)
+api.showExit()
+local dialog = mgr:GetTop()
+local confirm = dialog:GetActionButtons()[1]
+confirm:Activate()
+confirm:Activate()
+mgr:HandleInput(h.Key(Keys.VK_ESCAPE))
+check(exitRequests==1 and mgr:GetTop()==dialog, "leave confirmation stays active and submits once until exit completes")
+local beforeSpeech = #h.Speech
+stagingEnv.OnLeaveGameComplete()
+check(mgr:GetTop()==lobby and #h.Speech==beforeSpeech+1 and h.Speech[#h.Speech]=="Lobby",
+    "leave completion announces the lobby without announcing the closing room")
 
 -- Compile all changed authored blocks, including the load marker handoff.
 for _, path in ipairs({"src/UI/shared/LoadGameMenu.lua", "src/UI/frontEnd/Multiplayer/JoiningRoom.lua",

@@ -1,5 +1,6 @@
 include("CAIModSupport")
 include("caiUtils")
+PopupDialog.KeepWidgetThroughButtonActions()
 
 local mgr            = CAI:GetUIManager()
 

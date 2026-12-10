@@ -818,6 +818,7 @@ end
 include("CAISetupParameters")
 include("CAIControl")
 include("caiUtils")
+PopupDialog.KeepWidgetThroughButtonActions()
 
 local mgr = CAI:GetUIManager()
 

@@ -2,7 +2,7 @@
 
 ## Current focus
 
-- Popup return focus, first stage (2026-12-10): affected screen wrappers remove the owner before the dialog on teardown. Base and Better Trade Screen route confirmation now let the native request reach that path before dismissing the dialog. The trade harness verifies surviving-screen speech, cancel, and request rejection in both variants. In-game checks are in `docs/verification.md`. Next stage: audit acceptance paths that replace or refresh screens, including shared native popups, against their screen-specific completion hooks. See `docs/game-api.md`.
+- Popup return focus (2026-12-10): screen wrappers remove closing owners before their dialogs. Both trade choosers, Pantheon, Espionage, Quick Load, and Staging Room use their action or exit hooks. Opted-in native popup contexts preserve close-before-callback while retaining the CAI widget through the action. Full source findings are in `docs/game-api.md`. In-game checks, including the exact founding event and other delayed native transitions, are in `docs/verification.md`.
 
 - Message-buffer location wording fixed (2026-12-07): current cursor plot says localized "here" without "at" in speech and Notification Center history; other locations retain the localized prefix in all six UI languages. Full repository suite and 32 focused multilingual checks pass. In-game listening remains unverified; see docs/verification.md.
 

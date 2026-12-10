@@ -156,4 +156,165 @@ for _, name in ipairs({ "ChooseArtifact", "DisloyalCityChooser", "EspionageEscap
             "dialog close restores its owner")
     end
 end
+do
+    local mgr = Harness.CreateManager()
+    Harness.Run("src/UI/uiManager/helpers/CAIWidgetHelpers_DialogBuilder.lua")
+    CAIWidgetHelpers_DialogBuilder.Install(mgr)
+    local world = mgr:CreateWidget("popup-world", "Panel", { Label = "World" })
+    mgr:Push(world, 99)
+    local owner = mgr:CreateWidget("popup-owner", "Panel", { Label = "Owner" })
+    mgr:Push(owner, PopupPriority.Low)
+
+    local native = { PopupControls = {}, Controls = {} }
+    local title = ""
+    native.Controls.PopupTitle = { GetText = function() return title end }
+    function native:Open()
+        self.shown = true
+    end
+    function native:Close()
+        self.shown = false
+        self.PopupControls = {}
+    end
+    function native:AddButton(label, callback, command)
+        local control = {
+            GetText = function() return label end,
+            GetToolTipString = function() return "" end,
+            IsDisabled = function() return false end,
+            RegisterCallback = function(self, _, handler) self.action = handler end,
+            DoLeftClick = function(self) self.action() end,
+        }
+        local function action()
+            self:Close()
+            if callback then callback() end
+        end
+        control:RegisterCallback(Mouse.eLClick, action)
+        self.PopupControls[#self.PopupControls + 1] = {
+            Type = "Button", Control = control, Callback = action, Command = command,
+        }
+    end
+    PopupDialog = native
+    ContextPtr = { IsHidden = function() return false end }
+    Harness.Run("src/UI/shared/PopupDialog.lua", function(source)
+        return assert(source:match("%-%-#Accessibility integration(.-)%-%-#End of accessibility integration"))
+    end)
+    PopupDialog.KeepWidgetThroughButtonActions()
+
+    local function open(label, callback)
+        title = label
+        native:AddButton("OK", callback, "confirm")
+        native:Open()
+        return mgr:GetTop(), native.PopupControls[1]
+    end
+    local function collectSpeech(action)
+        local speech = {}
+        local speak = Speak
+        Speak = function(line) speech[#speech + 1] = line end
+        action()
+        Speak = speak
+        return speech
+    end
+
+    local _, dismissed = open("Dismiss")
+    local speech = collectSpeech(dismissed.Callback)
+    check(mgr:GetTop() == owner and #speech == 1 and speech[1] == "Owner", "ordinary dismissal returns to the owner")
+
+    local _, refresh = open("Refresh", function() owner:SetLabel("Updated owner") end)
+    speech = collectSpeech(refresh.Callback)
+    check(mgr:GetTop() == owner and #speech == 1 and speech[1] == "Updated owner",
+        "a surviving owner is announced after its callback updates the view")
+
+    local original, handoff = open("Handoff", function()
+        check(not native.shown and #native.PopupControls == 0, "native close precedes the screen action")
+        mgr:RemoveFromStack(owner:GetId())
+        open("Replacement")
+    end)
+    speech = collectSpeech(function() handoff.Control:DoLeftClick() end)
+    check(mgr:GetTop():GetLabel() == "Replacement" and not mgr:GetWidgetById(original:GetId()),
+        "replacement stays open after old dialog cleanup")
+    check(#speech == 2 and speech[1] == "Replacement", "handoff speaks the replacement directly")
+    native:Close()
+    check(mgr:GetTop() == world, "programmatic close removes the replacement")
+
+    owner = mgr:CreateWidget("popup-owner", "Panel", { Label = "Owner" })
+    mgr:Push(owner, PopupPriority.Low)
+    local removal, confirm = open("Confirm", function() mgr:RemoveFromStack(owner:GetId()) end)
+    speech = collectSpeech(confirm.Callback)
+    check(mgr:GetTop() == world and #speech == 1 and speech[1] == "World" and not mgr:GetWidgetById(removal:GetId()),
+        "native confirm command announces only the surviving view")
+
+    local _, rejected = open("Rejected", function() error("native action failed") end)
+    local ok, err = pcall(rejected.Callback)
+    check(not ok and err:find("native action failed", 1, true) and mgr:GetTop() == world,
+        "callback error propagates after dialog cleanup")
+end
+
+for _, screen in ipairs({ "PantheonChooser", "EspionageChooser" }) do
+    local mgr = Harness.CreateManager({ [screen] = true })
+    local world = mgr:CreateWidget("handoff-world", "Panel", { Label = "World" })
+    mgr:Push(world, 98)
+    local prefix = screen == "PantheonChooser" and "CAIPantheon" or "CAIEspionageChooser"
+    local owner = mgr:CreateWidget(prefix .. "_Panel", "Panel", { Label = "Chooser" })
+    mgr:Push(owner, 99)
+    local controls = { RegisterCallback = function(self, _, fn) self.action = fn end }
+    local noop = function() end
+    local env = setmetatable({
+        ContextPtr = { SetInputHandler = noop, SetShutdown = noop, IsHidden = function() return false end },
+        Controls = { ConfirmPantheonButton = controls, ConfirmButton = controls,
+            CancelButton = { RegisterCallback = noop }, CloseButton = { RegisterCallback = noop } },
+        Close = noop,
+        fixtureOwner = owner,
+        fixtureDialog = mgr:CreateWidget("handoff-confirmation", "Panel", { Label = "Confirmation" }),
+    }, { __index = _G })
+    local missionMode, travel = false, false
+    if screen == "PantheonChooser" then
+        env.ConfirmPantheon = function()
+            env.Close()
+            mgr:Push(mgr:CreateWidget("religion-result", "Panel", { Label = "Religion" }), PopupPriority.Low)
+        end
+    else
+        env.Controls.MissionPanel = { IsHidden = function() return not missionMode end }
+        env.Controls.DestinationPanel = { IsHidden = function() return missionMode end }
+        owner:AddChild(mgr:CreateWidget("spy-destination", "Button", {
+            Label = "Destination", HiddenPredicate = function() return missionMode end,
+        }))
+        owner:AddChild(mgr:CreateWidget("spy-mission", "Button", {
+            Label = "Mission", HiddenPredicate = function() return not missionMode end,
+        }))
+        env.Refresh = noop
+        env.OnConfirmPlacement = function()
+            if travel then
+                env.Close()
+            else
+                missionMode = true
+                env.Refresh()
+            end
+        end
+    end
+    local path = "src/UI/inGame/" .. screen .. "_CAI.lua"
+    local file = assert(io.open(path, "rb"))
+    local source = file:read("a"); file:close()
+    local fixture = "\nm_panel = fixtureOwner\n"
+    if screen == "EspionageChooser" then fixture = fixture .. "RebuildWidgets = function() end\n" end
+    local setDialog = assert(load(source .. fixture .. "return function(dialog) m_dialog = dialog end", "@" .. path, "t", env))()
+    setDialog(env.fixtureDialog)
+    mgr:Push(env.fixtureDialog, PopupPriority.Current)
+    local before = #Harness.Speech
+    controls.action()
+    local heard = table.concat(Harness.Speech, " ", before + 1)
+    if screen == "PantheonChooser" then
+        check(heard == "Religion" and mgr:GetTop():GetId() == "religion-result",
+            "pantheon confirm moves directly to Religion")
+    else
+        check(heard:find("Mission", 1, true) and not heard:find("Destination", 1, true)
+            and mgr:GetFocusedWidget():GetId() == "spy-mission", "same-city assignment announces the refreshed mission view")
+        travel = true
+        local travelDialog = mgr:CreateWidget("travel-confirmation", "Panel", { Label = "Confirmation" })
+        setDialog(travelDialog)
+        mgr:Push(travelDialog, PopupPriority.Current)
+        before = #Harness.Speech
+        controls.action()
+        check(table.concat(Harness.Speech, " ", before + 1) == "World" and mgr:GetTop() == world,
+            "spy travel announces the surviving world view")
+    end
+end
 print("UI layering: " .. count .. " assertions passed")

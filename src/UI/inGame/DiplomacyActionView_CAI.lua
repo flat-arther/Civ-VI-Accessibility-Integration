@@ -34,6 +34,7 @@ elseif IsExpansion1Active() then
 else
     include("DiplomacyActionView")
 end
+PopupDialog.KeepWidgetThroughButtonActions()
 
 local mgr = CAI:GetUIManager()
 local m_alwaysReceivesInput = false

@@ -17,6 +17,7 @@ elseif IsExpansion1Active() then
 else
     include("ActionPanel")
 end
+PopupDialog.KeepWidgetThroughButtonActions()
 
 local mgr = CAI:GetUIManager()
 

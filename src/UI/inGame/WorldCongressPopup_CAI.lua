@@ -1,5 +1,6 @@
 include("caiUtils")
 include("WorldCongressPopup")
+PopupDialog.KeepWidgetThroughButtonActions()
 
 local mgr                = CAI:GetUIManager()
 

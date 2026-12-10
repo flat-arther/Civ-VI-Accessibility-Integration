@@ -13,6 +13,7 @@ include("CAIControl")
 
 include("caiUtils")
 include("DiplomacyStatementSupport")
+PopupDialog.KeepWidgetThroughButtonActions()
 
 local mgr = CAI:GetUIManager()
 local m_alwaysReceivesInput = false

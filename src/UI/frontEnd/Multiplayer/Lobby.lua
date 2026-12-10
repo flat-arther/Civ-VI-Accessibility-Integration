@@ -1589,6 +1589,7 @@ end
 --#Accessibility integration
 include("textProcessing")
 include("CAIControl")
+PopupDialog.KeepWidgetThroughButtonActions()
 local mgr = CAI:GetUIManager()
 
 local CAI_PANEL_ID = "CAILobbyPanel"
