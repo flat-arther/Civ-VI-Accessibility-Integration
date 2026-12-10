@@ -70,13 +70,21 @@ for _, bts in ipairs({false,true}) do
             local speech = {}
             local speak = Speak
             Speak = function(line) speech[#speech + 1] = line end
+            s.deferRouteClose = true
             confirm:Activate()
-            Speak = speak
+            confirm:Activate()
+            mgr:HandleInput(H.Key(Keys.VK_ESCAPE))
             check(s.requests==1,"native request called exactly once")
+            check(mgr:GetTop()==dialog and #speech==0,"the dialog remains active until the native close")
+            Close()
+            s.deferRouteClose = false
+            Speak = speak
             check(mgr:GetWidgetById("CAITradeRoute_Confirm")==nil,"confirm cleanup")
             check(#speech==1 and speech[1]=="world after route chooser",
                 "confirmation announces only the screen that survives")
             if bts then
+                check(s.routeParams[UnitOperationTypes.PARAM_X0]==21 and s.routeParams[UnitOperationTypes.PARAM_X1]==11,
+                    "BTS confirmation checks the chosen destination and trader coordinates")
                 check(s.automationCount==1 and s.automation[1]==7,"automation captures trader before deselection")
                 check(#s.automation[3]==1,"best-route automation keeps sort")
                 check(Controls.RepeatRouteCheckbox.checked==false and Controls.FromTopSortEntryCheckbox.checked==false,"native automation cleared")
@@ -93,10 +101,11 @@ for _, bts in ipairs({false,true}) do
             Open(); root=assert(mgr:GetWidgetById(prefix .. "_Panel"))
             activate(mgr,key(root,"route:1:21"))
             dialog=assert(mgr:GetWidgetById("CAITradeRoute_Confirm"))
-            local request = RequestTradeRoute
-            RequestTradeRoute = function() end
+            local requestCount = s.requests
+            s.routeUnavailable = true
             assert(find(dialog,function(w) return w.Id:match("^CAITradeRoute_Confirm%d")~=nil end)):Activate()
-            RequestTradeRoute = request
+            s.routeUnavailable = false
+            check(s.requests==requestCount,"an unavailable route does not submit a request")
             check(mgr:GetTop()==root,"a rejected request returns to the surviving chooser")
             check(mgr:GetWidgetById("CAITradeRoute_Confirm")==nil,"a rejected request cleans up the confirmation")
 

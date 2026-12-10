@@ -4,7 +4,7 @@ Run from PowerShell on Windows. No game deployment or global PATH change is requ
 
 ## Popup return focus (2026-12-10)
 
-Full repository verification passed with 120,140 assertions. Focused checks cover trade confirmation and rejection in both implementations, native dialog replacement and refresh, pantheon and spy handoffs, and delayed Staging Room exit. The prior trade implementation fails the final-screen speech check. The changed Lua adapters, accessibility blocks, and tests compile.
+Full repository verification passed with 120,145 assertions. Focused checks cover trade confirmation with delayed native closure, repeat activation, and rejection in both implementations, native dialog replacement and refresh, pantheon and spy handoffs, and delayed Staging Room exit. The previous trade implementation fails the delayed-close check.
 
 - [ ] Start a trade route in the base game and Better Trade Screen. Confirm that only the surviving view is announced. Cancel a route confirmation and confirm it returns to the chooser.
 - [ ] Close an owner while its confirmation is active, for example from a turn or screen transition in Congress, Governor Assignment, a chooser, or Advanced Setup. Confirm that focus goes directly to the surviving screen and that ordinary Cancel still returns to the owner.

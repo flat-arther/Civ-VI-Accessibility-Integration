@@ -95,21 +95,30 @@ local function OpenConfirmDialog(city)
         Label = function() return summaryText end,
     })
 
+    local routeRequested = false
     local confirmBtn = mgr:CreateWidget(mgr:GenerateWidgetId("CAITradeRoute_Confirm"), "Button", {
         Label = function()
             local text = Controls.BeginRouteLabel:GetText()
             if text and text ~= "" then return text end
             return Locale.Lookup("LOC_ROUTECHOOSER_BEGIN_ROUTE_BUTTON")
         end,
+        DisabledPredicate = function() return routeRequested end,
     })
     confirmBtn:SetFocusSound(HOVER_SOUND)
     confirmBtn:On("activate", function()
+        if not CheckTradeRoute(UI.GetHeadSelectedUnit(), GetDestinationCity()) then
+            LogMessage("Trade route is no longer available at confirmation")
+            CloseConfirmDialog()
+            return
+        end
+        -- The native request can return before the chooser closes.
+        routeRequested = true
         Controls.BeginRouteButton:DoLeftClick()
-        CloseConfirmDialog()
     end)
 
     local cancelBtn = mgr:CreateWidget(mgr:GenerateWidgetId("CAITradeRoute_Cancel"), "Button", {
         Label = function() return Locale.Lookup("LOC_CAI_TRADE_ROUTE_CANCEL") end,
+        DisabledPredicate = function() return routeRequested end,
     })
     cancelBtn:SetFocusSound(HOVER_SOUND)
     cancelBtn:On("activate", function()
@@ -131,8 +140,10 @@ local function OpenConfirmDialog(city)
                 MSG = KeyEvents.KeyUp,
                 Description = "LOC_CAI_KB_CLOSE",
                 Action = function()
-                    Controls.CancelButton:DoLeftClick()
-                    CloseConfirmDialog()
+                    if not routeRequested then
+                        Controls.CancelButton:DoLeftClick()
+                        CloseConfirmDialog()
+                    end
                     return true
                 end,
             },
