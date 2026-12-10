@@ -267,9 +267,25 @@ for _, screen in ipairs({ "PantheonChooser", "EspionageChooser" }) do
     }, { __index = _G })
     local missionMode, travel = false, false
     if screen == "PantheonChooser" then
+        local religion = mgr:CreateWidget("religion-result", "Panel", { Label = "Religion" })
+        local tree = mgr:CreateWidget("religion-result-tree", "Tree", { Label = "Beliefs" })
+        religion:AddChild(tree)
+        local path = "src/UI/inGame/ReligionScreen_CAI.lua"
+        local file = assert(io.open(path, "rb"))
+        local source = file:read("a"):gsub("\r\n", "\n"); file:close()
+        local rebuildSource = assert(source:match("(local function CAI_RebuildTree%(%)\n.-\nend)"))
+        local rebuildReligion = assert(load(rebuildSource .. "\nreturn CAI_RebuildTree", "@" .. path, "t", {
+            mgr = mgr, m_ui = { panel = religion, tree = tree }, ContextPtr = env.ContextPtr, ipairs = ipairs,
+            CAI_UpdatePlayerData = noop, GetFoundedReligions = function() return {} end, RebuildSetupPanel = noop,
+            CreateMyReligionRow = function()
+                return mgr:CreateWidget("my-religion-row", "TreeItem", { Label = "My Religion" })
+            end,
+        }))()
+        env.fixtureDialog:AddChild(mgr:CreateWidget("pantheon-confirm-test", "Button", { Label = "Confirm Pantheon" }))
         env.ConfirmPantheon = function()
             env.Close()
-            mgr:Push(mgr:CreateWidget("religion-result", "Panel", { Label = "Religion" }), PopupPriority.Low)
+            rebuildReligion()
+            mgr:Push(religion, PopupPriority.Low)
         end
     else
         env.Controls.MissionPanel = { IsHidden = function() return not missionMode end }
@@ -302,7 +318,7 @@ for _, screen in ipairs({ "PantheonChooser", "EspionageChooser" }) do
     controls.action()
     local heard = table.concat(Harness.Speech, " ", before + 1)
     if screen == "PantheonChooser" then
-        check(heard == "Religion" and mgr:GetTop():GetId() == "religion-result",
+        check(heard == "Religion Beliefs My Religion" and mgr:GetTop():GetId() == "religion-result",
             "pantheon confirm moves directly to Religion")
     else
         check(heard:find("Mission", 1, true) and not heard:find("Destination", 1, true)

@@ -1422,7 +1422,9 @@ local function CAI_RebuildTree()
     end
 
     mgr:RestoreFocus(m_ui.tree, capture)
-    mgr:Refocus()
+    if mgr:GetTop() == m_ui.panel then
+        mgr:Refocus()
+    end
 
     -- Rebuild the setup panel
     RebuildSetupPanel()

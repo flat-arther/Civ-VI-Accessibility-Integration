@@ -2,7 +2,7 @@
 
 ## Current focus
 
-- Popup return focus (2026-12-10): screen wrappers remove closing owners before their dialogs. Both trade choosers, Pantheon, Espionage, Quick Load, and Staging Room use their action or exit hooks. Opted-in native popup contexts preserve close-before-callback while retaining the CAI widget through the action. Full source findings are in `docs/game-api.md`. In-game checks, including the exact founding event and other delayed native transitions, are in `docs/verification.md`.
+- Popup return focus (2026-12-10): screen wrappers remove closing owners before their dialogs. Both trade choosers, Pantheon, Espionage, Quick Load, and Staging Room use their action or exit hooks. Opted-in native popups preserve close-before-callback. The reported repeat of Confirm Pantheon came from Religion's rebuild calling `Refocus()` before its root was pushed. That reread now runs only while Religion is the top root. Findings and pending in-game checks are in `docs/game-api.md` and `docs/verification.md`.
 
 - Message-buffer location wording fixed (2026-12-07): current cursor plot says localized "here" without "at" in speech and Notification Center history; other locations retain the localized prefix in all six UI languages. Full repository suite and 32 focused multilingual checks pass. In-game listening remains unverified; see docs/verification.md.
 
