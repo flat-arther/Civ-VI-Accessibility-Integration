@@ -246,6 +246,31 @@ do
     local ok, err = pcall(rejected.Callback)
     check(not ok and err:find("native action failed", 1, true) and mgr:GetTop() == world,
         "callback error propagates after dialog cleanup")
+
+    for _, actionName in ipairs({ "OnYes", "OnExitGame" }) do
+        local pause = mgr:CreateWidget("CAIInGameTopOptionsMenu_Panel", "Panel", { Label = "Pause Menu" })
+        mgr:Push(pause, PopupPriority.High)
+        local noop = function() end
+        local hide, exitRequested
+        local function startExit() exitRequested = true end
+        local env = setmetatable({
+            include = noop, fixtureOwner = pause,
+            CAIModSupport = { IsPiratesScenarioActive = noop, IsCivRoyaleScenarioActive = noop },
+            PopupDialog = { KeepWidgetThroughButtonActions = noop },
+            ContextPtr = { SetHideHandler = function(_, handler) hide = handler end, SetInputHandler = noop },
+            OnYes = startExit, OnExitGame = startExit,
+        }, { __index = _G })
+        local path = "src/UI/inGame/InGameTopOptionsMenu_CAI.lua"
+        local file = assert(io.open(path, "rb"))
+        local source = file:read("a"); file:close()
+        assert(load(source .. "\nm_Panel = fixtureOwner", "@" .. path, "t", env))()
+        local _, exit = open("Exit", env[actionName])
+        speech = collectSpeech(exit.Callback)
+        check(exitRequested and mgr:GetTop() == world and #speech == 1 and speech[1] == "World",
+            actionName .. " removes the pause menu before dismissing its dialog")
+        hide()
+        check(mgr:GetTop() == world, "later native hide leaves the surviving view in place")
+    end
 end
 
 for _, screen in ipairs({ "PantheonChooser", "EspionageChooser" }) do
@@ -265,7 +290,7 @@ for _, screen in ipairs({ "PantheonChooser", "EspionageChooser" }) do
         fixtureOwner = owner,
         fixtureDialog = mgr:CreateWidget("handoff-confirmation", "Panel", { Label = "Confirmation" }),
     }, { __index = _G })
-    local missionMode, travel = false, false
+    local stage, travel, travelRequests, travelAvailable = "destination", false, 0, true
     if screen == "PantheonChooser" then
         local religion = mgr:CreateWidget("religion-result", "Panel", { Label = "Religion" })
         local tree = mgr:CreateWidget("religion-result-tree", "Tree", { Label = "Beliefs" })
@@ -288,20 +313,29 @@ for _, screen in ipairs({ "PantheonChooser", "EspionageChooser" }) do
             mgr:Push(religion, PopupPriority.Low)
         end
     else
-        env.Controls.MissionPanel = { IsHidden = function() return not missionMode end }
-        env.Controls.DestinationPanel = { IsHidden = function() return missionMode end }
-        owner:AddChild(mgr:CreateWidget("spy-destination", "Button", {
-            Label = "Destination", HiddenPredicate = function() return missionMode end,
-        }))
-        owner:AddChild(mgr:CreateWidget("spy-mission", "Button", {
-            Label = "Mission", HiddenPredicate = function() return not missionMode end,
-        }))
+        env.Controls.MissionPanel = { IsHidden = function() return stage == "destination" end }
+        env.Controls.DestinationPanel = { IsHidden = function() return stage ~= "destination" end }
+        env.Controls.DestinationChooserButtons = { IsHidden = function() return stage ~= "preview" end }
+        env.fixtureDestination = mgr:CreateWidget("spy-destination", "Button", { Label = "Destination" })
+        env.fixtureMission = mgr:CreateWidget("spy-mission", "Button", { Label = "Mission" })
+        owner:AddChildren({ env.fixtureDestination, env.fixtureMission })
+        env.fixtureSpy = {}
+        env.UnitOperationTypes = { PARAM_X = 1, PARAM_Y = 2, SPY_TRAVEL_NEW_CITY = 3 }
+        env.Map = { GetPlot = function() return {} end }
+        env.UnitManager = { CanStartOperation = function() return travelAvailable end }
         env.Refresh = noop
+        env.OnSelectDestination = function()
+            stage = "preview"
+            env.Refresh()
+        end
+        env.TeleportToSelectedCity = function()
+            if travelAvailable then travelRequests = travelRequests + 1 end
+        end
         env.OnConfirmPlacement = function()
             if travel then
-                env.Close()
+                env.TeleportToSelectedCity()
             else
-                missionMode = true
+                stage = "mission"
                 env.Refresh()
             end
         end
@@ -310,8 +344,22 @@ for _, screen in ipairs({ "PantheonChooser", "EspionageChooser" }) do
     local file = assert(io.open(path, "rb"))
     local source = file:read("a"); file:close()
     local fixture = "\nm_panel = fixtureOwner\n"
-    if screen == "EspionageChooser" then fixture = fixture .. "RebuildWidgets = function() end\n" end
+    if screen == "EspionageChooser" then
+        fixture = fixture .. [[
+RebuildWidgets = function() end
+m_caiSpy, m_destTree, m_missionList = fixtureSpy, fixtureDestination, fixtureMission
+fixtureDestination:SetHiddenPredicate(function() return not m_caiIsDestinationMode end)
+fixtureMission:SetHiddenPredicate(function() return m_caiIsDestinationMode end)
+]]
+    end
     local setDialog = assert(load(source .. fixture .. "return function(dialog) m_dialog = dialog end", "@" .. path, "t", env))()
+    if screen == "EspionageChooser" then
+        mgr:SetFocus(env.fixtureDestination)
+        local before = #Harness.Speech
+        env.OnSelectDestination({ GetX = function() return 1 end, GetY = function() return 2 end })
+        check(#Harness.Speech == before and mgr:GetFocusedWidget() == env.fixtureDestination,
+            "native mission preview keeps destination focus until placement is confirmed")
+    end
     setDialog(env.fixtureDialog)
     mgr:Push(env.fixtureDialog, PopupPriority.Current)
     local before = #Harness.Speech
@@ -324,11 +372,23 @@ for _, screen in ipairs({ "PantheonChooser", "EspionageChooser" }) do
         check(heard:find("Mission", 1, true) and not heard:find("Destination", 1, true)
             and mgr:GetFocusedWidget():GetId() == "spy-mission", "same-city assignment announces the refreshed mission view")
         travel = true
+        travelAvailable = false
+        local unavailableDialog = mgr:CreateWidget("unavailable-travel", "Panel", { Label = "Confirmation" })
+        setDialog(unavailableDialog)
+        mgr:Push(unavailableDialog, PopupPriority.Current)
+        controls.action()
+        check(travelRequests == 0 and mgr:GetTop() == owner, "unavailable spy travel returns to the chooser")
+
+        travelAvailable = true
         local travelDialog = mgr:CreateWidget("travel-confirmation", "Panel", { Label = "Confirmation" })
         setDialog(travelDialog)
         mgr:Push(travelDialog, PopupPriority.Current)
         before = #Harness.Speech
         controls.action()
+        controls.action()
+        check(travelRequests == 1 and mgr:GetTop() == travelDialog and #Harness.Speech == before,
+            "accepted spy travel keeps its confirmation until the chooser closes")
+        env.Close()
         check(table.concat(Harness.Speech, " ", before + 1) == "World" and mgr:GetTop() == world,
             "spy travel announces the surviving world view")
     end

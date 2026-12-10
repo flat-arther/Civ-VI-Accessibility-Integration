@@ -12,6 +12,7 @@
 ### Fixed
 
 - Confirming a trade route, choosing a pantheon, or assigning a spy skips speech for the screen that closes. The same applies to several government, diplomacy, and multiplayer confirmations.
+- Picking a spy destination announces placement confirmation without announcing mission selection. Confirming an exit from the pause menu skips reading the pause menu again.
 - The production panel loads Heroes support only when the Babylon pack and Heroes mode are active.
 - Closing Settings or scanner category management restores usable focus when the original item has been rebuilt or removed.
 - Map tack labels remain available if Detailed Map Tacks fails to supply its extra information.

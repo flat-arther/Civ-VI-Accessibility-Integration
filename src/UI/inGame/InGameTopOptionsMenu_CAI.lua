@@ -156,7 +156,7 @@ local function BuildPanel()
 end
 
 local function PopPausePanel()
-    if not mgr then return end
+    if not m_Panel then return end
     mgr:RemoveFromStack(PANEL_ID)
     m_Panel = nil
     m_ButtonList = nil
@@ -175,6 +175,16 @@ end
 
 OnExitGameAskAreYouSure = WrapFunc(OnExitGameAskAreYouSure, function(orig)
     CAI.Silence()
+    orig()
+end)
+
+OnYes = WrapFunc(OnYes, function(orig)
+    PopPausePanel()
+    orig()
+end)
+
+OnExitGame = WrapFunc(OnExitGame, function(orig)
+    PopPausePanel()
     orig()
 end)
 

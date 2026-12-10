@@ -26,6 +26,7 @@ local m_catOtherCivs         = nil ---@type UIWidget|nil
 local m_catCityStates        = nil ---@type UIWidget|nil
 local m_missionList          = nil ---@type UIWidget|nil
 local m_dialog               = nil ---@type UIWidget|nil
+local m_placementRequested   = false
 
 local m_capturedDestinations = {} ---@type table[]
 local m_capturedMissions     = {} ---@type table[]
@@ -74,11 +75,15 @@ local function GetUsedControls(capturedRows)
 end
 
 local function ReadVanillaDestinationMode()
-    if Controls.MissionPanel and not Controls.MissionPanel:IsHidden() then
-        return false
+    -- Selecting a city previews its missions before placement is confirmed.
+    if Controls.DestinationChooserButtons and not Controls.DestinationChooserButtons:IsHidden() then
+        return true
     end
     if Controls.DestinationPanel and not Controls.DestinationPanel:IsHidden() then
         return true
+    end
+    if Controls.MissionPanel and not Controls.MissionPanel:IsHidden() then
+        return false
     end
     return UI.GetInterfaceMode() == InterfaceModeTypes.SPY_TRAVEL_TO_CITY
 end
@@ -300,6 +305,7 @@ end
 -- ============================================================================
 
 local function CloseConfirmDialog()
+    m_placementRequested = false
     if m_dialog and mgr then
         mgr:RemoveFromStack(m_dialog:GetId())
         m_dialog = nil
@@ -323,6 +329,7 @@ local function OpenConfirmDialog(destIndex)
 
     local confirmBtn = mgr:CreateWidget(mgr:GenerateWidgetId("CAIEspionage_ConfirmBtn"), "Button", {
         Label = function() return Locale.Lookup("LOC_CONFIRM") end,
+        DisabledPredicate = function() return m_placementRequested end,
     })
     confirmBtn:On("activate", function()
         Controls.ConfirmButton:DoLeftClick()
@@ -330,6 +337,7 @@ local function OpenConfirmDialog(destIndex)
 
     local reselectBtn = mgr:CreateWidget(mgr:GenerateWidgetId("CAIEspionage_ReselectBtn"), "Button", {
         Label = function() return Locale.Lookup("LOC_CAI_ESPIONAGE_CONFIRM_CANCEL") end,
+        DisabledPredicate = function() return m_placementRequested end,
     })
     reselectBtn:On("activate", function()
         Controls.CancelButton:DoLeftClick()
@@ -349,7 +357,6 @@ local function OpenConfirmDialog(destIndex)
             MSG = KeyEvents.KeyUp,
             Description = "LOC_CAI_KB_CLOSE",
             Action = function()
-                CloseConfirmDialog()
                 Controls.CancelButton:DoLeftClick()
                 return true
             end,
@@ -826,14 +833,28 @@ OnSelectDestination = WrapFunc(OnSelectDestination, function(orig, city)
 end)
 
 OnCancel = WrapFunc(OnCancel, function(orig)
+    if m_placementRequested then return end
     m_caiCity = nil
+    orig()
     CloseConfirmDialog()
+end)
+
+TeleportToSelectedCity = WrapFunc(TeleportToSelectedCity, function(orig)
+    -- Vanilla only calls this for travel. Same-city counterspy placement
+    -- switches the chooser to missions without issuing an operation.
+    if m_dialog and m_caiSpy and m_caiCity then
+        local x, y = m_caiCity:GetX(), m_caiCity:GetY()
+        local params = { [UnitOperationTypes.PARAM_X] = x, [UnitOperationTypes.PARAM_Y] = y }
+        m_placementRequested = UnitManager.CanStartOperation(
+            m_caiSpy, UnitOperationTypes.SPY_TRAVEL_NEW_CITY, Map.GetPlot(x, y), params)
+    end
     orig()
 end)
 
 OnConfirmPlacement = WrapFunc(OnConfirmPlacement, function(orig)
+    if m_placementRequested then return end
     orig()
-    CloseConfirmDialog()
+    if not m_placementRequested then CloseConfirmDialog() end
 end)
 
 Refresh = WrapFunc(Refresh, function(orig)
