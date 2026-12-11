@@ -19,6 +19,8 @@
 
 ### Fixed
 
+- Revealed nuclear targets retain their known improvement, district or terrain name under fog.
+
 - Nuclear fallout counts include newly contaminated revealed tiles under fog from your own strikes.
 
 - Nuclear strike summaries retain revealed city names through detonation.

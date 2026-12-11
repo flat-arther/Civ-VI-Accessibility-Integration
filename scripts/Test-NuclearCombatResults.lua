@@ -460,7 +460,23 @@ check(not has("Killed units:"), "empty casualty heading is omitted")
 setup()
 plots[4].hidden = true; collector.ObservePlot(4, 0)
 collector.Detonated(4, 0, 0, 0); collector.Flush()
-check(has("vs Unexplored.") and not has("Grassland"), "hidden non-city target says unexplored without exposing terrain")
+check(has("vs Grassland.") and not has("Unexplored"), "revealed terrain remains known without current line of sight")
+setup()
+GameInfo.Improvements[2] = { Name = "Plantation" }
+plots[1].hidden, plots[1].improvement = true, 2
+collector.ObservePlot(1, 0)
+collector.Combat(combat(1)); collector.Flush()
+collector.Detonated(1, 0, 0, 0); collector.Flush()
+check(has("vs German Plantation.") and not has("Unexplored"), "revealed plantation under fog is named after the launch/detonation gap")
+setup()
+plots[4].hidden, plots[4].district = true, 1
+collector.ObservePlot(4, 0)
+collector.Detonated(4, 0, 0, 0); collector.Flush()
+check(has("vs German Campus.") and not has("Unexplored"), "revealed district remains known under fog")
+setup()
+plots[3].hidden = true
+collector.Detonated(3, 0, 0, 0); collector.Flush()
+check(not has("Machine Gun"), "revealed terrain does not expose a foreign unit without current visibility")
 
 -- Capture the raw event without depending on any nuclear interpretation.
 local dumpStart = assert(source:find("local combatPayloadDump =", 1, true))

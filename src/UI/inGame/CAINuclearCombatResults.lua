@@ -285,7 +285,6 @@ function CAINuclearCombatResults.New(format)
             center = city(context.targetCity.owner, context.targetCity.id)
         end
         if center ~= nil then return Locale.Lookup(center:GetName()) end
-        if not visible(strike.x, strike.y) then return Locale.Lookup("LOC_CAI_PLOT_UNEXPLORED") end
         local defender = results ~= nil and results[CombatResultParameters.DEFENDER] or nil
         local name = componentName(defender)
         if name ~= nil then return name end
