@@ -278,7 +278,7 @@ local function BuildPanel()
     })
 
     m_list = mgr:CreateWidget(LIST_ID, "List", {
-        Label = function() return CAIText.ToString(Controls.Header_OriginText:GetText()) end,
+        Label = function() return Locale.Lookup("LOC_REPORTS_CITIES") end,
     })
     m_panel:AddChild(m_list)
 

@@ -2628,7 +2628,7 @@ local function BuildPanel()
         entry.tree = mgr:CreateWidget(treeId, "Tree", {
             Label = function()
                 return CAIText.JoinLines({
-                    tabDef.label,
+                    Locale.Lookup("LOC_CAI_CONTENT_STANDINGS"),
                     entry.tableKind == nil and m_viewMode == "table"
                         and Locale.Lookup("LOC_CAI_WORLD_RANKINGS_TABLE_UNAVAILABLE") or nil,
                 })
@@ -2639,7 +2639,7 @@ local function BuildPanel()
         })
         if entry.tableKind then
             entry.dataTable = mgr:CreateWidget("CAIWorldRank_Table" .. i, "DataTable", {
-                Label = function() return tabDef.label end,
+                Label = function() return Locale.Lookup("LOC_CAI_CONTENT_STANDINGS") end,
                 HiddenPredicate = function() return m_viewMode ~= "table" end,
             })
             entry.dataTable:On("row_focus_enter", function(_, row)

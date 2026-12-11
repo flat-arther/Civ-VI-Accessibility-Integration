@@ -1241,7 +1241,7 @@ local function BuildPanel()
 
     -- Tab 1: Great People
     m_ui.gpPage = m_ui.tabs:AddPage(function()
-        return Locale.Lookup("LOC_GREAT_PEOPLE_TAB_GREAT_PEOPLE")
+        return Locale.Lookup("LOC_CAI_CONTENT_RECRUITMENT")
     end)
 
     m_ui.gpTable = mgr:CreateWidget(GP_TABLE_ID, "DataTable", {

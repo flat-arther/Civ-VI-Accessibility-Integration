@@ -1602,7 +1602,7 @@
       <Text>能力</Text>
     </Replace>
     <Replace Tag="LOC_CAI_GP_HEROES_LIST" Language="zh_Hans_CN">
-      <Text>英雄</Text>
+      <Text>英雄名册</Text>
     </Replace>
     <Replace Tag="LOC_CAI_GP_HEROES_PASSIVES" Language="zh_Hans_CN">
       <Text>被动能力</Text>
@@ -8192,5 +8192,74 @@
     <Row Tag="LOC_CAI_NUCLEAR_KILLED_UNITS" Language="zh_Hans_CN">
       <Text>被消灭的单位：{1_Names}</Text>
     </Row>
+    <Replace Tag="LOC_CAI_CONTENT_SAVED_GAMES" Language="zh_Hans_CN">
+      <Text>已保存的游戏</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_SAVED_MAPS" Language="zh_Hans_CN">
+      <Text>已保存的地图</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_SAVED_CONFIGURATIONS" Language="zh_Hans_CN">
+      <Text>已保存的配置</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_FILES_AND_FOLDERS" Language="zh_Hans_CN">
+      <Text>文件和文件夹</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_BASIC_SETTINGS" Language="zh_Hans_CN">
+      <Text>基本设置</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_AVAILABLE_GAMES" Language="zh_Hans_CN">
+      <Text>可用游戏</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_SESSIONS" Language="zh_Hans_CN">
+      <Text>游戏场次</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_PLACED_TACKS" Language="zh_Hans_CN">
+      <Text>已放置的标记</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_PROMOTION_PATHS" Language="zh_Hans_CN">
+      <Text>晋升路线</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_ORIGIN_CITIES" Language="zh_Hans_CN">
+      <Text>出发城市</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_ICON_AND_BELIEFS" Language="zh_Hans_CN">
+      <Text>图标和信条</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_RESOURCE_DISTRIBUTION" Language="zh_Hans_CN">
+      <Text>资源分布</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_GOVERNMENT_TYPES" Language="zh_Hans_CN">
+      <Text>政体类型</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_POLICY_CARDS" Language="zh_Hans_CN">
+      <Text>政策卡</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_COMPLETED_MISSIONS" Language="zh_Hans_CN">
+      <Text>已完成的任务</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_RECRUITMENT" Language="zh_Hans_CN">
+      <Text>招募</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_STANDINGS" Language="zh_Hans_CN">
+      <Text>排名</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_RESULTS_AND_EFFECTS" Language="zh_Hans_CN">
+      <Text>结果和效果</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_PROPOSALS_TO_SUBMIT" Language="zh_Hans_CN">
+      <Text>可提交的提案</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_PLACEMENT_TOOLS" Language="zh_Hans_CN">
+      <Text>放置工具</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_TEXT_ENTRIES" Language="zh_Hans_CN">
+      <Text>文本条目</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_RESEARCH_STATUS" Language="zh_Hans_CN">
+      <Text>研究状态</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_CIVIC_PROGRESS" Language="zh_Hans_CN">
+      <Text>市政进度</Text>
+    </Replace>
   </LocalizedText>
 </GameData>

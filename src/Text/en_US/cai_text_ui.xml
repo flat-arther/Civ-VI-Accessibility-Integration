@@ -1602,7 +1602,7 @@
       <Text>Abilities</Text>
     </Row>
     <Row Tag="LOC_CAI_GP_HEROES_LIST" Language="en_US">
-      <Text>Heroes</Text>
+      <Text>Hero roster</Text>
     </Row>
     <Row Tag="LOC_CAI_GP_HEROES_PASSIVES" Language="en_US">
       <Text>Passive abilities</Text>
@@ -8205,6 +8205,75 @@
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_KILLED_UNITS" Language="en_US">
       <Text>Killed units: {1_Names}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_CONTENT_SAVED_GAMES" Language="en_US">
+      <Text>Saved games</Text>
+    </Row>
+    <Row Tag="LOC_CAI_CONTENT_SAVED_MAPS" Language="en_US">
+      <Text>Saved maps</Text>
+    </Row>
+    <Row Tag="LOC_CAI_CONTENT_SAVED_CONFIGURATIONS" Language="en_US">
+      <Text>Saved configurations</Text>
+    </Row>
+    <Row Tag="LOC_CAI_CONTENT_FILES_AND_FOLDERS" Language="en_US">
+      <Text>Files and folders</Text>
+    </Row>
+    <Row Tag="LOC_CAI_CONTENT_BASIC_SETTINGS" Language="en_US">
+      <Text>Basic settings</Text>
+    </Row>
+    <Row Tag="LOC_CAI_CONTENT_AVAILABLE_GAMES" Language="en_US">
+      <Text>Available games</Text>
+    </Row>
+    <Row Tag="LOC_CAI_CONTENT_SESSIONS" Language="en_US">
+      <Text>Sessions</Text>
+    </Row>
+    <Row Tag="LOC_CAI_CONTENT_PLACED_TACKS" Language="en_US">
+      <Text>Placed tacks</Text>
+    </Row>
+    <Row Tag="LOC_CAI_CONTENT_PROMOTION_PATHS" Language="en_US">
+      <Text>Promotion paths</Text>
+    </Row>
+    <Row Tag="LOC_CAI_CONTENT_ORIGIN_CITIES" Language="en_US">
+      <Text>Origin cities</Text>
+    </Row>
+    <Row Tag="LOC_CAI_CONTENT_ICON_AND_BELIEFS" Language="en_US">
+      <Text>Icon and beliefs</Text>
+    </Row>
+    <Row Tag="LOC_CAI_CONTENT_RESOURCE_DISTRIBUTION" Language="en_US">
+      <Text>Resource distribution</Text>
+    </Row>
+    <Row Tag="LOC_CAI_CONTENT_GOVERNMENT_TYPES" Language="en_US">
+      <Text>Government types</Text>
+    </Row>
+    <Row Tag="LOC_CAI_CONTENT_POLICY_CARDS" Language="en_US">
+      <Text>Policy cards</Text>
+    </Row>
+    <Row Tag="LOC_CAI_CONTENT_COMPLETED_MISSIONS" Language="en_US">
+      <Text>Completed missions</Text>
+    </Row>
+    <Row Tag="LOC_CAI_CONTENT_RECRUITMENT" Language="en_US">
+      <Text>Recruitment</Text>
+    </Row>
+    <Row Tag="LOC_CAI_CONTENT_STANDINGS" Language="en_US">
+      <Text>Standings</Text>
+    </Row>
+    <Row Tag="LOC_CAI_CONTENT_RESULTS_AND_EFFECTS" Language="en_US">
+      <Text>Results and effects</Text>
+    </Row>
+    <Row Tag="LOC_CAI_CONTENT_PROPOSALS_TO_SUBMIT" Language="en_US">
+      <Text>Proposals to submit</Text>
+    </Row>
+    <Row Tag="LOC_CAI_CONTENT_PLACEMENT_TOOLS" Language="en_US">
+      <Text>Placement tools</Text>
+    </Row>
+    <Row Tag="LOC_CAI_CONTENT_TEXT_ENTRIES" Language="en_US">
+      <Text>Text entries</Text>
+    </Row>
+    <Row Tag="LOC_CAI_CONTENT_RESEARCH_STATUS" Language="en_US">
+      <Text>Research status</Text>
+    </Row>
+    <Row Tag="LOC_CAI_CONTENT_CIVIC_PROGRESS" Language="en_US">
+      <Text>Civic progress</Text>
     </Row>
   </LocalizedText>
 </GameData>

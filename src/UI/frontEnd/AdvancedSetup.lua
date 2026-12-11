@@ -2675,7 +2675,7 @@ local function BuildPanel()
 	CAI_Tabs = mgr:CreateWidget(mgr:GenerateWidgetId("CAISetup_Tabs"), "TabControl", {})
 
 	-- Basic page with a List container for all options
-	m_basicPage = CAI_Tabs:AddPage(function() return Controls.WindowTitle:GetText() end)
+	m_basicPage = CAI_Tabs:AddPage(function() return Locale.Lookup("LOC_CAI_CONTENT_BASIC_SETTINGS") end)
 	m_basicList = mgr:CreateWidget(mgr:GenerateWidgetId("CAISetup_BasicList"), "List")
 	m_basicPage:AddChild(m_basicList)
 

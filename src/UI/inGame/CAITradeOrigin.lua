@@ -96,7 +96,7 @@ function CAITradeOrigin.Create(mgr, adapter)
         })
 
         m_list = mgr:CreateWidget(LIST_ID, "List", {
-            Label = GetPanelTitle,
+            Label = function() return Locale.Lookup("LOC_CAI_CONTENT_ORIGIN_CITIES") end,
         })
         m_panel:AddChild(m_list)
     end

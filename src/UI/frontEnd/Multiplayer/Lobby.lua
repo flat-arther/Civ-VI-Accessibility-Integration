@@ -2013,7 +2013,7 @@ local function CAI_BuildGamesArea(parent)
 			local label = tab and CAIControl.Text(tab.Button) or (browserMode == LIST_COMPLETED_GAMES and LOC_LOBBY_COMPLETED_GAMES or LOC_LOBBY_MY_GAMES)
 			local page = CAI_Tabs:AddPage(function() return label end)
 			local tree = mgr:CreateWidget("CAILobbyGamesTree" .. tostring(browserMode), "Tree", {
-				Label = function() return label end,
+				Label = function() return Locale.Lookup("LOC_CAI_CONTENT_SESSIONS") end,
 			})
 			page:AddChild(tree)
 			CAI_TreesByBrowserMode[browserMode] = tree
@@ -2037,7 +2037,7 @@ local function CAI_BuildGamesArea(parent)
 	else
 		CAI_TreesByBrowserMode = {}
 		CAI_GamesTree = mgr:CreateWidget("CAILobbyGamesTree", "Tree", {
-			Label = function() return Controls.TitleLabel:GetText() end,
+			Label = function() return Locale.Lookup("LOC_CAI_CONTENT_AVAILABLE_GAMES") end,
 		})
 		CAI_RebuildGamesTree(CAI_GamesTree)
 		parent:AddChild(CAI_GamesTree)

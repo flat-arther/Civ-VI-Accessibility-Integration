@@ -1131,7 +1131,7 @@ local function CAI_BuildPanel()
 	})
 
 	CAI_OptionsList = mgr:CreateWidget("CAIHostGame_Options", "List", {
-		Label = function() return CAIControl.Text(Controls.TitleLabel) end,
+		Label = function() return Locale.Lookup("LOC_GAME_SETTINGS_TITLE") end,
 	})
 	CAI_Panel:AddChild(CAI_OptionsList)
 

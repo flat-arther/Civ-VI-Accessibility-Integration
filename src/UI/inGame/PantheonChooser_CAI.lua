@@ -78,7 +78,7 @@ local function BuildPanel()
     m_vanillaButtons = {}
 
     m_panel = mgr:CreateWidget(PANEL_ID, "Panel", {
-        Label = function() return Locale.Lookup("LOC_CAI_PANTHEON_CHOOSER_LIST") end,
+        Label = function() return Locale.Lookup("LOC_ACTION_PANEL_NEEDS_PANTHEON") end,
     })
 
     m_list = mgr:CreateWidget(LIST_ID, "List", {

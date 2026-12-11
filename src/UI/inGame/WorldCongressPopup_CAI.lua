@@ -1491,7 +1491,7 @@ local function BuildProposalsPage(page)
     page:ClearChildren()
 
     local proposalsList = mgr:CreateWidget(mgr:GenerateWidgetId("CAIWC_ProposalsList"), "List", {
-        Label = function() return Locale.Lookup("LOC_WORLD_CONGRESS_AVAILABLE_PROPOSALS") end,
+        Label = function() return Locale.Lookup("LOC_CAI_CONTENT_PROPOSALS_TO_SUBMIT") end,
     })
 
     local currentCategoryName = ""
@@ -1576,7 +1576,7 @@ local function BuildReviewBody()
     end)
 
     local reviewTree = mgr:CreateWidget(mgr:GenerateWidgetId("CAIWC_RevTree"), "Tree", {
-        Label = function() return Controls.Title:GetText() or "" end,
+        Label = function() return Locale.Lookup("LOC_CAI_CONTENT_RESULTS_AND_EFFECTS") end,
     })
 
     local emptyLabel = Controls.EmptyLabel

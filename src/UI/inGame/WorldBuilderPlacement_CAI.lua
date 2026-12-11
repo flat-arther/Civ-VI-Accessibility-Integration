@@ -881,7 +881,7 @@ local function BuildPanel()
     })
 
     m_toolList = mgr:CreateWidget("CAIWorldBuilderTools_List", "List", {
-        Label = function() return Locale.Lookup("LOC_CAI_WB_TOOLS_TITLE") end,
+        Label = function() return Locale.Lookup("LOC_CAI_CONTENT_PLACEMENT_TOOLS") end,
     })
     for _, tool in ipairs(CAI_TOOLS) do
         local toolRef = tool

@@ -1209,13 +1209,13 @@ local function BuildPanel()
     m_ui.polPage = m_ui.tabs:AddPage(function() return ControlText(Controls.ButtonPolicies) end)
 
     m_ui.govList = mgr:CreateWidget(GOV_LIST_ID, "List", {
-        Label = function() return ControlText(Controls.ButtonGovernments) end,
+        Label = function() return Locale.Lookup("LOC_CAI_CONTENT_GOVERNMENT_TYPES") end,
     })
     m_ui.govPage:AddChild(m_ui.govList)
     BuildGovernmentFooter(m_ui.govPage)
 
     m_ui.polTree = mgr:CreateWidget(POL_TREE_ID, "Tree", {
-        Label = function() return ControlText(Controls.ButtonPolicies) end,
+        Label = function() return Locale.Lookup("LOC_CAI_CONTENT_POLICY_CARDS") end,
     })
     m_ui.polPage:AddChild(m_ui.polTree)
     BuildPolicyFooter(m_ui.polPage)

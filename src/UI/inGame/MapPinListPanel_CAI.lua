@@ -435,7 +435,7 @@ local function BuildPanel()
     })
 
     m_list = mgr:CreateWidget(LIST_ID, "List", {
-        Label = function() return Locale.Lookup("LOC_HUD_MAP_PIN_LIST") end,
+        Label = function() return Locale.Lookup("LOC_CAI_CONTENT_PLACED_TACKS") end,
     })
     m_panel:AddChild(m_list)
 

@@ -2,6 +2,12 @@
 
 ## 2026-12-11
 
+### Nested widget labels
+
+Gave nested controls distinct labels in menus, game setup, multiplayer, in-game screens and World Builder. Kept Available Pantheons on the list and used the native Choose Pantheon title for its panel. Updated all six UI translations and documented the [label convention](ui-manager.md#5-speech-model).
+
+Repository verification passed. A separate Lua check confirmed the save tree labels for games, World Builder maps, tiled maps and configurations. No in-game speech check was performed.
+
 ### GameView and InterfaceMode speech
 
 Muted the GameView and InterfaceMode roles. With global role speech enabled, the widget harness confirmed both labels remained audible without their roles and a button still announced its role. Repository verification passed. The user confirmed both changes in game.

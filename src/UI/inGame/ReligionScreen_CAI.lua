@@ -982,7 +982,7 @@ local function RebuildSetupPanel()
 
     -- Parameter list container (List widget, not Panel)
     local paramList = mgr:CreateWidget(mgr:GenerateWidgetId("CAIRel_ParamList"), "List", {
-        Label = function() return Locale.Lookup("LOC_CAI_RELIGION_SETUP_PANEL") end,
+        Label = function() return Locale.Lookup("LOC_CAI_CONTENT_ICON_AND_BELIEFS") end,
         WrapAround = false,
     })
 

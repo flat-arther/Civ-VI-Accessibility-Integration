@@ -82,7 +82,7 @@ end
 
 local function BuildButtonList()
     m_ButtonList = mgr:CreateWidget(BUTTON_LIST_ID, "List", {
-        Label = function() return Controls.WindowTitle:GetText() end,
+        Label = function() return Locale.Lookup("LOC_CAI_DIPLOMACY_ACTIONS") end,
         HiddenPredicate = function() return Controls.MainStack:IsHidden() end,
     })
     m_Panel:AddChild(m_ButtonList)

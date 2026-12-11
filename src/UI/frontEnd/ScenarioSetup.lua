@@ -1457,7 +1457,7 @@ local function CAI_BuildPanel()
 	})
 	CAI_Tabs = mgr:CreateWidget("CAIScenarioSetup_Tabs", "TabControl")
 
-	CAI_BasicPage = CAI_Tabs:AddPage(function() return Controls.WindowTitle:GetText() end)
+	CAI_BasicPage = CAI_Tabs:AddPage(function() return Locale.Lookup("LOC_CAI_CONTENT_BASIC_SETTINGS") end)
 	CAI_BasicList = mgr:CreateWidget("CAIScenarioSetup_BasicList", "List")
 	CAI_BasicPage:AddChild(CAI_BasicList)
 

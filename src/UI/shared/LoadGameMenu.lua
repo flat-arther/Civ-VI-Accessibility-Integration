@@ -865,7 +865,7 @@ local function BuildPanel()
 
 	-- 2a. Save tree (shown when not in directory view)
 	CAI_SaveTree = mgr:CreateWidget(mgr:GenerateWidgetId("CAILoadSaves"), "Tree", {
-		Label = function() return Controls.WindowHeader:GetText() end,
+		Label = GetSaveTreeLabel,
 		HiddenPredicate = function() return IsDirectoryBrowser() end,
 	})
 
@@ -874,7 +874,7 @@ local function BuildPanel()
 
 	-- 2b. Directory list (shown when in directory view)
 	CAI_DirList = mgr:CreateWidget(mgr:GenerateWidgetId("CAILoadDirs"), "List", {
-		Label = function() return Controls.WindowHeader:GetText() end,
+		Label = function() return Locale.Lookup("LOC_CAI_CONTENT_FILES_AND_FOLDERS") end,
 		HiddenPredicate = function() return not IsDirectoryBrowser() end,
 	})
 	CAI_Panel:AddChild(CAI_DirList)

@@ -754,7 +754,7 @@ local function RebuildMissionHistoryTree()
 
     if #m_cachedMissions > 0 then
         local mhCat = mgr:CreateWidget(mgr:GenerateWidgetId("CAIEspOv_MHCat"), "TreeItem", {
-            Label = function() return Locale.Lookup("LOC_CAI_ESPIONAGE_TAB_MISSION_HISTORY") end,
+            Label = function() return Locale.Lookup("LOC_CAI_CONTENT_COMPLETED_MISSIONS") end,
             FocusKey = "cat:mission_history",
         })
         mhCat:SetFocusSound(HOVER_SOUND)

@@ -266,7 +266,7 @@ local function BuildTextPage(page)
     page:AddChild(langDD)
 
     m_textList = mgr:CreateWidget(mgr:GenerateWidgetId("CAIWBME_List"), "List", {
-        Label = function() return Locale.Lookup("LOC_WORLDBUILDER_TAB_TEXT") end,
+        Label = function() return Locale.Lookup("LOC_CAI_CONTENT_TEXT_ENTRIES") end,
     })
     page:AddChild(m_textList)
     RefreshTextList()

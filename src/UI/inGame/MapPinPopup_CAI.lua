@@ -189,7 +189,7 @@ local function BuildPanel()
     local canRename = GameCapabilities.HasCapability("CAPABILITY_RENAME")
     if canRename then
         m_nameEdit = mgr:CreateWidget(mgr:GenerateWidgetId("CAIMapPinPopup_Name"), "EditBox", {
-            Label = function() return Locale.Lookup("LOC_MAP_PIN_POPUP_TITLE") end,
+            Label = function() return Locale.Lookup("LOC_REPORTS_SORT_NAME") end,
             AlwaysEdit = true,
             HighlightOnEdit = true,
             EnterToCommit = false,

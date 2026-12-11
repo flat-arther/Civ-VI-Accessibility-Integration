@@ -1595,7 +1595,7 @@
       <Text>Habilidades</Text>
     </Replace>
     <Replace Tag="LOC_CAI_GP_HEROES_LIST" Language="es_ES">
-      <Text>Héroes</Text>
+      <Text>Plantel de héroes</Text>
     </Replace>
     <Replace Tag="LOC_CAI_GP_HEROES_PASSIVES" Language="es_ES">
       <Text>Habilidades pasivas</Text>
@@ -8182,5 +8182,74 @@
     <Row Tag="LOC_CAI_NUCLEAR_KILLED_UNITS" Language="es_ES">
       <Text>Unidades eliminadas: {1_Names}</Text>
     </Row>
+    <Replace Tag="LOC_CAI_CONTENT_SAVED_GAMES" Language="es_ES">
+      <Text>Partidas guardadas</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_SAVED_MAPS" Language="es_ES">
+      <Text>Mapas guardados</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_SAVED_CONFIGURATIONS" Language="es_ES">
+      <Text>Configuraciones guardadas</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_FILES_AND_FOLDERS" Language="es_ES">
+      <Text>Archivos y carpetas</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_BASIC_SETTINGS" Language="es_ES">
+      <Text>Ajustes básicos</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_AVAILABLE_GAMES" Language="es_ES">
+      <Text>Partidas disponibles</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_SESSIONS" Language="es_ES">
+      <Text>Sesiones</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_PLACED_TACKS" Language="es_ES">
+      <Text>Chinchetas colocadas</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_PROMOTION_PATHS" Language="es_ES">
+      <Text>Rutas de ascenso</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_ORIGIN_CITIES" Language="es_ES">
+      <Text>Ciudades de origen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_ICON_AND_BELIEFS" Language="es_ES">
+      <Text>Icono y creencias</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_RESOURCE_DISTRIBUTION" Language="es_ES">
+      <Text>Distribución de recursos</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_GOVERNMENT_TYPES" Language="es_ES">
+      <Text>Tipos de gobierno</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_POLICY_CARDS" Language="es_ES">
+      <Text>Cartas de políticas</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_COMPLETED_MISSIONS" Language="es_ES">
+      <Text>Misiones completadas</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_RECRUITMENT" Language="es_ES">
+      <Text>Reclutamiento</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_STANDINGS" Language="es_ES">
+      <Text>Clasificación</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_RESULTS_AND_EFFECTS" Language="es_ES">
+      <Text>Resultados y efectos</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_PROPOSALS_TO_SUBMIT" Language="es_ES">
+      <Text>Propuestas para presentar</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_PLACEMENT_TOOLS" Language="es_ES">
+      <Text>Herramientas de colocación</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_TEXT_ENTRIES" Language="es_ES">
+      <Text>Entradas de texto</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_RESEARCH_STATUS" Language="es_ES">
+      <Text>Estado de la investigación</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_CIVIC_PROGRESS" Language="es_ES">
+      <Text>Progreso de principios</Text>
+    </Replace>
   </LocalizedText>
 </GameData>

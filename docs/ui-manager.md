@@ -526,6 +526,13 @@ otherWidget:Announce({ "value" })       -- only the value element
 
 ## 5. Speech model
 
+Name the panel for the screen, each tab for its section and each nested
+control for its contents or editable value. Keep roles out of labels.
+For example, entering the pause menu announces Menu, panel followed by
+Actions, list. Check the whole focus path, including the active tab page.
+The tab control itself is transparent. Alternate views of the same content
+can share a label when only one is visible.
+
 Speech is **one TTS line per widget** — the Windows screen-reader convention.
 Focus changes produce N lines (N = widgets in the path tail from the
 divergence index), all sent through `SpeakLines(lines, true)`. First line
