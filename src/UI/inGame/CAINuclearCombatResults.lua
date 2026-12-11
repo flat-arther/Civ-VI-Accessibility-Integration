@@ -152,9 +152,8 @@ function CAINuclearCombatResults.New(format)
     function self.DistrictDamage(owner, id, defenseType, damage, previous)
         local district = Players[owner]:GetDistricts():FindID(id)
         if district ~= nil and damage > previous then
-            record(defenseType == DefenseTypes.DISTRICT_OUTER and "walls" or "cityDamage",
-                district:GetX(), district:GetY(), owner, id, damage - previous,
-                damage >= district:GetMaxDamage(defenseType))
+            -- Qualify a local city/district as a participant without damage speech.
+            record("affected", district:GetX(), district:GetY(), owner, id, true)
         end
     end
 
@@ -164,12 +163,12 @@ function CAINuclearCombatResults.New(format)
         local index, previous = plot:GetIndex(), self.improvements[plot:GetIndex()]
         if visible(x, y) then self.improvements[index] = pillaged
         else self.improvements[index] = nil end
-        if previous == false and pillaged then record("improvement", x, y, owner, index, true) end
+        if previous == false and pillaged then record("improvement", x, y, owner, index, true, improvement) end
     end
 
     function self.DistrictPillaged(owner, id, cityID, x, y, districtType, completion, pillaged)
         local info = GameInfo.Districts[districtType]
-        if pillaged and info ~= nil and not info.CityCenter then record("district", x, y, owner, id, true) end
+        if pillaged and info ~= nil and not info.CityCenter then record("district", x, y, owner, id, true, districtType) end
     end
 
     function self.Detonated(x, y, owner, weapon)
@@ -195,8 +194,7 @@ function CAINuclearCombatResults.New(format)
                     if target ~= nil and PlayersVisibility[observer]:IsRevealed(location.x, location.y) then
                         context.targetCity = { owner = target:GetOwner(), id = target:GetID() }
                     end
-                    -- Player district membership and defense getters are native UI APIs.
-                    -- Snapshot city ids plus pre-strike values only to measure a delta.
+                    -- Snapshot known city populations for the loss announcement.
                     for _, player in ipairs(PlayerManager.GetAlive()) do
                         for _, district in player:GetDistricts():Members() do
                             local x, y = district:GetX(), district:GetY()
@@ -205,9 +203,7 @@ function CAINuclearCombatResults.New(format)
                                 and (visible(x, y) or (context.owner == observer and PlayersVisibility[observer]:IsRevealed(x, y))) then
                                 local targetCity = district:GetCity()
                                 context.cities[#context.cities + 1] = { owner = targetCity:GetOwner(), id = targetCity:GetID(),
-                                    districtID = district:GetID(), x = x, y = y, population = targetCity:GetPopulation(),
-                                    damage = district:GetDamage(DefenseTypes.DISTRICT_GARRISON),
-                                    walls = district:GetDamage(DefenseTypes.DISTRICT_OUTER) }
+                                    x = x, y = y, population = targetCity:GetPopulation() }
                                 self.population[key(targetCity:GetOwner(), targetCity:GetID())] = targetCity:GetPopulation()
                             end
                         end
@@ -296,23 +292,13 @@ function CAINuclearCombatResults.New(format)
             or FormatOwnedName(GetPlayerOwnershipPrefix(strike.owner), weaponName)
         append(parts, "LOC_CAI_NUCLEAR_INTRO", launcher, targetName(strike, results))
         local attackerID = attacker ~= nil and attacker[CombatResultParameters.ID] or nil
-        if attackerName ~= nil and attackerID.type ~= ComponentType.UNIT then
-            CAIText.AppendIfNonEmpty(parts, format.Damage(attackerName, format.DamageValue(attacker)))
-        end
         local handled, killed = {}, {}
         if attackerID ~= nil then handled["unitDamage" .. key(attackerID.player, attackerID.id)] = true end
         local defender = results ~= nil and results[CombatResultParameters.DEFENDER] or nil
         local defenderID = defender ~= nil and defender[CombatResultParameters.ID] or nil
         local defenderName = componentName(defender)
-        if defenderName ~= nil then
-            if format.SpeakWalls(defender) and format.WallDamage(defender) > 0 then
-                append(parts, "LOC_CAI_COMBAT_RESULT_WALLS_TOOK_DAMAGE", defenderName, format.WallDamage(defender))
-            end
-            if defenderID.type ~= ComponentType.UNIT then
-                CAIText.AppendIfNonEmpty(parts, format.Damage(defenderName, format.DamageValue(defender)))
-            end
-            local id = defender[CombatResultParameters.ID]
-            handled[(id.type == ComponentType.UNIT and "unitDamage" or "cityDamage") .. key(id.player, id.id)] = true
+        if defenderName ~= nil and defenderID.type == ComponentType.UNIT then
+            handled["unitDamage" .. key(defenderID.player, defenderID.id)] = true
         end
         -- Resolved defense participants retain exactly the ordinary combat wording.
         if results ~= nil then
@@ -326,14 +312,13 @@ function CAINuclearCombatResults.New(format)
                     CAIText.AppendIfNonEmpty(parts, format.Support(name, 0, entry[2], entry[3]))
                 end
             end
-            if format.Killed(attacker) and attackerName ~= nil then
+            if attackerName ~= nil and attackerID.type == ComponentType.UNIT and format.Killed(attacker) then
                 append(parts, "LOC_CAI_COMBAT_RESULT_KILLED", attackerName)
                 killed["unitDamage" .. key(attackerID.player, attackerID.id)] = true
             end
             if defenderName ~= nil then
-                if format.WallsDestroyed(defender) then append(parts, "LOC_CAI_COMBAT_RESULT_WALLS_DESTROYED", defenderName) end
                 -- A nuclear blast never captures the city, even at zero health.
-                if format.Killed(defender) and not format.IsCity(defender) then
+                if defenderID.type == ComponentType.UNIT and format.Killed(defender) then
                     append(parts, "LOC_CAI_COMBAT_RESULT_KILLED", defenderName)
                     killed["unitDamage" .. key(defenderID.player, defenderID.id)] = true
                 end
@@ -349,17 +334,14 @@ function CAINuclearCombatResults.New(format)
                 local kind = change.kind
                 if kind == "improvement" or kind == "district" or kind == "fallout" then
                     local collection = kind == "improvement" and improvements or kind == "district" and districts or fallout
-                    collection[key(change.owner, change.id)] = true
-                elseif kind ~= "removed" or (weapon ~= nil and weapon.AffectUnits
-                    and UnitManager.GetUnit(change.owner, change.id) == nil) then
-                    local idKey = (kind == "walls" and "cityDamage" or kind) .. key(change.owner, change.id)
+                    collection[key(change.owner, change.id)] = kind == "fallout" and true or change.extra
+                elseif kind ~= "affected" and (kind ~= "removed" or (weapon ~= nil and weapon.AffectUnits
+                    and UnitManager.GetUnit(change.owner, change.id) == nil)) then
+                    local idKey = kind .. key(change.owner, change.id)
                     if kind == "killed" or kind == "removed" then idKey = "unitDamage" .. key(change.owner, change.id) end
                     local effect = effects[idKey]
                     if effect == nil then effect = { owner = change.owner, id = change.id, kind = kind }; effects[idKey] = effect end
                     if kind == "killed" or kind == "removed" then effect.killed = true
-                    elseif kind == "walls" then
-                        effect.walls = (effect.walls or 0) + change.value
-                        effect.wallsDestroyed = change.extra
                     else effect.damage = (effect.damage or 0) + change.value end
                 end
             end
@@ -383,31 +365,31 @@ function CAINuclearCombatResults.New(format)
             elseif effect.kind == "population" then
                 local target = city(effect.owner, effect.id)
                 if target ~= nil then append(parts, "LOC_CAI_NUCLEAR_POPULATION", Locale.Lookup(target:GetName()), effect.damage, target:GetPopulation()) end
-            else
-                local district = Players[effect.owner]:GetDistricts():FindID(effect.id)
-                if district ~= nil then
-                    local info = GameInfo.Districts[district:GetType()]
-                    local name = info.CityCenter and Locale.Lookup(district:GetCity():GetName()) or Locale.Lookup(info.Name)
-                    local sameCity = defenderName ~= nil and defenderID.type == ComponentType.CITY and info.CityCenter
-                        and defenderID.player == effect.owner and district:GetCity():GetID() == defenderID.id
-                    if not sameCity then
-                        if effect.walls ~= nil then append(parts, "LOC_CAI_COMBAT_RESULT_WALLS_TOOK_DAMAGE", name, effect.walls) end
-                        if effect.damage ~= nil then CAIText.AppendIfNonEmpty(parts, format.Damage(name, effect.damage)) end
-                        if effect.wallsDestroyed then append(parts, "LOC_CAI_COMBAT_RESULT_WALLS_DESTROYED", name) end
-                    end
-                end
             end
         end
         local function count(collection) local total = 0; for _ in pairs(collection) do total = total + 1 end; return total end
-        for _, entry in ipairs({ { improvements, "LOC_CAI_NUCLEAR_IMPROVEMENTS" },
-            { districts, "LOC_CAI_NUCLEAR_DISTRICTS" }, { fallout, "LOC_CAI_NUCLEAR_FALLOUT" } }) do
-            local total = count(entry[1])
-            if total > 0 then append(parts, entry[2], total) end
+        for _, entry in ipairs({ { districts, GameInfo.Districts, "LOC_CAI_NUCLEAR_DISTRICTS" },
+            { improvements, GameInfo.Improvements, "LOC_CAI_NUCLEAR_IMPROVEMENTS" } }) do
+            local names, types = {}, {}
+            for _, typeID in pairs(entry[1]) do
+                if not types[typeID] then
+                    types[typeID] = true
+                    local info = entry[2][typeID]
+                    if info ~= nil then names[#names + 1] = Locale.Lookup(info.Name)
+                    elseif CAILogging.ShouldLog("message") then
+                        LogMessage("NuclearTrace missing pillaged object type=" .. tostring(typeID))
+                    end
+                end
+            end
+            table.sort(names, function(left, right) return Locale.Compare(left, right) < 0 end)
+            if #names > 0 then append(parts, entry[3], table.concat(names, ", ")) end
         end
+        local total = count(fallout)
+        if total > 0 then append(parts, "LOC_CAI_NUCLEAR_FALLOUT", total) end
         return CAIText.JoinLines(parts, "[NEWLINE]")
     end
 
-    local function cityDifferences(strike, results)
+    local function populationDifferences(strike, results)
         local context = results ~= nil and self.contexts[results] or nil
         if context == nil then return end
         local function changed(kind, owner, id)
@@ -419,24 +401,13 @@ function CAINuclearCombatResults.New(format)
         end
         for _, before in ipairs(context.cities) do
             local target = city(before.owner, before.id)
-            local district = Players[before.owner]:GetDistricts():FindID(before.districtID)
-            if target ~= nil and district ~= nil then
-                local damage = district:GetDamage(DefenseTypes.DISTRICT_GARRISON)
-                local walls = district:GetDamage(DefenseTypes.DISTRICT_OUTER)
+            if target ~= nil then
                 local population = target:GetPopulation()
-                if damage > before.damage and not changed("cityDamage", before.owner, before.districtID) then
-                    record("cityDamage", before.x, before.y, before.owner, before.districtID, damage - before.damage)
-                end
-                if walls > before.walls and not changed("walls", before.owner, before.districtID) then
-                    record("walls", before.x, before.y, before.owner, before.districtID, walls - before.walls,
-                        walls >= district:GetMaxDamage(DefenseTypes.DISTRICT_OUTER))
-                end
                 if population < before.population and not changed("population", before.owner, before.id) then
                     record("population", before.x, before.y, before.owner, before.id, before.population - population)
                 end
                 if CAILogging.ShouldLog("message") then
                     LogMessage("NuclearTrace city owner=" .. before.owner .. " id=" .. before.id
-                        .. " damage=" .. before.damage .. "->" .. damage .. " walls=" .. before.walls .. "->" .. walls
                         .. " population=" .. before.population .. "->" .. population)
                 end
             end
@@ -480,7 +451,7 @@ function CAINuclearCombatResults.New(format)
             local results = matchCount == 1 and self.combats[candidate] or nil
             if results ~= nil then used[candidate] = true end
             strike.results = results
-            cityDifferences(strike, results)
+            populationDifferences(strike, results)
             local localEffect = strike.owner == Game.GetLocalPlayer()
             for _, change in ipairs(self.changes) do
                 if change.owner == Game.GetLocalPlayer() and belongs(change, strike) then localEffect = true end

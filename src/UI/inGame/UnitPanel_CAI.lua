@@ -3196,15 +3196,9 @@ local nuclearResults = CAINuclearCombatResults.New({
         return IsCombatVisibleToLocalPlayer(results, not CAISettings.GetBool("AnnounceUnownedCombatResults"))
     end,
     Name = ResolveCombatComponentName,
-    Damage = BuildCombatDamageClause,
-    DamageValue = GetCombatDamageValue,
     Support = BuildCombatSupportClause,
     Killed = IsCombatComponentKilled,
     SameComponent = AreCombatComponentIdsEqual,
-    WallDamage = GetCombatWallDamageValue,
-    SpeakWalls = ShouldSpeakCombatWallDamage,
-    WallsDestroyed = DidCombatWallsGetDestroyed,
-    IsCity = function(data) return IsCombatCityTarget(data, nil) end,
 })
 local function OnCombatResolved(results)
     combatPayloadDump.Write(results)

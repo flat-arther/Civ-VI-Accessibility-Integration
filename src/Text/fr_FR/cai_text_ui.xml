@@ -8160,10 +8160,10 @@
       <Text>{1_City} a perdu {2_Lost} de population ; il en reste {3_Remaining}</Text>
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_IMPROVEMENTS" Language="fr_FR">
-      <Text>{1_Count} {1_Count: plural 1?aménagement pillé; other?aménagements pillés;}</Text>
+      <Text>Aménagements pillés : {1_Names}</Text>
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_DISTRICTS" Language="fr_FR">
-      <Text>{1_Count} {1_Count: plural 1?quartier pillé; other?quartiers pillés;}</Text>
+      <Text>Quartiers pillés : {1_Names}</Text>
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_FALLOUT" Language="fr_FR">
       <Text>{1_Count} {1_Count: plural 1?case contaminée; other?cases contaminées;} par des retombées radioactives</Text>

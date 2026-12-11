@@ -2,7 +2,7 @@
 
 ### Added
 
-- Nuclear strikes have combat summaries naming the target and reporting observed damage, casualties, population losses, pillaging and fallout.
+- Nuclear strikes have combat summaries naming the target and reporting casualties, population losses, pillaged districts and improvements by name, and fallout.
 
 - Reward announcements identify the civilization and numbered unit receiving matched tribal village, barbarian outpost and pillage rewards, including local clan raids. Pillage messages also name the visible target and its owner. Matched experience rewards explicitly say how much experience was gained and retain promotion availability.
 
@@ -15,7 +15,7 @@
 
 ### Fixed
 
-- Nuclear strike summaries name revealed cities, report city and wall damage, and omit unit damage amounts.
+- Nuclear strike summaries retain revealed city names through detonation.
 
 - Opening a Historic Moment no longer reads its internal numeric ID before the history panel.
 

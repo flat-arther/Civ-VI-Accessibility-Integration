@@ -12,6 +12,7 @@ Locale = { Lookup = function(tag, ...)
     end)
     return (text:gsub("{(%d+)_[^{}]+}", function(i) return tostring(assert(args[tonumber(i)], tag)) end))
 end }
+Locale.Compare = function(left, right) return left == right and 0 or left < right and -1 or 1 end
 CAIText = {
     AppendIfNonEmpty = function(t, value) if value ~= nil and value ~= "" then t[#t + 1] = value end end,
     JoinLines = function(t, separator) return table.concat(t, separator) end,
@@ -173,19 +174,18 @@ collector.Detonated(2, 0, 0, 0)
 collector.Flush()
 check(#output == 1, "one summary for the whole strike")
 check(has("Roman Bomber, Nuclear Device on Berlin."), "city intro uses on")
-for _, text in ipairs({ "Berlin walls took 100", "Berlin took 200", "Berlin walls destroyed",
-    "German Infantry killed", "German Machine Gun killed", "Berlin lost 8 population; 4 remain",
-    "1 improvement pillaged", "1 district pillaged", "3 tiles contaminated with fallout" }) do check(has(text), text) end
+for _, text in ipairs({ "German Infantry killed", "German Machine Gun killed", "Berlin lost 8 population; 4 remain",
+    "Pillaged districts: Campus", "Pillaged improvements: Farm", "3 tiles contaminated with fallout" }) do check(has(text), text) end
 check(not has("captured"), "nuclear damage never captures a city")
 local _, damageCopies = output[1].text:gsub("Berlin took 200", "")
-check(damageCopies == 1, "component and district events do not duplicate damage")
+check(damageCopies == 0 and not has("walls took") and not has("walls destroyed"), "component and district events have no damage or wall readouts")
 check(output[1].category == "combat" and output[1].location.x == 2, "existing message history and location metadata")
 collector.Flush(); check(#output == 1, "no replay on later publish")
 
 setup()
 collector.Detonated(1, 0, 0, 0); collector.Flush()
 check(has("Roman Nuclear Device on German Farm."), "improvement target without launcher payload")
-check(not has("pillaged"), "existing/current state is not assumed to be a new pillage")
+check(not has("Pillaged "), "existing/current state is not assumed to be a new pillage")
 setup()
 collector.Detonated(3, 0, 0, 0); collector.Flush()
 check(has("on German Machine Gun."), "unit target")
@@ -199,7 +199,7 @@ result[C.ATTACKER][C.DAMAGE_TO] = 80
 result[C.INTERCEPTOR] = component(1, 4, ComponentType.UNIT, 80)
 collector.Combat(result); collector.Flush()
 check(not has("Roman Bomber took") and has("intercepted by German Fighter") and not has("for 80"), "nuclear interception names defense without unit damage amounts")
-check(has("nuclear attack failed") and not has("pillaged"), "failed strike has no blast totals")
+check(has("nuclear attack failed") and not has("Pillaged "), "failed strike has no blast totals")
 setup()
 result = combat(2)
 result[C.ANTI_AIR] = component(1, 4, ComponentType.UNIT)
@@ -224,16 +224,16 @@ setup()
 collector.Improvement(1, 0, 0, 1, -1, true)
 collector.Flush()
 collector.Detonated(2, 0, 0, 0); collector.Flush()
-check(not has("pillaged"), "earlier batch changes never attach to later strike")
+check(not has("Pillaged "), "earlier batch changes never attach to later strike")
 setup()
 collector.Improvement(3, 0, 0, 1, -1, true)
 collector.Detonated(2, 0, 0, 0); collector.Detonated(4, 0, 0, 0); collector.Flush()
-check(#output == 2 and not has("pillaged") and not output[1].text:find("pillaged", 1, true), "overlap does not guess effect attribution")
+check(#output == 2 and not has("Pillaged ") and not output[1].text:find("Pillaged ", 1, true), "overlap does not guess effect attribution")
 setup()
 collector.Combat({ [C.LOCATION] = { x = 1, y = 0 } })
 collector.Improvement(1, 0, 0, 1, -1, true)
 collector.Detonated(2, 0, 0, 0); collector.Flush()
-check(not has("pillaged"), "ordinary combat at a changed location prevents nuclear attribution")
+check(not has("Pillaged "), "ordinary combat at a changed location prevents nuclear attribution")
 setup()
 collector.UnitRemoved(1, 2); collector.Flush()
 check(#output == 0, "removal alone never produces a death announcement")
@@ -296,7 +296,7 @@ result[C.DEFENDER] = component(1, 10, ComponentType.CITY, 200, 200, 200)
 collector.Combat(result); collector.DistrictDamage(1, 20, DefenseTypes.DISTRICT_GARRISON, 200, 0)
 collector.Detonated(2, 0, 0, 0); collector.Flush()
 local _, cityCopies = output[1].text:gsub("Berlin took 200", "")
-check(cityCopies == 1 and not has("captured"), "CITY and city-center DISTRICT component ids share one damage result")
+check(cityCopies == 0 and not has("captured"), "CITY and city-center DISTRICT component ids produce neither damage nor capture readouts")
 setup()
 result = combat(3)
 result[C.DEFENDER] = component(1, 3, ComponentType.UNIT, 50, 50)
@@ -341,7 +341,7 @@ cities["1:10"].population = 4
 collector.Detonated(2, 0, 0, 0)
 collector.Flush()
 check(#output == 1 and has("Roman Bomber, Nuclear Device on Berlin."), "revealed city name survives the launch/detonation gap")
-check(has("Berlin took 200") and has("Berlin walls took 100") and has("Berlin walls destroyed"), "snapshot differences supply city damage despite placeholder defender")
+check(not has("Berlin took") and not has("Berlin walls"), "split-batch city strike has no damage or wall readouts")
 check(has("Berlin lost 8 population; 4 remain"), "snapshot population loss survives current-visibility baseline removal")
 check(not has("partial results") and not has("on plot"), "no unsolicited partial label or generic target for a known city")
 check(not has("Roman Bomber took") and not has("Roman Bomber unharmed"), "no launcher damage or unharmed clause")
@@ -358,14 +358,14 @@ collector.Flush() -- Damage can be published before WMDDetonated too.
 check(#output == 0, "intermediate damage publish remains pending")
 collector.Detonated(2, 0, 0, 0); collector.Flush()
 local _, copies = output[1].text:gsub("Berlin took 200", "")
-check(copies == 1, "own strike keeps real hidden-city damage events without duplicate snapshot damage")
+check(copies == 0, "own-strike damage events qualify participation without numeric speech")
 
 setup()
 result = combat(1) -- Farm at center, city on an adjacent blast tile.
 collector.Combat(result); collector.Flush()
 districts["1:20"].damage = 150
 collector.Detonated(1, 0, 0, 0); collector.Flush()
-check(has("on German Farm.") and has("Berlin took 150"), "city damage is included when city is outside the blast center")
+check(has("on German Farm.") and not has("Berlin took"), "city outside the blast center adds no numeric damage speech")
 
 setup()
 result = combat(2)
@@ -378,6 +378,38 @@ collector.UnitDamage(1, 2, 200, 0)
 collector.UnitKilled(1, 2, 0, 1); units["1:2"] = nil
 collector.Detonated(2, 0, 0, 0); collector.Flush()
 check(has("German Infantry killed") and not has("German Infantry took"), "lethal unit hit says killed without damage amount")
+
+setup()
+GameInfo.Districts[2] = { Name = "Harbor" }
+GameInfo.Improvements[1] = { Name = "Mine" }
+result = combat(2); result[C.WMD_TYPE] = 1
+collector.Combat(result); collector.Flush()
+collector.DistrictPillaged(1, 22, 10, 3, 0, 2, 100, true)
+collector.DistrictPillaged(1, 21, 10, 1, 0, 1, 100, true)
+collector.DistrictPillaged(1, 21, 10, 1, 0, 1, 100, true)
+collector.DistrictPillaged(1, 23, 10, 1, 0, 1, 100, true)
+collector.Improvement(3, 0, 1, 1, -1, true)
+collector.Improvement(1, 0, 0, 1, -1, true)
+collector.Improvement(0, 0, 0, 1, -1, true)
+collector.Detonated(2, 0, 0, 1); collector.Flush()
+check(has("Pillaged districts: Campus, Harbor"), "district list uses localized names sorted independently of event order")
+check(has("Pillaged improvements: Farm, Mine"), "improvement list uses native type ids and localized names")
+local _, districtListCopies = output[1].text:gsub("Pillaged districts:", "")
+check(districtListCopies == 1 and not has("Campus, Campus") and not has("Farm, Farm"), "duplicate events and repeated types do not repeat list names")
+check(output[1].text:find("Pillaged districts:", 1, true) < output[1].text:find("Pillaged improvements:", 1, true), "district list precedes improvement list")
+
+setup()
+collector.Improvement(3, 0, 1, 1, -1, true)
+GameInfo.Improvements[1].Name = "Quarry"
+collector.Detonated(2, 0, 0, 0); collector.Flush()
+check(has("Pillaged improvements: Quarry"), "pillage name is resolved live instead of cached at event time")
+check(not has("Pillaged districts:"), "empty category is omitted")
+GameInfo.Improvements[1].Name = "Mine"
+
+setup()
+collector.Detonated(2, 0, 0, 0); collector.DistrictDamage(1, 20, DefenseTypes.DISTRICT_GARRISON, 200, 0)
+collector.DistrictDamage(1, 20, DefenseTypes.DISTRICT_OUTER, 100, 0); collector.Flush()
+check(not has("Pillaged districts:") and not has("took") and not has("walls destroyed"), "district damage alone neither reads damage nor claims pillaging")
 
 -- Capture the raw event without depending on any nuclear interpretation.
 local dumpStart = assert(source:find("local combatPayloadDump =", 1, true))

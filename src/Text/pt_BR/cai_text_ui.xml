@@ -8172,10 +8172,10 @@
       <Text>{1_City} perdeu {2_Lost} de população; restam {3_Remaining}</Text>
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_IMPROVEMENTS" Language="pt_BR">
-      <Text>{1_Count} {1_Count: plural 1?melhoria pilhada; other?melhorias pilhadas;}</Text>
+      <Text>Melhorias pilhadas: {1_Names}</Text>
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_DISTRICTS" Language="pt_BR">
-      <Text>{1_Count} {1_Count: plural 1?distrito pilhado; other?distritos pilhados;}</Text>
+      <Text>Distritos pilhados: {1_Names}</Text>
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_FALLOUT" Language="pt_BR">
       <Text>{1_Count} {1_Count: plural 1?painel contaminado; other?painéis contaminados;} por precipitação radioativa</Text>

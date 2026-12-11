@@ -8172,10 +8172,10 @@
       <Text>{1_City}: utrata ludności: {2_Lost}; pozostało: {3_Remaining}</Text>
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_IMPROVEMENTS" Language="pl_PL">
-      <Text>Splądrowane ulepszenia: {1_Count}</Text>
+      <Text>Splądrowane ulepszenia: {1_Names}</Text>
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_DISTRICTS" Language="pl_PL">
-      <Text>Splądrowane dzielnice: {1_Count}</Text>
+      <Text>Splądrowane dzielnice: {1_Names}</Text>
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_FALLOUT" Language="pl_PL">
       <Text>Pola skażone opadem promieniotwórczym: {1_Count}</Text>
