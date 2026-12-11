@@ -628,6 +628,20 @@ PopupDialog.Open = WrapFunc(PopupDialog.Open, function(orig, self, optionalID)
     DialogWidget = mgr.WidgetHelpers.CreatePopupDialog(self)
     if not DialogWidget then return end
     DialogOwner = self
+    -- Buttonless progress dialogs represent in-flight native operations.
+    local hasButtons = false
+    local cancelButton
+    for _, control in ipairs(self.PopupControls) do
+        if control.Type == "Button" then
+            hasButtons = true
+            if control.Command == PopupDialog.COMMAND_CANCEL then cancelButton = control end
+        end
+    end
+    if hasButtons then
+        DialogWidget:On("dismiss", function()
+            if cancelButton then cancelButton.Callback() else self:Close() end
+        end)
+    end
     mgr:Push(DialogWidget, { priority = PopupPriority.Current })
 end)
 

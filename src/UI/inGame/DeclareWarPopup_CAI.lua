@@ -142,6 +142,7 @@ local function BuildDialog()
     m_caiDialog = mgr.WidgetHelpers.MakeGeneralDialog(GetTitle, buttonRow, BuildContentRows(), 1)
     if not m_caiDialog then return end
 
+    m_caiDialog:On("dismiss", function() OnClose() end)
     mgr:Push(m_caiDialog, { priority = PopupPriority.Current })
 end
 

@@ -307,6 +307,7 @@ function CAIText.SplitTextIntoLines(text, maxLength) end
 ---@alias CAIWidgetEvent
 ---| "focus_enter"     # widget or a descendant became part of the current focus path
 ---| "focus_leave"     # widget left the focus path
+---| "dismiss"         # owner cancels a dismissible root without accepting its action
 ---| "activate"        # button / menu item / tree-leaf activation
 ---| "value_changed"   # ValueWidget value changed (Toggle, Increment, EditBox Commit, SetValue without silent)
 ---| "text_changed"    # EditBox buffer changed; emitted after the edit is spoken
@@ -1584,6 +1585,14 @@ function UIScreenManager:RemoveFromStack(id, announce) end
 
 ---@return UIWidget|nil
 function UIScreenManager:GetTop() end
+
+---@param priority number
+function UIScreenManager:DismissAbovePriority(priority) end
+
+---@class CAIInputHelp
+---@field GetActionKeyBindings fun(actionId:integer):InputBinding[] Resolve both live keyboard gesture slots.
+---@type CAIInputHelp
+CAIWidgetHelpers_InputHelp = {}
 
 ---@return boolean
 function UIScreenManager:IsEmpty() end

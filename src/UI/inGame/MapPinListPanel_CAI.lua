@@ -285,6 +285,7 @@ local function ShowDeleteConfirmation(pinID)
             return true
         end,
     })
+    m_deleteDialog:On("dismiss", CloseDeleteDialog)
     mgr:Push(m_deleteDialog, { priority = PopupPriority.Current })
 end
 

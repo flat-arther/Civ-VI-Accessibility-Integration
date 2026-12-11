@@ -809,6 +809,7 @@ OnFileListQueryResults = WrapFunc(OnFileListQueryResults, function(orig, list, i
     CAI_LoadingFiles = false
     orig(list, id)
 	if CAI_Panel and not mgr:GetWidgetById(CAI_Panel:GetId(), false) then
+		CAI_Panel:On("dismiss", function() OnBack() end)
 		mgr:Push(CAI_Panel, { priority = PopupPriority.Current})
 	end
 end)

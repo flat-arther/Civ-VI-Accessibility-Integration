@@ -62,6 +62,7 @@ local function BuildDialog()
     m_CAI_DIALOG = mgr.WidgetHelpers.MakeGeneralDialog(GetTitle, { prevBtn, nextBtn }, content, 2)
 	if m_CAI_DIALOG then
 		if not mgr:GetWidgetById(m_CAI_DIALOG:GetId(), false) then
+			m_CAI_DIALOG:On("dismiss", function() OnClose() end)
 			mgr:Push(m_CAI_DIALOG, m_CurrentPriority)
 		end
 	end

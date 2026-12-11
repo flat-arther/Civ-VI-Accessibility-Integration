@@ -960,6 +960,7 @@ local function CommitSetup()
         1
     )
     if m_ui.dialog then
+        m_ui.dialog:On("dismiss", CloseConfirmDialog)
         mgr:Push(m_ui.dialog, PopupPriority.Current)
     end
 end
@@ -1117,6 +1118,7 @@ local function RebuildSetupPanel()
                     end
                 },
             })
+            m_ui.beliefList:On("dismiss", function() PopBeliefPicker() end)
             mgr:Push(m_ui.beliefList, PopupPriority.Current)
         end)
         pantheonSlot:AddInputBindings({
@@ -1282,6 +1284,7 @@ local function RebuildSetupPanel()
                         end
                     },
                 })
+                m_ui.beliefList:On("dismiss", function() PopBeliefPicker() end)
                 mgr:Push(m_ui.beliefList, PopupPriority.Current)
             end)
 

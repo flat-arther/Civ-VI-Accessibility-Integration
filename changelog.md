@@ -2,6 +2,8 @@
 
 ### Added
 
+- The online pause dialog shows who paused and lets you request or cancel your own pause. Configured pause shortcuts work from the dialog, and Escape opens the game menu. Higher dismissible overlays close when the pause dialog appears.
+
 - Game pause and resume announcements enter message history without moving focus. Ctrl+Shift+P speaks your pause request or cancellation without adding it to history. The shortcut can be rebound in keyboard settings.
 
 - Nuclear strikes have combat summaries naming the target and reporting casualties, population losses, pillaged districts and improvements by name, and fallout.

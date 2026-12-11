@@ -279,6 +279,7 @@ local function PushPanel()
     end
 
     BuildPanel()
+    m_panel:On("dismiss", function() OnCancel() end)
     mgr:Push(m_panel, { priority = PopupPriority.Current, focus = m_nameEdit or m_iconDD })
 end
 

@@ -1071,6 +1071,7 @@ local function BuildConfirmationDialog()
     )
 
     if m_confirmDialog then
+        m_confirmDialog:On("dismiss", function() Controls.PrevButton:DoLeftClick() end)
         mgr:Push(m_confirmDialog, { priority = PopupPriority.Current })
     end
 end

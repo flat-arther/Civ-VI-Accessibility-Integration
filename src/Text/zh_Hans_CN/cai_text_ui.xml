@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
   <LocalizedText>
+    <Row Tag="LOC_CAI_PAUSE_REQUEST" Language="zh_Hans_CN"><Text>请求暂停</Text></Row>
+    <Row Tag="LOC_CAI_PAUSE_CANCEL_REQUEST" Language="zh_Hans_CN"><Text>取消暂停请求</Text></Row>
     <Row Tag="LOC_CAI_PAUSE_REQUEST_ON" Language="zh_Hans_CN"><Text>你已请求暂停游戏。</Text></Row>
     <Row Tag="LOC_CAI_PAUSE_REQUEST_OFF" Language="zh_Hans_CN"><Text>你已取消暂停请求。</Text></Row>
     <Row Tag="LOC_CAI_GAME_UNPAUSED" Language="zh_Hans_CN"><Text>游戏已恢复。</Text></Row>

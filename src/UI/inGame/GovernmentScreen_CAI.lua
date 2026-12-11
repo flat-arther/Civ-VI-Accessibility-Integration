@@ -795,6 +795,7 @@ local function CreatePolicyPicker(slotIndex, rowIndex)
     if CAIModSupport.IsExtendedPolicyCardsActive() and CAIGovPolicyPickerEPC then
         m_ui.picker = CAIGovPolicyPickerEPC.BuildSlotPicker(BuildPickerContext(), slotIndex, rowIndex)
         UI.PlaySound("UI_Policies_Card_Take")
+        m_ui.picker:On("dismiss", function() ClosePicker(false) end)
         mgr:Push(m_ui.picker, PopupPriority.Current)
         return true
     end
@@ -840,6 +841,7 @@ local function CreatePolicyPicker(slotIndex, rowIndex)
     end
 
     UI.PlaySound("UI_Policies_Card_Take")
+    m_ui.picker:On("dismiss", function() ClosePicker(false) end)
     mgr:Push(m_ui.picker, PopupPriority.Current)
     return true
 end
@@ -850,6 +852,7 @@ local function OpenAllPoliciesTree()
     -- Extended Policy Cards swaps the read-only viewer for a table/tree effect panel.
     if CAIModSupport.IsExtendedPolicyCardsActive() and CAIGovPolicyPickerEPC then
         m_ui.allPolicies = CAIGovPolicyPickerEPC.BuildAllPolicies(BuildPickerContext())
+        m_ui.allPolicies:On("dismiss", CloseAllPolicies)
         mgr:Push(m_ui.allPolicies, PopupPriority.Current)
         return true
     end
@@ -885,6 +888,7 @@ local function OpenAllPoliciesTree()
     else
         BuildPolicyCategoryTree(m_ui.allPolicies, { IncludeActive = true })
     end
+    m_ui.allPolicies:On("dismiss", CloseAllPolicies)
     mgr:Push(m_ui.allPolicies, PopupPriority.Current)
     return true
 end

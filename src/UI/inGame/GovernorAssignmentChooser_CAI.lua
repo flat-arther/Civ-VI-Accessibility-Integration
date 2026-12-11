@@ -236,6 +236,7 @@ local function OpenConfirmDialog(rowIndex)
             end,
         },
     })
+    m_dialog:On("dismiss", CloseConfirmDialog)
     mgr:Push(m_dialog, PopupPriority.Current)
 end
 

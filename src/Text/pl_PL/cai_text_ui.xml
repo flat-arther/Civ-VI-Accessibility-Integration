@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
   <LocalizedText>
+    <Row Tag="LOC_CAI_PAUSE_REQUEST" Language="pl_PL"><Text>Poproś o pauzę</Text></Row>
+    <Row Tag="LOC_CAI_PAUSE_CANCEL_REQUEST" Language="pl_PL"><Text>Anuluj prośbę o pauzę</Text></Row>
     <Row Tag="LOC_CAI_PAUSE_REQUEST_ON" Language="pl_PL"><Text>Wysłano prośbę o pauzę.</Text></Row>
     <Row Tag="LOC_CAI_PAUSE_REQUEST_OFF" Language="pl_PL"><Text>Anulowano twoją prośbę o pauzę.</Text></Row>
     <Row Tag="LOC_CAI_GAME_UNPAUSED" Language="pl_PL"><Text>Gra wznowiona.</Text></Row>

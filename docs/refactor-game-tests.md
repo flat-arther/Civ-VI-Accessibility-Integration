@@ -1,13 +1,14 @@
 # Deferred game-test checklist
 
-## Online pause follow-up (2026-12-11; new checks)
+## Online pause modal follow-up (2026-12-11; new checks)
 
-- [ ] Ctrl+Shift+P toggles and speaks the local request before/during pause; request feedback is absent from history. Rebinding works.
-- [ ] Actual pause announces the native pausing player once; final resume announces Game unpaused once, both in notification history. No focus change occurs.
-- [ ] A and B request pause: A cancelling speaks only local cancellation and leaves pause active; B cancelling finally resumes. Owner handoff/repeated events do not repeat state messages.
-- [ ] Escape closes existing CAI UIs while paused after explicitly clearing the PausePanel input handler; native P/options access and teardown still work.
+- [ ] Dialog uses native priority, live paused-player text and Request pause / Cancel pause request. Local toggles speak directly; actual pause/final resume enter history once.
+- [ ] Primary and alternate configured keyboard gestures work from the text row in Shell; rebinding in options takes effect on return, each press toggles once even with duplicate key delivery, and unbound keys gain no default fallback. Validate in a translated UI.
+- [ ] Escape opens in-game top options; its input remains its own, closing it returns to pause, and the dialog consumes unrelated gameplay keys while topmost.
+- [ ] Current overlays listed in game-api.md cancel when pause appears: Civilopedia/deals, map pins, governor/government/religion/great-work/Congress pickers or confirmations, kick vote, options-intro, shared options/save/load and ordinary PopupDialog. Verify native rollback/cancel behavior, no accepted actions/votes, and diplomacy native force-close/rejection semantics.
+- [ ] CAI-only help/settings/action transients clean up without stuck flags or subscriptions. PlayerChange, EndGameMenu, mandatory loading/buttonless progress/movies and the native options-menu root remain intact.
+- [ ] Overlapping requests retain native aggregation: cancelling one cannot resume while another remains. Native unpause removes the dialog; teardown adds no false unpause entry.
 - [ ] Single-player, Hotseat and World Builder do not acquire online request behavior.
-- [ ] After the next read-only implementation stage: attempted end-turn, unit/movement/target and other gameplay edits say Game is paused without issuing requests; T appends pause status. Existing action lists and confirmations cannot retain actionable stale state; resume restores live eligibility. Cursor, inspection, navigation and unpause remain available.
 
 User confirmation, 2026-10-07: the user tested everything in this checklist and reports that every check passes. All listed game checks are closed as successful, including UI layering, frontend picker ownership, scanner, scenarios and supported mods. Earlier pending/unverified notes below describe the historical handoff and are superseded by this confirmation. This records user game testing, not an automated or Codex-run game test.
 

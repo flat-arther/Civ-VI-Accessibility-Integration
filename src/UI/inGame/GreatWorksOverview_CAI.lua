@@ -737,6 +737,7 @@ local function OpenPicker(dstCityBldgs, dstBuildingIndex, dstSlotIndex)
             }))
     end
 
+    m_ui.picker:On("dismiss", ClosePicker)
     mgr:Push(m_ui.picker, PopupPriority.Current)
 end
 

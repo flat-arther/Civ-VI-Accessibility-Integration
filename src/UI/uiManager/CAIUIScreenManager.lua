@@ -334,6 +334,20 @@ end
 ---@return UIWidget|nil
 function UIScreenManager:GetTop() return self.Stack[#self.Stack] end
 
+---Ask dismissible roots above a priority to cancel through their owner.
+---Roots without a dismiss listener (mandatory native surfaces) remain intact.
+---@param priority number
+function UIScreenManager:DismissAbovePriority(priority)
+    local roots = {}
+    for i = #self.Stack, 1, -1 do
+        local root = self.Stack[i]
+        if root.__priority > priority then roots[#roots + 1] = root end
+    end
+    for _, root in ipairs(roots) do
+        if self:GetWidgetById(root:GetId()) == root then root:Emit("dismiss") end
+    end
+end
+
 function UIScreenManager:IsEmpty() return #self.Stack == 0 end
 
 --#region Mod suspend/resume

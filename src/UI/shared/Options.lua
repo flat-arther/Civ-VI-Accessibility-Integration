@@ -2244,6 +2244,7 @@ local function OpenBindingCapture(actionId, slot)
     -- our listener then tears down the CAI capture widget.
     bindingCaptureListener = function() CloseBindingCapture() end
     Events.InputGestureRecorded.Add(bindingCaptureListener)
+    bindingCaptureWidget:On("dismiss", function() StopActiveKeyBinding(); CloseBindingCapture() end)
     mgr:Push(bindingCaptureWidget, { priority = PopupPriority.Current })
     -- Defer BeginRecordingGestures by one frame so the activating Enter is
     -- fully drained from the input queue before the recorder turns on —
@@ -3000,6 +3001,7 @@ OnShow = WrapFunc(OnShow, function(orig)
     CloseOptions()
     BuildOptionsRoot()
     RebuildKeyBindingsTree()
+    optionsRoot:On("dismiss", function() OnCancel() end)
     mgr:Push(optionsRoot, { priority = PopupPriority.Current })
     rootPushed = true
 end)

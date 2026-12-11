@@ -1,6 +1,10 @@
 -- Observe actual pause state separately from individual request feedback.
 local h = dofile('scripts/test-support/WidgetHarness.lua')
 local mgr = h.CreateManager({ PausePanel = true })
+h.Run('src/UI/uiManager/helpers/CAIWidgetHelpers_InputHelp.lua')
+PopupPriority.PausePanel = 5002
+local gestures = { 'LOC_OPTIONS_KEY_CONTROL+LOC_OPTIONS_KEY_SHIFT+LOC_OPTIONS_KEY_P', 'LOC_OPTIONS_KEY_ALT+LOC_OPTIONS_KEY_F8' }
+Input.GetGestureDisplayString = function(_, index) return gestures[index + 1] end
 local assertions = 0
 local function check(value, message)
     assertions = assertions + 1
@@ -30,6 +34,8 @@ PlayerConfigurations = { [0] = {
 } }
 ContextPtr = {
     SetShutdown = function(_, fn) ContextPtr.shutdown = fn end,
+    IsHidden = function() return not paused end,
+    SetHideHandler = function(_, fn) ContextPtr.hide = fn end,
     SetInputHandler = function(_, fn, raw)
         ContextPtr.input, ContextPtr.raw, ContextPtr.inputCleared = fn, raw, true
     end,
@@ -39,6 +45,8 @@ Controls = {
     WaitingLabel = { GetText = function() return 'Game Paused by ' .. pauseID end },
 }
 function CheckPausedState() nativeChecks = nativeChecks + 1 end
+local menusOpened = 0
+function OnMenu() menusOpened = menusOpened + 1 end
 function OnShutdown()
     Events.GameConfigChanged.Remove(CheckPausedState)
     Events.PlayerInfoChanged.Remove(CheckPausedState)
@@ -52,10 +60,20 @@ LuaEvents.CAIAppendToMessageBuffer.Add(function(text, category, location, should
 end)
 local world = mgr:CreateWidget('world', 'StaticText', { Label = 'World' })
 mgr:Push(world)
+local high = mgr:CreateWidget('dismissible', 'StaticText', { Label = 'High' })
+local dismissed = 0
+high:On('dismiss', function() dismissed = dismissed + 1; mgr:RemoveFromStack('dismissible') end)
+mgr:Push(high, { priority = PopupPriority.Current })
+local protected = mgr:CreateWidget('handoff', 'StaticText', { Label = 'Handoff' })
+mgr:Push(protected, { priority = 5003 })
+local endGame = mgr:CreateWidget('end-game', 'StaticText', { Label = 'End Game' })
+mgr:Push(endGame, { priority = 5004 })
+local transientClosed = 0
+mgr:RegisterSuspendCloser(function() transientClosed = transientClosed + 1 end)
 local speechCount = #h.Speech
 h.Run('src/UI/inGame/PausePanel_CAI.lua')
 check(#entries == 0, 'initial unpaused state is silent')
-check(ContextPtr.inputCleared and ContextPtr.input == nil and ContextPtr.raw, 'pause context input handler explicitly cleared')
+check(type(ContextPtr.input) == 'function' and ContextPtr.raw, 'dialog installs extended input handler')
 Events.InputActionTriggered('unrelated')
 check(#entries == 0 and broadcasts == 0, 'unrelated action ignored')
 Events.InputActionTriggered('CAIOnlinePause')
@@ -64,29 +82,80 @@ check(#entries == 0 and h.Speech[#h.Speech] == 'LOC_CAI_PAUSE_REQUEST_ON', 'dire
 paused, pauseID = true, 0
 Events.GameConfigChanged()
 check(#entries == 1 and entries[1].text == 'Game Paused by 0', 'actual pause appends native text')
-check(mgr:GetTop() == world and #mgr.Stack == 1, 'pause creates no widgets or focus change')
+local dialog = mgr:GetWidgetById('CAIOnlinePause_Dialog')
+check(dialog and dialog.__priority == 5002, 'dialog uses native pause priority')
+check(dismissed == 1 and not mgr:GetWidgetById('dismissible'), 'higher dismissible root cancelled')
+check(transientClosed == 1, 'CAI-only owned overlays run their cleanup before pause')
+check(mgr:GetTop() == endGame, 'native end-game screen preserved above pause')
+mgr:RemoveFromStack('end-game')
+check(mgr:GetTop() == protected, 'native handoff preserved above pause')
+mgr:RemoveFromStack('handoff')
+check(mgr:GetTop() == dialog, 'pause takes focus after mandatory native root closes')
+local button = dialog:GetActionButtons()[1]
+check(button:GetLabel() == 'LOC_CAI_PAUSE_CANCEL_REQUEST', 'request button reads current local request')
+check(ContextPtr.input(h.Key(Keys.VK_ESCAPE)), 'Escape handled by pause dialog')
+check(menusOpened == 1, 'Escape opens native options-menu path')
+local menu = mgr:CreateWidget('menu', 'StaticText', { Label = 'Menu' })
+mgr:Push(menu, { priority = 5005 })
+check(ContextPtr.input(h.Key(Keys.VK_ESCAPE)) == false, 'pause does not steal menu input')
+mgr:RemoveFromStack('menu')
+check(dialog.TrapInput == true, 'modal traps gameplay input across manager routes')
+local originalGestures = gestures
+gestures = { 'LOC_OPTIONS_KEY_SHIFT + LOC_OPTIONS_KEY_CONTROL + LOC_OPTIONS_KEY_P' }
+local reordered = CAIWidgetHelpers_InputHelp.GetActionKeyBindings('CAIOnlinePause')
+check(#reordered == 1 and reordered[1].Key == Keys.P and reordered[1].IsControl and reordered[1].IsShift, 'localized modifier order and spaces supported')
+gestures = { '' }
+check(#CAIWidgetHelpers_InputHelp.GetActionKeyBindings('CAIOnlinePause') == 0, 'unbound gesture creates no hard-coded fallback')
+gestures = originalGestures
+local function Press(key, options)
+    options = options or {}
+    options.Message = KeyEvents.KeyDown
+    ContextPtr.input(h.Key(key, options))
+    options.Message = KeyEvents.KeyUp
+    return ContextPtr.input(h.Key(key, options))
+end
+local beforeRequest = broadcasts
+check(ContextPtr.input(h.Key(Keys.P, { Control = true, Shift = true, Message = KeyEvents.KeyDown })) == true and broadcasts == beforeRequest, 'primary keydown is consumed without toggling')
+check(ContextPtr.input(h.Key(Keys.P, { Control = true, Shift = true })) == true, 'primary keyup toggles through modal binding')
+check(broadcasts == beforeRequest + 1 and not requests[1], 'raw binding toggles once')
+ContextPtr.input(h.Key(Keys.P, { Control = true, Shift = true }))
+mgr:HandleInput(h.Key(Keys.P, { Control = true, Shift = true }))
+check(broadcasts == beforeRequest + 1, 'duplicate keyup across raw and manager contexts cannot toggle again')
+Events.InputActionTriggered('CAIOnlinePause')
+check(broadcasts == beforeRequest + 1, 'native action cannot double-toggle modal gesture')
+check(Press(Keys.VK_F8, { Alt = true }) == true and requests[1], 'alternate gesture toggles local request')
+gestures[1] = 'LOC_OPTIONS_KEY_CONTROL+LOC_OPTIONS_KEY_Q'
+check(Press(Keys.Q, { Control = true }) == true and not requests[1], 'changed binding read live and toggles')
+Press(Keys.Q, { Control = true })
+check(requests[1], 'second press restores request')
+check(ContextPtr.input(h.Key(Keys.P, { Control = true, Shift = true })) == true, 'old binding is no longer forwarded')
+check(ContextPtr.input(h.Key(Keys.X)) == true, 'unrelated gameplay input trapped')
+CAI.Active = false
+check(ContextPtr.input(h.Key(Keys.X)) == false, 'suspended mod leaves native input available')
+CAI.Active = true
 Events.PlayerInfoChanged()
 Events.LoadScreenClose()
 check(#entries == 1 and nativeChecks == 3, 'unchanged state is silent and callbacks not duplicated')
 requests[2] = true
 Events.PlayerInfoChanged()
 check(#entries == 1, 'second remote request does not repeat pause announcement')
-Events.InputActionTriggered('CAIOnlinePause')
+Press(Keys.Q, { Control = true })
 check(not requests[1] and requests[2], 'local cancellation leaves remote request intact')
+check(button:GetLabel() == 'LOC_CAI_PAUSE_REQUEST', 'button changes to request pause after cancellation')
 check(#entries == 1 and h.Speech[#h.Speech] == 'LOC_CAI_PAUSE_REQUEST_OFF', 'direct cancellation speech while still paused without history entry')
 pauseID = 1
 Events.PlayerInfoChanged()
 check(#entries == 1, 'owner handoff does not announce unpause or repeated pause')
-Events.InputActionTriggered('CAIOnlinePause')
+Press(Keys.Q, { Control = true })
 check(requests[1] and h.Speech[#h.Speech] == 'LOC_CAI_PAUSE_REQUEST_ON', 'can request pause while already paused')
-Events.InputActionTriggered('CAIOnlinePause')
+Press(Keys.Q, { Control = true })
 check(not requests[1] and h.Speech[#h.Speech] == 'LOC_CAI_PAUSE_REQUEST_OFF', 'can withdraw additional request')
 requests[2], paused, pauseID = false, false, -1
 Events.GameConfigChanged()
 check(#entries == 2 and entries[2].text == 'LOC_CAI_GAME_UNPAUSED', 'actual unpause appends localized message')
 Events.LoadScreenClose()
 check(#entries == 2, 'unchanged unpaused state stays silent')
-check(#h.Speech == speechCount + 4, 'only four local request toggles speak directly')
+check(mgr:GetTop() == world, 'native unpause removes dialog and restores prior root')
 for _, entry in ipairs(entries) do
     check(entry.category == 'notification' and entry.shouldSpeak ~= false and entry.location == nil, 'standard buffered notification speech without fictitious map location')
 end
@@ -117,4 +186,16 @@ check(nativeChecks == checks and #entries == count, 'shutdown removes state list
 local sent = broadcasts
 Events.InputActionTriggered('CAIOnlinePause')
 check(broadcasts == sent, 'shutdown removes action listener')
-print('Pause announcement checks passed: ' .. assertions)
+-- Button and native event each toggle once; neither forcibly closes a still-paused dialog.
+network, matchmaking, hotseat, editor, CAI.Active, localID = true, false, false, false, true, 0
+paused, pauseID = true, 1
+h.Run('src/UI/inGame/PausePanel_CAI.lua')
+local request = mgr:GetWidgetById('CAIOnlinePause_Dialog'):GetActionButtons()[1]
+local previous = broadcasts
+request:Activate()
+check(requests[1] and broadcasts == previous + 1, 'dialog button requests pause once')
+check(mgr:GetWidgetById('CAIOnlinePause_Dialog') ~= nil, 'request keeps dialog while native pause remains')
+request:Activate()
+check(not requests[1] and broadcasts == previous + 2, 'dialog button cancels local request once')
+ContextPtr.shutdown()
+print('Pause dialog checks passed: ' .. assertions)

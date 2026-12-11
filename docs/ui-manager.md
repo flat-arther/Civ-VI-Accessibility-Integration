@@ -159,6 +159,12 @@ focus rather than restoring the screen immediately. The replacement should
 trap input and retain the opaque token; after teardown it calls
 `mgr:RestoreReturnFocus(ownerRoot, token)`.
 
+### Dismissing elevated overlays
+
+`mgr:DismissAbovePriority(priority)` snapshots stack roots above a priority and emits `dismiss` on each still-mounted root. Owners opt in with `root:On("dismiss", fn)` and invoke their native cancel/close path or their existing transient cleanup. No listener means the root is preserved; the manager never simulates acceptance or silently destroys a native screen. PausePanel uses this after pushing at 5002. PlayerChange, EndGameMenu, their mandatory movies/loading/progress and the in-game options-menu root remain above it. Buttonless PopupDialog progress does not opt in.
+
+Before mounting the pause dialog, existing CAI-only `CloseSuspendModals()` callbacks clean up transient views; this does not change CAI.Active. This also clears help/settings/search ownership through existing cleanup rather than leaving helper flags or subscriptions behind.
+
 ### Returning from transient child views
 
 `CaptureReturnFocus(root)` captures the focused descendant chain, or the default
@@ -634,6 +640,8 @@ iteration.
 container or TabControl boundary. Its extra argument is the direction (`1` or
 `-1`). The manager's default listener plays the `UI_MENU_WRAP` raw-audio cue.
 
+`dismiss` is an owner-controlled cancellation request for a dismissible root. `DismissAbovePriority` sends it without extra arguments; protected native roots leave it unhandled.
+
 ### `focus_enter` contract
 
 `focus_enter` fires on **every newly-populated path slot**, not only the
@@ -776,6 +784,8 @@ screen-level overrides).
 
 Char input bubbles through `OnCharInput` the same way (used by `List`/`Tree`
 type-to-find and `EditBox` typing).
+
+`CAIWidgetHelpers_InputHelp.GetActionKeyBindings(actionId)` resolves both current keyboard gesture display strings to widget InputBinding records using the existing localized key catalog. It reads live bindings, supports modifier-order/spacing variations and returns no fallback for unbound/unsupported labels (unsupported labels log). Set Action/MSG/Description before attaching. PausePanel uses these records because its dialog activates Shell (2), outside WorldOrPopup (272). Actual native gesture rendering/routing must be validated in game; this adapter does not mirror mouse/controller gestures.
 
 ### Adding a binding
 

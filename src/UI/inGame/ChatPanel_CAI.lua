@@ -462,6 +462,7 @@ local function CAI_BuildKickVoteDialog()
 
     if m_caiKickVoteDialog then
         m_caiKickVoteDialog.Id = KICK_DIALOG_ID
+        m_caiKickVoteDialog:On("dismiss", CAI_RemoveKickVoteDialog)
         mgr:Push(m_caiKickVoteDialog, { priority = PopupPriority.Current })
     end
 end
