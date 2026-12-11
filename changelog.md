@@ -11,6 +11,8 @@
 
 ### Changed
 
+- Repeated pillaged districts and improvements are grouped with counts in nuclear strike summaries.
+
 - Message buffer entries introduce locations with "at" or its equivalent in every supported language.
 
 ### Fixed

@@ -370,18 +370,22 @@ function CAINuclearCombatResults.New(format)
         local function count(collection) local total = 0; for _ in pairs(collection) do total = total + 1 end; return total end
         for _, entry in ipairs({ { districts, GameInfo.Districts, "LOC_CAI_NUCLEAR_DISTRICTS" },
             { improvements, GameInfo.Improvements, "LOC_CAI_NUCLEAR_IMPROVEMENTS" } }) do
-            local names, types = {}, {}
+            local names, counts = {}, {}
             for _, typeID in pairs(entry[1]) do
-                if not types[typeID] then
-                    types[typeID] = true
-                    local info = entry[2][typeID]
-                    if info ~= nil then names[#names + 1] = Locale.Lookup(info.Name)
-                    elseif CAILogging.ShouldLog("message") then
-                        LogMessage("NuclearTrace missing pillaged object type=" .. tostring(typeID))
-                    end
+                local info = entry[2][typeID]
+                if info ~= nil then
+                    local name = Locale.Lookup(info.Name)
+                    if counts[name] == nil then names[#names + 1], counts[name] = name, 0 end
+                    counts[name] = counts[name] + 1
+                elseif CAILogging.ShouldLog("message") then
+                    LogMessage("NuclearTrace missing pillaged object type=" .. tostring(typeID))
                 end
             end
             table.sort(names, function(left, right) return Locale.Compare(left, right) < 0 end)
+            -- Match RevealAnnouncements.AggregateLabels: prefix repeats only.
+            for index, name in ipairs(names) do
+                if counts[name] > 1 then names[index] = tostring(counts[name]) .. " " .. name end
+            end
             if #names > 0 then append(parts, entry[3], table.concat(names, ", ")) end
         end
         local total = count(fallout)
