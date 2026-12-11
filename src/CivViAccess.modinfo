@@ -201,6 +201,7 @@
     <File>UI/inGame/GreatWorksOverview_CAI.lua</File>
     <File>UI/inGame/GreatWorkShowcase_CAI.lua</File>
     <File>UI/inGame/InGameTopOptionsMenu_CAI.lua</File>
+    <File>UI/inGame/PausePanel_CAI.lua</File>
     <File>UI/inGame/WorldInput_CAI.lua</File>
     <File>UI/inGame/WorldTracker_CAI.lua</File>
     <File>UI/inGame/ChatPanel_CAI.lua</File>
@@ -1136,6 +1137,14 @@
         <LoadOrder>999999999</LoadOrder>
         <LuaContext>InGameTopOptionsMenu</LuaContext>
         <LuaReplace>UI/inGame/InGameTopOptionsMenu_CAI.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+
+    <ReplaceUIScript id="CAI_PausePanel">
+      <Properties>
+        <LoadOrder>999999999</LoadOrder>
+        <LuaContext>PausePanel</LuaContext>
+        <LuaReplace>UI/inGame/PausePanel_CAI.lua</LuaReplace>
       </Properties>
     </ReplaceUIScript>
 

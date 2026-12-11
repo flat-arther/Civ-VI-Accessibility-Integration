@@ -15,6 +15,7 @@
   </InputCategories>
 
   <InputActions>
+    <Row ActionId="CAIOnlinePause" Name="LOC_OPTIONS_HOTKEY_ONLINE_PAUSE" Description="LOC_OPTIONS_HOTKEY_ONLINE_PAUSE_HELP" CategoryId="CAI_ONLINE" ContextId="WorldOrPopup" LayoutType="PC"/>
     <Row ActionId="CAIZoomIn" Name="LOC_CAI_ZOOM_IN" Description="LOC_CAI_ZOOM_IN_TOOLTIP" CategoryId="CAI_GLOBAL" ContextId="World" LayoutType="PC"/>
     <Row ActionId="CAIZoomOut" Name="LOC_CAI_ZOOM_OUT" Description="LOC_CAI_ZOOM_OUT_TOOLTIP" CategoryId="CAI_GLOBAL" ContextId="World" LayoutType="PC"/>
     <Row ActionId="UI_TopPanelSpeakCityWarnings" Name="LOC_CAI_CITY_WARNINGS_ACTION" Description="LOC_CAI_CITY_WARNINGS_ACTION_TOOLTIP" CategoryId="CAI_INFORMATION" ContextId="World" LayoutType="PC"/>
@@ -280,6 +281,7 @@
   </InputActions>
 
   <InputActionDefaultGestures>
+    <Row ActionId="CAIOnlinePause" Index="0" GestureType="KBMouse" GestureData="LOC_OPTIONS_KEY_CONTROL+LOC_OPTIONS_KEY_SHIFT+LOC_OPTIONS_KEY_P" />
     <Row ActionId="CAIZoomIn" Index="0" GestureType="KBMouse" GestureData="LOC_OPTIONS_KEY_ALT+LOC_OPTIONS_KEY_PLUS" />
     <Row ActionId="CAIZoomOut" Index="0" GestureType="KBMouse" GestureData="LOC_OPTIONS_KEY_ALT+LOC_OPTIONS_KEY_MINUS" />
     <Row ActionId="UI_TopPanelSpeakCityWarnings" Index="0" GestureType="KBMouse" GestureData="LOC_OPTIONS_KEY_H" />

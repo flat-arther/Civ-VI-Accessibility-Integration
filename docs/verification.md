@@ -2,6 +2,12 @@
 
 Run from PowerShell on Windows. No game deployment or global PATH change is required.
 
+## Online Pause Panel (2026-12-11)
+
+`scripts/Test-PausePanel.lua` uses the real widget manager with mocked native pause boundaries: 25 checks cover dialog content/focus, native priority, local request toggling/broadcast, idempotent Cancel, retained dialog while paused, menu layering/return, owner updates without repeated unchanged speech, unhandled key propagation, eligibility/suspension and shutdown cleanup. Included in `Verify-Repository.ps1`. These checks do not establish native multiplayer request aggregation or actual input delivery.
+
+Pending game checks: in a non-matchmaking network game, use Ctrl+Shift+P to pause and again to withdraw the request; verify the configurable binding in keyboard settings. Check title/pausing-player speech and navigation to Cancel; Cancel must clear only the local request and wait for native state. Test a remote player's pause and overlapping requests, repeated Cancel, native P, Escape/options menu return, remote unpause and leaving the game. Confirm no pause dialog/action in single-player, Hotseat or World Builder.
+
 ## Nuclear combat summaries (2026-12-11)
 
 Fallout/casualty follow-up: launch context retains known blast-tile contamination baselines (including revealed tiles under fog for own strikes) and compares them at detonation without depending on the generic notification. Generic and per-launch baselines align so existing contamination is not accidentally counted as new. Nuclear headings now use `vs`; casualties read `Killed units: ...` with names/repeat counts matching the pillage/reveal lists and deduplication by unit id. Checks cover fog, absent/late notifications, existing fallout, duplicate records, unknown baselines, grouped deaths and empty casualty headings. Live validation must confirm fallout state at detonation and the final speech.
