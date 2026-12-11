@@ -4,6 +4,8 @@ Run from PowerShell on Windows. No game deployment or global PATH change is requ
 
 ## Nuclear combat summaries (2026-12-11)
 
+Payload-dump follow-up: recursive raw logging now runs before either combat path. Focused checks total 62, including raw hash/name annotation, unknown/nested fields, scalar types, escaped newlines, cycles/references, no mutation and disabled-log early exit. UnitPanel compiles. MESSAGE logging (default) writes `CombatPayload #N BEGIN/END Events.Combat` blocks to Lua.log. Pending user strikes will establish the actual nuclear payload before further collector changes; current collection is not evidence that a separate path is necessary.
+
 `scripts/Test-NuclearCombatResults.lua` executes the production collector with the actual extracted UnitPanel formatting functions and native-boundary mocks. It covers city/unit/district/improvement/terrain headings without coordinates; damage, walls, defenses and killed launchers/victims; population, pillage and fallout changes; ordinary-combat regression; visibility/settings; unique-batch correlation, duplicate suppression, overlap, CITY/DISTRICT identity equivalence and local-player reset. Native delivery and ordering are not established by these tests.
 
 Final automated result: 52 nuclear assertions pass; full `scripts/Verify-Repository.ps1` passes with vanilla river fixtures (57 XML files, 391 VFS files, 93 replacements, 12 locale directories). Both changed Lua files compile.

@@ -3145,6 +3145,51 @@ local function OnCAIUnitCommandStarted(playerID, unitID, commandID)
     unitBrowser.OnUnitStateChanged(playerID)
 end
 
+-- Temporary raw-event diagnostics for the nuclear payload investigation.
+local combatPayloadDump = { sequence = 0 }
+function combatPayloadDump.Write(results)
+    if not CAILogging.ShouldLog("message") then return end
+    combatPayloadDump.sequence = combatPayloadDump.sequence + 1
+    local prefix = "CombatPayload #" .. combatPayloadDump.sequence .. " "
+    local names = {}
+    for name, value in pairs(CombatResultParameters) do names[value] = name end
+    local function scalar(value)
+        if type(value) == "string" then return (string.format("%q", value):gsub("\n", "n")) end
+        return tostring(value)
+    end
+    local function field(key)
+        local label = scalar(key)
+        if type(key) == "number" and names[key] ~= nil then label = label .. " (" .. names[key] .. ")" end
+        return "[" .. label .. "]"
+    end
+    local seen = {}
+    local function dump(value, path)
+        if type(value) ~= "table" then
+            LogMessage(prefix .. path .. " = " .. scalar(value) .. " <" .. type(value) .. ">")
+            return
+        end
+        if seen[value] ~= nil then
+            LogMessage(prefix .. path .. " = <table reference: " .. seen[value] .. ">")
+            return
+        end
+        seen[value] = path
+        LogMessage(prefix .. path .. " = {")
+        local keys = {}
+        for key in pairs(value) do keys[#keys + 1] = key end
+        table.sort(keys, function(left, right)
+            local leftType, rightType = type(left), type(right)
+            if leftType ~= rightType then return leftType < rightType end
+            if leftType == "number" or leftType == "string" then return left < right end
+            return tostring(left) < tostring(right)
+        end)
+        for _, key in ipairs(keys) do dump(value[key], path .. field(key)) end
+        LogMessage(prefix .. path .. " = }")
+    end
+    LogMessage(prefix .. "BEGIN Events.Combat")
+    dump(results, "results")
+    LogMessage(prefix .. "END Events.Combat")
+end
+
 local nuclearResults = CAINuclearCombatResults.New({
     IsNuclear = IsWMDCombatResult,
     Visible = function(results)
@@ -3162,6 +3207,7 @@ local nuclearResults = CAINuclearCombatResults.New({
     IsCity = function(data) return IsCombatCityTarget(data, nil) end,
 })
 local function OnCombatResolved(results)
+    combatPayloadDump.Write(results)
     if nuclearResults.Combat(results) then return end
     local text = BuildCombatResultText(results)
     if text == nil or text == "" then

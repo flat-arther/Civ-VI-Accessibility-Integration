@@ -309,4 +309,33 @@ setup()
 units["1:3"].invisible = true
 collector.Detonated(3, 0, 0, 0); collector.Flush()
 check(not has("Machine Gun"), "live invisible unit cannot fall back to an earlier visible identity")
+
+-- Capture the raw event without depending on any nuclear interpretation.
+local dumpStart = assert(source:find("local combatPayloadDump =", 1, true))
+local dumpEnd = assert(source:find("local nuclearResults =", dumpStart, true))
+local payloadDump = assert(load(source:sub(dumpStart, dumpEnd - 1) .. "\nreturn combatPayloadDump"))()
+local logs, logging = {}, true
+CAILogging.ShouldLog = function() return logging end
+LogMessage = function(line) logs[#logs + 1] = line end
+local shared = { unknown = "line one\nline two", [7] = false }
+local payload = { [C.ATTACKER] = { [C.ID] = { player = 0, id = 1, type = ComponentType.UNIT } },
+    [C.DAMAGE_MEMBERS] = { shared, shared }, [987654321] = "unrecognized field" }
+payload.self = payload
+payloadDump.Write(payload)
+local dumpText = table.concat(logs, "\n")
+check(dumpText:find("CombatPayload #1 BEGIN Events.Combat", 1, true) ~= nil, "raw dump has event boundary and sequence")
+check(dumpText:find("[" .. C.ATTACKER .. " (ATTACKER)]", 1, true) ~= nil, "known hashes retain raw numeric key and enum name")
+check(dumpText:find('[987654321] = "unrecognized field" <string>', 1, true) ~= nil, "unknown fields are not filtered")
+check(dumpText:find("[7] = false <boolean>", 1, true) ~= nil, "nested array content includes false values")
+check(dumpText:find("line one\\nline two", 1, true) ~= nil, "multiline strings stay escaped on one log line")
+check(dumpText:find("<table reference: results>", 1, true) ~= nil, "cycles are reported safely")
+check(dumpText:find("END Events.Combat", 1, true) ~= nil, "dump completes despite shared nested tables")
+check(payload[C.DAMAGE_MEMBERS][1] == shared and payload.self == payload, "dump leaves payload untouched")
+logging = false
+local previous = #logs
+payloadDump.Write(setmetatable({}, { __pairs = function() error("disabled logger traversed payload") end }))
+check(#logs == previous and payloadDump.sequence == 1, "disabled message logging avoids traversal and output")
+local handler = source:match("local function OnCombatResolved%(results%)(.-)\nend")
+check(handler:find("combatPayloadDump.Write(results)", 1, true) < handler:find("nuclearResults.Combat(results)", 1, true),
+    "raw dump runs before nuclear handling")
 print("Nuclear combat checks passed: " .. checks)
