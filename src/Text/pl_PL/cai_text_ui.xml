@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
   <LocalizedText>
+    <Row Tag="LOC_CAI_REWARD_CLAN_DISPERSE" Language="pl_PL"><Text>{1_Actor}: rozproszenie posterunku klanu barbarzyńców. {2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_XP" Language="pl_PL"><Text>Zdobyte doświadczenie: {1_Amount}.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_XP_PROMOTION" Language="pl_PL"><Text>Zdobyte doświadczenie: {1_Amount}. Dostępny awans.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_PILLAGE_TARGET" Language="pl_PL"><Text>{1_Actor}: splądrowanie — {2_Target}. {3_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_VILLAGE" Language="pl_PL"><Text>{1_Actor}: zbadanie wioski plemiennej. {2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_CAMP" Language="pl_PL"><Text>{1_Actor}: zlikwidowanie posterunku barbarzyńców. {2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_CLAN_RAID" Language="pl_PL"><Text>{1_Actor}: najazd na klan barbarzyńców. {2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_PILLAGE" Language="pl_PL"><Text>{1_Actor}: splądrowanie. {2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_RECON" Language="pl_PL"><Text>Przyznano jednostkę zwiadowczą.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_UPGRADE" Language="pl_PL"><Text>Jednostka została ulepszona.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_EXPERIENCE" Language="pl_PL"><Text>Jednostka zdobyła doświadczenie.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_HEALED" Language="pl_PL"><Text>Jednostka została uleczona.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_GRANTED_UNITS" Language="pl_PL"><Text>Przyznane jednostki: {1_Count} {2_Unit}.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_HEALTH" Language="pl_PL"><Text>Przywrócono {1_Amount} punktów zdrowia.</Text></Row>
     <Row Tag="LOC_CAI_RET_EARNED_WORLD_FIRST" Language="pl_PL"><Text>Zdobyto jako pierwsze na świecie</Text></Row>
     <Row Tag="LOC_CAI_RET_FAVORED_CONFIRM" Language="pl_PL"><Text>Dodano do ulubionych: {1_Moment}</Text></Row>
     <Row Tag="LOC_CAI_RET_UNFAVORED_CONFIRM" Language="pl_PL"><Text>Usunięto z ulubionych: {1_Moment}</Text></Row>

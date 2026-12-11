@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
   <LocalizedText>
+    <Row Tag="LOC_CAI_REWARD_CLAN_DISPERSE" Language="en_US"><Text>{1_Actor} dispersed a barbarian clan outpost. {2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_XP" Language="en_US"><Text>{1_Amount} experience gained.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_XP_PROMOTION" Language="en_US"><Text>{1_Amount} experience gained. Promotion available.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_PILLAGE_TARGET" Language="en_US"><Text>{1_Actor} pillaged {2_Target}. {3_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_VILLAGE" Language="en_US"><Text>{1_Actor} explored a tribal village. {2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_CAMP" Language="en_US"><Text>{1_Actor} cleared a barbarian outpost. {2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_CLAN_RAID" Language="en_US"><Text>{1_Actor} raided a barbarian clan. {2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_PILLAGE" Language="en_US"><Text>{1_Actor} pillaged. {2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_RECON" Language="en_US"><Text>A recon unit was granted.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_UPGRADE" Language="en_US"><Text>The unit was upgraded.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_EXPERIENCE" Language="en_US"><Text>The unit earned experience.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_HEALED" Language="en_US"><Text>The unit was healed.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_GRANTED_UNITS" Language="en_US"><Text>Units granted: {1_Count} {2_Unit}.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_HEALTH" Language="en_US"><Text>{1_Amount} health restored.</Text></Row>
     <Row Tag="LOC_CAI_RET_EARNED_WORLD_FIRST" Language="en_US"><Text>Earned as a world first</Text></Row>
     <Row Tag="LOC_CAI_RET_FAVORED_CONFIRM" Language="en_US"><Text>Favored {1_Moment}</Text></Row>
     <Row Tag="LOC_CAI_RET_UNFAVORED_CONFIRM" Language="en_US"><Text>Unfavored {1_Moment}</Text></Row>

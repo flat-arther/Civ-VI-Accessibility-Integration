@@ -3197,18 +3197,18 @@ function Events.GoodyHutReward.Dispatch() end
 ---*Action*
 ---@param playerID number
 ---@param unitID number
----@param unknown1 number
----@param unknown2 number
-function Events.GoodyHutReward.Call(playerID, unitID, unknown1, unknown2) end
+---@param rewardTypeHash number
+---@param rewardSubTypeHash number
+function Events.GoodyHutReward.Call(playerID, unitID, rewardTypeHash, rewardSubTypeHash) end
 ---*Action*
 ---@param playerID number
 ---@param unitID number
----@param unknown1 number
----@param unknown2 number
-function Events.GoodyHutReward.CallImmediate(playerID, unitID, unknown1, unknown2) end
+---@param rewardTypeHash number
+---@param rewardSubTypeHash number
+function Events.GoodyHutReward.CallImmediate(playerID, unitID, rewardTypeHash, rewardSubTypeHash) end
 ---*Action*
----@param func fun(playerID: number, unitID: number, unknown1: number, unknown2: number)
----@return fun(playerID: number, unitID: number, unknown1: number, unknown2: number)
+---@param func fun(playerID: number, unitID: number, rewardTypeHash: number, rewardSubTypeHash: number)
+---@return fun(playerID: number, unitID: number, rewardTypeHash: number, rewardSubTypeHash: number)
 function Events.GoodyHutReward.Add(func) end
 ---*Action*
 ---@param func function
@@ -3740,7 +3740,8 @@ function Events.ImprovementActivated.Dispatch() end
 ---@param improvementType any
 ---@param improvementOwner any
 ---@param activationType any
-function Events.ImprovementActivated.Call(X, Y, unitOwner, unitID, improvementType, improvementOwner, activationType) end
+---@param activationValue number
+function Events.ImprovementActivated.Call(X, Y, unitOwner, unitID, improvementType, improvementOwner, activationType, activationValue) end
 ---*Action*
 ---@param X number
 ---@param Y number
@@ -3749,10 +3750,11 @@ function Events.ImprovementActivated.Call(X, Y, unitOwner, unitID, improvementTy
 ---@param improvementType any
 ---@param improvementOwner any
 ---@param activationType any
-function Events.ImprovementActivated.CallImmediate(X, Y, unitOwner, unitID, improvementType, improvementOwner, activationType) end
+---@param activationValue number
+function Events.ImprovementActivated.CallImmediate(X, Y, unitOwner, unitID, improvementType, improvementOwner, activationType, activationValue) end
 ---*Action*
----@param func fun(X: number, Y: number, unitOwner: any, unitID: number, improvementType: any, improvementOwner: any, activationType: any)
----@return fun(X: number, Y: number, unitOwner: any, unitID: number, improvementType: any, improvementOwner: any, activationType: any)
+---@param func fun(X: number, Y: number, unitOwner: any, unitID: number, improvementType: any, improvementOwner: any, activationType: any, activationValue: number)
+---@return fun(X: number, Y: number, unitOwner: any, unitID: number, improvementType: any, improvementOwner: any, activationType: any, activationValue: number)
 function Events.ImprovementActivated.Add(func) end
 ---*Action*
 ---@param func function
@@ -6807,7 +6809,7 @@ function Events.UnitChargesChanged.Add(func) end
 ---@param func function
 function Events.UnitChargesChanged.Remove(func) end
 
----@overload fun(playerID: number, unitID: number, commandType: UnitCommandTypes, data1: number)
+---@overload fun(playerID: number, unitID: number, commandType: UnitCommandTypes, data1: number, data2: number)
 Events.UnitCommandStarted = {}
 ---*Query*
 ---@return number amount
@@ -6829,16 +6831,18 @@ function Events.UnitCommandStarted.Dispatch() end
 ---@param unitID number
 ---@param commandType UnitCommandTypes
 ---@param data1 number
-function Events.UnitCommandStarted.Call(playerID, unitID, commandType, data1) end
+---@param data2 number
+function Events.UnitCommandStarted.Call(playerID, unitID, commandType, data1, data2) end
 ---*Action*
 ---@param playerID number
 ---@param unitID number
 ---@param commandType UnitCommandTypes
 ---@param data1 number
-function Events.UnitCommandStarted.CallImmediate(playerID, unitID, commandType, data1) end
+---@param data2 number
+function Events.UnitCommandStarted.CallImmediate(playerID, unitID, commandType, data1, data2) end
 ---*Action*
----@param func fun(playerID: number, unitID: number, commandType: UnitCommandTypes, data1: number)
----@return fun(playerID: number, unitID: number, commandType: UnitCommandTypes, data1: number)
+---@param func fun(playerID: number, unitID: number, commandType: UnitCommandTypes, data1: number, data2: number)
+---@return fun(playerID: number, unitID: number, commandType: UnitCommandTypes, data1: number, data2: number)
 function Events.UnitCommandStarted.Add(func) end
 ---*Action*
 ---@param func function
@@ -8069,22 +8073,26 @@ function Events.WorldTextMessage.RemoveAll() end
 ---*Action*
 function Events.WorldTextMessage.Dispatch() end
 ---*Action*
----@param reportingStatusType ReportingStatusTypes
----@param gossipIndex number
+---@param messageType number
+---@param delay number
 ---@param X number
 ---@param Y number
 ---@param text string
-function Events.WorldTextMessage.Call(reportingStatusType, gossipIndex, X, Y, text) end
+---@param visibility number
+---@param targetID number Audience player, not the actor; PlayerTypes.NONE means everyone.
+function Events.WorldTextMessage.Call(messageType, delay, X, Y, text, visibility, targetID) end
 ---*Action*
----@param reportingStatusType ReportingStatusTypes
----@param gossipIndex number
+---@param messageType number
+---@param delay number
 ---@param X number
 ---@param Y number
 ---@param text string
-function Events.WorldTextMessage.CallImmediate(reportingStatusType, gossipIndex, X, Y, text) end
+---@param visibility number
+---@param targetID number Audience player, not the actor; PlayerTypes.NONE means everyone.
+function Events.WorldTextMessage.CallImmediate(messageType, delay, X, Y, text, visibility, targetID) end
 ---*Action*
----@param func fun(reportingStatusType: ReportingStatusTypes, gossipIndex: number, X: number, Y: number, text: string)
----@return fun(reportingStatusType: ReportingStatusTypes, gossipIndex: number, X: number, Y: number, text: string)
+---@param func fun(messageType: number, delay: number, X: number, Y: number, text: string, visibility: number, targetID: number)
+---@return fun(messageType: number, delay: number, X: number, Y: number, text: string, visibility: number, targetID: number)
 function Events.WorldTextMessage.Add(func) end
 ---*Action*
 ---@param func function
@@ -14570,7 +14578,7 @@ function Events.PostTourismBombNarrative.Add(func) end
 ---@param func function
 function Events.PostTourismBombNarrative.Remove(func) end
 
----@overload fun()
+---@overload fun(playerID: number, unitID: number)
 Events.UnitEnteredBarbarianCamp = {}
 ---*Query*
 ---@return number amount
@@ -14588,12 +14596,16 @@ function Events.UnitEnteredBarbarianCamp.RemoveAll() end
 ---*Action*
 function Events.UnitEnteredBarbarianCamp.Dispatch() end
 ---*Action*
-function Events.UnitEnteredBarbarianCamp.Call() end
+---@param playerID number
+---@param unitID number
+function Events.UnitEnteredBarbarianCamp.Call(playerID, unitID) end
 ---*Action*
-function Events.UnitEnteredBarbarianCamp.CallImmediate() end
+---@param playerID number
+---@param unitID number
+function Events.UnitEnteredBarbarianCamp.CallImmediate(playerID, unitID) end
 ---*Action*
----@param func fun()
----@return fun()
+---@param func fun(playerID: number, unitID: number)
+---@return fun(playerID: number, unitID: number)
 function Events.UnitEnteredBarbarianCamp.Add(func) end
 ---*Action*
 ---@param func function

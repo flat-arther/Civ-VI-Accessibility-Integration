@@ -204,7 +204,6 @@ local function PushPanel()
     if not m_panel then return end
     BuildTree()
     if not mgr:GetWidgetById(m_panel:GetId()) then
-        Speak(m_CurrentMoment)
         mgr:Push(m_panel, { priority = GetPopupPriority(), focus = "timeline:moment:" .. m_CurrentMoment })
     end
 end

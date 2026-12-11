@@ -1019,6 +1019,12 @@ local MESSAGE_BUFFER_SPEECH_SETTINGS = {
 }
 
 local function OnCAIAppendToMessageBuffer(text, category, location, shouldSpeak)
+	if CAILogging.ShouldLog("message") then
+		local plain = ProcessText(tostring(text))
+		if tonumber(plain) ~= nil then
+			LogMessage("MessageBufferTrace numeric: category=" .. tostring(category) .. "; text=" .. tostring(text))
+		end
+	end
 	local m_messageBuffer = MessageBuffer.GetActive()
 	if not m_messageBuffer then return end
 	m_messageBuffer:Append(text, category, location)

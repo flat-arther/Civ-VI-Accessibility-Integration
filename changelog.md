@@ -2,6 +2,8 @@
 
 ### Added
 
+- Reward announcements identify the civilization and numbered unit receiving matched tribal village, barbarian outpost and pillage rewards, including local clan raids. Pillage messages also name the visible target and its owner. Matched experience rewards explicitly say how much experience was gained and retain promotion availability.
+
 - Added English audio descriptions to opening, tutorial, victory and defeat cinematics
 - Coastal raid interface information announces the target's pillage reward type without amounts.
 
@@ -10,6 +12,8 @@
 - Message buffer entries introduce locations with "at" or its equivalent in every supported language.
 
 ### Fixed
+
+- Opening a Historic Moment no longer reads its internal numeric ID before the history panel.
 
 - Confirming a trade route, choosing a pantheon, or assigning a spy skips speech for the screen that closes. The same applies to several government, diplomacy, and multiplayer confirmations.
 - Picking a spy destination announces placement confirmation without announcing mission selection. Confirming an exit from the pause menu skips reading the pause menu again.

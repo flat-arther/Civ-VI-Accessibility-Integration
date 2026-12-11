@@ -29,6 +29,7 @@
 ---@field TutorialState? table
 ---@field TutorialWorldAnchor? table
 ---@field MessageBuffer? table MessageBuffer provider; use GetMessageBuffer for the active player's instance.
+---@field PillageRewards? table Bounded actor/target queue owned by the gameplay reward bridge.
 ---@field Active? boolean False means suspended; unset means active.
 ---@field CloudSaveLoadPending? boolean
 ---@field WorldBuilderInjectedMapPath? string
@@ -64,6 +65,9 @@ function CAI:GetTutorialState() end
 function CAI:GetTutorialWorldAnchor() end
 ---@return MessageBuffer|nil
 function CAI:GetMessageBuffer() end
+
+---@return table? rewards Gameplay actor/target records; absent before gameplay initialization.
+function CAI:GetPillageRewards() end
 
 ---@param section string
 ---@param key string

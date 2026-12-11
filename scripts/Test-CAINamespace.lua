@@ -9,6 +9,7 @@ local getters = {
     WorldClimateHistoryManager='GetWorldClimateHistoryManager', UnitNumbers='GetUnitNumbers',
     RealEraTracker='GetRealEraTracker', QuickDeals='GetQuickDeals', Reports='GetReports',
     WorldRankings='GetWorldRankings', TutorialState='GetTutorialState', TutorialWorldAnchor='GetTutorialWorldAnchor',
+    PillageRewards='GetPillageRewards',
 }
 local native = function() return 'native' end
 local api = { Output=native, Active=false, CloudSaveLoadPending=true, WorldBuilderInjectedMapPath='map' }

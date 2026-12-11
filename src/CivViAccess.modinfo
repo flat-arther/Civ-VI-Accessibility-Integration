@@ -10,6 +10,7 @@
     <CompatibleVersions>2.0</CompatibleVersions>
   </Properties>
   <Files>
+    <File>Gameplay/CAIPillageRewards.lua</File>
     <File>UI/shared/CAIModSupport.lua</File>
     <File>UI/shared/CAIControl.lua</File>
     <File>UI/shared/CAICapturedDropdown.lua</File>
@@ -607,6 +608,9 @@
   </FrontEndActions>
 
   <InGameActions>
+    <AddGameplayScripts id="CAI_PillageRewards">
+      <File>Gameplay/CAIPillageRewards.lua</File>
+    </AddGameplayScripts>
     <UpdateText id="CAI_LOC_Ingame">
       <File>Text/en_US/cai_text_ui.xml</File>
       <File>Text/en_US/AccessibilityPediaText_CAI.xml</File>

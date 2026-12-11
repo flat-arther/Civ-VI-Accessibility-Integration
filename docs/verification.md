@@ -2,6 +2,26 @@
 
 Run from PowerShell on Windows. No game deployment or global PATH change is required.
 
+## Floating reward announcements (2026-12-11)
+
+Cause established from the ordered screen-reader history: "59" is the Historic Moment ID spoken by a stray `Speak(m_CurrentMoment)` before the History panel, not the XP award. That line is removed. The latest flushed trace records clan activation/command and the History panel, but no dispersal XP WorldTextMessage, reward announcement or numeric history-ingress line. The earlier claim that the number was XP was mistaken; the captured case has no XP text for the matcher. The user subsequently requested removal of the clan XP path; ordinary camp XP tests remain. `Test-HistoricMoments.lua` executes the real screen/widgets with moment ID 59, checks normal title/description/score/date/focus, native close/empty history, and rejects numeric ID speech (15 assertions).
+
+- [ ] Repeat this clan destruction/Historic Moment flow: verify the History panel still opens to the moment and the stray "59" is gone. At user direction, clan dispersal XP matching/formatting is removed; no clan XP announcement is expected. Do not assume the tooltip's nominal 10 XP is an observed award.
+
+Follow-up tests pass 168 assertions: clan XP is excluded for both standard and amount-only native templates, coastal signal coalescing excludes XP but retains faith bonuses, and ordinary camp XP/promotion formatting remains. Historic Moments passes 15 assertions; final full repository verification passes after removing the clan XP path. This does not establish live confirmation of the ID-speech fix.
+
+`scripts/Test-PlotRewards.lua` executes the actual UI replacement and gameplay bridge with mocked engine boundaries. It covers reversed event streams, delayed ambiguity, multiple/identical rewards, source/target positions, coalescing, lifetime/turn/player reset, overflow, audience/visibility, missing actors, localized placeholder ordering and six-language text completeness. Live event delivery and gameplay/UI shared-state access are not established by these tests.
+
+Automated result: full repository verification passes (57 XML files, 390 VFS files, 93 replacements). Reward checks now pass 168 assertions, including the real shared name formatters, numbered local/foreign units, custom names, exact improvement/building/district targets, event-time target ownership and fog/unknown/unowned fallbacks. Namespace provider checks pass 99 assertions. No live game checks were performed.
+
+- [ ] Base, Rise and Fall, Gathering Storm: collect villages with gold, faith, relic, unit grant, upgrade, healing, experience, free technology and population where available. Confirm one context-bearing announcement per native floater, in native order, with history coordinates. Rewards without floaters should remain silent.
+- [ ] Observe a visible foreign village reward: civilization and identifiable unit are named; native first-person unit text becomes third-person. Unmet civilizations remain unnamed; invisible units use owner-only context. A merely revealed plot must not disclose a foreign actor.
+- [ ] Clear an ordinary camp by land; confirm credited gold and optional faith/healing bonuses match native text after removal of the improvement.
+- [ ] Clans mode in each supported ruleset: raid successfully, repeat after cooldown, try a blocked raid, disperse by land, and disperse with Coastal Raid. Confirm raid gold and matched faith/healing or replacement-village rewards stay distinct; clan dispersal XP is intentionally excluded. Hiring, bribery, ransom, incitement and city-state conversion must not create attributed reward speech. **Other-player clan raids remain unsupported when no actor signal arrives; silence is expected.**
+- [ ] Pillage improvements and districts, and Coastal Raid both: confirm source-unit and target-plot floaters match, including multiple yields/bonus healing. Check policies, difficulty/game speed and supported scripted/mod rewards against actual native messages; unsupported descriptions should be withheld rather than guessed.
+- [ ] With two units of a type, confirm announcements use the same numbered civilization/unit name as the Unit Panel and scanner (for example, "English Horseman 2 pillaged French Mine. +180 Gold"). Include named veterans and formations, foreign actors, unowned targets, buildings pillaged before their district, ownership changes during the delay, and a coastal target hidden while the ship remains visible. Missing/hidden targets retain generic pillage context.
+- [ ] Check rapid actions at the same/adjacent plots, simultaneous multiplayer actions, fog changes, a unit moving/dying/upgrading before speech, Hotseat changes, turn transitions, save/load and UI reload. Confirm the one-second delay is acceptable, no stale attribution/replay occurs, and no combat damage or unrelated routine yield text is announced. Matching remains a heuristic because WorldTextMessage has no actor/correlation ID.
+
 ## Popup return focus (2026-12-10)
 
 Full repository verification passed with 120,181 assertions. Focused checks include Play by Cloud completion and failure, join-code acceptance and rejection, and terminal join recovery, alongside the earlier popup handoffs. The previous scenario wait-widget implementation fails the shutdown check.

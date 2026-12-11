@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
   <LocalizedText>
+    <Row Tag="LOC_CAI_REWARD_CLAN_DISPERSE" Language="zh_Hans_CN"><Text>{1_Actor}驱散了蛮族氏族哨站。{2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_XP" Language="zh_Hans_CN"><Text>获得了{1_Amount}点经验值。</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_XP_PROMOTION" Language="zh_Hans_CN"><Text>获得了{1_Amount}点经验值。可以升级。</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_PILLAGE_TARGET" Language="zh_Hans_CN"><Text>{1_Actor}掠夺了{2_Target}。{3_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_VILLAGE" Language="zh_Hans_CN"><Text>{1_Actor}探索了部落村庄。{2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_CAMP" Language="zh_Hans_CN"><Text>{1_Actor}清除了蛮族哨站。{2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_CLAN_RAID" Language="zh_Hans_CN"><Text>{1_Actor}劫掠了蛮族氏族。{2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_PILLAGE" Language="zh_Hans_CN"><Text>{1_Actor}进行了掠夺。{2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_RECON" Language="zh_Hans_CN"><Text>获得了一支侦察单位。</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_UPGRADE" Language="zh_Hans_CN"><Text>单位已升级。</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_EXPERIENCE" Language="zh_Hans_CN"><Text>单位获得了经验值。</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_HEALED" Language="zh_Hans_CN"><Text>单位已恢复生命值。</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_GRANTED_UNITS" Language="zh_Hans_CN"><Text>获得单位：{1_Count}个{2_Unit}。</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_HEALTH" Language="zh_Hans_CN"><Text>恢复了{1_Amount}点生命值。</Text></Row>
     <Row Tag="LOC_CAI_RET_EARNED_WORLD_FIRST" Language="zh_Hans_CN"><Text>作为世界首次成就获得</Text></Row>
     <Row Tag="LOC_CAI_RET_FAVORED_CONFIRM" Language="zh_Hans_CN"><Text>已收藏{1_Moment}</Text></Row>
     <Row Tag="LOC_CAI_RET_UNFAVORED_CONFIRM" Language="zh_Hans_CN"><Text>已取消收藏{1_Moment}</Text></Row>

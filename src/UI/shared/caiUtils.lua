@@ -21,6 +21,8 @@ function CAI:GetMessageBuffer()
     return self.MessageBuffer.GetActive()
 end
 
+function CAI:GetPillageRewards() return self.PillageRewards end
+
 include("textProcessing")
 include("CAIControl")
 include("CAICollection")

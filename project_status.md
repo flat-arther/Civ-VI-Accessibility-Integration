@@ -2,9 +2,15 @@
 
 ## Current focus
 
+- Clan decision/fix (2026-12-11): "59" was the Historic Moment ID, not XP; removed stray ID speech before the History panel. Live trace has clan activation/command but no dispersal XP WorldTextMessage. At user direction, removed clan-dispersal XP matching/formatting; ordinary camp XP and other matched rewards remain. Coastal coalescing preserves clan context and excludes XP. Final full repository verification passes, including 168 reward and 15 Historic Moments assertions. No nominal tooltip XP is announced. Live confirmation of the ID-speech fix and other reward cases remains pending in `docs/verification.md`.
+
+- Floating reward announcements (2026-12-11): implemented the authorized Lua event/text matcher in WorldViewPlotMessages. Actor names use shared `FormatOwnedUnitDisplayName` (civilization adjective, numbering, formations/custom names); pillage messages name the event's improvement/building/district and owner when visible. Native localized rewards, third-person foreign village wording and bounded ambiguity/visibility handling remain. Full repository verification passes (390 VFS files); 168 reward checks pass. Native event delivery, one-second correlation timing and all-ruleset live coverage remain unverified. Other-player clan raids still lack a verified actor signal and are withheld. See `docs/verification.md` and the reward investigation reports; formula recreation remains deferred. Next: validate the recorded reward game cases before claiming complete coverage.
+
 - Popup return focus (2026-12-10): user reports testing trade, espionage, district/wonder placement, governors, government, pause, pantheon, Congress, Staging Room, and scenarios. Religion founding, diplomacy, save loading, and secondary frontend confirmations or screen teardowns remain unreported. Screen coverage and unconfirmed branches are recorded in `docs/verification.md`.
 
 - Play By Cloud focus (2026-12-10): the live log showed quit/delete progress briefly restoring Staging Room and the join-code/failure flows returning to Lobby between dialogs. CAI now retains the dialogs through the native result, Joining Room readiness, or content recovery as appropriate. The game checks are in `docs/verification.md`.
+
+- Mac cinematic audio compatibility gap (2026-12-07): user reports different Wwise version on Mac. Shipped new banks/WEMs are Windows 2015.1.9/version 113, explicitly registered under Platforms/Windows/Audio. Mac native bank/version and loader selection are unverified; no automatic platform switch established. Inspect Mac originals before claiming compatibility or reusing patched banks. Shared PCM mixes can be reused for a Mac-specific build. No runtime change made; see docs/game-api.md.
 
 - Message-buffer location wording fixed (2026-12-07): current cursor plot says localized "here" without "at" in speech and Notification Center history; other locations retain the localized prefix in all six UI languages. Full repository suite and 32 focused multilingual checks pass. In-game listening remains unverified; see docs/verification.md.
 
@@ -37,6 +43,9 @@
 - Browser extraction and formatting consolidation confirmed working by the user on 2026-10-02; their pending game checks are closed.
 
 ## Next steps and open findings
+
+- Floating rewards decision (2026-12-11): use the implemented Lua event/text matcher; formula/modifier reconstruction remains deferred. No native hooks. Never infer actors from audience, plot ownership, selection or turn. Known clan coverage limits remain documented in docs/barbarian-clans-reward-investigation.md.
+- Barbarian Clans audit: user requires all camp cases, with no scope reduction assumed. Own raid emits UnitCommandStarted after gold/state updates, but this producer is explicitly local-player-only; five Lua fields, both data fields zero. Dispersal grants eligible XP rather than camp gold, can add faith/GS healing/goody rewards, and is also used by coastal raids. Contextual native raid help has a required unit argument omitted by IDE. Other-player raid attribution and exact bonus readers remain gaps; do not mark camps complete or ship local-only coverage as complete. 190 native-emulation assertions and annotation syntax checks pass. Full inventory/limits: `docs/barbarian-clans-reward-investigation.md`; no runtime/binary changes or game-test request.
 
 - Read-only coastal raid investigation (2026-10-07): vanilla Lua highlights valid targets without per-target yield previews. Civilopedia lists reward categories; base amounts can be modified and scale with progress except healing. No dedicated reward getter found in annotations. Candidate engine detail/result queries need a live probe; exact manual formula and mod compatibility unverified. Sources recorded in `docs/game-api.md`; no gameplay code changed.
 - Pillage events identify the actor/target without reward amounts. `Events.WorldTextMessage` is a candidate for announcing actual post-raid reward floaters; native raid coverage requires a live probe. Official script signatures supersede conflicting IDE annotations; findings recorded in `docs/game-api.md`.

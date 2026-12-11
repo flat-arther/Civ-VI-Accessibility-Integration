@@ -284,8 +284,9 @@ function UnitManager.GetMoveToPathEx(Unit, plotID) end
 ---*Query*
 ---@param unitCommandHash number 
 ---@param playerID number 
+---@param unit? Unit Required by unit-dependent command help, including Raid Clan.
 ---@return string commandDescription 
-function UnitManager.GetCommandHelpText(unitCommandHash, playerID) end
+function UnitManager.GetCommandHelpText(unitCommandHash, playerID, unit) end
 ---**Contexts:** UI
 ---
 ---*Query*

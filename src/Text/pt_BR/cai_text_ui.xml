@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
   <LocalizedText>
+    <Row Tag="LOC_CAI_REWARD_CLAN_DISPERSE" Language="pt_BR"><Text>{1_Actor}: posto de clã bárbaro dispersado. {2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_XP" Language="pt_BR"><Text>{1_Amount} pontos de experiência recebidos.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_XP_PROMOTION" Language="pt_BR"><Text>{1_Amount} pontos de experiência recebidos. Promoção disponível.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_PILLAGE_TARGET" Language="pt_BR"><Text>{1_Actor}: pilhagem de {2_Target}. {3_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_VILLAGE" Language="pt_BR"><Text>{1_Actor}: aldeia tribal explorada. {2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_CAMP" Language="pt_BR"><Text>{1_Actor}: posto avançado bárbaro eliminado. {2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_CLAN_RAID" Language="pt_BR"><Text>{1_Actor}: ataque a um clã bárbaro. {2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_PILLAGE" Language="pt_BR"><Text>{1_Actor}: pilhagem. {2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_RECON" Language="pt_BR"><Text>Uma unidade de reconhecimento foi concedida.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_UPGRADE" Language="pt_BR"><Text>A unidade foi aprimorada.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_EXPERIENCE" Language="pt_BR"><Text>A unidade ganhou experiência.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_HEALED" Language="pt_BR"><Text>A unidade foi curada.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_GRANTED_UNITS" Language="pt_BR"><Text>Unidades concedidas: {1_Count} {2_Unit}.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_HEALTH" Language="pt_BR"><Text>{1_Amount} pontos de vida restaurados.</Text></Row>
     <Row Tag="LOC_CAI_RET_EARNED_WORLD_FIRST" Language="pt_BR"><Text>Conquistado como primeiro no mundo</Text></Row>
     <Row Tag="LOC_CAI_RET_FAVORED_CONFIRM" Language="pt_BR"><Text>Adicionado aos favoritos: {1_Moment}</Text></Row>
     <Row Tag="LOC_CAI_RET_UNFAVORED_CONFIRM" Language="pt_BR"><Text>Removido dos favoritos: {1_Moment}</Text></Row>
