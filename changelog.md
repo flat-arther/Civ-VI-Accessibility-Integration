@@ -2,45 +2,21 @@
 
 ### Added
 
-- The online pause dialog shows who paused and lets you request or cancel your own pause. Configured pause shortcuts work from the dialog, and Escape opens the game menu. Higher dismissible overlays close when the pause dialog appears.
-
-- Nuclear strikes have combat summaries naming the target and reporting casualties, population losses, pillaged districts and improvements by name, and fallout.
-
+- You can now request pause in a multiplayer game (control shift P by default). The online pause dialog shows who paused and lets you request or cancel your own pause. Can't believe I kept forgetting about this one. 
+- Nuclear strikes have combat summaries naming the target and reporting casualties, population losses, pillaged districts and improvements by name, and fallout. I kept forgetting this one too
 - Reward announcements identify the civilization and numbered unit receiving matched tribal village, barbarian outpost and pillage rewards, including local clan raids. Pillage messages also name the visible target and its owner. Matched experience rewards explicitly say how much experience was gained and retain promotion availability.
-
 - Added English audio descriptions to opening, tutorial, victory and defeat cinematics
-- Coastal raid interface information announces the target's pillage reward type without amounts.
+- Coastal raid interface information announces the target's pillage reward type.
 
 ### Changed
-
-- The pause shortcut acts when the key is pressed, both inside and outside the pause dialog.
-
-- Removed the separate game paused and game unpaused announcements.
-
-- Nuclear population announcements omit the remaining population.
-
-- Nuclear strike summaries use "vs" and group killed units, pillaged districts and improvements by name with counts for repeats.
-
-- Hidden nuclear targets are announced as "Unexplored".
 
 - Message buffer entries introduce locations with "at" or its equivalent in every supported language.
 
 ### Fixed
 
-- Escape opens the game menu while keeping the online pause dialog available underneath.
-
-- Fixed the online pause dialog failing to open when pausing a multiplayer game.
-
-- Revealed nuclear targets retain their known improvement, district or terrain name under fog.
-
-- Nuclear fallout counts include newly contaminated revealed tiles under fog from your own strikes.
-
-- Nuclear strike summaries retain revealed city names through detonation.
-
 - Opening a Historic Moment no longer reads its internal numeric ID before the history panel.
-
-- Confirming a trade route, choosing a pantheon, or assigning a spy skips speech for the screen that closes. The same applies to several government, diplomacy, and multiplayer confirmations.
-- Picking a spy destination announces placement confirmation without announcing mission selection. Confirming an exit from the pause menu skips reading the pause menu again.
+- Confirming an exit from the pause menu, Confirming a trade route, choosing a pantheon, or assigning a spy skips speech for the screen that closes. The same applies to several government, diplomacy, and multiplayer confirmations.
+- Picking a spy destination announces placement confirmation without falsely announcing mission selection. 
 - Joining a multiplayer game keeps Please Wait active until the Staging Room is ready. Confirming a district or wonder skips reading the placement controls again.
 - Starting a scenario goes from setup to loading without reading the main menu in between.
 - Play by Cloud join, quit, and delete dialogs keep focus through their transitions instead of briefly reading the lobby or Staging Room.
