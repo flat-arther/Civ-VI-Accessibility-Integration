@@ -4,6 +4,8 @@
 
 ## Options
 
+Each tab page announces its title. The settings list or Key Bindings tree keeps its role and omits the page title so it is heard only once when entering the page.
+
 ### Options (global)
 
 - `Options.GetAppOption(category, key)` — reads an app-level option

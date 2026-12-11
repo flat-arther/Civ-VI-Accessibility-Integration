@@ -4208,9 +4208,6 @@
     </Replace>
 
     <!-- Keybindings tree -->
-    <Replace Tag="LOC_CAI_KEYBINDS_TREE" Language="pt_BR">
-      <Text>Vínculos de Teclas</Text>
-    </Replace>
     <Replace Tag="LOC_CAI_KEYBINDS_UNBOUND" Language="pt_BR">
       <Text>não vinculado</Text>
     </Replace>

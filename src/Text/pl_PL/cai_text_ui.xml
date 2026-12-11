@@ -4217,9 +4217,6 @@
     </Replace>
 
     <!-- Keybindings tree -->
-    <Replace Tag="LOC_CAI_KEYBINDS_TREE" Language="pl_PL">
-      <Text>Przypisania klawiszy</Text>
-    </Replace>
     <Replace Tag="LOC_CAI_KEYBINDS_UNBOUND" Language="pl_PL">
       <Text>nieprzypisane</Text>
     </Replace>

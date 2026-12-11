@@ -4211,9 +4211,6 @@
     </Replace>
 
     <!-- Keybindings tree -->
-    <Replace Tag="LOC_CAI_KEYBINDS_TREE" Language="fr_FR">
-      <Text>Assignations</Text>
-    </Replace>
     <Replace Tag="LOC_CAI_KEYBINDS_UNBOUND" Language="fr_FR">
       <Text>non assigné</Text>
     </Replace>

@@ -4207,9 +4207,6 @@
     </Replace>
 
     <!-- Keybindings tree -->
-    <Replace Tag="LOC_CAI_KEYBINDS_TREE" Language="es_ES">
-      <Text>Atajos de teclado</Text>
-    </Replace>
     <Replace Tag="LOC_CAI_KEYBINDS_UNBOUND" Language="es_ES">
       <Text>sin asignar</Text>
     </Replace>

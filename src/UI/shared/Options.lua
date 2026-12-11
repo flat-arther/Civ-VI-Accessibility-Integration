@@ -2905,14 +2905,10 @@ local function PopulateTabPage(tabEntry, tabPage, tabIdx)
     local panel = tabEntry[2]
     local primary
     if panel == Controls.KeyBindings then
-        keysTree = mgr:CreateWidget("CAIOptions_KeysTree", "Tree", {
-            Label = function() return Locale.Lookup("LOC_CAI_KEYBINDS_TREE") end,
-        })
+        keysTree = mgr:CreateWidget("CAIOptions_KeysTree", "Tree")
         primary = keysTree
     else
-        primary = mgr:CreateWidget("CAIOptions_Page" .. tabIdx .. "_List", "List", {
-            Label = function() return Locale.Lookup(tabEntry[3]) end,
-        })
+        primary = mgr:CreateWidget("CAIOptions_Page" .. tabIdx .. "_List", "List")
         if panel == Controls.GameOptions then
             AddSpecsTo(primary, gameTabSpecs)
         elseif panel == Controls.GraphicsOptions then

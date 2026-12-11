@@ -4218,9 +4218,6 @@
     </Replace>
 
     <!-- 按键绑定树视图 -->
-    <Replace Tag="LOC_CAI_KEYBINDS_TREE" Language="zh_Hans_CN">
-      <Text>按键绑定</Text>
-    </Replace>
     <Replace Tag="LOC_CAI_KEYBINDS_UNBOUND" Language="zh_Hans_CN">
       <Text>未绑定</Text>
     </Replace>

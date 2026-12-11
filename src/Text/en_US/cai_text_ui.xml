@@ -4263,9 +4263,6 @@
     </Row>
 
     <!-- Keybindings tree -->
-    <Row Tag="LOC_CAI_KEYBINDS_TREE" Language="en_US">
-      <Text>Key Bindings</Text>
-    </Row>
     <Row Tag="LOC_CAI_KEYBINDS_UNBOUND" Language="en_US">
       <Text>unbound</Text>
     </Row>

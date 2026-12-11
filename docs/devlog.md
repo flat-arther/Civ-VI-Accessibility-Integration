@@ -2,6 +2,10 @@
 
 ## 2026-12-11
 
+### Options
+
+Removed repeated page titles from the six option lists and the Key Bindings tree. Removed the unused tree label from all six UI translations. A Lua check ran the page builder for all seven tabs with mock widgets and confirmed each list or tree retained its role without a label. Repository verification passed. In-game speech was not tested.
+
 ### City Details and Production
 
 Removed the City Details tree label and changed the Production panel title to "Manage production for" followed by the selected city in all six UI translations. Tab and queue labels are unchanged. Repository verification passed. A Lua check confirmed the title for Bursa and Ankara and the fallback without a city. In-game speech was not tested.
