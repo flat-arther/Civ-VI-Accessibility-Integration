@@ -2630,7 +2630,7 @@
       <Text>生产</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PRODUCTION_PANEL_CITY_TITLE" Language="zh_Hans_CN">
-      <Text>{1_Title}，{2_City}</Text>
+      <Text>管理{1_City}的生产项目</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PRODUCTION_TAB_PRODUCTION" Language="zh_Hans_CN">
       <Text>生产</Text>

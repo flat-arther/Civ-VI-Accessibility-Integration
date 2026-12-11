@@ -647,10 +647,9 @@ local function FormatCityYieldsTooltip(city)
 end
 
 local function GetPanelLabel()
-    local title = Locale.Lookup("LOC_CAI_PRODUCTION_PANEL_TITLE")
     local city = UI.GetHeadSelectedCity and UI.GetHeadSelectedCity() or nil
-    if not city then return title end
-    return Locale.Lookup("LOC_CAI_PRODUCTION_PANEL_CITY_TITLE", title, Locale.Lookup(city:GetName()))
+    if not city then return Locale.Lookup("LOC_CAI_PRODUCTION_PANEL_TITLE") end
+    return Locale.Lookup("LOC_CAI_PRODUCTION_PANEL_CITY_TITLE", Locale.Lookup(city:GetName()))
 end
 
 local function ReadCurrentProductionTooltip()

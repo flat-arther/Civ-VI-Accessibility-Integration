@@ -2616,7 +2616,7 @@
       <Text>Produção</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PRODUCTION_PANEL_CITY_TITLE" Language="pt_BR">
-      <Text>{1_Title}, {2_City}</Text>
+      <Text>Gerenciar a produção de {1_City}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PRODUCTION_TAB_PRODUCTION" Language="pt_BR">
       <Text>Produção</Text>

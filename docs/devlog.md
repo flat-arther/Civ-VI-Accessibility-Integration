@@ -2,6 +2,10 @@
 
 ## 2026-12-11
 
+### City Details and Production
+
+Removed the City Details tree label and changed the Production panel title to "Manage production for" followed by the selected city in all six UI translations. Tab and queue labels are unchanged. Repository verification passed. A Lua check confirmed the title for Bursa and Ankara and the fallback without a city. In-game speech was not tested.
+
 ### Religion screen
 
 Moved religion progress and the Great Prophet instruction ahead of the pantheon name and effect. A focused Lua check confirmed the order and single name for Dance of the Aurora with and without a Prophet. Repository verification passed. The founded religion row now also uses My Pantheon. Three follow-up Lua checks covered both personal states and the generic Pantheon wording for other religions. Repository verification passed again. In-game speech was not tested.

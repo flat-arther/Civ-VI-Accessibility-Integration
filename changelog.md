@@ -10,7 +10,7 @@
 
 ### Changed
 
-- Replaced repeated screen titles with labels that describe each control. For example, the pause menu now announces Actions for its list.
+- Replaced repeated screen titles with labels that describe each control. For example, the pause menu now announces Actions for its list. The Production panel says "Manage production for" followed by the city name. The City Details tree no longer repeats the panel title.
 - Removed redundant role announcements for the game view and interface modes. You still hear their labels.
 - Message buffer entries introduce locations with "at" or its equivalent in every supported language.
 

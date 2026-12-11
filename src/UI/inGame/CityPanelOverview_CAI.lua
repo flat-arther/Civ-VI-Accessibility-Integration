@@ -1043,11 +1043,7 @@ local function BuildPanel()
         end,
     })
 
-    m_ui.tree = mgr:CreateWidget(TREE_ID, "Tree", {
-        Label = function()
-            return Locale.Lookup("LOC_HUD_CITY_DETAILS")
-        end,
-    })
+    m_ui.tree = mgr:CreateWidget(TREE_ID, "Tree")
     m_ui.panel:AddChild(m_ui.tree)
 
     BuildRenameWidget()
