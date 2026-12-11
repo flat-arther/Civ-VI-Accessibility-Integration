@@ -8,8 +8,6 @@ local dialog
 local status
 local requestButton
 local mirroredBindings = {}
-local installedBindings = {}
-local rawPauseOwner
 
 local function GetLocalPauseRequest()
     local player = PlayerConfigurations[Network.GetLocalPlayerID()]
@@ -18,7 +16,6 @@ end
 
 -- Match WorldInput's OnlinePause eligibility and player-info broadcast.
 local function RequestPause()
-    rawPauseOwner = nil
     if CAI.Active == false then return end
     if not GameConfiguration.IsNetworkMultiplayer() or Network.IsMatchMaking()
         or GameConfiguration.IsHotseat() or WorldBuilder.IsActive() then return end
@@ -36,9 +33,6 @@ end
 
 local function OnPauseAction(actionId)
     if actionId ~= pauseAction then return end
-    -- The modal uses Shell, outside the action's WorldOrPopup context. Its raw
-    -- gesture bindings own the press while it is active.
-    if dialog and mgr:GetTop() == dialog then return end
     RequestPause()
 end
 
@@ -46,7 +40,7 @@ local function RemoveDialog()
     if dialog then
         local id = dialog:GetId()
         dialog, status, requestButton = nil, nil, nil
-        mirroredBindings, installedBindings, rawPauseOwner = {}, {}, nil
+        mirroredBindings = {}
         mgr:RemoveFromStack(id)
     end
 end
@@ -54,35 +48,17 @@ end
 local function RefreshPauseBindings()
     -- Resolve both configured keyboard gestures; never hard-code Ctrl+Shift+P.
     -- Native WorldOrPopup excludes Shell, which the modal manager activates.
-    for _, binding in ipairs(installedBindings) do
+    for _, binding in ipairs(mirroredBindings) do
         for i = #dialog.InputMap, 1, -1 do
             if dialog.InputMap[i] == binding then table.remove(dialog.InputMap, i) end
         end
     end
-    installedBindings = {}
     mirroredBindings = CAIWidgetHelpers_InputHelp.GetActionKeyBindings(pauseAction)
     for _, binding in ipairs(mirroredBindings) do
-        binding.MSG = KeyEvents.KeyUp
+        binding.MSG = KeyEvents.KeyDown
         binding.Description = "LOC_OPTIONS_HOTKEY_ONLINE_PAUSE"
-        local signature = tostring(binding.Key) .. ":" .. tostring(binding.IsControl)
-            .. ":" .. tostring(binding.IsShift) .. ":" .. tostring(binding.IsAlt)
-        local down = {
-            Key = binding.Key, IsControl = binding.IsControl, IsShift = binding.IsShift, IsAlt = binding.IsAlt,
-            MSG = KeyEvents.KeyDown,
-            Action = function() rawPauseOwner = signature; return true end,
-        }
-        binding.Action = function()
-            if rawPauseOwner == signature then
-                rawPauseOwner = nil
-                RequestPause()
-            end
-            return true
-        end
-        binding.BeginPress = down.Action
-        dialog:AddInputBinding(down)
+        binding.Action = function() RequestPause(); return true end
         dialog:AddInputBinding(binding)
-        installedBindings[#installedBindings + 1] = down
-        installedBindings[#installedBindings + 1] = binding
     end
 end
 
@@ -113,7 +89,6 @@ local function SyncDialog()
         end,
     })
     requestButton:On("activate", RequestPause)
-    dialog:On("focus_leave", function() rawPauseOwner = nil end)
     dialog:AddChild(status)
     dialog:SetButtons({ requestButton }, 1)
     dialog:AddInputBinding({
@@ -141,7 +116,7 @@ if not GameConfiguration.IsHotseat() and not WorldBuilder.IsActive() then
     end
     SyncDialog()
 end
-Events.InputActionTriggered.Add(OnPauseAction)
+Events.InputActionStarted.Add(OnPauseAction)
 ContextPtr:SetHideHandler(SyncDialog)
 ContextPtr:SetShowHandler(SyncDialog)
 ContextPtr:SetInputHandler(function(input)
@@ -156,8 +131,7 @@ ContextPtr:SetInputHandler(function(input)
     for _, binding in ipairs(mirroredBindings) do
         if input:GetKey() == binding.Key and input:IsControlDown() == binding.IsControl
             and input:IsShiftDown() == binding.IsShift and input:IsAltDown() == binding.IsAlt then
-            if input:GetMessageType() == KeyEvents.KeyDown then binding.BeginPress()
-            elseif input:GetMessageType() == KeyEvents.KeyUp then binding.Action(dialog) end
+            if input:GetMessageType() == KeyEvents.KeyDown then binding.Action(dialog) end
             return true
         end
     end
@@ -168,6 +142,6 @@ end, true)
 local NativeOnShutdown = OnShutdown
 ContextPtr:SetShutdown(function()
     NativeOnShutdown()
-    Events.InputActionTriggered.Remove(OnPauseAction)
+    Events.InputActionStarted.Remove(OnPauseAction)
     RemoveDialog()
 end)

@@ -87,9 +87,11 @@ h.Run('src/UI/inGame/PausePanel_CAI.lua')
 check(type(CAIWidgetHelpers_InputHelp.GetActionKeyBindings) == 'function', 'screen loads its gesture helper in its own Lua context')
 check(#entries == 0, 'initial unpaused state is silent')
 check(type(ContextPtr.input) == 'function' and ContextPtr.raw, 'dialog installs extended input handler')
-Events.InputActionTriggered('unrelated')
+Events.InputActionStarted('unrelated')
 check(#entries == 0 and broadcasts == 0, 'unrelated action ignored')
 Events.InputActionTriggered('CAIOnlinePause')
+check(broadcasts == 0, 'key-up action does not toggle pause outside dialog')
+Events.InputActionStarted('CAIOnlinePause')
 check(requests[1] and broadcasts == 1, 'action requests pause and broadcasts')
 check(#entries == 0 and h.Speech[#h.Speech] == 'LOC_CAI_PAUSE_REQUEST_ON', 'direct request speech without buffer entry or premature state announcement')
 paused, pauseID = true, 0
@@ -135,14 +137,13 @@ local function Press(key, options)
     return ContextPtr.input(h.Key(key, options))
 end
 local beforeRequest = broadcasts
-check(ContextPtr.input(h.Key(Keys.P, { Control = true, Shift = true, Message = KeyEvents.KeyDown })) == true and broadcasts == beforeRequest, 'primary keydown is consumed without toggling')
-check(ContextPtr.input(h.Key(Keys.P, { Control = true, Shift = true })) == true, 'primary keyup toggles through modal binding')
-check(broadcasts == beforeRequest + 1 and not requests[1], 'raw binding toggles once')
+check(ContextPtr.input(h.Key(Keys.P, { Control = true, Shift = true, Message = KeyEvents.KeyDown })) == true and broadcasts == beforeRequest + 1 and not requests[1], 'primary keydown immediately toggles pause')
+check(ContextPtr.input(h.Key(Keys.P, { Control = true, Shift = true })) == true, 'primary keyup is consumed without toggling')
+check(broadcasts == beforeRequest + 1 and not requests[1], 'key release does not toggle again')
+ContextPtr.input(h.Key(Keys.P, { Control = true, Shift = true, Message = KeyEvents.KeyDown }))
+ContextPtr.input(h.Key(Keys.P, { Control = true, Shift = true, Message = KeyEvents.KeyDown }))
+check(broadcasts == beforeRequest + 3 and not requests[1], 'each delivered keydown runs directly without repeat suppression')
 ContextPtr.input(h.Key(Keys.P, { Control = true, Shift = true }))
-mgr:HandleInput(h.Key(Keys.P, { Control = true, Shift = true }))
-check(broadcasts == beforeRequest + 1, 'duplicate keyup across raw and manager contexts cannot toggle again')
-Events.InputActionTriggered('CAIOnlinePause')
-check(broadcasts == beforeRequest + 1, 'native action cannot double-toggle modal gesture')
 check(Press(Keys.VK_F8, { Alt = true }) == true and requests[1], 'alternate gesture toggles local request')
 gestures[1] = 'LOC_OPTIONS_KEY_CONTROL+LOC_OPTIONS_KEY_Q'
 check(Press(Keys.Q, { Control = true }) == true and not requests[1], 'changed binding read live and toggles')
@@ -185,7 +186,7 @@ for _, mode in ipairs({ 'single', 'matchmaking', 'hotseat', 'editor', 'suspended
     elseif mode == 'suspended' then CAI.Active = false
     else localID = -1 end
     local sent, count = broadcasts, #entries
-    Events.InputActionTriggered('CAIOnlinePause')
+    Events.InputActionStarted('CAIOnlinePause')
     check(broadcasts == sent and #entries == count, 'no request or feedback for ' .. mode)
 end
 network, matchmaking, hotseat, editor, CAI.Active, localID = true, false, false, false, true, 0
@@ -201,7 +202,7 @@ Events.PlayerInfoChanged()
 Events.LoadScreenClose()
 check(nativeChecks == checks and #entries == count, 'shutdown removes state listeners without false unpause')
 local sent = broadcasts
-Events.InputActionTriggered('CAIOnlinePause')
+Events.InputActionStarted('CAIOnlinePause')
 check(broadcasts == sent, 'shutdown removes action listener')
 -- Button and native event each toggle once; neither forcibly closes a still-paused dialog.
 network, matchmaking, hotseat, editor, CAI.Active, localID = true, false, false, false, true, 0

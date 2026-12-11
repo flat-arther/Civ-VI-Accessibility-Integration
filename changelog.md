@@ -13,6 +13,8 @@
 
 ### Changed
 
+- The pause shortcut acts when the key is pressed, both inside and outside the pause dialog.
+
 - Removed the separate game paused and game unpaused announcements.
 
 - Nuclear population announcements omit the remaining population.

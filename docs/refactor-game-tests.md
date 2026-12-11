@@ -4,7 +4,7 @@
 
 - [ ] Reload UI contexts/restart after the helper-include repair; Ctrl+Shift+P opens the pause dialog without a RefreshPauseBindings nil error in Lua.log.
 - [ ] Dialog uses native priority, live paused-player text and Request pause / Cancel pause request. Local toggles speak directly; neither actual pause nor final resume produces a separate announcement/history entry.
-- [ ] Primary and alternate configured keyboard gestures work from the text row in Shell; rebinding in options takes effect on return, each press toggles once even with duplicate key delivery, and unbound keys gain no default fallback. Validate in a translated UI.
+- [ ] Primary and alternate configured keyboard gestures work from the text row in Shell; rebinding in options takes effect on return, requests change on key-down before release and key-up does not toggle, and unbound keys gain no default fallback. Validate in a translated UI.
 - [ ] Escape opens in-game top options; its input remains its own, closing it restores the same pause dialog after native hide/show, and the dialog consumes unrelated gameplay keys while topmost.
 - [ ] Current overlays listed in game-api.md cancel when pause appears: Civilopedia/deals, map pins, governor/government/religion/great-work/Congress pickers or confirmations, kick vote, options-intro, shared options/save/load and ordinary PopupDialog. Verify native rollback/cancel behavior, no accepted actions/votes, and diplomacy native force-close/rejection semantics.
 - [ ] CAI-only help/settings/action transients clean up without stuck flags or subscriptions. PlayerChange, EndGameMenu, mandatory loading/buttonless progress/movies and the native options-menu root remain intact.
