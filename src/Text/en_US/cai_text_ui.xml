@@ -5,7 +5,6 @@
     <Row Tag="LOC_CAI_PAUSE_CANCEL_REQUEST" Language="en_US"><Text>Cancel pause request</Text></Row>
     <Row Tag="LOC_CAI_PAUSE_REQUEST_ON" Language="en_US"><Text>You requested a pause.</Text></Row>
     <Row Tag="LOC_CAI_PAUSE_REQUEST_OFF" Language="en_US"><Text>You cancelled your pause request.</Text></Row>
-    <Row Tag="LOC_CAI_GAME_UNPAUSED" Language="en_US"><Text>Game unpaused.</Text></Row>
     <Row Tag="LOC_CAI_REWARD_CLAN_DISPERSE" Language="en_US"><Text>{1_Actor} dispersed a barbarian clan outpost. {2_Reward}</Text></Row>
     <Row Tag="LOC_CAI_REWARD_XP" Language="en_US"><Text>{1_Amount} experience gained.</Text></Row>
     <Row Tag="LOC_CAI_REWARD_XP_PROMOTION" Language="en_US"><Text>{1_Amount} experience gained. Promotion available.</Text></Row>

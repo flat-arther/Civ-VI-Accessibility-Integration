@@ -5,7 +5,6 @@
     <Row Tag="LOC_CAI_PAUSE_CANCEL_REQUEST" Language="zh_Hans_CN"><Text>取消暂停请求</Text></Row>
     <Row Tag="LOC_CAI_PAUSE_REQUEST_ON" Language="zh_Hans_CN"><Text>你已请求暂停游戏。</Text></Row>
     <Row Tag="LOC_CAI_PAUSE_REQUEST_OFF" Language="zh_Hans_CN"><Text>你已取消暂停请求。</Text></Row>
-    <Row Tag="LOC_CAI_GAME_UNPAUSED" Language="zh_Hans_CN"><Text>游戏已恢复。</Text></Row>
     <Row Tag="LOC_CAI_REWARD_CLAN_DISPERSE" Language="zh_Hans_CN"><Text>{1_Actor}驱散了蛮族氏族哨站。{2_Reward}</Text></Row>
     <Row Tag="LOC_CAI_REWARD_XP" Language="zh_Hans_CN"><Text>获得了{1_Amount}点经验值。</Text></Row>
     <Row Tag="LOC_CAI_REWARD_XP_PROMOTION" Language="zh_Hans_CN"><Text>获得了{1_Amount}点经验值。可以升级。</Text></Row>

@@ -5,7 +5,6 @@
     <Row Tag="LOC_CAI_PAUSE_CANCEL_REQUEST" Language="es_ES"><Text>Cancelar solicitud de pausa</Text></Row>
     <Row Tag="LOC_CAI_PAUSE_REQUEST_ON" Language="es_ES"><Text>Has solicitado una pausa.</Text></Row>
     <Row Tag="LOC_CAI_PAUSE_REQUEST_OFF" Language="es_ES"><Text>Has cancelado tu solicitud de pausa.</Text></Row>
-    <Row Tag="LOC_CAI_GAME_UNPAUSED" Language="es_ES"><Text>Partida reanudada.</Text></Row>
     <Row Tag="LOC_CAI_REWARD_CLAN_DISPERSE" Language="es_ES"><Text>{1_Actor}: puesto de clan bárbaro dispersado. {2_Reward}</Text></Row>
     <Row Tag="LOC_CAI_REWARD_XP" Language="es_ES"><Text>{1_Amount} puntos de experiencia obtenidos.</Text></Row>
     <Row Tag="LOC_CAI_REWARD_XP_PROMOTION" Language="es_ES"><Text>{1_Amount} puntos de experiencia obtenidos. Ascenso disponible.</Text></Row>

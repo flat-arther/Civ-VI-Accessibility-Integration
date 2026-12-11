@@ -3,7 +3,6 @@ include("CAIWidgetHelpers_InputHelp")
 include("PausePanel")
 
 local pauseAction = Input.GetActionId("CAIOnlinePause")
-local wasPaused = false
 local mgr = CAI:GetUIManager()
 local dialog
 local status
@@ -41,24 +40,6 @@ local function OnPauseAction(actionId)
     -- gesture bindings own the press while it is active.
     if dialog and mgr:GetTop() == dialog then return end
     RequestPause()
-end
-
-local function AnnouncePauseState()
-    local paused = GameConfiguration.IsPaused()
-    if paused == wasPaused then return end
-    wasPaused = paused
-    local text
-    if paused then
-        local playerID = GameConfiguration.GetPausePlayer()
-        if playerID == PlayerTypes.OBSERVER or playerID == PlayerTypes.NONE then
-            text = Controls.PauseTitle:GetText()
-        else
-            text = Controls.WaitingLabel:GetText()
-        end
-    else
-        text = Locale.Lookup("LOC_CAI_GAME_UNPAUSED")
-    end
-    LuaEvents.CAIAppendToMessageBuffer(text, "notification")
 end
 
 local function RemoveDialog()
@@ -106,11 +87,15 @@ local function RefreshPauseBindings()
 end
 
 local function SyncDialog()
-    if not GameConfiguration.IsPaused() or ContextPtr:IsHidden() then
+    if not GameConfiguration.IsPaused() then
         RemoveDialog()
         return
     end
     if dialog then return end
+    -- A higher native popup temporarily hides PausePanel while it stays queued.
+    -- Keep an existing dialog underneath that popup; wait for show only when
+    -- constructing the first dialog.
+    if ContextPtr:IsHidden() then return end
     -- Close CAI-only transient views through their existing cleanup callbacks,
     -- including child help/settings overlays owned by a higher native root.
     mgr:CloseSuspendModals()
@@ -145,7 +130,6 @@ end
 local NativeCheckPausedState = CheckPausedState
 CheckPausedState = function()
     NativeCheckPausedState()
-    AnnouncePauseState()
     SyncDialog()
 end
 
@@ -155,11 +139,11 @@ if not GameConfiguration.IsHotseat() and not WorldBuilder.IsActive() then
         event.Remove(NativeCheckPausedState)
         event.Add(CheckPausedState)
     end
-    AnnouncePauseState()
     SyncDialog()
 end
 Events.InputActionTriggered.Add(OnPauseAction)
 ContextPtr:SetHideHandler(SyncDialog)
+ContextPtr:SetShowHandler(SyncDialog)
 ContextPtr:SetInputHandler(function(input)
     if not dialog or mgr:GetTop() ~= dialog then return false end
     if CAI.Active == false then return mgr:HandleInput(input) end

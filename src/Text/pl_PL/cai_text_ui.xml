@@ -5,7 +5,6 @@
     <Row Tag="LOC_CAI_PAUSE_CANCEL_REQUEST" Language="pl_PL"><Text>Anuluj prośbę o pauzę</Text></Row>
     <Row Tag="LOC_CAI_PAUSE_REQUEST_ON" Language="pl_PL"><Text>Wysłano prośbę o pauzę.</Text></Row>
     <Row Tag="LOC_CAI_PAUSE_REQUEST_OFF" Language="pl_PL"><Text>Anulowano twoją prośbę o pauzę.</Text></Row>
-    <Row Tag="LOC_CAI_GAME_UNPAUSED" Language="pl_PL"><Text>Gra wznowiona.</Text></Row>
     <Row Tag="LOC_CAI_REWARD_CLAN_DISPERSE" Language="pl_PL"><Text>{1_Actor}: rozproszenie posterunku klanu barbarzyńców. {2_Reward}</Text></Row>
     <Row Tag="LOC_CAI_REWARD_XP" Language="pl_PL"><Text>Zdobyte doświadczenie: {1_Amount}.</Text></Row>
     <Row Tag="LOC_CAI_REWARD_XP_PROMOTION" Language="pl_PL"><Text>Zdobyte doświadczenie: {1_Amount}. Dostępny awans.</Text></Row>

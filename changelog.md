@@ -4,8 +4,6 @@
 
 - The online pause dialog shows who paused and lets you request or cancel your own pause. Configured pause shortcuts work from the dialog, and Escape opens the game menu. Higher dismissible overlays close when the pause dialog appears.
 
-- Game pause and resume announcements enter message history without moving focus. Ctrl+Shift+P speaks your pause request or cancellation without adding it to history. The shortcut can be rebound in keyboard settings.
-
 - Nuclear strikes have combat summaries naming the target and reporting casualties, population losses, pillaged districts and improvements by name, and fallout.
 
 - Reward announcements identify the civilization and numbered unit receiving matched tribal village, barbarian outpost and pillage rewards, including local clan raids. Pillage messages also name the visible target and its owner. Matched experience rewards explicitly say how much experience was gained and retain promotion availability.
@@ -14,6 +12,8 @@
 - Coastal raid interface information announces the target's pillage reward type without amounts.
 
 ### Changed
+
+- Removed the separate game paused and game unpaused announcements.
 
 - Nuclear population announcements omit the remaining population.
 
@@ -24,6 +24,8 @@
 - Message buffer entries introduce locations with "at" or its equivalent in every supported language.
 
 ### Fixed
+
+- Escape opens the game menu while keeping the online pause dialog available underneath.
 
 - Fixed the online pause dialog failing to open when pausing a multiplayer game.
 
