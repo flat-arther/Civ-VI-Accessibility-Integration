@@ -2,6 +2,10 @@
 
 ## 2026-12-11
 
+### Religion screen
+
+Moved religion progress and the Great Prophet instruction ahead of the pantheon name and effect. A focused Lua check confirmed the order and single name for Dance of the Aurora with and without a Prophet. Repository verification passed. In-game speech was not tested.
+
 ### Nested widget labels
 
 Gave nested controls distinct labels in menus, game setup, multiplayer, in-game screens and World Builder. Kept Available Pantheons on the list and used the native Choose Pantheon title for its panel. Updated all six UI translations and documented the [label convention](ui-manager.md#5-speech-model).
