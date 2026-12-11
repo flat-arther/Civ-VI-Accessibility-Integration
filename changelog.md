@@ -11,6 +11,8 @@
 
 ### Changed
 
+- Nuclear population announcements omit the remaining population.
+
 - Nuclear strike summaries use "vs" and group killed units, pillaged districts and improvements by name with counts for repeats.
 
 - Hidden nuclear targets are announced as "Unexplored".

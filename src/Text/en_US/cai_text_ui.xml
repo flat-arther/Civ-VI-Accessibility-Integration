@@ -8188,7 +8188,7 @@
       <Text>nuclear attack failed</Text>
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_POPULATION" Language="en_US">
-      <Text>{1_City} lost {2_Lost} population; {3_Remaining} remain</Text>
+      <Text>{1_City} lost {2_Lost} population</Text>
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_IMPROVEMENTS" Language="en_US">
       <Text>Pillaged improvements: {1_Names}</Text>

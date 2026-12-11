@@ -8169,7 +8169,7 @@
       <Text>atak jądrowy nieudany</Text>
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_POPULATION" Language="pl_PL">
-      <Text>{1_City}: utrata ludności: {2_Lost}; pozostało: {3_Remaining}</Text>
+      <Text>{1_City}: utrata ludności: {2_Lost}</Text>
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_IMPROVEMENTS" Language="pl_PL">
       <Text>Splądrowane ulepszenia: {1_Names}</Text>

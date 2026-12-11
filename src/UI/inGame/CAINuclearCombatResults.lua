@@ -399,7 +399,7 @@ function CAINuclearCombatResults.New(format)
                 end
             elseif effect.kind == "population" then
                 local target = city(effect.owner, effect.id)
-                if target ~= nil then append(parts, "LOC_CAI_NUCLEAR_POPULATION", Locale.Lookup(target:GetName()), effect.damage, target:GetPopulation()) end
+                if target ~= nil then append(parts, "LOC_CAI_NUCLEAR_POPULATION", Locale.Lookup(target:GetName()), effect.damage) end
             end
         end
         appendGrouped("LOC_CAI_NUCLEAR_KILLED_UNITS", killed)

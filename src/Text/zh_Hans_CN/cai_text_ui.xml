@@ -8174,7 +8174,7 @@
       <Text>核攻击失败</Text>
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_POPULATION" Language="zh_Hans_CN">
-      <Text>{1_City}损失{2_Lost}人口，剩余{3_Remaining}人口</Text>
+      <Text>{1_City}损失{2_Lost}人口</Text>
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_IMPROVEMENTS" Language="zh_Hans_CN">
       <Text>被掠夺的改良设施：{1_Names}</Text>
