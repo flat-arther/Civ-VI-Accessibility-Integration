@@ -4,7 +4,7 @@
 
 ### Religion screen
 
-Moved religion progress and the Great Prophet instruction ahead of the pantheon name and effect. A focused Lua check confirmed the order and single name for Dance of the Aurora with and without a Prophet. Repository verification passed. In-game speech was not tested.
+Moved religion progress and the Great Prophet instruction ahead of the pantheon name and effect. A focused Lua check confirmed the order and single name for Dance of the Aurora with and without a Prophet. Repository verification passed. The founded religion row now also uses My Pantheon. Three follow-up Lua checks covered both personal states and the generic Pantheon wording for other religions. Repository verification passed again. In-game speech was not tested.
 
 ### Nested widget labels
 

@@ -4,7 +4,7 @@
 
 ## Belief selection and founding
 
-After choosing a pantheon and before founding a religion, the first row announces progress toward a religion, the next step for earning or using a Great Prophet, then the pantheon name and effect once. The widget supplies the row position.
+After choosing a pantheon and before founding a religion, the first row announces progress toward a religion, the next step for earning or using a Great Prophet, then the pantheon name and effect once. The row says My Pantheon both before and after founding a religion. Other religions use Pantheon. The widget supplies the row position.
 
 - `ReligionScreen.lua` / `ReligionScreen.xml` (decompiled/Assets/UI/):
   - Mainline base, Rise and Fall, and Gathering Storm all register the same `ReligionScreen` context. Base `Assets/UI/InGame.xml`, XP1 `DLC/Expansion1/UI/InGame.xml`, and XP2 `DLC/Expansion2/UI/Replacements/InGame.xml` each declare `<LuaContext ID="ReligionScreen" FileName="ReligionScreen" Hidden="1"/>`; there is no separate XP1/XP2 religion-screen replacement in the decompiled UI mirror.

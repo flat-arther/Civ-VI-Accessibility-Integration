@@ -16,7 +16,7 @@
 
 ### Fixed
 
-- Fixed a repeated pantheon name on the Religion screen. You now hear the Great Prophet instructions before your pantheon name and effect.
+- Fixed a repeated pantheon name on the Religion screen. You now hear the Great Prophet instructions before your pantheon name and effect. Your row keeps the My Pantheon label after you found a religion.
 - Opening a Historic Moment no longer reads its internal numeric ID before the history panel.
 - Confirming an exit from the pause menu, Confirming a trade route, choosing a pantheon, or assigning a spy skips speech for the screen that closes. The same applies to several government, diplomacy, and multiplayer confirmations.
 - Picking a spy destination announces placement confirmation without falsely announcing mission selection. 

@@ -571,7 +571,7 @@ end
 -- Pantheon tooltip helpers
 -- ============================================================================
 
-local function AppendPantheonTooltipParts(parts, playerID)
+local function AppendPantheonTooltipParts(parts, playerID, isMyReligion)
     local ownerPlayer = Players[playerID]
     if not ownerPlayer then return end
 
@@ -582,7 +582,12 @@ local function AppendPantheonTooltipParts(parts, playerID)
     local belief = GameInfo.Beliefs[pantheonIndex]
     if not belief then return end
 
-    table.insert(parts, Locale.Lookup("LOC_CAI_RELIGION_PANTHEON_LINE", Locale.Lookup(belief.Name)))
+    local name = Locale.Lookup(belief.Name)
+    if isMyReligion then
+        table.insert(parts, Locale.Lookup("LOC_CAI_RELIGION_MY_PANTHEON") .. ": " .. name)
+    else
+        table.insert(parts, Locale.Lookup("LOC_CAI_RELIGION_PANTHEON_LINE", name))
+    end
     table.insert(parts, CAIText.ToString(Locale.Lookup(belief.Description)))
 end
 
@@ -607,7 +612,7 @@ local function CreateReligionRow(religionInfo)
             else
                 table.insert(parts, Locale.Lookup("LOC_UI_RELIGION_RELIGION_DOMINANCE_PLURAL", dominantCount))
             end
-            AppendPantheonTooltipParts(parts, religionInfo.Founder)
+            AppendPantheonTooltipParts(parts, religionInfo.Founder, false)
             return table.concat(parts, "[NEWLINE]")
         end,
         FocusKey = "rel:" .. religionType,
@@ -702,7 +707,7 @@ local function GetMyReligionTooltip()
                 else
                     table.insert(parts, Locale.Lookup("LOC_UI_RELIGION_RELIGION_DOMINANCE_PLURAL", dominantCount))
                 end
-                AppendPantheonTooltipParts(parts, displayPlayerID)
+                AppendPantheonTooltipParts(parts, displayPlayerID, true)
                 break
             end
         end
@@ -712,11 +717,7 @@ local function GetMyReligionTooltip()
         else
             table.insert(parts, Locale.Lookup("LOC_RELIGIONPANEL_NEXT_STEP_EARN_PROPHET"))
         end
-        local belief = GameInfo.Beliefs[cai.pantheonBelief]
-        if belief then
-            table.insert(parts, Locale.Lookup("LOC_CAI_RELIGION_MY_PANTHEON") .. ": " .. Locale.Lookup(belief.Name))
-            table.insert(parts, CAIText.ToString(Locale.Lookup(belief.Description)))
-        end
+        AppendPantheonTooltipParts(parts, GetDisplayPlayerID(), true)
     elseif cai.canCreatePantheon then
         table.insert(parts, Locale.Lookup("LOC_UI_RELIGION_CHOOSING_PANTHEON"))
     else
