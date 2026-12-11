@@ -8154,7 +8154,7 @@
       <Text>{1_Description}, {2_Destination}</Text>
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_INTRO" Language="pt_BR">
-      <Text>{1_Attacker} sobre {2_Target}.</Text>
+      <Text>{1_Attacker} contra {2_Target}.</Text>
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_LAUNCHER" Language="pt_BR">
       <Text>{1_Unit}, {2_Weapon}</Text>
@@ -8179,6 +8179,9 @@
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_FALLOUT" Language="pt_BR">
       <Text>{1_Count} {1_Count: plural 1?painel contaminado; other?painéis contaminados;} por precipitação radioativa</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_KILLED_UNITS" Language="pt_BR">
+      <Text>Unidades mortas: {1_Names}</Text>
     </Row>
   </LocalizedText>
 </GameData>

@@ -11,11 +11,15 @@
 
 ### Changed
 
-- Repeated pillaged districts and improvements are grouped with counts in nuclear strike summaries.
+- Nuclear strike summaries use "vs" and group killed units, pillaged districts and improvements by name with counts for repeats.
+
+- Hidden nuclear targets are announced as "Unexplored".
 
 - Message buffer entries introduce locations with "at" or its equivalent in every supported language.
 
 ### Fixed
+
+- Nuclear fallout counts include newly contaminated revealed tiles under fog from your own strikes.
 
 - Nuclear strike summaries retain revealed city names through detonation.
 

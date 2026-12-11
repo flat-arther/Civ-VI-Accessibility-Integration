@@ -173,8 +173,8 @@ Events.WMDFalloutChanged.fire()
 collector.Detonated(2, 0, 0, 0)
 collector.Flush()
 check(#output == 1, "one summary for the whole strike")
-check(has("Roman Bomber, Nuclear Device on Berlin."), "city intro uses on")
-for _, text in ipairs({ "German Infantry killed", "German Machine Gun killed", "Berlin lost 8 population; 4 remain",
+check(has("Roman Bomber, Nuclear Device vs Berlin."), "city intro uses vs")
+for _, text in ipairs({ "Killed units: German Infantry, German Machine Gun", "Berlin lost 8 population; 4 remain",
     "Pillaged districts: Campus", "Pillaged improvements: Farm", "3 tiles contaminated with fallout" }) do check(has(text), text) end
 check(not has("captured"), "nuclear damage never captures a city")
 local _, damageCopies = output[1].text:gsub("Berlin took 200", "")
@@ -184,14 +184,14 @@ collector.Flush(); check(#output == 1, "no replay on later publish")
 
 setup()
 collector.Detonated(1, 0, 0, 0); collector.Flush()
-check(has("Roman Nuclear Device on German Farm."), "improvement target without launcher payload")
+check(has("Roman Nuclear Device vs German Farm."), "improvement target without launcher payload")
 check(not has("Pillaged "), "existing/current state is not assumed to be a new pillage")
 setup()
 collector.Detonated(3, 0, 0, 0); collector.Flush()
-check(has("on German Machine Gun."), "unit target")
+check(has("vs German Machine Gun."), "unit target")
 setup()
 collector.Detonated(4, 0, 0, 0); collector.Flush()
-check(has("on Grassland."), "empty plot uses terrain without coordinates")
+check(has("vs Grassland."), "empty plot uses terrain without coordinates")
 
 setup()
 result = combat(2, WMDStatus.WMD_FAIL_ATTACKER_LOW_HEALTH)
@@ -218,7 +218,7 @@ collector.Detonated(2, 0, 1, 0); collector.Flush()
 check(#output == 0, "hidden foreign strike withheld")
 plots[2].revealed = false
 collector.Detonated(2, 0, 0, 0); collector.Flush()
-check(has("on plot.") and not has("Berlin"), "unrevealed target uses generic plot")
+check(has("vs Unexplored.") and not has("Berlin"), "unrevealed target says unexplored")
 
 setup()
 collector.Improvement(1, 0, 0, 1, -1, true)
@@ -252,7 +252,7 @@ check(format.Ordinary(combat(2)) == nil, "ordinary formatter still excludes nucl
 setup()
 plots[4].district = 1
 collector.Detonated(4, 0, 0, 0); collector.Flush()
-check(has("on German Campus."), "district target")
+check(has("vs German Campus."), "district target")
 setup()
 plots[1].pillaged, plots[1].fallout = true, 8
 collector.Reset()
@@ -263,11 +263,11 @@ check(not has("improvement") and not has("contaminated"), "preexisting pillage a
 setup()
 collector.UnitRemoved(1, 2) -- Still present: removal/addition/visibility churn is not a death.
 collector.Detonated(2, 0, 0, 0); collector.Flush()
-check(not has("killed"), "a surviving/re-added unit is not killed")
+check(not has("Killed units:"), "a surviving/re-added unit is not killed")
 setup()
 collector.UnitRemoved(1, 4); units["1:4"] = nil
 collector.Detonated(2, 0, 0, 0); collector.Flush()
-check(not has("killed"), "removal outside blast excluded")
+check(not has("Killed units:"), "removal outside blast excluded")
 setup()
 collector.UnitDamage(1, 4, 30, 0)
 collector.Detonated(3, 0, 0, 1); collector.Flush()
@@ -303,12 +303,12 @@ result[C.DEFENDER] = component(1, 3, ComponentType.UNIT, 50, 50)
 collector.Combat(result); collector.UnitKilled(1, 3, 0, 1)
 units["1:3"] = nil
 collector.Detonated(3, 0, 0, 0); collector.Flush()
-check(has("German Machine Gun killed"), "death event supplements incomplete component health")
+check(has("Killed units: German Machine Gun"), "death event supplements incomplete component health")
 setup()
 result = combat(2, WMDStatus.WMD_FAIL_ATTACKER_LOW_HEALTH)
 result[C.ATTACKER][C.DAMAGE_TO], result[C.ATTACKER][C.FINAL_DAMAGE_TO] = 100, 100
 collector.Combat(result); collector.Flush()
-check(has("Roman Bomber killed") and has("nuclear attack failed"), "destroyed launcher on failed strike")
+check(has("Killed units: Roman Bomber") and has("nuclear attack failed"), "destroyed launcher on failed strike")
 setup()
 result = combat(2, 12345)
 collector.Combat(result); collector.Flush()
@@ -318,7 +318,7 @@ result = combat(2)
 collector.Combat(result); collector.Flush()
 check(#output == 0, "successful launch waits for detonation instead of speaking early")
 collector.Detonated(2, 0, 0, 0); collector.Flush()
-check(#output == 1 and has("Roman Bomber, Nuclear Device on Berlin."), "later detonation retains launcher and target")
+check(#output == 1 and has("Roman Bomber, Nuclear Device vs Berlin."), "later detonation retains launcher and target")
 setup()
 units["1:3"].invisible = true
 collector.Detonated(3, 0, 0, 0); collector.Flush()
@@ -340,10 +340,10 @@ districts["1:20"].damage, districts["1:20"].walls = 200, 100
 cities["1:10"].population = 4
 collector.Detonated(2, 0, 0, 0)
 collector.Flush()
-check(#output == 1 and has("Roman Bomber, Nuclear Device on Berlin."), "revealed city name survives the launch/detonation gap")
+check(#output == 1 and has("Roman Bomber, Nuclear Device vs Berlin."), "revealed city name survives the launch/detonation gap")
 check(not has("Berlin took") and not has("Berlin walls"), "split-batch city strike has no damage or wall readouts")
 check(has("Berlin lost 8 population; 4 remain"), "snapshot population loss survives current-visibility baseline removal")
-check(not has("partial results") and not has("on plot"), "no unsolicited partial label or generic target for a known city")
+check(not has("partial results") and not has("vs plot"), "no unsolicited partial label or generic target for a known city")
 check(not has("Roman Bomber took") and not has("Roman Bomber unharmed"), "no launcher damage or unharmed clause")
 collector.Flush(); check(#output == 1, "completed split-batch strike does not replay")
 
@@ -365,7 +365,7 @@ result = combat(1) -- Farm at center, city on an adjacent blast tile.
 collector.Combat(result); collector.Flush()
 districts["1:20"].damage = 150
 collector.Detonated(1, 0, 0, 0); collector.Flush()
-check(has("on German Farm.") and not has("Berlin took"), "city outside the blast center adds no numeric damage speech")
+check(has("vs German Farm.") and not has("Berlin took"), "city outside the blast center adds no numeric damage speech")
 
 setup()
 result = combat(2)
@@ -377,7 +377,7 @@ setup()
 collector.UnitDamage(1, 2, 200, 0)
 collector.UnitKilled(1, 2, 0, 1); units["1:2"] = nil
 collector.Detonated(2, 0, 0, 0); collector.Flush()
-check(has("German Infantry killed") and not has("German Infantry took"), "lethal unit hit says killed without damage amount")
+check(has("Killed units: German Infantry") and not has("German Infantry took"), "lethal unit hit says killed without damage amount")
 
 setup()
 GameInfo.Districts[2] = { Name = "Harbor" }
@@ -410,6 +410,57 @@ setup()
 collector.Detonated(2, 0, 0, 0); collector.DistrictDamage(1, 20, DefenseTypes.DISTRICT_GARRISON, 200, 0)
 collector.DistrictDamage(1, 20, DefenseTypes.DISTRICT_OUTER, 100, 0); collector.Flush()
 check(not has("Pillaged districts:") and not has("took") and not has("walls destroyed"), "district damage alone neither reads damage nor claims pillaging")
+
+setup()
+for x = 1, 3 do plots[x].hidden = true; collector.ObservePlot(x, 0) end
+result = combat(2)
+collector.Combat(result); collector.Flush()
+for x = 1, 3 do plots[x].fallout = 10 end
+collector.Detonated(2, 0, 0, 0); collector.Flush()
+check(has("3 tiles contaminated with fallout"), "own fogged strike retains revealed fallout baselines without a generic change notification")
+check(#output == 1 and has("vs Berlin."), "fallout joins the retained city strike summary")
+Events.WMDFalloutChanged.fire(); collector.Flush()
+check(#output == 1, "late generic fallout notification does not replay the strike")
+
+setup()
+plots[1].fallout = 8
+collector.Combat(combat(2)); collector.Flush()
+plots[2].fallout = 10
+Events.WMDFalloutChanged.fire()
+collector.Detonated(2, 0, 0, 0); collector.Flush()
+check(has("1 tile contaminated with fallout") and not has("2 tiles"), "strike snapshot excludes preexisting fallout and deduplicates generic notification")
+
+setup()
+plots[3].hidden, plots[3].revealed = true, false
+collector.ObservePlot(3, 0)
+collector.Combat(combat(2)); collector.Flush()
+plots[3].fallout = 10
+collector.Detonated(2, 0, 0, 0); collector.Flush()
+check(not has("contaminated with fallout"), "unrevealed tile without a known baseline is not invented as a new contamination")
+
+setup()
+unit(1, 5, 1, "Infantry"); collector.ObserveUnit(1, 5)
+result = combat(2)
+result[C.DEFENDER] = component(1, 2, ComponentType.UNIT, 100, 100)
+collector.Combat(result); collector.Flush()
+for _, id in ipairs({ 2, 5, 3 }) do
+    collector.UnitKilled(1, id, 0, 1)
+    collector.UnitRemoved(1, id)
+    units[key(1, id)] = nil
+end
+collector.UnitKilled(1, 5, 0, 1)
+collector.Detonated(2, 0, 0, 0); collector.Flush()
+check(has("Killed units: 2 German Infantry, German Machine Gun"), "casualties group repeated display names like pillage and reveal lists")
+local _, killedHeadings = output[1].text:gsub("Killed units:", "")
+check(killedHeadings == 1 and not has("3 German Infantry"), "component, death and removal records count each unit only once")
+check(not has("Infantry killed") and not has("Machine Gun killed"), "grouped casualties replace repeated killed clauses")
+setup()
+collector.Detonated(2, 0, 0, 0); collector.Flush()
+check(not has("Killed units:"), "empty casualty heading is omitted")
+setup()
+plots[4].hidden = true; collector.ObservePlot(4, 0)
+collector.Detonated(4, 0, 0, 0); collector.Flush()
+check(has("vs Unexplored.") and not has("Grassland"), "hidden non-city target says unexplored without exposing terrain")
 
 -- Capture the raw event without depending on any nuclear interpretation.
 local dumpStart = assert(source:find("local combatPayloadDump =", 1, true))

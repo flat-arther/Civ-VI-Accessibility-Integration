@@ -8159,7 +8159,7 @@
       <Text>{1_Description}, {2_Destination}</Text>
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_INTRO" Language="zh_Hans_CN">
-      <Text>{1_Attacker}攻击{2_Target}。</Text>
+      <Text>{1_Attacker}对阵{2_Target}。</Text>
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_LAUNCHER" Language="zh_Hans_CN">
       <Text>{1_Unit}，{2_Weapon}</Text>
@@ -8184,6 +8184,9 @@
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_FALLOUT" Language="zh_Hans_CN">
       <Text>{1_Count}个单元格受到放射性尘埃污染</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_KILLED_UNITS" Language="zh_Hans_CN">
+      <Text>被消灭的单位：{1_Names}</Text>
     </Row>
   </LocalizedText>
 </GameData>

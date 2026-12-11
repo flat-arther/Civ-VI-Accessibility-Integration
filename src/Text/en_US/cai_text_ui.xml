@@ -8173,7 +8173,7 @@
       <Text>{1_Description}, {2_Destination}</Text>
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_INTRO" Language="en_US">
-      <Text>{1_Attacker} on {2_Target}.</Text>
+      <Text>{1_Attacker} vs {2_Target}.</Text>
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_LAUNCHER" Language="en_US">
       <Text>{1_Unit}, {2_Weapon}</Text>
@@ -8198,6 +8198,9 @@
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_FALLOUT" Language="en_US">
       <Text>{1_Count} {1_Count: plural 1?tile; other?tiles;} contaminated with fallout</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_KILLED_UNITS" Language="en_US">
+      <Text>Killed units: {1_Names}</Text>
     </Row>
   </LocalizedText>
 </GameData>
