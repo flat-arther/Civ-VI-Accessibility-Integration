@@ -2,7 +2,7 @@
 
 ### Added
 
-- Online pauses announce who paused the game in a dialog with a Cancel button to clear your pause request. Ctrl+Shift+P toggles your pause request and can be rebound in the keyboard settings.
+- Online pause announcements enter message history without moving focus. Ctrl+Shift+P confirms your pause request or cancellation; separate messages announce when the game pauses and resumes. The shortcut can be rebound in keyboard settings.
 
 - Nuclear strikes have combat summaries naming the target and reporting casualties, population losses, pillaged districts and improvements by name, and fallout.
 

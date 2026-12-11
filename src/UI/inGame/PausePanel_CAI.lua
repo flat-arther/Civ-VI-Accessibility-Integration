@@ -1,15 +1,12 @@
 include("caiUtils")
 include("PausePanel")
 
-local mgr = CAI:GetUIManager()
 local pauseAction = Input.GetActionId("CAIOnlinePause")
-local dialog
-local status
-local lastText
+local wasPaused = false
 
 -- Match WorldInput's OnlinePause eligibility and player-info broadcast.
--- Cancel explicitly clears the local request; it must never toggle it on.
-local function RequestPause(cancel)
+local function OnPauseAction(actionId)
+    if CAI.Active == false or actionId ~= pauseAction then return end
     if not GameConfiguration.IsNetworkMultiplayer() or Network.IsMatchMaking()
         or GameConfiguration.IsHotseat() or WorldBuilder.IsActive() then return end
     local player = PlayerConfigurations[Network.GetLocalPlayerID()]
@@ -17,56 +14,35 @@ local function RequestPause(cancel)
         LogWarn("PausePanel: no local player configuration for pause request")
         return
     end
-    local wantsPause = not cancel and not player:GetWantsPause()
+    local wantsPause = not player:GetWantsPause()
     player:SetWantsPause(wantsPause)
+    local tag = wantsPause and "LOC_CAI_PAUSE_REQUEST_ON" or "LOC_CAI_PAUSE_REQUEST_OFF"
+    LuaEvents.CAIAppendToMessageBuffer(Locale.Lookup(tag), "notification")
     Network.BroadcastPlayerInfo()
 end
 
-local function RemoveDialog()
-    if dialog then
-        local id = dialog:GetId()
-        dialog, status, lastText = nil, nil, nil
-        mgr:RemoveFromStack(id)
-    end
-end
-
-local function SyncDialog()
-    if ContextPtr:IsHidden() then
-        RemoveDialog()
-        return
-    end
-    local text = Controls.WaitingLabel:GetText()
-    if dialog then
-        if text ~= lastText and mgr:GetTop() == dialog then
-            status:Announce({ "label" })
+local function AnnouncePauseState()
+    local paused = GameConfiguration.IsPaused()
+    if paused == wasPaused then return end
+    wasPaused = paused
+    local text
+    if paused then
+        local playerID = GameConfiguration.GetPausePlayer()
+        if playerID == PlayerTypes.OBSERVER or playerID == PlayerTypes.NONE then
+            text = Controls.PauseTitle:GetText()
+        else
+            text = Controls.WaitingLabel:GetText()
         end
-        lastText = text
-        return
+    else
+        text = Locale.Lookup("LOC_CAI_GAME_UNPAUSED")
     end
-    dialog = mgr:CreateWidget("CAIOnlinePause_Dialog", "Dialog", {
-        Label = function() return Controls.PauseTitle:GetText() end,
-    })
-    status = mgr:CreateWidget("CAIOnlinePause_Status", "StaticText", {
-        Label = function() return Controls.WaitingLabel:GetText() end,
-    })
-    local cancel = mgr:CreateWidget("CAIOnlinePause_Cancel", "Button", {
-        Label = function() return Locale.Lookup("LOC_CANCEL") end,
-    })
-    cancel:On("activate", function() RequestPause(true) end)
-    dialog:AddChild(status)
-    dialog:SetButtons({ cancel }, 1)
-    lastText = text
-    mgr:Push(dialog, { priority = PopupPriority.PausePanel, focus = status })
+    LuaEvents.CAIAppendToMessageBuffer(text, "notification")
 end
 
 local NativeCheckPausedState = CheckPausedState
 CheckPausedState = function()
     NativeCheckPausedState()
-    SyncDialog()
-end
-
-local function OnPauseAction(actionId)
-    if CAI.Active ~= false and actionId == pauseAction then RequestPause(false) end
+    AnnouncePauseState()
 end
 
 -- Native Initialize already registered the original function during include.
@@ -75,18 +51,12 @@ if not GameConfiguration.IsHotseat() and not WorldBuilder.IsActive() then
         event.Remove(NativeCheckPausedState)
         event.Add(CheckPausedState)
     end
+    AnnouncePauseState()
 end
 Events.InputActionTriggered.Add(OnPauseAction)
-ContextPtr:SetHideHandler(function() SyncDialog() end)
-ContextPtr:SetInputHandler(function(input)
-    if dialog and mgr:GetTop() == dialog then return mgr:HandleInput(input) end
-    return false
-end, true)
 
 local NativeOnShutdown = OnShutdown
 ContextPtr:SetShutdown(function()
     NativeOnShutdown()
     Events.InputActionTriggered.Remove(OnPauseAction)
-    RemoveDialog()
 end)
-SyncDialog()

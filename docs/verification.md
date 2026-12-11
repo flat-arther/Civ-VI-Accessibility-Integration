@@ -2,11 +2,11 @@
 
 Run from PowerShell on Windows. No game deployment or global PATH change is required.
 
-## Online Pause Panel (2026-12-11)
+## Online pause announcements (2026-12-11)
 
-`scripts/Test-PausePanel.lua` uses the real widget manager with mocked native pause boundaries: 25 checks cover dialog content/focus, native priority, local request toggling/broadcast, idempotent Cancel, retained dialog while paused, menu layering/return, owner updates without repeated unchanged speech, unhandled key propagation, eligibility/suspension and shutdown cleanup. Included in `Verify-Repository.ps1`. These checks do not establish native multiplayer request aggregation or actual input delivery.
+`scripts/Test-PausePanel.lua` passes 31 checks using the real widget manager and mocked native state boundaries. It covers local request on/off feedback, actual paused/unpaused messages through buffer ingress, no premature state announcement, second-player request/owner handoff without false resume, no CAI widgets/focus changes, duplicate-event suppression, request eligibility, unknown-owner fallback and shutdown cleanup. Included in `Verify-Repository.ps1`. The test models state explicitly; the aggregation rule is independently established from installed native code as documented in game-api.md.
 
-Pending game checks: in a non-matchmaking network game, use Ctrl+Shift+P to pause and again to withdraw the request; verify the configurable binding in keyboard settings. Check title/pausing-player speech and navigation to Cancel; Cancel must clear only the local request and wait for native state. Test a remote player's pause and overlapping requests, repeated Cancel, native P, Escape/options menu return, remote unpause and leaving the game. Confirm no pause dialog/action in single-player, Hotseat or World Builder.
+Pending game checks: Ctrl+Shift+P toggles and confirms the local request in a network game, including when already paused; its binding can be changed in keyboard settings. Actual transitions announce native pause ownership and final unpause once, and all four message types appear in notification history under normal speech settings. With A and B requesting pause, A cancelling should announce only local cancellation and keep the game paused; B cancelling should produce final unpause. Verify no focus change, unchanged native P/menu behavior, repeated events without duplicate state messages, and cleanup when leaving the game. Confirm no online request action in single-player, Hotseat or World Builder.
 
 ## Nuclear combat summaries (2026-12-11)
 

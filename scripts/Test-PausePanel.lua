@@ -1,4 +1,4 @@
--- Exercise the real widget manager against native pause lifecycle boundaries.
+-- Observe actual pause state separately from individual request feedback.
 local h = dofile('scripts/test-support/WidgetHarness.lua')
 local mgr = h.CreateManager({ PausePanel = true })
 local assertions = 0
@@ -6,40 +6,34 @@ local function check(value, message)
     assertions = assertions + 1
     assert(value, message)
 end
-local hidden, paused, wants, network, matchmaking, hotseat, editor = true, false, false, true, false, false, false
+local paused, network, matchmaking, hotseat, editor = false, true, false, false, false
+local requests = { false, false }
+local localID, pauseID = 0, -1
 local broadcasts, nativeChecks = 0, 0
-local pauser = 'Alice'
-PopupPriority.PausePanel = 5002
+local entries = {}
+PlayerTypes = { NONE = -1, OBSERVER = -2 }
 GameConfiguration = {
     IsNetworkMultiplayer = function() return network end,
     IsHotseat = function() return hotseat end,
+    IsPaused = function() return paused end,
+    GetPausePlayer = function() return pauseID end,
 }
 WorldBuilder = { IsActive = function() return editor end }
 Network = {
     IsMatchMaking = function() return matchmaking end,
-    GetLocalPlayerID = function() return 0 end,
+    GetLocalPlayerID = function() return localID end,
     BroadcastPlayerInfo = function() broadcasts = broadcasts + 1 end,
 }
 PlayerConfigurations = { [0] = {
-    GetWantsPause = function() return wants end,
-    SetWantsPause = function(_, value) wants = value end,
+    GetWantsPause = function() return requests[1] end,
+    SetWantsPause = function(_, value) requests[1] = value end,
 } }
-ContextPtr = {
-    IsHidden = function() return hidden end,
-    SetHideHandler = function(_, fn) ContextPtr.hide = fn end,
-    SetInputHandler = function(_, fn) ContextPtr.input = fn end,
-    SetShutdown = function(_, fn) ContextPtr.shutdown = fn end,
-}
+ContextPtr = { SetShutdown = function(_, fn) ContextPtr.shutdown = fn end }
 Controls = {
     PauseTitle = { GetText = function() return 'Game Paused!' end },
-    WaitingLabel = { GetText = function() return 'Game Paused by ' .. pauser end },
+    WaitingLabel = { GetText = function() return 'Game Paused by ' .. pauseID end },
 }
-function CheckPausedState()
-    nativeChecks = nativeChecks + 1
-    local previous = hidden
-    hidden = not paused
-    if previous ~= hidden and ContextPtr.hide then ContextPtr.hide(hidden) end
-end
+function CheckPausedState() nativeChecks = nativeChecks + 1 end
 function OnShutdown()
     Events.GameConfigChanged.Remove(CheckPausedState)
     Events.PlayerInfoChanged.Remove(CheckPausedState)
@@ -48,44 +42,48 @@ end
 for _, event in ipairs({ Events.GameConfigChanged, Events.PlayerInfoChanged, Events.LoadScreenClose }) do
     event.Add(CheckPausedState)
 end
+LuaEvents.CAIAppendToMessageBuffer.Add(function(text, category, location, shouldSpeak)
+    entries[#entries + 1] = { text = text, category = category, location = location, shouldSpeak = shouldSpeak }
+end)
 local world = mgr:CreateWidget('world', 'StaticText', { Label = 'World' })
 mgr:Push(world)
+local speechCount = #h.Speech
 h.Run('src/UI/inGame/PausePanel_CAI.lua')
-check(mgr:GetTop() == world, 'hidden panel does not take focus')
+check(#entries == 0, 'initial unpaused state is silent')
+Events.InputActionTriggered('unrelated')
+check(#entries == 0 and broadcasts == 0, 'unrelated action ignored')
 Events.InputActionTriggered('CAIOnlinePause')
-check(wants and broadcasts == 1, 'action requests pause and broadcasts')
-paused = true
+check(requests[1] and broadcasts == 1, 'action requests pause and broadcasts')
+check(#entries == 1 and entries[1].text == 'LOC_CAI_PAUSE_REQUEST_ON', 'request feedback without premature state announcement')
+paused, pauseID = true, 0
 Events.GameConfigChanged()
-local dialog = mgr:GetTop()
-check(dialog.Type == 'Dialog' and dialog.__priority == 5002, 'native-priority dialog opens')
-check(mgr:GetFocusedWidget() == dialog:GetContent()[1], 'status initially focused')
-check(dialog:GetContent()[1]:GetLabel() == 'Game Paused by Alice', 'live pause owner')
-local before = #h.Speech
+check(#entries == 2 and entries[2].text == 'Game Paused by 0', 'actual pause appends native text')
+check(mgr:GetTop() == world and #mgr.Stack == 1, 'pause creates no widgets or focus change')
 Events.PlayerInfoChanged()
-check(nativeChecks == 2 and mgr:GetTop() == dialog, 'native callback replaced without duplicates or rebuild')
-check(#h.Speech == before, 'unchanged update is silent')
-pauser = 'Bob'
-Events.PlayerInfoChanged()
-check(#h.Speech > before, 'changed owner announced')
-dialog:GetActionButtons()[1]:Activate()
-check(not wants and broadcasts == 2, 'Cancel clears and broadcasts local request')
-check(mgr:GetTop() == dialog, 'Cancel waits for native unpause')
-dialog:GetActionButtons()[1]:Activate()
-check(not wants, 'repeated Cancel never requests pause')
-local menu = mgr:CreateWidget('menu', 'StaticText', { Label = 'Menu' })
-mgr:Push(menu, { priority = 5005 })
-Events.GameConfigChanged()
-check(mgr:GetTop() == menu, 'options menu stays above pause dialog')
-mgr:RemoveFromStack('menu')
-check(mgr:GetTop() == dialog, 'closing menu restores pause dialog')
-check(ContextPtr.input(h.Key(Keys.VK_F12)) == false, 'unhandled keys propagate')
-Events.InputActionTriggered('CAIOnlinePause')
-check(wants, 'action remains active while dialog is open')
-Events.InputActionTriggered('CAIOnlinePause')
-check(not wants, 'action toggles local request off')
-paused = false
 Events.LoadScreenClose()
-check(mgr:GetTop() == world, 'native unpause restores underlying focus')
+check(#entries == 2 and nativeChecks == 3, 'unchanged state is silent and callbacks not duplicated')
+requests[2] = true
+Events.PlayerInfoChanged()
+check(#entries == 2, 'second remote request does not repeat pause announcement')
+Events.InputActionTriggered('CAIOnlinePause')
+check(not requests[1] and requests[2], 'local cancellation leaves remote request intact')
+check(#entries == 3 and entries[3].text == 'LOC_CAI_PAUSE_REQUEST_OFF', 'cancellation feedback while still paused')
+pauseID = 1
+Events.PlayerInfoChanged()
+check(#entries == 3, 'owner handoff does not announce unpause or repeated pause')
+Events.InputActionTriggered('CAIOnlinePause')
+check(requests[1] and entries[4].text == 'LOC_CAI_PAUSE_REQUEST_ON', 'can request pause while already paused')
+Events.InputActionTriggered('CAIOnlinePause')
+check(not requests[1] and entries[5].text == 'LOC_CAI_PAUSE_REQUEST_OFF', 'can withdraw additional request')
+requests[2], paused, pauseID = false, false, -1
+Events.GameConfigChanged()
+check(#entries == 6 and entries[6].text == 'LOC_CAI_GAME_UNPAUSED', 'actual unpause appends localized message')
+Events.LoadScreenClose()
+check(#entries == 6, 'unchanged unpaused state stays silent')
+check(#h.Speech == speechCount, 'all announcements use buffer ingress without direct speech')
+for _, entry in ipairs(entries) do
+    check(entry.category == 'notification' and entry.shouldSpeak ~= false and entry.location == nil, 'standard buffered notification speech without fictitious map location')
+end
 for _, mode in ipairs({ 'single', 'matchmaking', 'hotseat', 'editor', 'suspended', 'no-player' }) do
     network, matchmaking, hotseat, editor, CAI.Active = true, false, false, false, true
     if mode == 'single' then network = false
@@ -93,17 +91,24 @@ for _, mode in ipairs({ 'single', 'matchmaking', 'hotseat', 'editor', 'suspended
     elseif mode == 'hotseat' then hotseat = true
     elseif mode == 'editor' then editor = true
     elseif mode == 'suspended' then CAI.Active = false
-    else PlayerConfigurations[0] = nil end
-    local count = broadcasts
+    else localID = -1 end
+    local sent, count = broadcasts, #entries
     Events.InputActionTriggered('CAIOnlinePause')
-    check(broadcasts == count, 'no request for ' .. mode)
+    check(broadcasts == sent and #entries == count, 'no request or feedback for ' .. mode)
 end
+network, matchmaking, hotseat, editor, CAI.Active, localID = true, false, false, false, true, 0
+paused, pauseID = true, PlayerTypes.OBSERVER
+Events.GameConfigChanged()
+check(entries[#entries].text == 'Game Paused!', 'unknown named pauser uses native title')
+local count = #entries
 ContextPtr.shutdown()
-local count = nativeChecks
+local checks = nativeChecks
+paused = false
 Events.GameConfigChanged()
 Events.PlayerInfoChanged()
 Events.LoadScreenClose()
-check(nativeChecks == count, 'shutdown removes all native state listeners')
+check(nativeChecks == checks and #entries == count, 'shutdown removes state listeners without false unpause')
+local sent = broadcasts
 Events.InputActionTriggered('CAIOnlinePause')
-check(mgr:GetTop() == world, 'shutdown preserves other roots')
-print('Pause panel checks passed: ' .. assertions)
+check(broadcasts == sent, 'shutdown removes action listener')
+print('Pause announcement checks passed: ' .. assertions)

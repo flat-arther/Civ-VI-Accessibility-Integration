@@ -1,12 +1,12 @@
 # Deferred game-test checklist
 
-## Online Pause Panel follow-up (2026-12-11; new checks)
+## Online pause announcement follow-up (2026-12-11; new checks)
 
-- [ ] Network multiplayer: Ctrl+Shift+P toggles the local pause request before and during the dialog; its binding appears in keyboard settings and can be changed.
-- [ ] Dialog reads the native title and pausing player's name; text and Cancel are navigable. Cancel clears only the local request, repeated activation never pauses, and native state controls dismissal.
-- [ ] Remote and overlapping pause requests update correctly; unchanged player-info updates do not repeat speech. Confirm actual multiplayer pause/resume rules.
-- [ ] Vanilla P and Escape/options access work; closing options returns to the pause dialog, unpausing returns to the previous screen, and leaving the game cleans up.
-- [ ] Single-player, Hotseat and World Builder do not acquire online pause behavior.
+- [ ] Ctrl+Shift+P toggles the local request before and during a pause, confirming request on/off through the buffer; rebinding works.
+- [ ] Actual pause announces the native pausing-player message once; actual resume announces Game unpaused once. All four message types appear in notification history, and no CAI dialog or focus change occurs.
+- [ ] A and B request pause: A cancelling announces only local cancellation and leaves the game paused; B cancelling finally resumes. Owner handoff and repeated player-info events do not repeat state messages.
+- [ ] Native P and options access remain usable; leaving the game removes listeners without a false unpause announcement.
+- [ ] Single-player, Hotseat and World Builder do not acquire online request behavior.
 
 User confirmation, 2026-10-07: the user tested everything in this checklist and reports that every check passes. All listed game checks are closed as successful, including UI layering, frontend picker ownership, scanner, scenarios and supported mods. Earlier pending/unverified notes below describe the historical handoff and are superseded by this confirmation. This records user game testing, not an automated or Codex-run game test.
 

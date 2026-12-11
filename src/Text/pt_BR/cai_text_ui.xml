@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
   <LocalizedText>
+    <Row Tag="LOC_CAI_PAUSE_REQUEST_ON" Language="pt_BR"><Text>Você solicitou uma pausa.</Text></Row>
+    <Row Tag="LOC_CAI_PAUSE_REQUEST_OFF" Language="pt_BR"><Text>Você cancelou sua solicitação de pausa.</Text></Row>
+    <Row Tag="LOC_CAI_GAME_UNPAUSED" Language="pt_BR"><Text>Jogo retomado.</Text></Row>
     <Row Tag="LOC_CAI_REWARD_CLAN_DISPERSE" Language="pt_BR"><Text>{1_Actor}: posto de clã bárbaro dispersado. {2_Reward}</Text></Row>
     <Row Tag="LOC_CAI_REWARD_XP" Language="pt_BR"><Text>{1_Amount} pontos de experiência recebidos.</Text></Row>
     <Row Tag="LOC_CAI_REWARD_XP_PROMOTION" Language="pt_BR"><Text>{1_Amount} pontos de experiência recebidos. Promoção disponível.</Text></Row>
