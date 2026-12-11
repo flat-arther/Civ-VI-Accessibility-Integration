@@ -8158,5 +8158,38 @@
     <Row Tag="LOC_CAI_RIVER_DESCRIPTION_WITH_DESTINATION" Language="zh_Hans_CN">
       <Text>{1_Description}, {2_Destination}</Text>
     </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_INTRO" Language="zh_Hans_CN">
+      <Text>{1_Attacker}攻击{2_Target}。</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_LAUNCHER" Language="zh_Hans_CN">
+      <Text>{1_Unit}，{2_Weapon}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_TARGET_PLOT" Language="zh_Hans_CN">
+      <Text>单元格</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_WEAPON" Language="zh_Hans_CN">
+      <Text>核武器</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_FAILED" Language="zh_Hans_CN">
+      <Text>核攻击失败</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_SUCCEEDED" Language="zh_Hans_CN">
+      <Text>核攻击成功</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_POPULATION" Language="zh_Hans_CN">
+      <Text>{1_City}损失{2_Lost}人口，剩余{3_Remaining}人口</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_IMPROVEMENTS" Language="zh_Hans_CN">
+      <Text>{1_Count}个改良设施被掠夺</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_DISTRICTS" Language="zh_Hans_CN">
+      <Text>{1_Count}个区域被掠夺</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_FALLOUT" Language="zh_Hans_CN">
+      <Text>{1_Count}个单元格受到放射性尘埃污染</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_PARTIAL" Language="zh_Hans_CN">
+      <Text>部分结果</Text>
+    </Row>
   </LocalizedText>
 </GameData>

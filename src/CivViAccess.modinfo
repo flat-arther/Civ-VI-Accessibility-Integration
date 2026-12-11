@@ -29,6 +29,7 @@
     <File>UI/inGame/CAITradeOrigin.lua</File>
     <File>UI/inGame/CAITradeOverview.lua</File>
     <File>UI/inGame/CAIUnitBrowser.lua</File>
+    <File>UI/inGame/CAINuclearCombatResults.lua</File>
     <File>Platforms/Windows/Audio/English(US)/225557858.wem</File>
     <File>Platforms/Windows/Audio/English(US)/XP2_Cinematic_Intro_Speech.bnk</File>
     <File>Platforms/Windows/Audio/957103901.wem</File>
@@ -717,6 +718,7 @@
       <File>UI/inGame/CAITradeOrigin.lua</File>
       <File>UI/inGame/CAITradeOverview.lua</File>
       <File>UI/inGame/CAIUnitBrowser.lua</File>
+      <File>UI/inGame/CAINuclearCombatResults.lua</File>
       <File>version_CAI.lua</File>
       <File>UI/shared/CAI_logging.lua</File>
       <File>UI/shared/caiUtils.lua</File>

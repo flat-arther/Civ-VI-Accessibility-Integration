@@ -1,0 +1,312 @@
+-- Exercise the production collector and the existing UnitPanel combat clauses.
+local checks = 0
+local function check(value, message) checks = checks + 1; assert(value, message) end
+local function read(path) local f = assert(io.open(path, "rb")); local s = f:read("a"); f:close(); return s end
+local rows = {}
+for tag, value in read("src/Text/en_US/cai_text_ui.xml"):gmatch('<Row Tag="([^"]+)"[^>]*>%s*<Text>(.-)</Text>%s*</Row>') do rows[tag] = value end
+Locale = { Lookup = function(tag, ...)
+    local args = { ... }
+    local text = rows[tag] or tag
+    text = text:gsub("{(%d+)_[^{}]-: plural 1%?([^;]+); other%?([^;]+);}", function(i, one, many)
+        return args[tonumber(i)] == 1 and one or many
+    end)
+    return (text:gsub("{(%d+)_[^{}]+}", function(i) return tostring(assert(args[tonumber(i)], tag)) end))
+end }
+CAIText = {
+    AppendIfNonEmpty = function(t, value) if value ~= nil and value ~= "" then t[#t + 1] = value end end,
+    JoinLines = function(t, separator) return table.concat(t, separator) end,
+}
+CAILogging = { ShouldLog = function() return false end }
+local function event()
+    local handlers = {}
+    return { Add = function(fn) handlers[#handlers + 1] = fn end,
+        fire = function(...) for _, fn in ipairs(handlers) do fn(...) end end }
+end
+Events = setmetatable({}, { __index = function(t, k) local e = event(); rawset(t, k, e); return e end })
+dofile("docs/civ6 ide helpers/Enums/GameCore.lua")
+dofile("docs/civ6 ide helpers/Enums/OtherEnums.lua")
+local C = CombatResultParameters
+local observer, unowned = 0, true
+local units, cities, districts, plots, output = {}, {}, {}, {}, {}
+local function key(owner, id) return owner .. ":" .. id end
+local visibility = { IsVisible = function(_, x) return plots[x] ~= nil and not plots[x].hidden end,
+    IsUnitVisible = function(_, u) return not u.invisible end }
+PlayersVisibility = { [0] = visibility, [1] = visibility }
+PlayerVisibilityManager = { GetPlayerVisibility = function() return visibility end }
+Game = { GetLocalPlayer = function() return observer end,
+    GetFalloutManager = function() return { GetFalloutTurnsRemaining = function(_, i) return plots[i].fallout or 0 end } end }
+GameInfo = { WMDs = { [0] = { Name = "Nuclear Device", BlastRadius = 1, AffectUnits = true },
+    [1] = { Name = "Thermonuclear Device", BlastRadius = 2, AffectUnits = true } },
+    Districts = { [0] = { Name = "City Center", CityCenter = true }, [1] = { Name = "Campus" } },
+    Improvements = { [0] = { Name = "Farm" } }, Terrains = { [0] = { Name = "Grassland" } } }
+MapLayers = { ANY = 0 }
+Map = {
+    GetPlot = function(x) return plots[x] end, GetPlotByIndex = function(i) return plots[i] end,
+    GetPlotCount = function() return 6 end,
+    GetAdjacentPlot = function(x, y, direction) return plots[x + (direction % 2 == 0 and 1 or -1)] end,
+    GetPlotDistance = function(x, y, tx, ty) return math.abs(x - tx) end,
+}
+Units = { GetUnitsInPlotLayerID = function(x)
+    local result = {}; for _, u in pairs(units) do if u.x == x then result[#result + 1] = u end end; return result
+end }
+UnitManager = { GetUnit = function(owner, id) return units[key(owner, id)] end }
+CityManager = { GetCity = function(owner, id) return cities[key(owner, id)] end,
+    GetCityAt = function(x) for _, c in pairs(cities) do if c.x == x then return c end end end }
+Players = setmetatable({}, { __index = function(_, owner) return { GetDistricts = function()
+    return { FindID = function(_, id) return districts[key(owner, id)] end }
+end } end })
+GetPlayerOwnershipPrefix = function(owner) return owner == 0 and "Roman" or owner == 1 and "German" or nil end
+FormatOwnedName = function(owner, name) return owner ~= nil and owner .. " " .. name or name end
+FormatOwnedUnitDisplayName = function(u) return FormatOwnedName(GetPlayerOwnershipPrefix(u:GetOwner()), u:GetName()) end
+CAISettings = { GetBool = function() return unowned end }
+LuaEvents = { CAIAppendToMessageBuffer = function(text, category, location)
+    output[#output + 1] = { text = text, category = category, location = location }
+end }
+local source = read("src/UI/inGame/UnitPanel_CAI.lua")
+local first = assert(source:find("local function GetLocalPlayerVisibility()", 1, true))
+local last = assert(source:find("local function GetUnitInfoCombatPreview()", first, true))
+local format = assert(load(source:sub(first, last - 1) .. [[
+return { IsNuclear = IsWMDCombatResult,
+    Visible = function(r) return IsCombatVisibleToLocalPlayer(r, not CAISettings.GetBool("AnnounceUnownedCombatResults")) end,
+    Name = ResolveCombatComponentName, Damage = BuildCombatDamageClause, DamageValue = GetCombatDamageValue,
+    Support = BuildCombatSupportClause, Killed = IsCombatComponentKilled, SameComponent = AreCombatComponentIdsEqual,
+    WallDamage = GetCombatWallDamageValue, SpeakWalls = ShouldSpeakCombatWallDamage, WallsDestroyed = DidCombatWallsGetDestroyed,
+    IsCity = function(d) return IsCombatCityTarget(d, nil) end, Ordinary = BuildCombatResultText }
+]], "UnitPanel combat functions"))()
+dofile("src/UI/inGame/CAINuclearCombatResults.lua")
+local collector = CAINuclearCombatResults.New(format)
+local function unit(owner, id, x, name)
+    local u = { owner = owner, id = id, x = x, name = name }
+    function u:GetOwner() return self.owner end
+    function u:GetID() return self.id end
+    function u:GetX() return self.x end
+    function u:GetY() return 0 end
+    function u:GetName() return self.name end
+    function u:GetUnitType() return 0 end
+    function u:GetMilitaryFormation() return 0 end
+    units[key(owner, id)] = u
+    return u
+end
+local function setup()
+    units, cities, districts, plots, output = {}, {}, {}, {}, {}
+    observer, unowned = 0, true
+    for i = 0, 5 do
+        local p = { x = i, improvement = -1, district = -1, owner = 1, pillaged = false }
+        function p:GetIndex() return self.x end
+        function p:GetX() return self.x end
+        function p:GetY() return 0 end
+        function p:GetOwner() return self.owner end
+        function p:IsOwned() return self.owner >= 0 end
+        function p:GetImprovementType() return self.improvement end
+        function p:GetDistrictType() return self.district end
+        function p:GetTerrainType() return 0 end
+        function p:IsImprovementPillaged() return self.pillaged end
+        plots[i] = p
+    end
+    local city = { population = 12, x = 2 }
+    function city:GetOwner() return 1 end
+    function city:GetID() return 10 end
+    function city:GetX() return self.x end
+    function city:GetY() return 0 end
+    function city:GetName() return "Berlin" end
+    function city:GetPopulation() return self.population end
+    cities["1:10"] = city
+    local district = { kind = 0, x = 2 }
+    function district:GetCity() return city end
+    function district:GetType() return self.kind end
+    function district:GetX() return self.x end
+    function district:GetY() return 0 end
+    function district:GetMaxDamage(defense) return defense == DefenseTypes.DISTRICT_OUTER and 100 or 200 end
+    districts["1:20"] = district
+    plots[2].district = 0
+    plots[1].improvement, plots[3].improvement = 0, 0
+    unit(0, 1, 0, "Bomber")
+    unit(1, 2, 2, "Infantry")
+    unit(1, 3, 3, "Machine Gun")
+    unit(1, 4, 5, "Fighter")
+    collector.Reset()
+end
+local function component(owner, id, kind, damage, final, max)
+    return { [C.ID] = { player = owner, id = id, type = kind }, [C.DAMAGE_TO] = damage or 0,
+        [C.FINAL_DAMAGE_TO] = final or damage or 0, [C.MAX_HIT_POINTS] = max or 100 }
+end
+local function combat(x, status)
+    return { [C.WMD_TYPE] = 0, [C.WMD_STATUS] = status or WMDStatus.WMD_OK,
+        [C.LOCATION] = { x = x, y = 0 }, [C.ATTACKER] = component(0, 1, ComponentType.UNIT) }
+end
+local function has(text) return #output > 0 and output[#output].text:find(text, 1, true) ~= nil end
+setup()
+local result = combat(2)
+result[C.DEFENDER] = component(1, 20, ComponentType.DISTRICT, 200, 200, 200)
+result[C.DEFENDER][C.DEFENSE_DAMAGE_TO] = 100
+result[C.DEFENDER][C.FINAL_DEFENSE_DAMAGE_TO] = 100
+result[C.DEFENDER][C.MAX_DEFENSE_HIT_POINTS] = 100
+collector.Combat(result)
+collector.DistrictDamage(1, 20, DefenseTypes.DISTRICT_GARRISON, 200, 0)
+collector.DistrictDamage(1, 20, DefenseTypes.DISTRICT_OUTER, 100, 0)
+collector.UnitKilled(1, 2, 0, 1)
+units["1:2"] = nil
+collector.UnitRemoved(1, 2)
+collector.UnitDamage(1, 3, 100, 0)
+collector.UnitRemoved(1, 3)
+units["1:3"] = nil
+cities["1:10"].population = 4
+collector.Population(1, 10, 4)
+collector.Improvement(1, 0, 0, 1, -1, true)
+collector.Improvement(1, 0, 0, 1, -1, true)
+collector.DistrictPillaged(1, 21, 10, 3, 0, 1, 100, true)
+collector.DistrictPillaged(1, 21, 10, 3, 0, 1, 100, true)
+plots[1].fallout, plots[2].fallout, plots[3].fallout = 10, 10, 10
+Events.WMDFalloutChanged.fire()
+collector.Detonated(2, 0, 0, 0)
+collector.Flush()
+check(#output == 1, "one summary for the whole strike")
+check(has("Roman Bomber, Nuclear Device on Berlin."), "city intro uses on")
+for _, text in ipairs({ "Roman Bomber unharmed", "Berlin walls took 100", "Berlin took 200", "Berlin walls destroyed",
+    "German Infantry killed", "German Machine Gun took 100", "German Machine Gun killed", "Berlin lost 8 population; 4 remain",
+    "1 improvement pillaged", "1 district pillaged", "3 tiles contaminated with fallout" }) do check(has(text), text) end
+check(not has("captured"), "nuclear damage never captures a city")
+local _, damageCopies = output[1].text:gsub("Berlin took 200", "")
+check(damageCopies == 1, "component and district events do not duplicate damage")
+check(output[1].category == "combat" and output[1].location.x == 2, "existing message history and location metadata")
+collector.Flush(); check(#output == 1, "no replay on later publish")
+
+setup()
+collector.Detonated(1, 0, 0, 0); collector.Flush()
+check(has("Roman Nuclear Device on German Farm."), "improvement target without launcher payload")
+check(not has("pillaged"), "existing/current state is not assumed to be a new pillage")
+setup()
+collector.Detonated(3, 0, 0, 0); collector.Flush()
+check(has("on German Machine Gun."), "unit target")
+setup()
+collector.Detonated(4, 0, 0, 0); collector.Flush()
+check(has("on Grassland."), "empty plot uses terrain without coordinates")
+
+setup()
+result = combat(2, WMDStatus.WMD_FAIL_ATTACKER_LOW_HEALTH)
+result[C.ATTACKER][C.DAMAGE_TO] = 80
+result[C.INTERCEPTOR] = component(1, 4, ComponentType.UNIT, 80)
+collector.Combat(result); collector.Flush()
+check(has("Roman Bomber took 80") and has("intercepted by German Fighter for 80"), "existing interception clauses")
+check(has("nuclear attack failed") and not has("pillaged"), "failed strike has no blast totals")
+setup()
+result = combat(2)
+result[C.ANTI_AIR] = component(1, 4, ComponentType.UNIT)
+collector.Combat(result); collector.Detonated(2, 0, 0, 0); collector.Flush()
+check(has("anti-air from German Fighter"), "zero-damage defense wording")
+
+setup()
+unowned = false
+collector.Detonated(2, 0, 1, 0); collector.Flush()
+check(#output == 0, "unowned setting suppresses visible foreign-only strike")
+collector.Detonated(0, 0, 1, 0); collector.UnitDamage(0, 1, 30, 0); collector.Flush()
+check(#output == 1 and has("Roman Bomber took 30"), "own blast victim counts as local participation")
+setup()
+plots[2].hidden = true; collector.ObservePlot(2, 0)
+collector.Detonated(2, 0, 1, 0); collector.Flush()
+check(#output == 0, "hidden foreign strike withheld")
+collector.Detonated(2, 0, 0, 0); collector.Flush()
+check(has("on plot.") and not has("Berlin"), "own hidden target uses generic plot")
+
+setup()
+collector.Improvement(1, 0, 0, 1, -1, true)
+collector.Flush()
+collector.Detonated(2, 0, 0, 0); collector.Flush()
+check(not has("pillaged"), "earlier batch changes never attach to later strike")
+setup()
+collector.Improvement(3, 0, 0, 1, -1, true)
+collector.Detonated(2, 0, 0, 0); collector.Detonated(4, 0, 0, 0); collector.Flush()
+check(#output == 2 and not has("pillaged") and not output[1].text:find("pillaged", 1, true), "overlap does not guess effect attribution")
+setup()
+collector.Combat({ [C.LOCATION] = { x = 1, y = 0 } })
+collector.Improvement(1, 0, 0, 1, -1, true)
+collector.Detonated(2, 0, 0, 0); collector.Flush()
+check(not has("pillaged"), "ordinary combat at a changed location prevents nuclear attribution")
+setup()
+collector.UnitRemoved(1, 2); collector.Flush()
+check(#output == 0, "removal alone never produces a death announcement")
+setup()
+collector.Detonated(2, 0, 0, 0); observer = 1; collector.Reset(); collector.Flush()
+check(#output == 0, "local-player change clears pending nuclear state")
+
+setup()
+local ordinary = combat(2); ordinary[C.WMD_TYPE], ordinary[C.WMD_STATUS] = nil, nil
+ordinary[C.DEFENDER] = component(1, 2, ComponentType.UNIT, 30)
+local text = format.Ordinary(ordinary)
+check(text:find("Roman Bomber versus German Infantry.", 1, true) ~= nil, "ordinary combat intro unchanged")
+check(text:find("German Infantry took 30", 1, true) ~= nil, "ordinary damage unchanged")
+check(format.Ordinary(combat(2)) == nil, "ordinary formatter still excludes nuclear results")
+
+setup()
+plots[4].district = 1
+collector.Detonated(4, 0, 0, 0); collector.Flush()
+check(has("on German Campus."), "district target")
+setup()
+plots[1].pillaged, plots[1].fallout = true, 8
+collector.Reset()
+collector.Improvement(1, 0, 0, 1, -1, true)
+Events.WMDFalloutChanged.fire()
+collector.Detonated(2, 0, 0, 0); collector.Flush()
+check(not has("improvement") and not has("contaminated"), "preexisting pillage and fallout excluded")
+setup()
+collector.UnitRemoved(1, 2) -- Still present: removal/addition/visibility churn is not a death.
+collector.Detonated(2, 0, 0, 0); collector.Flush()
+check(not has("killed"), "a surviving/re-added unit is not killed")
+setup()
+collector.UnitRemoved(1, 4); units["1:4"] = nil
+collector.Detonated(2, 0, 0, 0); collector.Flush()
+check(not has("killed"), "removal outside blast excluded")
+setup()
+collector.UnitDamage(1, 4, 30, 0)
+collector.Detonated(3, 0, 0, 1); collector.Flush()
+check(has("Thermonuclear Device") and has("German Fighter took 30"), "database thermonuclear radius includes outer ring")
+setup()
+result = combat(2); result[C.WMD_TYPE] = nil
+collector.Combat(result); collector.Detonated(2, 0, 0, 0); collector.Flush()
+check(#output == 1 and has("Nuclear Device"), "missing combat weapon type can pair uniquely with detonation")
+setup()
+collector.Combat(combat(2)); collector.Combat(combat(2))
+collector.Detonated(2, 0, 0, 0); collector.Flush()
+check(#output == 1, "ambiguous combat payloads do not replay beside detonation")
+setup()
+plots[3].hidden = true; collector.ObservePlot(3, 0)
+collector.Detonated(2, 0, 0, 0); collector.Flush()
+check(has("partial results"), "hidden blast perimeter marks summary partial")
+check(not has("Machine Gun"), "hidden unit identity not disclosed")
+setup()
+collector.Combat({ [C.LOCATION] = { x = 5, y = 0 }, [C.ATTACKER] = component(1, 2, ComponentType.UNIT, 30) })
+collector.UnitDamage(1, 2, 30, 0)
+collector.Detonated(2, 0, 0, 0); collector.Flush()
+check(not has("Infantry took"), "ordinary attacking participant excluded even when target is outside blast")
+setup()
+result = combat(2)
+result[C.DEFENDER] = component(1, 10, ComponentType.CITY, 200, 200, 200)
+collector.Combat(result); collector.DistrictDamage(1, 20, DefenseTypes.DISTRICT_GARRISON, 200, 0)
+collector.Detonated(2, 0, 0, 0); collector.Flush()
+local _, cityCopies = output[1].text:gsub("Berlin took 200", "")
+check(cityCopies == 1 and not has("captured"), "CITY and city-center DISTRICT component ids share one damage result")
+setup()
+result = combat(3)
+result[C.DEFENDER] = component(1, 3, ComponentType.UNIT, 50, 50)
+collector.Combat(result); collector.UnitKilled(1, 3, 0, 1)
+units["1:3"] = nil
+collector.Detonated(3, 0, 0, 0); collector.Flush()
+check(has("German Machine Gun killed"), "death event supplements incomplete component health")
+setup()
+result = combat(2, WMDStatus.WMD_FAIL_ATTACKER_LOW_HEALTH)
+result[C.ATTACKER][C.DAMAGE_TO], result[C.ATTACKER][C.FINAL_DAMAGE_TO] = 100, 100
+collector.Combat(result); collector.Flush()
+check(has("Roman Bomber killed") and has("nuclear attack failed"), "destroyed launcher on failed strike")
+setup()
+result = combat(2, 12345)
+collector.Combat(result); collector.Flush()
+check(not has("failed") and not has("succeeded"), "unknown status does not invent success or failure")
+setup()
+result = combat(2)
+collector.Combat(result); collector.Flush()
+check(has("nuclear attack succeeded"), "explicit success can announce without detonation event")
+setup()
+units["1:3"].invisible = true
+collector.Detonated(3, 0, 0, 0); collector.Flush()
+check(not has("Machine Gun"), "live invisible unit cannot fall back to an earlier visible identity")
+print("Nuclear combat checks passed: " .. checks)

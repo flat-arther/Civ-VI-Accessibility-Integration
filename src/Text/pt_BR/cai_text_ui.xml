@@ -8153,5 +8153,38 @@
     <Row Tag="LOC_CAI_RIVER_DESCRIPTION_WITH_DESTINATION" Language="pt_BR">
       <Text>{1_Description}, {2_Destination}</Text>
     </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_INTRO" Language="pt_BR">
+      <Text>{1_Attacker} sobre {2_Target}.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_LAUNCHER" Language="pt_BR">
+      <Text>{1_Unit}, {2_Weapon}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_TARGET_PLOT" Language="pt_BR">
+      <Text>painel</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_WEAPON" Language="pt_BR">
+      <Text>Arma nuclear</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_FAILED" Language="pt_BR">
+      <Text>ataque nuclear falhou</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_SUCCEEDED" Language="pt_BR">
+      <Text>ataque nuclear bem-sucedido</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_POPULATION" Language="pt_BR">
+      <Text>{1_City} perdeu {2_Lost} de população; restam {3_Remaining}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_IMPROVEMENTS" Language="pt_BR">
+      <Text>{1_Count} {1_Count: plural 1?melhoria pilhada; other?melhorias pilhadas;}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_DISTRICTS" Language="pt_BR">
+      <Text>{1_Count} {1_Count: plural 1?distrito pilhado; other?distritos pilhados;}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_FALLOUT" Language="pt_BR">
+      <Text>{1_Count} {1_Count: plural 1?painel contaminado; other?painéis contaminados;} por precipitação radioativa</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_PARTIAL" Language="pt_BR">
+      <Text>resultados parciais</Text>
+    </Row>
   </LocalizedText>
 </GameData>

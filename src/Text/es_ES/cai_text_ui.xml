@@ -8148,5 +8148,38 @@
     <Row Tag="LOC_CAI_RIVER_DESCRIPTION_WITH_DESTINATION" Language="es_ES">
       <Text>{1_Description}, {2_Destination}</Text>
     </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_INTRO" Language="es_ES">
+      <Text>{1_Attacker} sobre {2_Target}.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_LAUNCHER" Language="es_ES">
+      <Text>{1_Unit}, {2_Weapon}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_TARGET_PLOT" Language="es_ES">
+      <Text>casilla</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_WEAPON" Language="es_ES">
+      <Text>Arma nuclear</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_FAILED" Language="es_ES">
+      <Text>ataque nuclear fallido</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_SUCCEEDED" Language="es_ES">
+      <Text>ataque nuclear exitoso</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_POPULATION" Language="es_ES">
+      <Text>{1_City} perdió {2_Lost} de población; quedan {3_Remaining}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_IMPROVEMENTS" Language="es_ES">
+      <Text>{1_Count} {1_Count: plural 1?mejora saqueada; other?mejoras saqueadas;}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_DISTRICTS" Language="es_ES">
+      <Text>{1_Count} {1_Count: plural 1?distrito saqueado; other?distritos saqueados;}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_FALLOUT" Language="es_ES">
+      <Text>{1_Count} {1_Count: plural 1?casilla contaminada; other?casillas contaminadas;} por radiación</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_PARTIAL" Language="es_ES">
+      <Text>resultados parciales</Text>
+    </Row>
   </LocalizedText>
 </GameData>

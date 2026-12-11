@@ -8153,5 +8153,38 @@
     <Row Tag="LOC_CAI_RIVER_DESCRIPTION_WITH_DESTINATION" Language="pl_PL">
       <Text>{1_Description}, {2_Destination}</Text>
     </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_INTRO" Language="pl_PL">
+      <Text>{1_Attacker} na {2_Target}.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_LAUNCHER" Language="pl_PL">
+      <Text>{1_Unit}, {2_Weapon}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_TARGET_PLOT" Language="pl_PL">
+      <Text>pole</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_WEAPON" Language="pl_PL">
+      <Text>Broń jądrowa</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_FAILED" Language="pl_PL">
+      <Text>atak jądrowy nieudany</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_SUCCEEDED" Language="pl_PL">
+      <Text>atak jądrowy udany</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_POPULATION" Language="pl_PL">
+      <Text>{1_City}: utrata ludności: {2_Lost}; pozostało: {3_Remaining}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_IMPROVEMENTS" Language="pl_PL">
+      <Text>Splądrowane ulepszenia: {1_Count}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_DISTRICTS" Language="pl_PL">
+      <Text>Splądrowane dzielnice: {1_Count}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_FALLOUT" Language="pl_PL">
+      <Text>Pola skażone opadem promieniotwórczym: {1_Count}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_PARTIAL" Language="pl_PL">
+      <Text>częściowe wyniki</Text>
+    </Row>
   </LocalizedText>
 </GameData>

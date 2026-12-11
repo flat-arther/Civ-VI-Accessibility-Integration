@@ -8141,5 +8141,38 @@
     <Row Tag="LOC_CAI_RIVER_DESCRIPTION_WITH_DESTINATION" Language="fr_FR">
       <Text>{1_Description}, {2_Destination}</Text>
     </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_INTRO" Language="fr_FR">
+      <Text>{1_Attacker} sur {2_Target}.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_LAUNCHER" Language="fr_FR">
+      <Text>{1_Unit}, {2_Weapon}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_TARGET_PLOT" Language="fr_FR">
+      <Text>case</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_WEAPON" Language="fr_FR">
+      <Text>Arme nucléaire</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_FAILED" Language="fr_FR">
+      <Text>attaque nucléaire échouée</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_SUCCEEDED" Language="fr_FR">
+      <Text>attaque nucléaire réussie</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_POPULATION" Language="fr_FR">
+      <Text>{1_City} a perdu {2_Lost} de population ; il en reste {3_Remaining}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_IMPROVEMENTS" Language="fr_FR">
+      <Text>{1_Count} {1_Count: plural 1?aménagement pillé; other?aménagements pillés;}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_DISTRICTS" Language="fr_FR">
+      <Text>{1_Count} {1_Count: plural 1?quartier pillé; other?quartiers pillés;}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_FALLOUT" Language="fr_FR">
+      <Text>{1_Count} {1_Count: plural 1?case contaminée; other?cases contaminées;} par des retombées radioactives</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_PARTIAL" Language="fr_FR">
+      <Text>résultats partiels</Text>
+    </Row>
   </LocalizedText>
 </GameData>

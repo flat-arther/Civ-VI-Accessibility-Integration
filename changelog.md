@@ -2,6 +2,8 @@
 
 ### Added
 
+- Nuclear strikes have combat summaries naming the target and reporting observed damage, casualties, population losses, pillaging and fallout.
+
 - Reward announcements identify the civilization and numbered unit receiving matched tribal village, barbarian outpost and pillage rewards, including local clan raids. Pillage messages also name the visible target and its owner. Matched experience rewards explicitly say how much experience was gained and retain promotion availability.
 
 - Added English audio descriptions to opening, tutorial, victory and defeat cinematics

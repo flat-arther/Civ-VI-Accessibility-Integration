@@ -2,6 +2,20 @@
 
 Run from PowerShell on Windows. No game deployment or global PATH change is required.
 
+## Nuclear combat summaries (2026-12-11)
+
+`scripts/Test-NuclearCombatResults.lua` executes the production collector with the actual extracted UnitPanel formatting functions and native-boundary mocks. It covers city/unit/district/improvement/terrain headings without coordinates; damage, walls, defenses and killed launchers/victims; population, pillage and fallout changes; ordinary-combat regression; visibility/settings; unique-batch correlation, duplicate suppression, overlap, CITY/DISTRICT identity equivalence and local-player reset. Native delivery and ordering are not established by these tests.
+
+Final automated result: 52 nuclear assertions pass; full `scripts/Verify-Repository.ps1` passes with vanilla river fixtures (57 XML files, 391 VFS files, 93 replacements, 12 locale directories). Both changed Lua files compile.
+
+- [ ] Launch Nuclear and Thermonuclear Devices from bombers, nuclear submarines and missile silos. Check city, unit, district, improvement and empty-land/water targets. Headings should use `on`, identify the actual launcher when its combat component is supplied, and otherwise name its civilization and device. No coordinates should be part of the heading.
+- [ ] Hit multiple units, including your own and another civilization's, custom names/formations/numbered units, plus a city outside the blast center. Compare damage, walls, deaths and population losses with the visible state. A zero-health city must never be announced as captured. Destroyed objects must retain the right identity.
+- [ ] Include already-damaged cities, already-pillaged improvements/districts and existing fallout. Count only newly observed effects; avoid duplicate damage/deaths/pillage counts when both component and change events arrive. Check affected districts/buildings do not inflate the district count.
+- [ ] Test a bomber attacked by fighters/anti-air: both a successful detonation despite defense and a prevented strike, including launcher death. Check actual WMD status payloads against native outcome text; do not presume every delivery method can be intercepted.
+- [ ] Check visible foreign-only strikes with `AnnounceUnownedCombatResults` on/off, your units caught in a foreign blast with it off, hidden targets, an unseen blast perimeter and invisible units. Hidden/overlapping coverage should say `partial results`; no hidden unit/foreign city details should leak.
+- [ ] Repeat with quick combat on/off, base/Rise and Fall/Gathering Storm, simultaneous multiplayer actions, overlapping or rapid successive strikes, save/load and local-player changes. Confirm one summary per detonation and no stale/cross-strike effects. With message debug logging enabled, retain `NuclearTrace` lines to establish which `Combat`, detonation and change events share a publish batch. Split batches are a known unresolved coverage risk.
+- [ ] Verify that a unit removed for another reason during the same batch and blast footprint is not falsely attributed to the blast. Removal records lack a cause; the current unique-footprint inference must be checked against actual native nuke removals and simultaneous actions.
+
 ## Floating reward announcements (2026-12-11)
 
 Cause established from the ordered screen-reader history: "59" is the Historic Moment ID spoken by a stray `Speak(m_CurrentMoment)` before the History panel, not the XP award. That line is removed. The latest flushed trace records clan activation/command and the History panel, but no dispersal XP WorldTextMessage, reward announcement or numeric history-ingress line. The earlier claim that the number was XP was mistaken; the captured case has no XP text for the matcher. The user subsequently requested removal of the clan XP path; ordinary camp XP tests remain. `Test-HistoricMoments.lua` executes the real screen/widgets with moment ID 59, checks normal title/description/score/date/focus, native close/empty history, and rejects numeric ID speech (15 assertions).

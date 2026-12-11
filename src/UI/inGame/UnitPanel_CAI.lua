@@ -2,6 +2,7 @@ include("CAIModSupport")
 include("caiUtils")
 include("inGameHelpers_CAI")
 include("CAIUnitBrowser")
+include("CAINuclearCombatResults")
 include("interfaceInfoHelpers_CAI")
 include("hexCoordUtils_CAI")
 include("Civ6Common")
@@ -3144,8 +3145,24 @@ local function OnCAIUnitCommandStarted(playerID, unitID, commandID)
     unitBrowser.OnUnitStateChanged(playerID)
 end
 
-local resultStrings = CAICollection.Invert(CombatResultParameters)
+local nuclearResults = CAINuclearCombatResults.New({
+    IsNuclear = IsWMDCombatResult,
+    Visible = function(results)
+        return IsCombatVisibleToLocalPlayer(results, not CAISettings.GetBool("AnnounceUnownedCombatResults"))
+    end,
+    Name = ResolveCombatComponentName,
+    Damage = BuildCombatDamageClause,
+    DamageValue = GetCombatDamageValue,
+    Support = BuildCombatSupportClause,
+    Killed = IsCombatComponentKilled,
+    SameComponent = AreCombatComponentIdsEqual,
+    WallDamage = GetCombatWallDamageValue,
+    SpeakWalls = ShouldSpeakCombatWallDamage,
+    WallsDestroyed = DidCombatWallsGetDestroyed,
+    IsCity = function(data) return IsCombatCityTarget(data, nil) end,
+})
 local function OnCombatResolved(results)
+    if nuclearResults.Combat(results) then return end
     local text = BuildCombatResultText(results)
     if text == nil or text == "" then
         return

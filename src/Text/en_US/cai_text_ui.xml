@@ -8172,5 +8172,38 @@
     <Row Tag="LOC_CAI_RIVER_DESCRIPTION_WITH_DESTINATION" Language="en_US">
       <Text>{1_Description}, {2_Destination}</Text>
     </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_INTRO" Language="en_US">
+      <Text>{1_Attacker} on {2_Target}.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_LAUNCHER" Language="en_US">
+      <Text>{1_Unit}, {2_Weapon}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_TARGET_PLOT" Language="en_US">
+      <Text>plot</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_WEAPON" Language="en_US">
+      <Text>Nuclear weapon</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_FAILED" Language="en_US">
+      <Text>nuclear attack failed</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_SUCCEEDED" Language="en_US">
+      <Text>nuclear attack succeeded</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_POPULATION" Language="en_US">
+      <Text>{1_City} lost {2_Lost} population; {3_Remaining} remain</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_IMPROVEMENTS" Language="en_US">
+      <Text>{1_Count} {1_Count: plural 1?improvement; other?improvements;} pillaged</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_DISTRICTS" Language="en_US">
+      <Text>{1_Count} {1_Count: plural 1?district; other?districts;} pillaged</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_FALLOUT" Language="en_US">
+      <Text>{1_Count} {1_Count: plural 1?tile; other?tiles;} contaminated with fallout</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_PARTIAL" Language="en_US">
+      <Text>partial results</Text>
+    </Row>
   </LocalizedText>
 </GameData>
