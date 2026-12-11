@@ -15,6 +15,8 @@
 
 ### Fixed
 
+- Nuclear strike summaries name revealed cities, report city and wall damage, and omit unit damage amounts.
+
 - Opening a Historic Moment no longer reads its internal numeric ID before the history panel.
 
 - Confirming a trade route, choosing a pantheon, or assigning a spy skips speech for the screen that closes. The same applies to several government, diplomacy, and multiplayer confirmations.

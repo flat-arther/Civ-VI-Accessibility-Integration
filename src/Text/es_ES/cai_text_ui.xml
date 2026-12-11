@@ -8163,9 +8163,6 @@
     <Row Tag="LOC_CAI_NUCLEAR_FAILED" Language="es_ES">
       <Text>ataque nuclear fallido</Text>
     </Row>
-    <Row Tag="LOC_CAI_NUCLEAR_SUCCEEDED" Language="es_ES">
-      <Text>ataque nuclear exitoso</Text>
-    </Row>
     <Row Tag="LOC_CAI_NUCLEAR_POPULATION" Language="es_ES">
       <Text>{1_City} perdió {2_Lost} de población; quedan {3_Remaining}</Text>
     </Row>
@@ -8177,9 +8174,6 @@
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_FALLOUT" Language="es_ES">
       <Text>{1_Count} {1_Count: plural 1?casilla contaminada; other?casillas contaminadas;} por radiación</Text>
-    </Row>
-    <Row Tag="LOC_CAI_NUCLEAR_PARTIAL" Language="es_ES">
-      <Text>resultados parciales</Text>
     </Row>
   </LocalizedText>
 </GameData>

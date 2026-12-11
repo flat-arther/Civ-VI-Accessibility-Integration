@@ -30,6 +30,7 @@ local observer, unowned = 0, true
 local units, cities, districts, plots, output = {}, {}, {}, {}, {}
 local function key(owner, id) return owner .. ":" .. id end
 local visibility = { IsVisible = function(_, x) return plots[x] ~= nil and not plots[x].hidden end,
+    IsRevealed = function(_, x) return plots[x] ~= nil and plots[x].revealed ~= false end,
     IsUnitVisible = function(_, u) return not u.invisible end }
 PlayersVisibility = { [0] = visibility, [1] = visibility }
 PlayerVisibilityManager = { GetPlayerVisibility = function() return visibility end }
@@ -53,8 +54,16 @@ UnitManager = { GetUnit = function(owner, id) return units[key(owner, id)] end }
 CityManager = { GetCity = function(owner, id) return cities[key(owner, id)] end,
     GetCityAt = function(x) for _, c in pairs(cities) do if c.x == x then return c end end end }
 Players = setmetatable({}, { __index = function(_, owner) return { GetDistricts = function()
-    return { FindID = function(_, id) return districts[key(owner, id)] end }
+    return { FindID = function(_, id) return districts[key(owner, id)] end,
+        Members = function()
+            local list = {}
+            for idKey, district in pairs(districts) do
+                if idKey:match("^(%d+):") == tostring(owner) then list[#list + 1] = district end
+            end
+            return ipairs(list)
+        end }
 end } end })
+PlayerManager = { GetAlive = function() return { Players[0], Players[1] } end }
 GetPlayerOwnershipPrefix = function(owner) return owner == 0 and "Roman" or owner == 1 and "German" or nil end
 FormatOwnedName = function(owner, name) return owner ~= nil and owner .. " " .. name or name end
 FormatOwnedUnitDisplayName = function(u) return FormatOwnedName(GetPlayerOwnershipPrefix(u:GetOwner()), u:GetName()) end
@@ -114,6 +123,8 @@ local function setup()
     local district = { kind = 0, x = 2 }
     function district:GetCity() return city end
     function district:GetType() return self.kind end
+    function district:GetID() return 20 end
+    function district:GetDamage(defense) return defense == DefenseTypes.DISTRICT_OUTER and (self.walls or 0) or (self.damage or 0) end
     function district:GetX() return self.x end
     function district:GetY() return 0 end
     function district:GetMaxDamage(defense) return defense == DefenseTypes.DISTRICT_OUTER and 100 or 200 end
@@ -162,8 +173,8 @@ collector.Detonated(2, 0, 0, 0)
 collector.Flush()
 check(#output == 1, "one summary for the whole strike")
 check(has("Roman Bomber, Nuclear Device on Berlin."), "city intro uses on")
-for _, text in ipairs({ "Roman Bomber unharmed", "Berlin walls took 100", "Berlin took 200", "Berlin walls destroyed",
-    "German Infantry killed", "German Machine Gun took 100", "German Machine Gun killed", "Berlin lost 8 population; 4 remain",
+for _, text in ipairs({ "Berlin walls took 100", "Berlin took 200", "Berlin walls destroyed",
+    "German Infantry killed", "German Machine Gun killed", "Berlin lost 8 population; 4 remain",
     "1 improvement pillaged", "1 district pillaged", "3 tiles contaminated with fallout" }) do check(has(text), text) end
 check(not has("captured"), "nuclear damage never captures a city")
 local _, damageCopies = output[1].text:gsub("Berlin took 200", "")
@@ -187,7 +198,7 @@ result = combat(2, WMDStatus.WMD_FAIL_ATTACKER_LOW_HEALTH)
 result[C.ATTACKER][C.DAMAGE_TO] = 80
 result[C.INTERCEPTOR] = component(1, 4, ComponentType.UNIT, 80)
 collector.Combat(result); collector.Flush()
-check(has("Roman Bomber took 80") and has("intercepted by German Fighter for 80"), "existing interception clauses")
+check(not has("Roman Bomber took") and has("intercepted by German Fighter") and not has("for 80"), "nuclear interception names defense without unit damage amounts")
 check(has("nuclear attack failed") and not has("pillaged"), "failed strike has no blast totals")
 setup()
 result = combat(2)
@@ -200,13 +211,14 @@ unowned = false
 collector.Detonated(2, 0, 1, 0); collector.Flush()
 check(#output == 0, "unowned setting suppresses visible foreign-only strike")
 collector.Detonated(0, 0, 1, 0); collector.UnitDamage(0, 1, 30, 0); collector.Flush()
-check(#output == 1 and has("Roman Bomber took 30"), "own blast victim counts as local participation")
+check(#output == 1 and not has("Roman Bomber took"), "own blast victim qualifies without unit damage speech")
 setup()
 plots[2].hidden = true; collector.ObservePlot(2, 0)
 collector.Detonated(2, 0, 1, 0); collector.Flush()
 check(#output == 0, "hidden foreign strike withheld")
+plots[2].revealed = false
 collector.Detonated(2, 0, 0, 0); collector.Flush()
-check(has("on plot.") and not has("Berlin"), "own hidden target uses generic plot")
+check(has("on plot.") and not has("Berlin"), "unrevealed target uses generic plot")
 
 setup()
 collector.Improvement(1, 0, 0, 1, -1, true)
@@ -259,7 +271,7 @@ check(not has("killed"), "removal outside blast excluded")
 setup()
 collector.UnitDamage(1, 4, 30, 0)
 collector.Detonated(3, 0, 0, 1); collector.Flush()
-check(has("Thermonuclear Device") and has("German Fighter took 30"), "database thermonuclear radius includes outer ring")
+check(has("Thermonuclear Device") and not has("German Fighter took"), "thermonuclear strike omits surviving-unit damage")
 setup()
 result = combat(2); result[C.WMD_TYPE] = nil
 collector.Combat(result); collector.Detonated(2, 0, 0, 0); collector.Flush()
@@ -271,7 +283,7 @@ check(#output == 1, "ambiguous combat payloads do not replay beside detonation")
 setup()
 plots[3].hidden = true; collector.ObservePlot(3, 0)
 collector.Detonated(2, 0, 0, 0); collector.Flush()
-check(has("partial results"), "hidden blast perimeter marks summary partial")
+check(not has("partial results"), "hidden blast perimeter adds no unsolicited partial-results wording")
 check(not has("Machine Gun"), "hidden unit identity not disclosed")
 setup()
 collector.Combat({ [C.LOCATION] = { x = 5, y = 0 }, [C.ATTACKER] = component(1, 2, ComponentType.UNIT, 30) })
@@ -304,11 +316,68 @@ check(not has("failed") and not has("succeeded"), "unknown status does not inven
 setup()
 result = combat(2)
 collector.Combat(result); collector.Flush()
-check(has("nuclear attack succeeded"), "explicit success can announce without detonation event")
+check(#output == 0, "successful launch waits for detonation instead of speaking early")
+collector.Detonated(2, 0, 0, 0); collector.Flush()
+check(#output == 1 and has("Roman Bomber, Nuclear Device on Berlin."), "later detonation retains launcher and target")
 setup()
 units["1:3"].invisible = true
 collector.Detonated(3, 0, 0, 0); collector.Flush()
 check(not has("Machine Gun"), "live invisible unit cannot fall back to an earlier visible identity")
+
+-- Reproduce the real dump shape and the observed separate publish batches.
+setup()
+plots[2].hidden = true -- Revealed city, without current line of sight.
+collector.ObservePlot(2, 0)
+result = combat(2)
+result[C.COMBAT_TYPE] = CombatTypes.AIR
+result[C.DEFENDER] = component(-1, -1, 0, 0, 0, 0)
+result[C.DAMAGE_MEMBER_COUNT] = 0
+collector.Combat(result)
+collector.Flush()
+collector.Flush() -- Ordinary publish boundaries while the strike animates.
+check(#output == 0, "real nuclear payload does not announce before detonation")
+districts["1:20"].damage, districts["1:20"].walls = 200, 100
+cities["1:10"].population = 4
+collector.Detonated(2, 0, 0, 0)
+collector.Flush()
+check(#output == 1 and has("Roman Bomber, Nuclear Device on Berlin."), "revealed city name survives the launch/detonation gap")
+check(has("Berlin took 200") and has("Berlin walls took 100") and has("Berlin walls destroyed"), "snapshot differences supply city damage despite placeholder defender")
+check(has("Berlin lost 8 population; 4 remain"), "snapshot population loss survives current-visibility baseline removal")
+check(not has("partial results") and not has("on plot"), "no unsolicited partial label or generic target for a known city")
+check(not has("Roman Bomber took") and not has("Roman Bomber unharmed"), "no launcher damage or unharmed clause")
+collector.Flush(); check(#output == 1, "completed split-batch strike does not replay")
+
+setup()
+plots[2].hidden = true; collector.ObservePlot(2, 0)
+result = combat(2)
+result[C.DEFENDER] = component(-1, -1, 0, 0, 0, 0)
+collector.Combat(result); collector.Flush()
+districts["1:20"].damage = 200
+collector.DistrictDamage(1, 20, DefenseTypes.DISTRICT_GARRISON, 200, 0)
+collector.Flush() -- Damage can be published before WMDDetonated too.
+check(#output == 0, "intermediate damage publish remains pending")
+collector.Detonated(2, 0, 0, 0); collector.Flush()
+local _, copies = output[1].text:gsub("Berlin took 200", "")
+check(copies == 1, "own strike keeps real hidden-city damage events without duplicate snapshot damage")
+
+setup()
+result = combat(1) -- Farm at center, city on an adjacent blast tile.
+collector.Combat(result); collector.Flush()
+districts["1:20"].damage = 150
+collector.Detonated(1, 0, 0, 0); collector.Flush()
+check(has("on German Farm.") and has("Berlin took 150"), "city damage is included when city is outside the blast center")
+
+setup()
+result = combat(2)
+collector.Combat(result); collector.Flush()
+Events.LocalPlayerTurnEnd.fire()
+check(#collector.combats == 0 and next(collector.contexts) == nil, "turn end clears unmatched launch context")
+
+setup()
+collector.UnitDamage(1, 2, 200, 0)
+collector.UnitKilled(1, 2, 0, 1); units["1:2"] = nil
+collector.Detonated(2, 0, 0, 0); collector.Flush()
+check(has("German Infantry killed") and not has("German Infantry took"), "lethal unit hit says killed without damage amount")
 
 -- Capture the raw event without depending on any nuclear interpretation.
 local dumpStart = assert(source:find("local combatPayloadDump =", 1, true))

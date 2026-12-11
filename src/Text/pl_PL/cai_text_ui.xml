@@ -8168,9 +8168,6 @@
     <Row Tag="LOC_CAI_NUCLEAR_FAILED" Language="pl_PL">
       <Text>atak jądrowy nieudany</Text>
     </Row>
-    <Row Tag="LOC_CAI_NUCLEAR_SUCCEEDED" Language="pl_PL">
-      <Text>atak jądrowy udany</Text>
-    </Row>
     <Row Tag="LOC_CAI_NUCLEAR_POPULATION" Language="pl_PL">
       <Text>{1_City}: utrata ludności: {2_Lost}; pozostało: {3_Remaining}</Text>
     </Row>
@@ -8182,9 +8179,6 @@
     </Row>
     <Row Tag="LOC_CAI_NUCLEAR_FALLOUT" Language="pl_PL">
       <Text>Pola skażone opadem promieniotwórczym: {1_Count}</Text>
-    </Row>
-    <Row Tag="LOC_CAI_NUCLEAR_PARTIAL" Language="pl_PL">
-      <Text>częściowe wyniki</Text>
     </Row>
   </LocalizedText>
 </GameData>
