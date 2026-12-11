@@ -1,7 +1,17 @@
 -- Observe actual pause state separately from individual request feedback.
 local h = dofile('scripts/test-support/WidgetHarness.lua')
 local mgr = h.CreateManager({ PausePanel = true })
-h.Run('src/UI/uiManager/helpers/CAIWidgetHelpers_InputHelp.lua')
+-- PausePanel is a separate native Lua context. Manager-context globals must
+-- not make a missing screen include pass accidentally.
+local managerInclude = include
+CAIWidgetHelpers_InputHelp = nil
+include = function(name)
+    if name == 'CAIWidgetHelpers_InputHelp' then
+        h.Run('src/UI/uiManager/helpers/CAIWidgetHelpers_InputHelp.lua')
+    else
+        managerInclude(name)
+    end
+end
 PopupPriority.PausePanel = 5002
 local gestures = { 'LOC_OPTIONS_KEY_CONTROL+LOC_OPTIONS_KEY_SHIFT+LOC_OPTIONS_KEY_P', 'LOC_OPTIONS_KEY_ALT+LOC_OPTIONS_KEY_F8' }
 Input.GetGestureDisplayString = function(_, index) return gestures[index + 1] end
@@ -72,6 +82,7 @@ local transientClosed = 0
 mgr:RegisterSuspendCloser(function() transientClosed = transientClosed + 1 end)
 local speechCount = #h.Speech
 h.Run('src/UI/inGame/PausePanel_CAI.lua')
+check(type(CAIWidgetHelpers_InputHelp.GetActionKeyBindings) == 'function', 'screen loads its gesture helper in its own Lua context')
 check(#entries == 0, 'initial unpaused state is silent')
 check(type(ContextPtr.input) == 'function' and ContextPtr.raw, 'dialog installs extended input handler')
 Events.InputActionTriggered('unrelated')

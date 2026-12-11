@@ -1,4 +1,5 @@
 include("caiUtils")
+include("CAIWidgetHelpers_InputHelp")
 include("PausePanel")
 
 local pauseAction = Input.GetActionId("CAIOnlinePause")

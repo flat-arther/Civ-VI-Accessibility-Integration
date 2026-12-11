@@ -2,6 +2,7 @@
 
 ## Online pause modal follow-up (2026-12-11; new checks)
 
+- [ ] Reload UI contexts/restart after the helper-include repair; Ctrl+Shift+P opens the pause dialog without a RefreshPauseBindings nil error in Lua.log.
 - [ ] Dialog uses native priority, live paused-player text and Request pause / Cancel pause request. Local toggles speak directly; actual pause/final resume enter history once.
 - [ ] Primary and alternate configured keyboard gestures work from the text row in Shell; rebinding in options takes effect on return, each press toggles once even with duplicate key delivery, and unbound keys gain no default fallback. Validate in a translated UI.
 - [ ] Escape opens in-game top options; its input remains its own, closing it returns to pause, and the dialog consumes unrelated gameplay keys while topmost.

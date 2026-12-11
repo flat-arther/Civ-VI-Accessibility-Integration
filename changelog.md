@@ -25,6 +25,8 @@
 
 ### Fixed
 
+- Fixed the online pause dialog failing to open when pausing a multiplayer game.
+
 - Revealed nuclear targets retain their known improvement, district or terrain name under fog.
 
 - Nuclear fallout counts include newly contaminated revealed tiles under fog from your own strikes.
