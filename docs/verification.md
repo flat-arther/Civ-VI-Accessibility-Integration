@@ -2,11 +2,13 @@
 
 Run from PowerShell on Windows. No game deployment or global PATH change is required.
 
-## Online pause announcements (2026-12-11)
+## Online pause announcements and read-only audit (2026-12-11)
 
-`scripts/Test-PausePanel.lua` passes 31 checks using the real widget manager and mocked native state boundaries. It covers local request on/off feedback, actual paused/unpaused messages through buffer ingress, no premature state announcement, second-player request/owner handoff without false resume, no CAI widgets/focus changes, duplicate-event suppression, request eligibility, unknown-owner fallback and shutdown cleanup. Included in `Verify-Repository.ps1`. The test models state explicitly; the aggregation rule is independently established from installed native code as documented in game-api.md.
+`scripts/Test-PausePanel.lua` passes 28 checks using the real widget manager and mocked native state boundaries. It verifies local request feedback through direct Speak without buffer entries, actual paused/unpaused messages through buffer ingress, explicit nil/raw input-handler registration, no premature state announcement or focus changes, duplicate-event suppression, additional requests/owner handoff, eligibility and shutdown cleanup. Included in `Verify-Repository.ps1`. A nil-handler assertion does not establish native Escape routing; that still requires game validation.
 
-Pending game checks: Ctrl+Shift+P toggles and confirms the local request in a network game, including when already paused; its binding can be changed in keyboard settings. Actual transitions announce native pause ownership and final unpause once, and all four message types appear in notification history under normal speech settings. With A and B requesting pause, A cancelling should announce only local cancellation and keep the game paused; B cancelling should produce final unpause. Verify no focus change, unchanged native P/menu behavior, repeated events without duplicate state messages, and cleanup when leaving the game. Confirm no online request action in single-player, Hotseat or World Builder.
+Pending native correction checks: Ctrl+Shift+P speaks local request/cancellation without adding them to history. Actual pause/last-request cancellation adds one paused-by/unpaused history entry. Escape closes already-open CAI UIs while the pause status panel remains visible. Native P/menu access and leaving the game remain functional.
+
+The broader read-only gameplay requirement is not implemented yet. Audit evidence and intended execution/refresh boundaries are in `docs/game-api.md`, Read-only pause audit. Pending implementation tests must cover end-turn and unready attempts, T pause suffix, quick move and all targeting/placement operations, stale unit lists and already-open confirmations, other screen mutation callbacks, pause/resume cache refresh, and pending movement feedback without timer-driven false completion. Read-only cursor/inspection/navigation and unpause must remain usable.
 
 ## Nuclear combat summaries (2026-12-11)
 

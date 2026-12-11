@@ -1,12 +1,13 @@
 # Deferred game-test checklist
 
-## Online pause announcement follow-up (2026-12-11; new checks)
+## Online pause follow-up (2026-12-11; new checks)
 
-- [ ] Ctrl+Shift+P toggles the local request before and during a pause, confirming request on/off through the buffer; rebinding works.
-- [ ] Actual pause announces the native pausing-player message once; actual resume announces Game unpaused once. All four message types appear in notification history, and no CAI dialog or focus change occurs.
-- [ ] A and B request pause: A cancelling announces only local cancellation and leaves the game paused; B cancelling finally resumes. Owner handoff and repeated player-info events do not repeat state messages.
-- [ ] Native P and options access remain usable; leaving the game removes listeners without a false unpause announcement.
+- [ ] Ctrl+Shift+P toggles and speaks the local request before/during pause; request feedback is absent from history. Rebinding works.
+- [ ] Actual pause announces the native pausing player once; final resume announces Game unpaused once, both in notification history. No focus change occurs.
+- [ ] A and B request pause: A cancelling speaks only local cancellation and leaves pause active; B cancelling finally resumes. Owner handoff/repeated events do not repeat state messages.
+- [ ] Escape closes existing CAI UIs while paused after explicitly clearing the PausePanel input handler; native P/options access and teardown still work.
 - [ ] Single-player, Hotseat and World Builder do not acquire online request behavior.
+- [ ] After the next read-only implementation stage: attempted end-turn, unit/movement/target and other gameplay edits say Game is paused without issuing requests; T appends pause status. Existing action lists and confirmations cannot retain actionable stale state; resume restores live eligibility. Cursor, inspection, navigation and unpause remain available.
 
 User confirmation, 2026-10-07: the user tested everything in this checklist and reports that every check passes. All listed game checks are closed as successful, including UI layering, frontend picker ownership, scanner, scenarios and supported mods. Earlier pending/unverified notes below describe the historical handoff and are superseded by this confirmation. This records user game testing, not an automated or Codex-run game test.
 

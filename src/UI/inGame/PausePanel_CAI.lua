@@ -1,6 +1,9 @@
 include("caiUtils")
 include("PausePanel")
 
+-- This status popup must not take keyboard input from accessible screens.
+ContextPtr:SetInputHandler(nil, true)
+
 local pauseAction = Input.GetActionId("CAIOnlinePause")
 local wasPaused = false
 
@@ -17,7 +20,7 @@ local function OnPauseAction(actionId)
     local wantsPause = not player:GetWantsPause()
     player:SetWantsPause(wantsPause)
     local tag = wantsPause and "LOC_CAI_PAUSE_REQUEST_ON" or "LOC_CAI_PAUSE_REQUEST_OFF"
-    LuaEvents.CAIAppendToMessageBuffer(Locale.Lookup(tag), "notification")
+    Speak(Locale.Lookup(tag))
     Network.BroadcastPlayerInfo()
 end
 

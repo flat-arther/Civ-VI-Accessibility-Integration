@@ -28,7 +28,12 @@ PlayerConfigurations = { [0] = {
     GetWantsPause = function() return requests[1] end,
     SetWantsPause = function(_, value) requests[1] = value end,
 } }
-ContextPtr = { SetShutdown = function(_, fn) ContextPtr.shutdown = fn end }
+ContextPtr = {
+    SetShutdown = function(_, fn) ContextPtr.shutdown = fn end,
+    SetInputHandler = function(_, fn, raw)
+        ContextPtr.input, ContextPtr.raw, ContextPtr.inputCleared = fn, raw, true
+    end,
+}
 Controls = {
     PauseTitle = { GetText = function() return 'Game Paused!' end },
     WaitingLabel = { GetText = function() return 'Game Paused by ' .. pauseID end },
@@ -50,37 +55,38 @@ mgr:Push(world)
 local speechCount = #h.Speech
 h.Run('src/UI/inGame/PausePanel_CAI.lua')
 check(#entries == 0, 'initial unpaused state is silent')
+check(ContextPtr.inputCleared and ContextPtr.input == nil and ContextPtr.raw, 'pause context input handler explicitly cleared')
 Events.InputActionTriggered('unrelated')
 check(#entries == 0 and broadcasts == 0, 'unrelated action ignored')
 Events.InputActionTriggered('CAIOnlinePause')
 check(requests[1] and broadcasts == 1, 'action requests pause and broadcasts')
-check(#entries == 1 and entries[1].text == 'LOC_CAI_PAUSE_REQUEST_ON', 'request feedback without premature state announcement')
+check(#entries == 0 and h.Speech[#h.Speech] == 'LOC_CAI_PAUSE_REQUEST_ON', 'direct request speech without buffer entry or premature state announcement')
 paused, pauseID = true, 0
 Events.GameConfigChanged()
-check(#entries == 2 and entries[2].text == 'Game Paused by 0', 'actual pause appends native text')
+check(#entries == 1 and entries[1].text == 'Game Paused by 0', 'actual pause appends native text')
 check(mgr:GetTop() == world and #mgr.Stack == 1, 'pause creates no widgets or focus change')
 Events.PlayerInfoChanged()
 Events.LoadScreenClose()
-check(#entries == 2 and nativeChecks == 3, 'unchanged state is silent and callbacks not duplicated')
+check(#entries == 1 and nativeChecks == 3, 'unchanged state is silent and callbacks not duplicated')
 requests[2] = true
 Events.PlayerInfoChanged()
-check(#entries == 2, 'second remote request does not repeat pause announcement')
+check(#entries == 1, 'second remote request does not repeat pause announcement')
 Events.InputActionTriggered('CAIOnlinePause')
 check(not requests[1] and requests[2], 'local cancellation leaves remote request intact')
-check(#entries == 3 and entries[3].text == 'LOC_CAI_PAUSE_REQUEST_OFF', 'cancellation feedback while still paused')
+check(#entries == 1 and h.Speech[#h.Speech] == 'LOC_CAI_PAUSE_REQUEST_OFF', 'direct cancellation speech while still paused without history entry')
 pauseID = 1
 Events.PlayerInfoChanged()
-check(#entries == 3, 'owner handoff does not announce unpause or repeated pause')
+check(#entries == 1, 'owner handoff does not announce unpause or repeated pause')
 Events.InputActionTriggered('CAIOnlinePause')
-check(requests[1] and entries[4].text == 'LOC_CAI_PAUSE_REQUEST_ON', 'can request pause while already paused')
+check(requests[1] and h.Speech[#h.Speech] == 'LOC_CAI_PAUSE_REQUEST_ON', 'can request pause while already paused')
 Events.InputActionTriggered('CAIOnlinePause')
-check(not requests[1] and entries[5].text == 'LOC_CAI_PAUSE_REQUEST_OFF', 'can withdraw additional request')
+check(not requests[1] and h.Speech[#h.Speech] == 'LOC_CAI_PAUSE_REQUEST_OFF', 'can withdraw additional request')
 requests[2], paused, pauseID = false, false, -1
 Events.GameConfigChanged()
-check(#entries == 6 and entries[6].text == 'LOC_CAI_GAME_UNPAUSED', 'actual unpause appends localized message')
+check(#entries == 2 and entries[2].text == 'LOC_CAI_GAME_UNPAUSED', 'actual unpause appends localized message')
 Events.LoadScreenClose()
-check(#entries == 6, 'unchanged unpaused state stays silent')
-check(#h.Speech == speechCount, 'all announcements use buffer ingress without direct speech')
+check(#entries == 2, 'unchanged unpaused state stays silent')
+check(#h.Speech == speechCount + 4, 'only four local request toggles speak directly')
 for _, entry in ipairs(entries) do
     check(entry.category == 'notification' and entry.shouldSpeak ~= false and entry.location == nil, 'standard buffered notification speech without fictitious map location')
 end
