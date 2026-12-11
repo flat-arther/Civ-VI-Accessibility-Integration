@@ -24,7 +24,7 @@
 [x] Add plot info for active lenses
 [x] Handle different advisor recommendations
 [x]Add some flag info to unit panel selection info plottooltip
-[ ] confirm that anti-air intercepter combat previews / results work as intended
+[x] confirm that anti-air intercepter combat previews / results work as intended
 [x]Make espionage shit accessible
 [x] add city states to the cities category in the scanner
 [x] Add districts to the scanner
@@ -123,8 +123,8 @@
 [x] Redo the targetting interfaces, prevent interfaces from closing when pressing enter on an invalid tile
 [x] Look in to stacked multiplayer notifications
 [x] The location appended to movement log strings is confusing. Change the separator.
+[x] alerts on ; and ' say at here, rather than just here
+[x] closing popups should have a speech interrupt so that it doesn't read the popup under it. for example when you pick religions and it reads the underlying popup even though it's already closed
 [ ] Add support for top panel extension pro, prehistoric era
-[ ] You keep forgetting about the online pause panel. Stop forgetting
 [ ] Look in to coastal raide yield reporting
-[ ] alerts on ; and ' say at here, rather than just here
-[ ] closing popups should have a speech interrupt so that it doesn't read the popup under it. for example when you pick religions and it reads the underlying popup even though it's already closed
+[ ] You keep forgetting about the online pause panel. Stop forgetting

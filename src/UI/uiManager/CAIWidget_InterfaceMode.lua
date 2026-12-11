@@ -16,6 +16,7 @@ function InterfaceModeWidget.Create(mgr, id, props)
     w.Id = id
     w.Type = "InterfaceMode"
     w.Role = "InterfaceMode"
+    w.SpeechSettings = { Role = false }
     w.Manager = mgr
 
     w:On("focus_enter", function() mgr:SetInputContext(InputContext.World) end)

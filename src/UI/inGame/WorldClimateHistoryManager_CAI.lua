@@ -10,7 +10,7 @@
 --  Does NOT own the history list: vanilla records persist in
 --  GameRandomEvents.GetEventsForTurn and are matched at display time by
 --  StartLocation + event type. Missing detail -> the row shows only vanilla's
---  aggregate counts. See docs/game-api.md "Random-event / disaster damage
+--  aggregate counts. See docs/climate.md "Random-event / disaster damage
 --  capture" for the probe findings behind this.
 --
 --  Capture model (probe-validated):

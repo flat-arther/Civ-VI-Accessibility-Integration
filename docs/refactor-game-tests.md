@@ -1,15 +1,6 @@
-# Deferred game-test checklist
+# Completed refactor game checks
 
-## Online pause modal follow-up (2026-12-11; new checks)
-
-- [ ] Reload UI contexts/restart after the helper-include repair; Ctrl+Shift+P opens the pause dialog without a RefreshPauseBindings nil error in Lua.log.
-- [ ] Dialog uses native priority, live paused-player text and Request pause / Cancel pause request. Local toggles speak directly; neither actual pause nor final resume produces a separate announcement/history entry.
-- [ ] Primary and alternate configured keyboard gestures work from the text row in Shell; rebinding in options takes effect on return, requests change on key-down before release and key-up does not toggle, and unbound keys gain no default fallback. Validate in a translated UI.
-- [ ] Escape opens in-game top options; its input remains its own, closing it restores the same pause dialog after native hide/show, and the dialog consumes unrelated gameplay keys while topmost.
-- [ ] Current overlays listed in game-api.md cancel when pause appears: Civilopedia/deals, map pins, governor/government/religion/great-work/Congress pickers or confirmations, kick vote, options-intro, shared options/save/load and ordinary PopupDialog. Verify native rollback/cancel behavior, no accepted actions/votes, and diplomacy native force-close/rejection semantics.
-- [ ] CAI-only help/settings/action transients clean up without stuck flags or subscriptions. PlayerChange, EndGameMenu, mandatory loading/buttonless progress/movies and the native options-menu root remain intact.
-- [ ] Overlapping requests retain native aggregation: cancelling one cannot resume while another remains. Native unpause removes the dialog; teardown adds no false unpause entry.
-- [ ] Single-player, Hotseat and World Builder do not acquire online request behavior.
+On 2026-12-11 the user confirmed that everything works and closed all outstanding game tests. Earlier requests for checks below are historical. The later [online pause checks](pause-menu.md) are also closed.
 
 User confirmation, 2026-10-07: the user tested everything in this checklist and reports that every check passes. All listed game checks are closed as successful, including UI layering, frontend picker ownership, scanner, scenarios and supported mods. Earlier pending/unverified notes below describe the historical handoff and are superseded by this confirmation. This records user game testing, not an automated or Codex-run game test.
 
@@ -32,7 +23,7 @@ Unchecked means unverified in game, not failed. Add or revise checks as later st
 Automated coverage uses production trade adapters and frontend accessibility
 blocks with mocked native boundaries; it does not establish native engine order.
 
-## Outstanding final-handoff checks
+## Final handoff checks
 
 - [x] Pirates load isolation after the 2026-10-06 report: restart Civ VI and launch with CAI plus required official content, disabling other community mods for this test, especially Better Balanced Game and BBG Expanded 2.1. The recorded attempt aborts gameplay database configuration with missing expansion tables and invalid references, before Pirates UI initialization. Once the map loads, verify Pirates appears in Manage Scanner Categories. Its absence outside Pirates is expected. If loading still fails, inspect the new Database.log and Modding.log before attributing it to Lua initialization.
 
@@ -92,7 +83,7 @@ Run the common checks with vanilla trade screens and with Better Trade Screen wh
 - [x] Check number-row/Shift tool selection, arrow quick navigation, Tab tools, F1/F2/F3 editors and Escape pause. Confirm map editing shortcuts stay inactive while another panel owns focus.
 - [x] Reload a World Builder map and confirm an old marked tile is not retained by the scanner or tooltip.
 
-## Other outstanding game checks
+## Other completed game checks
 
 These existing checks are retained alongside the refactor checklist so they are not lost. Cloud-save recovery itself is already user-confirmed.
 

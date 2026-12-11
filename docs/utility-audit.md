@@ -1,5 +1,7 @@
 # Utility consolidation audit
 
+On 2026-12-11 the user confirmed that everything works and closed all outstanding game tests. Earlier requests for checks below are historical.
+
 ## Scope and method
 
 The earlier passes were too narrow: they matched familiar helper names and left equivalent operations under other names and inside larger functions. This pass inspected authored in-game Lua recursively, searched generic operations as well as names, and compared normalized private-function bodies. The user expanded the scope to repeated frontend/shared utilities. Edits to frontend/shared screen replacements are restricted to their accessibility blocks; standalone utility modules such as caiUtils and textProcessing remain explicitly in scope. Vendored integrations are not rewritten wholesale.
@@ -53,20 +55,20 @@ The audit script prints exact filenames and function names for the repeated-body
 - caiUtils was audited: text trimming/sentence grouping moved to CAIText.SplitTextIntoLines; Keys/Invert moved to CAICollection. All old global callers and LuaLS declarations were migrated. The two speech-section callers explicitly pass the TokenSplitLength setting, preserving user configuration. Speak/SpeakLines, logging, WrapFunc and HijackTable remain in caiUtils; they already are shared APIs. Observer/world-builder/tutorial/action routing is context-dependent code, not pure text processing.
 - Frontend control readers, nonempty appends, credits whitespace, explanation composition, staging color/line normalization and duplicate-line composition use shared implementations. ConcatLines preserves blank lines. Lobby's player-name parser retains its specific comma/@ handling. Staging hidden/disabled predicates now return booleans through CAIControl.
 - Includes were moved inside the accessibility blocks. Comparing all 31 marked frontend/shared replacements with HEAD confirmed no outside-block source changes (ignoring line endings and trailing file newlines). Standalone utility modules have no such blocks.
-- Frontend syntax verification checks the authored accessibility block; it does not claim to compile every unchanged Firaxis annotation. The full regression suite passes. New frontend loading and speech smoke checks remain pending.
+- Frontend syntax verification checks the authored accessibility block; it does not claim to compile every unchanged Firaxis annotation. The full regression suite passes. New frontend loading and speech smoke checks were subsequently closed by the user.
 
 ## Game-state consolidation (2026-10-02)
 
 - Implemented the matching player/game-state family above in CAIGameState: explicit ID/object/pair contracts, city-state access, era labels, religious classification, known-player names and World Builder state. Callers use the module directly; private forwarding aliases were removed.
 - Moved the three identical BBG detectors to shared CAIModSupport after comparing their ID lists. Observer fallback, WorldCongress tooltip names and subsystem-specific research access remain distinct contracts.
-- Added 31 production-helper checks covering local/observer/missing players, live religion changes, unmet and multiplayer names, ages, World Builder and all three BBG IDs. Game smoke for this batch is tracked in project_status.md. Research/trade coordination and the other domain families remain open.
+- Added 31 production-helper checks covering local/observer/missing players, live religion changes, unmet and multiplayer names, ages, World Builder and all three BBG IDs. Game smoke for this batch is tracked in the [refactor record](refactor-plan.md). Research/trade coordination and the other domain families remain open.
 
 ## Research chooser batch (2026-10-03)
 
 - Extracted matching queue/current classification and partitioning, turns/boost descriptions, and subtree rebuilding into CAIResearchChooser. Both chooser adapters pass current-turn/control readers and row factories explicitly; vanilla includes/wrappers, control maps, tutorial ordering/delayed push, domain descriptions and activation remain local.
 - Registered the module in File and CAIInGame ImportFiles. The 42 regression assertions use production widgets for stable focus, silent same-row restoration, removed-row fallback and sibling-focus preservation; data checks cover queue sentinels, header deduplication, read-only queue factories, live turns precedence and just-completed suppression.
 - This is the chooser portion of research coordination. Row/control adapters and technology/civics tree, grid, graph, filters, and view coordination still need comparison and extraction where justified. No performance or player-visible behavior change is claimed.
-- The user confirmed the preceding game-state smoke good. The new chooser smoke checklist is in project_status.md; Codex has not run the game.
+- The user confirmed the preceding game-state smoke good. The new chooser smoke checklist is in the [refactor record](refactor-plan.md); Codex has not run the game.
 
 ## Technology/civics completion audit (2026-10-03)
 
@@ -74,7 +76,7 @@ The audit script prints exact filenames and function names for the repeated-body
 - The domain screen adapters retain all vanilla/DLC/scenario includes, captured functions and events, operation/path contracts, technology prerequisite-column calculation and alliance output, civics government/policy/modifier data, and the existing distinct tooltip visibility rules. No lazy-rebuild/performance change was made without profiling. No new keys or user-visible behavior are intended.
 - Remaining exact-match candidates in these screens were reviewed: GetUiNode/GetLiveData are the explicit context-reader boundary; GetModifierCache owns separate chooser/tree cache lifetimes; OnPanelOpenedCAI closes over distinct builders and pending-open state, with research-only tutorial delay downstream. They remain local deliberately. There is no remaining planned research coordinator extraction.
 - The current whole-UI inventory reports 3,258 top-level private definitions and 54 repeated-body groups. It does not inventory nested coordinator functions and is not a completeness metric. The earlier counts reflect different scope/state.
-- All 177 research regression assertions pass, including both real screen adapters with production widgets. A one-time original-versus-refactored run passes the same 72 flow assertions and has identical initial/tree/filter snapshots (338 lines). Full repository verification passes. One combined game checklist is tracked in project_status.md; earlier chooser-only pending wording above is superseded by that checklist.
+- All 177 research regression assertions pass, including both real screen adapters with production widgets. A one-time original-versus-refactored run passes the same 72 flow assertions and has identical initial/tree/filter snapshots (338 lines). Full repository verification passes. One combined game checklist is tracked in the [refactor record](refactor-plan.md); earlier chooser-only pending wording above is superseded by that checklist.
 
 ## Trade completion audit (2026-10-04)
 
@@ -83,7 +85,7 @@ The audit script prints exact filenames and function names for the repeated-body
 - Shared trade data owns city/quest queries, destination names, header bonuses and route tooltip composition. Vanilla aggregate and BTS per-yield formats remain distinct; live versus captured yield timing is preserved. Removed the unused vanilla header visibility query.
 - Captured dropdown utility lives in UI/shared and is imported in both contexts. Filter deduplication limits and group native IDs remain explicit in adapters.
 - Remaining audit candidates: the two BTS BuildRouteTooltip closures bind each screen's captured yield functions and perform city lookup before composing shared text; the two CloseConfirmDialog closures mutate separate context-local dialog references. These are small dependency/state adapters, retained deliberately.
-- Verification: 30 helper assertions plus 84 screen assertions across all six variants, using production manager/widgets/dialogs and mocked game APIs. The original adapters pass the same 84 assertions; all 201 speech/tooltip/widget snapshot lines match. Dispatcher tests check BBG/scenario branch selection, not engine mod compatibility. One combined game checklist is in project_status.md.
+- Verification: 30 helper assertions plus 84 screen assertions across all six variants, using production manager/widgets/dialogs and mocked game APIs. The original adapters pass the same 84 assertions; all 201 speech/tooltip/widget snapshot lines match. Dispatcher tests check BBG/scenario branch selection, not engine mod compatibility. One combined game checklist is in the [refactor record](refactor-plan.md).
 
 ## Descriptor/column completion audit (2026-10-05)
 
@@ -166,3 +168,65 @@ Verification: the full repository gate passes 119,519 assertions with 348 VFS fi
 - Screens retain native include ordering, cached initialization flags, scenario presentation and tutorial lifecycle. Native expansion helpers, recovery enablement and vendored code are unchanged. Explicit imports make the query owner available before native dispatch.
 - The former Babylon query used the Rise and Fall ID; native Babylon manifest/configuration inspection established the correct ID and Heroes-mode requirement. ProductionPanel now uses that condition. Queue logic remains local as directed.
 - Full automated verification passes 119,941 assertions, including 255 query/include-chain checks. Live scenario/mod integration is tracked in the consolidated deferred checklist.
+
+
+## Shared text composition (2026-10-02 refactor)
+
+- `caiUtils` includes `textProcessing`, which now exposes `CAIText`. Migrated in-game callers use this namespace directly; no local forwarding aliases or old global compatibility functions remain. `AppendIfNonEmpty`, `NormalizeFormattedText`, and `SplitFormattedLines` were removed from `inGameHelpers_CAI` and their callers migrated together.
+- `JoinNonEmpty(parts, separator)` filters empty fragments and defaults to the empty separator; `JoinLines(parts, separator)` accepts a missing list and defaults to `[NEWLINE]`. Both accept preformatted strings/numbers. `AppendText` and `JoinTextLines` additionally convert values; `ToString` maps nil/false to empty text. `LabelValue` preserves the old label fallback and accepts a separator.
+- `SplitLines` normalizes token/CRLF/CR boundaries, preserves indentation, and discards empty lines. Options `trim=true` and `normalizeCarriageReturns=false` explicitly select the other existing behaviors. `SplitFormattedLines` trims without treating embedded CR as a new boundary. `SplitNewlineToken` preserves empty fields; `SplitSections` groups at empty lines without discarding indentation. `JoinTooltipLines` preserves absent tooltip values.
+- `TrimAscii`, `TrimStart`, and `TrimHorizontal` use explicit ASCII whitespace. Horizontal trimming preserves nil and vertical whitespace; `TrimOptional` returns nil for absent/blank control text. Report/TopPanel leading trimming now uses ASCII whitespace instead of locale-sensitive `%s`.
+- These helpers compose text without resolving icons/colors. `ProcessText` remains the final speech filter. With `tidy=false`, native newlines survive, while a Civ VI `[NEWLINE]` token still becomes a comma separator. Diplomacy content selection and callbacks remain owned by its screen.
+### Private dead-code audit (2026-10-02)
+
+- Removed 34 top-level local functions across ChatPanel, CivilopediaScreen, ClimateScreen, cursor, DiplomacyActionView, EspionageEscape, GovernorPanel, ProductionPanel, ReligionScreen, Better Reports integration, TopPanel and WorldScanner. Each name occurred only in its declaration at removal time; no callback registration, export or ordinary call referenced it. No debug-local lookup/dynamic loader was found in these callers.
+- Ten TopPanel helpers became unreferenced after removing its obsolete yield/resource tree builders and were removed in dependency order. Live readout functions remain. Diplomacy keeps its active overview/intel implementation and vanilla wrappers; removal affects only unreachable earlier builders and unused accessors.
+- This criterion applies to private lexical functions, not exported APIs or game callbacks. Generic map-count functions in CityStates, DiplomacyActionView and RevealAnnouncements were subsequently consolidated in CAICollection. Avoid pulling a large game-state helper dependency into diplomacy solely for counting entries.
+### Control and collection utilities (2026-10-02)
+
+- `CAIControl.lua` and `CAICollection.lua` are dependency-free in-game modules, registered in both the top-level VFS list and `CAIInGame` imports. Each migrated caller includes its module explicitly before use. No frontend/shared module was changed for this slice.
+- `CAIControl.IsHidden` and `IsDisabled` return false when the optional control/method is absent; otherwise they query live state. `IsVisible` additionally requires a control to exist. These contracts match the migrated helpers in ActionPanel, research/civics chooser/tree, diplomacy action/deal views, ProductionPanel, WorldTracker, DeclareWarPopup and EspionagePopup.
+- `ReadText` and `ReadTooltip` return nil for absent controls/methods or empty values and otherwise return the live value unchanged. EspionagePopup/Escape call them directly. The helpers neither cache values nor normalize formatting; getters that throw still propagate errors.
+- LaunchBar, Minimap, GovernorAssignmentChooser and CityBanner visibility helpers have distinct missing-control/method policies; this slice preserves those local contracts. Control readers that trim text, exclude hidden controls or require methods also retain their own distinct behavior.
+- `CAICollection.CountEntries` counts every key using `pairs`, including sparse numeric and dictionary keys. Missing collections produce zero. It replaces the three private counters without introducing a game-state dependency into diplomacy.
+- Twenty-four local definitions were replaced across fourteen callers. Automated checks cover live mutations, absent methods, text/markup preservation, sparse keys, caller syntax and explicit includes. In-game context loading remains the focused smoke check.
+### Corrective utility audit (2026-10-02)
+
+- `docs/utility-audit.md` records the broader semantic/name/body inventory. Generic text helpers now also cover nested fragments, unique trimmed text, sections, literal delimiter splitting, scanner safe keys, comparison forms, newline-token conversion, crisis plain inline presentation, localized number/rate formats and conjunction lists. Final `ProcessText` behavior is unchanged. `JoinWithConjunction` intentionally retains the old list mutation; `AppendFragments` retains scalar false values, unlike optional text filtering.
+- Scanner whitespace cleanup and crisis plain inline cleanup now use ASCII whitespace sets, avoiding locale-sensitive `%s` corruption. SplitNonEmpty uses a literal delimiter; the migrated persisted scanner format uses only comma. Unrelated serialization schemas stay local.
+- `CAIControl.Text`/`Tooltip` provide empty-string fallback over optional live readers. `TooltipWithValue` combines live governor controls with a localized fallback label; its required-controls argument preserves the assignment chooser's failure contract, while optional governor controls remain valid. Required getters are not protected or silently ignored.
+- `CAICollection.CompareValues` handles numeric, nil-last and locale text order; `CompareTypedValues` additionally preserves explicit boolean order. These replace seven private comparators. Column header callbacks resolve through `CAIText.ResolveLabel`.
+- `CAIHexCoordUtils.relativePlotLocation` and `appendRelativePlotLocation` replace three duplicate implementations. They read the current exposed cursor each time and preserve missing-plot/cursor/coordinate behavior. The geometry helper now explicitly includes textProcessing; river fixture bootstrap loads that real dependency and tests cursor replacement.
+- `CAIIsDatabaseTrue` in inGameHelpers is shared by terrain and Surveyor metadata checks; accepted values remain true, 1, "true" and "1". Generic ID/Locale forwarding wrappers were removed where direct existing APIs suffice. Screen callbacks, domain identity schemas, frontend/shared replacements and diplomacy ownership remain in scope as documented in the audit.
+### Shared utility ownership and frontend boundary (2026-10-02)
+
+- User scope now includes generic utility/text duplicates in frontend/shared code. Changes to replacement screen files stay strictly inside `--#Accessibility integration` / `--#End of accessibility integration`; standalone utility files such as caiUtils/textProcessing are explicitly audited separately.
+- CAIControl/CAICollection moved from UI/inGame to UI/shared. VFS names remain unchanged; both frontend and in-game ImportFiles now register them. caiUtils includes both; migrated frontend screens also include their direct shared dependencies inside their accessibility blocks.
+- SplitTextIntoLines moved from caiUtils to CAIText; it retains complete sentences, native/token line boundaries, ASCII whitespace, byte-length limits and a default limit of 75. Configured callers pass CAISettings.GetNumber("TokenSplitLength") explicitly. GetKeys/SwapPairs moved to CAICollection.Keys/Invert without compatibility aliases.
+- CAIText.ConcatLines preserves empty entries, unlike JoinLines. Staging's SplitTokenLines recognizes only the literal token. NormalizeMultiline strips colors, deletes CR, normalizes horizontal spaces and trims line edges. Credits trimming additionally handles a complete UTF-8 nonbreaking-space sequence. Scenario explanations suppress identical additions while advanced setup preserves them. Lobby splitting remains local because it interprets the listing's player-name syntax.
+- Full frontend replacement compilation was not used as an engine substitute: the test compiler checks authored accessibility blocks and only narrowly strips known Firaxis annotations. Outside-block code was independently compared with HEAD for all 31 marked replacements.### Game-state utility contracts (2026-10-02)
+
+- `UI/inGame/CAIGameState.lua` owns matching local-player queries, city-state meeting checks, era age keys, religious unit/alliance/majority predicates, visibility-aware player names and World Builder state checks. Queries read live state.
+- Local-player return contracts are explicit: GetLocalPlayerID accepts any nonnegative ID, including observer IDs; GetLocalPlayer returns ID plus optional object; GetLocalPlayerObject returns only the object; GetExistingLocalPlayer discards the ID if the object is absent. None substitutes a viewing player. caiUtils observer/viewing-player behavior stays separate.
+- GetKnownPlayerName preserves WorldTracker/WorldCrisis rules: conceal unmet leaders except multiplayer humans, whose player names are appended. WorldCongress tooltip-based names remain local. Religious alliance checks tolerate the absent base-game alliance row; majority religion is read live.
+- `UI/shared/CAIModSupport.lua` owns BBG detection for ProductionPanel, TradeOverview and WorldRankings. All three previously used the same current/codenaugh/beta IDs (suffixes 240/217/231). It is registered in both contexts and preserves scenario-specific caller branching; the 2026-10-06 extension also reads GameConfiguration for scenario queries.
+
+## Final utility audit findings (2026-10-05)
+
+- WorldInput publishes the manager before report contexts load. Removed the shared RefreshCAIData and both variant Open manager refresh/assert blocks, plus the artificial delayed-publication test. Normal initialization remains covered with all four vanilla/BRS and base/XP2 combinations.
+- AdvancedSetup.BuildLeaderInfoSections and textProcessing.IsWordChar had only their private declarations and no exports, registrations or callback references; removed them. AdvancedSetup's live BuildLeaderInfoTooltip and unique-type classifier remain.
+- Setup sort comparison and selected-value matching are identical across three frontend screens each; CAISetupParameters now owns those contracts. Advanced/Scenario invalid reasons share their fallback tag; Staging retains its distinct no-fallback rule and shares one local reader between values and parameters.
+- Audio/settings identifiers now use CAIText.SafeKey (callers consume only the string return). Replay graph values share CAIText.FormatNumberOrText. Interface/scanner religion names share CAIGameState.GetReligionName, preserving nil for unavailable names; the stricter ReligionScreen reader stays local. Native name lookup is confirmed in TradeRouteChooser and UnitFlagManager.
+- SubMenu and TreeItem silent descendant collapse use the existing tree helper owner. The same recursion clears expanded descendants and their child cache without emitting collapse events; it does not change the root or focus-key cache.
+
+- Replay graph grouping flags use CAISettings.ReadConfigBool/WriteConfigBool for raw profile config (no metadata lookup or settings-change event). The accepted true spellings and serialized true/false strings match the former readers/writers; unavailable config callbacks retain false/no-op behavior.
+
+## Batch outcomes
+
+- The user confirmed the first control/collection batch passed. The deeper corrective audit removed/promoted 80 more private helpers across 61 inventoried files, replaced 102 inline text filters and one nested forwarding wrapper, and consolidated generic formatting, control readers, sort comparators and location helpers. See `docs/utility-audit.md` for scope, evidence and remaining work.
+- User reported the corrective/shared/frontend utility work good so far and authorized continuation; prior utility smoke requests are closed on that basis.
+- Shared/frontend batch complete: CAIControl/CAICollection live in UI/shared with both-context registration; caiUtils sentence splitting and collection primitives moved to their owners; frontend duplicates migrated. All 31 marked replacements preserve source outside accessibility blocks.
+- Game-state batch implemented: CAIGameState consolidates matching local-player, city-state, era, religion/alliance, name-visibility and World Builder queries; shared CAIModSupport consolidates three BBG detectors. Return contracts remain explicit; no observer fallback added. Automated suite passes; Codex has not run the game.
+- Minimap now uses the current root lookup with object identity; obsolete LeaderView was removed after checking registrations, source references, and vanilla include behavior.
+- AGENTS now points to the existing `docs/Civ-6-Documentation/Civ6Docs.html` and Lua IDE helpers.
+- Game-state smoke closed as successful on 2026-10-03: user reported all good so far for the listed checks, including BBG where installed.

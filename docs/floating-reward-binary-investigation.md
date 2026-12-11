@@ -2,7 +2,7 @@
 
 Static investigation, 2026-12-11. No game binaries or runtime mod code changed; no live game verification performed. The Lua-only follow-up below supersedes the initial native-bridge proposal. User requires base/expansion compatibility and rejects native hooks.
 
-Implementation follow-up: the user subsequently authorized the event/text matcher. `WorldViewPlotMessages_CAI.lua` now buffers actor signals and native text, with a bounded Lua gameplay pillage queue, localized actor context and conservative audience/visibility/ambiguity handling. No binary hook or reward-formula recreation was added. See `docs/game-api.md` for implementation details and `docs/verification.md` for outstanding game checks. The static findings below remain evidence, not live validation; other-player clan raid attribution is still unresolved.
+Implementation follow-up: the user subsequently authorized the event/text matcher. `WorldViewPlotMessages_CAI.lua` now buffers actor signals and native text, with a bounded Lua gameplay pillage queue, localized actor context and conservative audience/visibility/ambiguity handling. No binary hook or reward-formula recreation was added. See [reward implementation and completed game checks](rewards.md). The static findings below remain evidence, not live validation; other-player clan raid attribution is still unresolved.
 
 ## Build and method
 

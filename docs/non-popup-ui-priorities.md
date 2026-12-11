@@ -2,7 +2,7 @@
 
 ## Online pause overlay policy (2026-12-11)
 
-PausePanel is a modal CAI Dialog at native 5002. Native PlayerChange (5003), EndGameMenu (5004), their mandatory progress/movie/loading roots and InGameTopOptionsMenu (5005) remain above it. Dismissible Current (9999) overlays cancel through their owner when the pause dialog appears; the full inventory and native callback behavior are in game-api.md, Online Pause Panel investigation. `DismissAbovePriority` emits the opt-in `dismiss` event and preserves roots without a handler. Existing CAI-only transient cleanup runs before mounting pause. Escape opens the native in-game options menu, and returning restores the pause dialog. This does not change the ordinary priorities below.
+PausePanel is a modal CAI Dialog at native 5002. Native PlayerChange (5003), EndGameMenu (5004), their mandatory progress/movie/loading roots and InGameTopOptionsMenu (5005) remain above it. Dismissible Current (9999) overlays cancel through their owner when the pause dialog appears; the full inventory and native callback behavior are in pause-menu.md, Online Pause Panel investigation. `DismissAbovePriority` emits the opt-in `dismiss` event and preserves roots without a handler. Existing CAI-only transient cleanup runs before mounting pause. Escape opens the native in-game options menu, and returning restores the pause dialog. This does not change the ordinary priorities below.
 
 ## Current policy (2026-10-07)
 
@@ -34,7 +34,7 @@ User-directed priority experiment implemented:
   because its native opening explicitly reparents the context.
 
 No manager sorting/input architecture was changed. These are explicit priorities
-and a frontend picker ownership adjustment; game acceptance remains unverified.
+and a frontend picker ownership adjustment; the user subsequently confirmed the game checks.
 Inheritance remains appropriate for owned pickers/dialogs/modal views, not only
 native reparenting. Ordinary standalone screens stay explicit.
 

@@ -1,10 +1,12 @@
+# In-game refactor evaluation and plan
+
 Updated scope: generic utilities in frontend/shared code are included. Frontend/shared replacement edits must stay inside accessibility blocks. Standalone utility modules are explicitly in scope; non-game-specific helpers belong in UI/shared. This supersedes earlier exemption wording below.
 
-# In-game refactor evaluation and plan
+On 2026-12-11 the user confirmed that everything works and closed all outstanding game tests. Earlier requests for checks below are historical.
 
 Date: 2026-10-01. Reviewed branch: `beta`.
 
-Final implementation status (2026-10-06): all authorized refactor stages are complete, including CAI namespace and scenario/supported-mod query consolidation. The dated progress notes and original findings below are historical. Current acceptance work is the consolidated checklist in `docs/refactor-game-tests.md`; current automated results are in `docs/verification.md`. Missing audio packaging and ProductionManager/multi-queue remain separate scope.
+Final implementation status (2026-10-06): all authorized refactor stages are complete, including CAI namespace and scenario/supported-mod query consolidation. The dated progress notes and original findings below are historical. The [game checklist](refactor-game-tests.md) is complete. See [verification](verification.md) for automated coverage. The audio packaging gap was later resolved. ProductionManager remains separate.
 
 Implementation progress (2026-10-01): the first Phase 1 slice is implemented. Added the pinned Windows test runtime bootstrap, repository verifier and CI workflow, repaired Minimap stack membership calls with production regression coverage, removed unregistered obsolete LeaderView, and corrected the project documentation reference. The river mock's table-mutation defect is fixed; CI explicitly omits only checks requiring untracked vanilla source. See `docs/verification.md` for results and the narrowly documented missing-audio exception. Broader dead-code/utility work and later phases remain; this is not completion of the full refactor.
 
@@ -105,7 +107,7 @@ Exit: migrated text operations have one implementation in textProcessing; repeat
 
 ### Phase 4: Consolidate research view mechanics
 
-Implementation complete (2026-10-03): CAIResearchTree/CAIResearchData plus the shared chooser helper cover the common mechanics. The 177 research checks and full repository verification pass; one-time pre-refactor comparisons match. User explicitly requested one combined in-game check after the complete family, now pending in project_status.md. Separate domain behavior and eager rebuild policy are retained.
+Implementation complete (2026-10-03): CAIResearchTree/CAIResearchData plus the shared chooser helper cover the common mechanics. The 177 research checks and full repository verification pass; one-time pre-refactor comparisons match. User explicitly requested one combined in-game check after the complete family, confirmed successful on 2026-10-04. Separate domain behavior and eager rebuild policy are retained.
 
 Extract the smallest common view coordinator supported by both research screens. Supply domain callbacks for identity, prerequisites, era placement, labels, visibility, queue state, and activation. Retain civic government UI separately. Avoid a configuration language with a large set of exceptional flags.
 
@@ -152,3 +154,22 @@ Review verification: source inspection and repository searches only; no game ses
 - ProductionPanel review implemented (2026-10-05): queue presentation/operations/focus remain in ProductionPanel; the unnecessary extraction was reversed at the user's direction. Duplicated queue bindings are consolidated locally. Production/purchase callbacks, native capture, tutorial and placement lifecycle remain in the host. All 45 production-widget checks pass against both implementations; full verification passes (119,455 assertions). Next stage: final duplication/dead-code audit, including removal of the unnecessary Reports manager-initialization protections, artificial delayed-manager test and associated claims. Game tests remain deferred.
 
 - Final implementation audit complete (2026-10-05): removed the unnecessary Reports initialization workaround/test/claim, confirmed dead private helpers and pure forwarding wrappers; consolidated remaining setup, replay formatting/preferences, key sanitation, religion-name and descendant-collapse contracts with real shared callers. Remaining repeated-body candidates are documented in docs/utility-audit.md as context adapters or distinct contracts. Full verification passes (119,519 assertions); seven edited frontend files retain source outside accessibility blocks. Planned implementation stages are complete. Next: the consolidated deferred game checklist and resolution of any observed regressions; the pre-existing audio packaging decision remains separate.
+
+
+## Implementation handoff before October sign-off
+
+- Refactor implementation is complete as of 2026-10-06, including the final CAI namespace and scenario/supported-mod query stages. Final handoff: use `docs/refactor-game-tests.md` for all outstanding game validation; address reported regressions before claiming in-game acceptance.
+- Final implementation commit: `253896d` (scenario/mod queries), following `0670a9a` (CAI namespace) and `3c7565e` (final utility audit). No game validation is implied by automated results.
+- Final handoff verification passed on 2026-10-06: 119,941 assertions, 57 XML files, 348 VFS files, 93 replacements and 12 locale directories. The known missing audio asset remains a separate packaging-source decision; ProductionManager/multi-queue remains separate feature scope.
+- Workflow: finish each authorized stage, verify, update documentation and commit to `beta`; summarize the commit and next step, then wait for user direction. Do not push or include unrelated local settings. Implementation-stage game tests were deferred; the complete checklist is now ready for the user.
+- Historical feature backlog is preserved in the archive; test closure does not imply unimplemented features are complete. ProductionManager/multi-queue remains a separate scope per project instructions.
+- The handoff requested consolidated game validation in docs/refactor-game-tests.md, then address observed regressions. Planned refactor implementation stages are finished; 29 remaining repeated-body candidate groups have explicit retention reasons in docs/utility-audit.md. ProductionManager/multi-queue remains separate scope; the former audio packaging gap is resolved. No push requested.
+
+## Historical verification and closure
+
+- On 2026-10-01 the user confirmed: "everything is tested and working, feel free to close every pending". All previously pending in-game tests, retests, regressions, optional fixture checks, and result requests are closed as successful based on that confirmation.
+- No historical game test remains pending. Future implementation creates its own focused verification requirements.
+- Verification passes: 57 XML files, 348 VFS files, 93 replacements, 12 locale directories; 290 formatting/syntax + 89 shared utility/caller + 31 game-state + 51 research chooser + 72 research tree + 54 research data + 28 descriptor/column + 142 view lifecycle + 41 plot interaction + 74 World Builder input + 824 interface-mode + 85 scanner/focus + 98 report sections + 130 Rankings + 45 production queue + 60 final audit + 94 namespace + 255 scenario/mod queries + 30 trade data/dropdown + 84 trade screen + 16 Minimap/manager + 40 browser + 74 staging lifecycle + 161 RET + 117,073 river assertions (119,941 total). Remaining UnitPanel compiles. Local Lua 5.4.8 lives under ignored `obj/test-lua`. The fixture-free river mode has 116,809 assertions; GitHub Actions itself has not run. Details: `docs/verification.md`.
+- Minimap repair confirmed working in game by the user on 2026-10-01; its pending check is closed.
+- Browser extraction and formatting consolidation confirmed working by the user on 2026-10-02; their pending game checks are closed.
+- Full game validation confirmed (2026-10-07): user explicitly tested everything in docs/refactor-game-tests.md and reports every check passes. All checklist items are closed, including layering/frontend ownership, scanner, scenarios/mods and coastal raid category readout. This supersedes older pending/unverified game-test notes below. No further refactor or layering implementation is planned; await user direction. The former missing audio asset is now supplied; ProductionManager remains separate feature scope.

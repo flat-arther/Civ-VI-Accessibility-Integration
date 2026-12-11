@@ -192,3 +192,10 @@ After translating and registering, check each file:
 A quick way to confirm tag parity for one file is to compare the sorted list of
 `Tag="..."` values between the `en_US` file and the translated file; the two
 lists should be identical.
+
+
+## Locale
+
+- `Locale.Lookup(tag, ...)` — looks up a localized string by tag, with optional format args
+- `Locale.ToUpper(str)` — uppercase
+- `Locale.Compare(a, b)` — returns -1, 0, or 1

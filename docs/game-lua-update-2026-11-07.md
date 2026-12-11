@@ -24,3 +24,13 @@ No CAI compatibility change is required by the observed Lua differences.
 This is a comparison against the current local baseline, not a reconstructed official previous build. Baseline provenance is not sufficient to attribute each difference specifically to the latest Steam update; local baseline edits could also account for differences.
 
 No runtime compatibility regression is indicated by these Lua changes. Game executables, native API implementation, XML, databases, assets and other non-Lua files were not compared. The game was not launched, so this does not establish compatibility with changes outside Lua. No mod runtime code or baseline files were changed.
+
+
+## Installed Lua audit (2026-11-07)
+
+- Installed Steam build `26407122` versus the local `decompiled/Assets` and `decompiled/DLC` baseline: all 646 installed Lua paths match; SHA-256 confirms 641 identical and five changed files. Three differences are blank-line formatting (`FiraxisLiveMessaging`, base `InGame`, XP2 `WorldCongressBetweenTurns`); `AdvisorPopup.IsBlockingInput` loses a debug print; `TutorialUIRoot.DeActivateItem` reverses the equivalent comparison `#m_queue > 0` to `0 < #m_queue`. No callback, input, event or API contract changes were found. Existing CAI imports/wrappers require no adaptation for these differences.
+- Full scope, baseline provenance limits and exact diff: `docs/game-lua-update-2026-11-07.md` and its linked `.diff`. Non-Lua/native changes and in-game behavior were not checked.
+
+## Outcome
+
+- Installed Lua update audit (2026-11-07): build `26407122` versus local decompiled game baseline covers all 646 Lua files; 641 SHA-256 identical, five changed, none added/removed. Only whitespace, one removed advisor debug print and an equivalent tutorial comparison differ; no CAI code adaptation needed. Report and exact patch: `docs/game-lua-update-2026-11-07.md`. Non-Lua/native changes and game runtime were not tested. No implementation or new game-test requirement created.
