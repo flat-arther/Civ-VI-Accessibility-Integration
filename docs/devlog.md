@@ -1,5 +1,11 @@
 # Development log
 
+## 2026-12-12
+
+### Unit actions
+
+Moved View Abilities before action list removal. After activation, the original list closes silently when returning directly to GameView so map speech does not precede delayed results. Repository verification and five mock Lua checks passed for callback order, abilities, Escape, interface mode speech and replacement lists. In-game speech remains untested.
+
 ## 2026-12-11
 
 ### Options

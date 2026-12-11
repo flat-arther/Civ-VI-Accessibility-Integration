@@ -2,6 +2,12 @@
 
 [Documentation index](index.md)
 
+## Unit action list closure
+
+Activating a row runs its callback before removing the original list. View Abilities pushes its list first. If a callback replaces the action list, the replacement stays open. Native requests can finish later, so returning directly to GameView after activation is silent. Escape and newly focused interface modes retain their normal announcements.
+
+In game, try View Abilities, Move To and a command with delayed feedback. Listen for the destination or result without an intervening map announcement. Reopen the list and press Escape to check normal map speech.
+
 ## Unit action list movement-mode guard
 
 - Vanilla `UnitPanel.lua` identifies Move To through the action's `userTag == UnitOperationTypes.MOVE_TO`; its callback enters `InterfaceModeTypes.MOVE_TO`. CAI's action-list menu item checks `UI.GetInterfaceMode()` live in both its disabled predicate and tooltip, preserving `action.Disabled` restrictions and showing `LOC_CAI_UNIT_ALREADY_IN_MOVEMENT_MODE` while movement mode is active. `MenuItemWidget:Activate()` checks the predicate before emitting activation, so the row stays readable without calling the action again. This guard is specific to the action list.

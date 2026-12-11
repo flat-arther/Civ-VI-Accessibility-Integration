@@ -2300,8 +2300,11 @@ local function CreateUnitActionMenuItem(currentAction)
         if currentAction.Sound ~= nil and currentAction.Sound ~= "" then
             UI.PlaySound(currentAction.Sound)
         end
+        local list = UnitActionList
         currentAction.CallbackFunc(currentAction.CallbackVoid1, currentAction.CallbackVoid2)
-        CloseUnitActionList()
+        if UnitActionList == list then
+            CloseUnitActionList(true)
+        end
     end)
     return w
 end
@@ -2635,12 +2638,17 @@ end
 
 local g_unitActionSuspendToken = nil
 
-function CloseUnitActionList()
+function CloseUnitActionList(afterAction)
     if UnitActionList ~= nil then
         mgr:UnregisterSuspendCloser(g_unitActionSuspendToken)
         g_unitActionSuspendToken = nil
-        mgr:RemoveFromStack(UNIT_ACTION_LIST_ID)
+        -- Native requests can report their result after the callback returns.
+        -- Keep that speech clear while still announcing new modes and dialogs.
+        local below = mgr.Stack[#mgr.Stack - 1]
+        local silentMap = afterAction == true and mgr:GetTop() == UnitActionList
+            and below ~= nil and below.Type == "GameView"
         UnitActionList = nil
+        mgr:RemoveFromStack(UNIT_ACTION_LIST_ID, not silentMap)
     end
 end
 
@@ -2696,8 +2704,10 @@ local function BuildUnitActionList(data)
         abilities:SetFocusSound("Main_Menu_Mouse_Over")
         abilities:On("activate", function(w, ...)
             UI.PlaySound("Play_UI_Click")
-            CloseUnitActionList()
             OnUnitPanelSelectionActionInputStarted(unitViewAbilitiesAction)
+            if UnitActionList == list then
+                CloseUnitActionList(true)
+            end
         end)
         list:AddChild(abilities)
     end
