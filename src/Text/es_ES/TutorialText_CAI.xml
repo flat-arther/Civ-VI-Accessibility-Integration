@@ -72,6 +72,27 @@
     <Replace Tag="LOC_CAI_TUTORIAL_MODS_SCREEN_TITLE" Language="es_ES">
       <Text>Tutorial de Contenido adicional</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_TITLE" Language="es_ES">
+      <Text>Tutorial de gestión de la ciudad</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CITY_MANAGEMENT" Language="es_ES">
+      <Text>Gestión de la ciudad</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SCANNER" Language="es_ES">
+      <Text>Gestiona la ciudad directamente en el mapa. En el escáner mundial, usa Control con Re Pág o Av Pág para buscar Gestión de la ciudad. Usa Mayús con esas teclas para cambiar de subcategoría y Alt para recorrer las casillas. Pulsa Inicio para mover el cursor a la casilla deseada. Las acciones se aplican a la casilla bajo el cursor.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_CITIZENS" Language="es_ES">
+      <Text>Compara los rendimientos en Casillas disponibles y Casillas trabajadas. Pulsa Intro para asignar y fijar a un ciudadano en una casilla disponible o para fijar al que ya trabaja allí. Pulsa Intro en una casilla bloqueada para que la ciudad pueda reasignar a ese ciudadano.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SPECIALISTS" Language="es_ES">
+      <Text>En Casillas de especialistas oirás cuántos puestos están ocupados y cuántos hay en total. Pulsa Intro en el distrito para cambiar la asignación y escucha la nueva cifra. Si se bloquea, el distrito aparece en Casillas bloqueadas.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_PURCHASE" Language="es_ES">
+      <Text>En Casillas comprables, escucha el coste en oro. Pulsa Intro para comprar la casilla de inmediato. Las que no puedes pagar aparecen en Demasiado caras.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SWAP" Language="es_ES">
+      <Text>En Casillas intercambiables, pulsa Control Intro para transferir una casilla de otra de tus ciudades a esta. Pulsa Escape para salir de la gestión de la ciudad.</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_TITLE" Language="es_ES">
       <Text>Tutorial del resumen de la ciudad</Text>
     </Replace>

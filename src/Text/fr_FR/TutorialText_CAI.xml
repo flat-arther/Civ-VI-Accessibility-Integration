@@ -72,6 +72,27 @@
     <Replace Tag="LOC_CAI_TUTORIAL_MODS_SCREEN_TITLE" Language="fr_FR">
       <Text>Tutoriel : Contenu additionnel</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_TITLE" Language="fr_FR">
+      <Text>Didacticiel de gestion de ville</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CITY_MANAGEMENT" Language="fr_FR">
+      <Text>Gestion de ville</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SCANNER" Language="fr_FR">
+      <Text>Gérez cette ville directement sur la carte. Dans le scanner mondial, utilisez Contrôle avec Page précédente ou Page suivante pour trouver Gestion de ville. Utilisez Maj avec ces mêmes touches pour changer de sous-catégorie et Alt pour parcourir les cases. Appuyez sur Début pour placer le curseur sur la case souhaitée. Les actions s’appliquent à la case sous le curseur.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_CITIZENS" Language="fr_FR">
+      <Text>Comparez les rendements des cases disponibles et des cases exploitées. Appuyez sur Entrée pour affecter un citoyen à une case disponible et y verrouiller son affectation, ou pour verrouiller celle du citoyen qui y travaille déjà. Sur une case verrouillée, appuyez sur Entrée pour permettre à la ville de réaffecter ce citoyen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SPECIALISTS" Language="fr_FR">
+      <Text>Dans Cases de spécialistes, vous entendez le nombre de postes occupés et le nombre total de postes. Appuyez sur Entrée sur le quartier pour modifier l’affectation et écoutez le nouveau décompte. Une fois verrouillé, le quartier figure dans Cases verrouillées.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_PURCHASE" Language="fr_FR">
+      <Text>Dans Cases achetables, écoutez le prix en or. Appuyez sur Entrée pour acheter la case immédiatement. Les cases hors de vos moyens figurent dans Trop cher.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SWAP" Language="fr_FR">
+      <Text>Dans Cases échangeables, appuyez sur Contrôle Entrée pour transférer une case d’une autre de vos villes à celle-ci. Appuyez sur Échap pour quitter la gestion de ville.</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_TITLE" Language="fr_FR">
       <Text>Tutoriel : aperçu de la ville</Text>
     </Replace>

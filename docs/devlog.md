@@ -2,6 +2,10 @@
 
 ## 2026-12-12
 
+### City management tutorial
+
+Added a first-open tutorial and Civilopedia entry in six languages covering scanner navigation, citizen locks, specialist slots, purchases and swaps. Repository verification passed. A mocked catalog check matched city management once and ignored district placement. In-game speech remains untested.
+
 ### City actions
 
 City actions now share the unit action completion event. Manage city keeps focus on the list until WorldInput pushes city management. Corrected the English tile purchase tooltip. Repository verification passed. A mocked delayed mode change confirmed one activation and no intermediate map focus. In-game speech remains untested.

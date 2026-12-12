@@ -72,6 +72,27 @@
     <Row Tag="LOC_CAI_TUTORIAL_MODS_SCREEN_TITLE" Language="en_US">
       <Text>Additional Content tutorial</Text>
     </Row>
+    <Row Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_TITLE" Language="en_US">
+      <Text>City management tutorial</Text>
+    </Row>
+    <Row Tag="LOC_CAI_TUTORIAL_NAME_CITY_MANAGEMENT" Language="en_US">
+      <Text>City management</Text>
+    </Row>
+    <Row Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SCANNER" Language="en_US">
+      <Text>Manage this city directly on the map. In the World Scanner, use Control with Page Up or Page Down to find City management. Use Shift with the same keys to change subcategories and Alt to browse tiles. Press Home to move the cursor to the tile you want. Actions apply to the tile under the cursor.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_CITIZENS" Language="en_US">
+      <Text>Compare yields in Available tiles and Worked tiles. Press Enter to assign a citizen and lock them to an available tile, or to lock a citizen already working there. Press Enter on a locked tile to let the city reassign that citizen.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SPECIALISTS" Language="en_US">
+      <Text>Under Specialist tiles, you hear how many specialist slots are filled and the total number of slots. Press Enter on the district to change the assignment and listen for the new count. Once locked, the district appears under Locked tiles.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_PURCHASE" Language="en_US">
+      <Text>Under Purchasable tiles, listen for the gold cost. Press Enter to buy the tile immediately. Tiles you cannot afford are listed under Too expensive.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SWAP" Language="en_US">
+      <Text>Under Swappable tiles, press Control Enter to transfer a tile from another of your cities to this one. Press Escape to leave city management.</Text>
+    </Row>
     <Row Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_TITLE" Language="en_US">
       <Text>City overview tutorial</Text>
     </Row>

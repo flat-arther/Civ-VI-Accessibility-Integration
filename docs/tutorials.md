@@ -18,6 +18,12 @@ to choosing outcome/target/votes for resolutions, voting support or opposition
 on an active emergency proposal, and selecting an emergency to propose for a
 future special session.
 
+City management uses the `CAIWorldInputCityManagement` root. To check it,
+open Manage city with mod tutorials enabled. Listen for the scanner instructions,
+citizen locks, specialists, purchases and swaps. Reopen the interface to check
+that the tutorial stays silent until reset. The same five paragraphs should
+remain available in the Civilopedia under Screen Tutorials.
+
 Reports tutorial routing uses the stable `CAIReports_Panel` root ID explicitly.
 `ReportScreen_CAI.lua` passes that ID directly to `CreateWidget()`, and the
 catalog declares `Roots = { "CAIReports_Panel" }`. The stable
