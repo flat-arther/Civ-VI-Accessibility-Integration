@@ -436,6 +436,76 @@ do
     speech = collectSpeech(native.PopupControls[1].Callback)
     check(mgr:GetTop() == world and #speech == 1 and speech[1] == "World",
         "synchronous wonder placement removes its dialog immediately after the action")
+
+    -- Exercise the real WorldInput teardown and update with a delayed mode event.
+    local modeId = 1
+    local context = setmetatable({
+        mgr = mgr, m_caiGameViewWidget = world, InterfaceModeTypes = {},
+        UI = { GetInterfaceMode = function() return modeId end, PlaySound = noop },
+        CAICursor = { InvalidateCityScope = noop }, interfaceModes = { Build = noop },
+        FinishUnitAction = noop, worldBuilderInput = { Update = noop },
+        MovementActions_CAI = { UpdatePendingMovementResult = noop }, UnitMoveLog_CAI = { Update = noop },
+        RevealAnnouncements_CAI = { UpdateVisibility = noop }, CheckInput = noop,
+    }, { __index = _G })
+    file = assert(io.open("src/UI/inGame/WorldInput_CAI.lua", "rb"))
+    source = file:read("a"):gsub("\r\n", "\n"); file:close()
+    local changed, update = assert(load(
+        source:match("local function ReleaseModeConfirmation.-local function OnInterfaceChanged.-\nend") ..
+        "\n" .. source:match("local function OnUpdate%(%).-\nend") ..
+        "\nreturn OnInterfaceChanged, OnUpdate", "targeting exit", "t", context))()
+    local function target()
+        modeId = 1
+        local mode = mgr:CreateWidget("CAIWorldInputTargetingMode", "InterfaceMode", { Label = "Targeting" })
+        mode.ModeId = modeId
+        context.m_caiCurrentInterfaceWidget = mode
+        mgr:Push(mode)
+        return mode
+    end
+    local function accept() modeId = 0 end
+    local function finish()
+        local lines = collectSpeech(function() changed(1, 0) end)
+        check(mgr:GetTop() == world and #lines == 1 and lines[1] == "World", "only map focus after confirmation")
+    end
+    for _, id in ipairs({ "ConfirmWMDStrike", "ConfirmICBMStrike" }) do
+        local mode = target()
+        LuaEvents.OnRaisePopupInGame(id, accept)
+        native.PopupControls[2].Callback()
+        check(mgr:GetTop() == mode, "cancel restores targeting")
+        LuaEvents.OnRaisePopupInGame(id, noop)
+        native.PopupControls[1].Callback()
+        update()
+        check(mgr:GetTop() == mode, "unchanged native mode releases rejected confirmation")
+        LuaEvents.OnRaisePopupInGame(id, accept)
+        speech = collectSpeech(native.PopupControls[1].Callback)
+        update()
+        check(#speech == 0 and mgr:GetTop() == mode.PendingConfirmation, "confirmation waits for mode removal")
+        finish()
+    end
+
+    local yes
+    context.include, context.IsExpansion1Active, context.IsExpansion2Active = noop, noop, noop
+    context.ContextPtr = { SetShowHandler = noop, SetHideHandler = noop, SetInputHandler = noop, IsHidden = noop }
+    context.CAIControl = { IsVisible = noop }
+    context.Controls = { Targets = { GetChildren = function() return {} end } }
+    context.Controls.Yes = { GetText = function() return "Yes" end, GetToolTipString = noop,
+        IsDisabled = noop, IsHidden = noop, DoLeftClick = function() yes(); context.OnClose() end }
+    context.Controls.No = context.Controls.Yes
+    context.OnClose = noop
+    context.OnShow = function(_, _, _, callback) yes = callback end
+    file = assert(io.open("src/UI/inGame/DeclareWarPopup_CAI.lua", "rb"))
+    assert(load(file:read("a"), "declare war", "t", context))(); file:close()
+    local mode = target()
+    context.OnShow(0, {}, 0, accept)
+    context.OnClose()
+    check(mgr:GetTop() == mode and modeId == 1, "dismissal leaves targeting active")
+    context.OnShow(0, {}, 0, accept)
+    speech = collectSpeech(function() mgr:GetTop()._defaultActionChild:Emit("activate") end)
+    check(#speech == 0 and mgr:GetTop() == mode.PendingConfirmation, "war confirmation waits for mode removal")
+    finish()
+    target()
+    context.OnShow(0, {}, 0, function() accept(); changed(1, 0) end)
+    speech = collectSpeech(function() mgr:GetTop()._defaultActionChild:Emit("activate") end)
+    check(mgr:GetTop() == world and #speech == 1 and speech[1] == "World", "synchronous war confirmation restores map once")
 end
 
 for _, screen in ipairs({ "PantheonChooser", "EspionageChooser" }) do

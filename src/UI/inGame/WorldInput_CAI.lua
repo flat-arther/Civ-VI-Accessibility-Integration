@@ -819,6 +819,14 @@ local function FinishUnitAction()
 	end
 end
 
+local function ReleaseModeConfirmation(owner)
+	local dialog = owner.PendingConfirmation
+	owner.PendingConfirmation = nil
+	if dialog and mgr:GetWidgetById(dialog:GetId()) == dialog then
+		mgr:RemoveFromStack(dialog:GetId())
+	end
+end
+
 local function OnInterfaceChanged(oldMode, newMode)
 	-- World Builder stays in WB_SELECT_PLOT and uses its own root widget; none of
 	-- the gameplay targeting interface widgets apply.
@@ -832,12 +840,10 @@ local function OnInterfaceChanged(oldMode, newMode)
 		MovementActions_CAI:ClearReadyForCombat()
 	end
 
-	local removedWidgetId
-	if m_caiCurrentInterfaceWidget then
-		-- We explicitly remove the widget by id just in case interface mode resets while we are in some other popup
-		removedWidgetId = m_caiCurrentInterfaceWidget:GetId()
-		mgr:RemoveFromStack(removedWidgetId)
-		m_caiCurrentInterfaceWidget:Destroy()
+	local previous = m_caiCurrentInterfaceWidget
+	if previous then
+		-- RemoveFromStack destroys the mode even when a dialog covers it.
+		mgr:RemoveFromStack(previous:GetId())
 		m_caiCurrentInterfaceWidget = nil
 	end
 
@@ -851,9 +857,10 @@ local function OnInterfaceChanged(oldMode, newMode)
 		FinishUnitAction()
 		CAICursor:EnsureCityScopePosition()
 	end
-	if removedWidgetId and (oldMode == InterfaceModeTypes.DISTRICT_PLACEMENT or oldMode == InterfaceModeTypes.BUILDING_PLACEMENT) then
-		LuaEvents.CAI_PlacementWidgetRemoved(removedWidgetId)
+	if previous and (oldMode == InterfaceModeTypes.DISTRICT_PLACEMENT or oldMode == InterfaceModeTypes.BUILDING_PLACEMENT) then
+		LuaEvents.CAI_PlacementWidgetRemoved(previous:GetId())
 	end
+	if previous then ReleaseModeConfirmation(previous) end
 end
 
 local function OnCityScopeStateChanged()
@@ -1019,6 +1026,11 @@ local function CheckInput()
 end
 
 local function OnUpdate()
+	-- A rejected confirmation leaves the native mode active.
+	local mode = m_caiCurrentInterfaceWidget
+	if mode and mode.PendingConfirmation and UI.GetInterfaceMode() == mode.ModeId then
+		ReleaseModeConfirmation(mode)
+	end
 	-- Commands without a new interface return focus on the next UI update.
 	FinishUnitAction()
 	worldBuilderInput.Update()

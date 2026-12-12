@@ -2,6 +2,10 @@
 
 ## 2026-12-12
 
+### Targeting confirmations
+
+Kept the accessibility dialog above the targeting widget while the native mode exits after a regular or declare-war confirmation. WorldInput now lets the manager destroy the old mode once and releases the dialog afterward. Normal focus announcements remain enabled. Repository verification passed, including 169 UI layering assertions with mocked native callbacks. In-game speech remains untested.
+
 ### Unit actions
 
 The game log showed the action list returning to GameView before WorldInput pushed the movement widget. All unit action rows now share a callback that keeps the list open until the new widget is pushed or WorldInput updates without a pending supported mode. Immediate panels such as View Abilities open first. Focus speech remains enabled.

@@ -2,7 +2,7 @@ include("InGamePopup")
 include("Civ6Common")
 
 local mgr = CAI:GetUIManager()
-local placementPopupOwner = nil
+local popupOwner = nil
 local pendingPlacementOwner = nil
 local pendingPlacementDialog = nil
 
@@ -16,10 +16,14 @@ local function ReleasePlacementDialog()
 end
 
 PopupDialog.KeepWidgetThroughButtonActions(function(widget, command)
-    local owner = placementPopupOwner
-    placementPopupOwner = nil
+    local owner = popupOwner
+    popupOwner = nil
     if command ~= PopupDialog.COMMAND_CONFIRM or not owner or mgr:GetWidgetById(owner:GetId()) ~= owner then
         return false
+    end
+
+    if owner:GetId() == "CAIWorldInputTargetingMode" then
+        return owner:HoldConfirmation(widget)
     end
 
     -- The native Yes callback always exits placement. The engine can delay
@@ -35,12 +39,14 @@ end)
 
 local nativeOnPopupOpen = OnPopupOpen
 OnPopupOpen = WrapFunc(OnPopupOpen, function(orig, uniqueStringName, options)
-    placementPopupOwner = nil
+    popupOwner = nil
     if mgr and type(uniqueStringName) == "string" then
         if uniqueStringName:match("^PlaceDistrictAt_X") then
-            placementPopupOwner = mgr:GetWidgetById("CAIWorldInputDistrictPlacementMode")
+            popupOwner = mgr:GetWidgetById("CAIWorldInputDistrictPlacementMode")
         elseif uniqueStringName:match("^PlaceWonderAt_X") then
-            placementPopupOwner = mgr:GetWidgetById("CAIWorldInputBuildingPlacementMode")
+            popupOwner = mgr:GetWidgetById("CAIWorldInputBuildingPlacementMode")
+        elseif uniqueStringName == "ConfirmWMDStrike" or uniqueStringName == "ConfirmICBMStrike" then
+            popupOwner = mgr:GetWidgetById("CAIWorldInputTargetingMode")
         end
     end
     orig(uniqueStringName, options)

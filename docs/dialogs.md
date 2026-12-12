@@ -4,6 +4,12 @@ On 2026-12-11 the user confirmed that everything works and closed all outstandin
 
 [Documentation index](index.md)
 
+## Targeting confirmations
+
+Both the regular WMD and ICBM confirmations in `InGamePopup_CAI` and the custom Yes callback in `DeclareWarPopup_CAI` retain the accessibility dialog above the original targeting widget while the native mode exits. The native controls close normally. `InterfaceModeWidget:HoldConfirmation` clears the dialog controls and traps input. WorldInput removes the old mode before releasing that dialog, so normal focus speech goes directly to the map. A synchronous mode exit needs no hold. If the same mode is still active at the next UI update, WorldInput returns focus to it. Cancel bypasses the hold.
+
+`scripts/Test-UILayering.lua` covers both dialog paths, cancellation, unchanged mode and synchronous and delayed removal. In game, check that accepting either dialog announces the map without repeating the targeting label and that cancelling returns to targeting.
+
 ## Confirmation dialogs and return-focus speech (2026-12-10)
 
 - `CAIUIScreenManager:Pop()` and `RemoveFromStack()` resolve the next root immediately. `SetFocusPath()` queues the resulting focus speech without interrupting. `RemoveFromStack(id, false)` suppresses that announcement, but still applies focus and runs focus callbacks. The shared `PopupDialog:AddButton` and countdown callbacks call `Close()` before invoking their action. The CAI `PopupDialog.Close` wrapper removes its widget immediately, and `InGamePopup` separately pops its native modal before running the supplied action. This ordering applies to clicks and vanilla command activation. A standalone close or replacement can also expose an intermediate root.

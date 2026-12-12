@@ -1466,6 +1466,9 @@ function DataTableWidget:GetTypeToFindCandidates(includeTooltips) end
 GameViewWidget = {}
 
 ---@class InterfaceModeWidget : ContainerWidget
+---@field ModeId? integer
+---@field PendingConfirmation? DialogWidget
+---@field HoldConfirmation fun(self:InterfaceModeWidget, dialog:DialogWidget):boolean
 InterfaceModeWidget = {}
 
 -- -----------------------------------------------------------------------------
