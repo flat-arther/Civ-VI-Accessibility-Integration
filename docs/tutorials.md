@@ -19,8 +19,8 @@ on an active emergency proposal, and selecting an emergency to propose for a
 future special session.
 
 City management uses the `CAIWorldInputCityManagement` root. To check it,
-open Manage city with mod tutorials enabled. Listen for the scanner instructions,
-citizen locks, specialists, purchases and swaps. Reopen the interface to check
+open Manage city with mod tutorials enabled. Listen for map cursor actions
+first, then scanner grouping by status and ranking by yield. Reopen to check
 that the tutorial stays silent until reset. The same five paragraphs should
 remain available in the Civilopedia under Screen Tutorials.
 

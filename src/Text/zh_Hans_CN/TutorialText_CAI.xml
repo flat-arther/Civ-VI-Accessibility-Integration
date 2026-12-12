@@ -79,19 +79,19 @@
       <Text>城市管理</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SCANNER" Language="zh_Hans_CN">
-      <Text>你可以直接在地图上管理这座城市。在世界扫描器中，按住 Control 并按 Page Up 或 Page Down 找到城市管理。配合 Shift 使用这两个键可切换子类别，配合 Alt 可浏览单元格。按 Home 将光标移到所选单元格。所有操作都作用于光标所在的单元格。</Text>
+      <Text>世界扫描器中的城市管理类别按当前状态对单元格分组。例如，锁定的区域会列在已锁定单元格中。产出类别会把单元格列在它提供的每种产出下，每组按产出量从高到低排序。例如，食物组中的第一个单元格就是食物产出最高的单元格。</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_CITIZENS" Language="zh_Hans_CN">
-      <Text>在可用单元格和已工作单元格中比较产出。按回车可将市民分配并锁定到可用单元格，也可以锁定已在此工作的市民。在已锁定的单元格上按回车可解除锁定，让城市重新分配该市民。</Text>
+      <Text>像平常一样在地图上移动光标，即可听到每个单元格的状态。在可工作的单元格上按回车，可将市民锁定在这里。如果尚无人工作，城市会分配一名市民到这里。再次按回车即可解除锁定，让城市重新分配该市民。</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SPECIALISTS" Language="zh_Hans_CN">
-      <Text>在专家单元格中，你会听到已分配的专家人数和槽位总数。在区域上按回车可调整分配，请留意更新后的人数。区域锁定后会列在已锁定单元格中。</Text>
+      <Text>在有专家槽位的区域上，你会听到已分配的专家人数和槽位总数。按回车可调整分配，请留意更新后的人数。</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_PURCHASE" Language="zh_Hans_CN">
-      <Text>在可购买单元格中，先听取所需的金币数。按回车会立即购买该单元格。金币不足时，相应的单元格会列在费用过高中。</Text>
+      <Text>在待售单元格上，你会听到所需的金币数以及金币是否足够。按回车即可立即购买。</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SWAP" Language="zh_Hans_CN">
-      <Text>在可交换单元格中，按 Control 加回车可将你另一座城市的单元格转给这座城市。按 Escape 退出城市管理。</Text>
+      <Text>在可交换的单元格上，按 Control 加回车可将其从你的另一座城市转给这座城市。按 Escape 退出城市管理。</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_TITLE" Language="zh_Hans_CN">
       <Text>城市概览教程</Text>

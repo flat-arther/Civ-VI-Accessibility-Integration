@@ -80,19 +80,19 @@
       <Text>Zarządzanie miastem</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SCANNER" Language="pl_PL">
-      <Text>Zarządzaj miastem bezpośrednio na mapie. W skanerze świata użyj Control z Page Up lub Page Down, aby znaleźć kategorię Zarządzanie miastem. Użyj tych samych klawiszy z Shift, aby zmienić podkategorię, lub z Alt, aby przeglądać pola. Naciśnij Home, aby przenieść kursor na wybrane pole. Działania dotyczą pola pod kursorem.</Text>
+      <Text>W skanerze świata kategoria Zarządzanie miastem grupuje pola według ich obecnego stanu. Na przykład zablokowana dzielnica trafia do grupy Zablokowane pola. W kategorii Plony każde pole pojawia się pod każdym rodzajem plonu, jaki przynosi. Pola są uporządkowane od największego plonu do najmniejszego. Pierwsze pole w grupie Żywność daje najwięcej żywności.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_CITIZENS" Language="pl_PL">
-      <Text>Porównaj przychody w podkategoriach Dostępne pola i Obrabiane pola. Naciśnij Enter, aby przydzielić mieszkańca na stałe do dostępnego pola lub zablokować przydział osoby, która już tam pracuje. Naciśnij Enter na zablokowanym polu, aby miasto mogło ponownie przydzielić mieszkańca do innej pracy.</Text>
+      <Text>Przesuwaj kursor po mapie jak zwykle, aby usłyszeć stan każdego pola. Na polu nadającym się do pracy naciśnij Enter, aby zablokować przydział mieszkańca. Jeśli nikt tam nie pracuje, miasto przydzieli tam mieszkańca. Ponownie naciśnij Enter, aby odblokować pole i pozwolić miastu przydzielić mieszkańca do innej pracy.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SPECIALISTS" Language="pl_PL">
-      <Text>W podkategorii Pola specjalistów usłyszysz liczbę zajętych miejsc oraz wszystkich miejsc. Naciśnij Enter na dzielnicy, aby zmienić przydział i usłyszeć nową liczbę. Po zablokowaniu dzielnica pojawi się w podkategorii Zablokowane pola.</Text>
+      <Text>Na dzielnicy z miejscami dla specjalistów usłyszysz liczbę zajętych miejsc i ich łączną liczbę. Naciśnij Enter, aby zmienić przydział i usłyszeć nową liczbę.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_PURCHASE" Language="pl_PL">
-      <Text>W podkategorii Pola do kupienia usłyszysz cenę w złocie. Naciśnij Enter, aby natychmiast kupić pole. Pola, na które cię nie stać, znajdziesz w podkategorii Zbyt drogie.</Text>
+      <Text>Na polu na sprzedaż usłyszysz cenę w złocie i informację, czy stać cię na zakup. Naciśnij Enter, aby natychmiast kupić pole.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SWAP" Language="pl_PL">
-      <Text>W podkategorii Wymienialne pola naciśnij Control Enter, aby przekazać temu miastu pole z innego twojego miasta. Naciśnij Escape, aby zakończyć zarządzanie miastem.</Text>
+      <Text>Na wymienialnym polu naciśnij Control Enter, aby przekazać je temu miastu z innego twojego miasta. Naciśnij Escape, aby zakończyć zarządzanie miastem.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_TITLE" Language="pl_PL">
       <Text>Samouczek przeglądu miasta</Text>

@@ -81,19 +81,19 @@
       <Text>Gerenciamento de cidade</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SCANNER" Language="pt_BR">
-      <Text>Gerencie a cidade diretamente no mapa. No scanner mundial, use Control com Page Up ou Page Down para encontrar Gerenciamento de cidade. Use Shift com as mesmas teclas para mudar de subcategoria e Alt para percorrer os hexágonos. Pressione Home para mover o cursor até o hexágono desejado. As ações se aplicam ao hexágono sob o cursor.</Text>
+      <Text>No scanner mundial, Gerenciamento de cidade agrupa os hexágonos pelo estado atual. Por exemplo, um distrito bloqueado aparece em Hexágonos bloqueados. Em Rendimentos, cada hexágono aparece em cada tipo de rendimento que produz, em ordem decrescente de quantidade. O primeiro hexágono em Alimento é o que mais produz alimento.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_CITIZENS" Language="pt_BR">
-      <Text>Compare os rendimentos em Hexágonos disponíveis e Hexágonos trabalhados. Pressione Enter para atribuir e fixar um cidadão em um hexágono disponível ou fixar o cidadão que já trabalha nele. Pressione Enter em um hexágono bloqueado para permitir que a cidade realoque esse cidadão.</Text>
+      <Text>Mova o cursor pelo mapa como de costume para ouvir o estado de cada hexágono. Em um hexágono que possa ser trabalhado, pressione Enter para fixar um cidadão nele. Se ninguém estiver trabalhando ali, a cidade alocará um cidadão. Pressione Enter novamente para desbloquear o hexágono e permitir que a cidade realoque esse cidadão.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SPECIALISTS" Language="pt_BR">
-      <Text>Em Hexágonos de especialistas, você ouve o número de vagas ocupadas e o total de vagas. Pressione Enter no distrito para mudar a alocação e ouça a nova contagem. Depois de bloqueado, o distrito aparece em Hexágonos bloqueados.</Text>
+      <Text>Em um distrito com vagas para especialistas, você ouve o número de vagas ocupadas e o total de vagas. Pressione Enter para mudar a alocação e ouça a nova contagem.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_PURCHASE" Language="pt_BR">
-      <Text>Em Hexágonos compráveis, ouça o custo em ouro. Pressione Enter para comprar o hexágono imediatamente. Os que você não pode pagar aparecem em Caro demais.</Text>
+      <Text>Em um hexágono à venda, você ouve o custo em ouro e se pode pagar por ele. Pressione Enter para comprá-lo imediatamente.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SWAP" Language="pt_BR">
-      <Text>Em Hexágonos trocáveis, pressione Control Enter para transferir um hexágono de outra cidade sua para esta. Pressione Escape para sair do gerenciamento de cidade.</Text>
+      <Text>Em um hexágono trocável, pressione Control Enter para transferi-lo de outra cidade sua para esta. Pressione Escape para sair do gerenciamento de cidade.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_TITLE" Language="pt_BR">
       <Text>Tutorial de visão geral da cidade</Text>

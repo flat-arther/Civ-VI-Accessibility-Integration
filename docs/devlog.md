@@ -4,7 +4,7 @@
 
 ### City management tutorial
 
-Added a first-open tutorial and Civilopedia entry in six languages covering scanner navigation, citizen locks, specialist slots, purchases and swaps. Repository verification passed. A mocked catalog check matched city management once and ignored district placement. In-game speech remains untested.
+Added a first-open tutorial and Civilopedia entry in six languages. Revised the walkthrough to teach citizen locks, specialist slots, purchases and swaps directly on the map. It closes with how City management groups tiles by status and Yields ranks them by output. Repository verification passed. A mocked catalog check matched city management once and ignored district placement. In-game speech remains untested.
 
 ### City actions
 
