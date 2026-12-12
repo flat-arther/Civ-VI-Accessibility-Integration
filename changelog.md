@@ -16,7 +16,7 @@
 
 ### Fixed
 
-- Fixed the map announcement that could interrupt unit actions. View Abilities now opens before the action list closes.
+- Fixed the order of View Abilities so it opens before the unit action list closes.
 - Fixed a repeated pantheon name on the Religion screen. You now hear the Great Prophet instructions before your pantheon name and effect. Your row keeps the My Pantheon label after you found a religion.
 - Opening a Historic Moment no longer reads its internal numeric ID before the history panel.
 - Confirming an exit from the pause menu, Confirming a trade route, choosing a pantheon, or assigning a spy skips speech for the screen that closes. The same applies to several government, diplomacy, and multiplayer confirmations.

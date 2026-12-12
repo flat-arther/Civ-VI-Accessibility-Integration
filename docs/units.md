@@ -4,9 +4,9 @@
 
 ## Unit action list closure
 
-Activating a row runs its callback before removing the original list. View Abilities pushes its list first. If a callback replaces the action list, the replacement stays open. Native requests can finish later, so returning directly to GameView after activation is silent. Escape and newly focused interface modes retain their normal announcements.
+View Abilities opens its list before closing the unit action list. Other actions already run their callbacks before closing. The UI manager handles focus speech normally.
 
-In game, try View Abilities, Move To and a command with delayed feedback. Listen for the destination or result without an intervening map announcement. Reopen the list and press Escape to check normal map speech.
+In game, choose View Abilities and check that focus goes directly to the abilities list. Press Escape to check normal map speech.
 
 ## Unit action list movement-mode guard
 

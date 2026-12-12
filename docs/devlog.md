@@ -4,7 +4,7 @@
 
 ### Unit actions
 
-Moved View Abilities before action list removal. After activation, the original list closes silently when returning directly to GameView so map speech does not precede delayed results. Repository verification and five mock Lua checks passed for callback order, abilities, Escape, interface mode speech and replacement lists. In-game speech remains untested.
+Moved View Abilities before action list removal and restored normal focus speech. Compared UnitPanel against the original version and confirmed that only the two calls changed order. Repository verification passed. In-game speech remains untested.
 
 ## 2026-12-11
 
