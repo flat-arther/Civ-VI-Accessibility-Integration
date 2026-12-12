@@ -4,7 +4,9 @@
 
 ### Unit actions
 
-Moved View Abilities before action list removal and restored normal focus speech. Compared UnitPanel against the original version and confirmed that only the two calls changed order. Repository verification passed. In-game speech remains untested.
+The game log showed the action list returning to GameView before WorldInput pushed the movement widget. All unit action rows now share a callback that keeps the list open until the new widget is pushed or WorldInput updates without a pending supported mode. Immediate panels such as View Abilities open first. Focus speech remains enabled.
+
+Repository verification passed, including 49 unit browser and action assertions. Mocked mode events exercised two delayed modes, duplicate activation, immediate popups, normal map return and stale completion after reopening. The new behavior has not been tested in game.
 
 ## 2026-12-11
 

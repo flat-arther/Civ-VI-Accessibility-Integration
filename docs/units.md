@@ -4,9 +4,11 @@
 
 ## Unit action list closure
 
-View Abilities opens its list before closing the unit action list. Other actions already run their callbacks before closing. The UI manager handles focus speech normally.
+All action rows, including build improvements and View Abilities, use `RunUnitListAction`. A callback that opens a widget immediately leaves it on top when the list closes. If the list is still on top, `CAIUnitActionDispatched` gives WorldInput its ID. WorldInput retains the original widget and finishes after pushing the new interface. On the next UI update it checks for a live supported mode still awaiting its widget. Otherwise it finishes even if no new interface opened. This does not wait for later game simulation results.
 
-In game, choose View Abilities and check that focus goes directly to the abilities list. Press Escape to check normal map speech.
+The list ignores repeat activation while pending. Escape and suspension can still close it. A late completion cannot close a replacement list. Focus speech uses the normal UI manager path.
+
+`scripts/Test-UnitBrowser.lua` exercises delayed modes, immediate popups, map return and reopening with the real widget stack. In game, try Move To, a second targeting mode and View Abilities. Check that the new widget takes focus directly and that the actions list is gone when you leave it. Check normal map speech after Escape and a command that returns to the map.
 
 ## Unit action list movement-mode guard
 

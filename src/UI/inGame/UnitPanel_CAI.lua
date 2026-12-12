@@ -2266,6 +2266,20 @@ local function GetBuildUnitActionEntries(data)
     return data.Actions["BUILD"]
 end
 
+local function RunUnitListAction(callback, ...)
+    local list = UnitActionList
+    if not list or list.ActionPending then return end
+    list.ActionPending = true
+    callback(...)
+    if UnitActionList ~= list then return end
+    if mgr:GetTop() ~= list then
+        CloseUnitActionList()
+    else
+        -- The native callback can return before WorldInput receives the mode change.
+        LuaEvents.CAIUnitActionDispatched(list:GetId())
+    end
+end
+
 local function CreateUnitActionMenuItem(currentAction)
     local function IsAlreadyInMovementMode()
         return currentAction.userTag == UnitOperationTypes.MOVE_TO
@@ -2300,8 +2314,7 @@ local function CreateUnitActionMenuItem(currentAction)
         if currentAction.Sound ~= nil and currentAction.Sound ~= "" then
             UI.PlaySound(currentAction.Sound)
         end
-        currentAction.CallbackFunc(currentAction.CallbackVoid1, currentAction.CallbackVoid2)
-        CloseUnitActionList()
+        RunUnitListAction(currentAction.CallbackFunc, currentAction.CallbackVoid1, currentAction.CallbackVoid2)
     end)
     return w
 end
@@ -2652,6 +2665,9 @@ local function BuildUnitActionList(data)
             return Locale.Lookup("LOC_CAI_SELECTION_ACTIONS_FOR", unitName)
         end,
     })
+    list:On("action_complete", function()
+        if UnitActionList == list then CloseUnitActionList() end
+    end)
 
     list:AddInputBinding({
         Key = Keys.VK_ESCAPE,
@@ -2696,8 +2712,7 @@ local function BuildUnitActionList(data)
         abilities:SetFocusSound("Main_Menu_Mouse_Over")
         abilities:On("activate", function(w, ...)
             UI.PlaySound("Play_UI_Click")
-            OnUnitPanelSelectionActionInputStarted(unitViewAbilitiesAction)
-            CloseUnitActionList()
+            RunUnitListAction(OnUnitPanelSelectionActionInputStarted, unitViewAbilitiesAction)
         end)
         list:AddChild(abilities)
     end

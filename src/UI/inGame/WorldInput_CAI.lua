@@ -800,6 +800,25 @@ local function GetInterfaceWidgetData()
 	return interfaceModes.GetData(UI.GetInterfaceMode())
 end
 
+local pendingActionList
+local function OnUnitActionDispatched(listId)
+	pendingActionList = mgr:GetWidgetById(listId)
+end
+
+local function FinishUnitAction()
+	local list = pendingActionList
+	if not list then return end
+	-- A supported mode may already be live before its UI event arrives.
+	if mgr:GetTop() == list and GetInterfaceWidgetData()
+		and (not m_caiCurrentInterfaceWidget or m_caiCurrentInterfaceWidget.ModeId ~= UI.GetInterfaceMode()) then
+		return
+	end
+	pendingActionList = nil
+	if mgr:GetWidgetById(list:GetId()) == list then
+		list:Emit("action_complete")
+	end
+end
+
 local function OnInterfaceChanged(oldMode, newMode)
 	-- World Builder stays in WB_SELECT_PLOT and uses its own root widget; none of
 	-- the gameplay targeting interface widgets apply.
@@ -826,8 +845,10 @@ local function OnInterfaceChanged(oldMode, newMode)
 
 	local mode = interfaceModes.Build(newMode)
 	if mode then
+		mode.ModeId = newMode
 		m_caiCurrentInterfaceWidget = mode
 		mgr:Push(mode)
+		FinishUnitAction()
 		CAICursor:EnsureCityScopePosition()
 	end
 	if removedWidgetId and (oldMode == InterfaceModeTypes.DISTRICT_PLACEMENT or oldMode == InterfaceModeTypes.BUILDING_PLACEMENT) then
@@ -998,6 +1019,8 @@ local function CheckInput()
 end
 
 local function OnUpdate()
+	-- Commands without a new interface return focus on the next UI update.
+	FinishUnitAction()
 	worldBuilderInput.Update()
 	MovementActions_CAI:UpdatePendingMovementResult()
 	UnitMoveLog_CAI.Update()
@@ -1041,6 +1064,7 @@ local function OnCAITutorialWorldAnchorChanged()
 end
 
 local function RegisterCAIEvents()
+	LuaEvents.CAIUnitActionDispatched.Add(OnUnitActionDispatched)
 	Events.InterfaceModeChanged.Add(OnInterfaceChanged)
 	Events.CitySelectionChanged.Add(OnCityScopeStateChanged)
 	Events.CityWorkerChanged.Add(OnCityScopeStateChanged)
@@ -1063,6 +1087,8 @@ local function RegisterCAIEvents()
 end
 
 local function UnregisterCAIEvents()
+	LuaEvents.CAIUnitActionDispatched.Remove(OnUnitActionDispatched)
+	pendingActionList = nil
 	Events.InterfaceModeChanged.Remove(OnInterfaceChanged)
 	Events.CitySelectionChanged.Remove(OnCityScopeStateChanged)
 	Events.CityWorkerChanged.Remove(OnCityScopeStateChanged)
