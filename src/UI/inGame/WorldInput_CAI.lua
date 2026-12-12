@@ -801,11 +801,11 @@ local function GetInterfaceWidgetData()
 end
 
 local pendingActionList
-local function OnUnitActionDispatched(listId)
+local function OnSelectionActionDispatched(listId)
 	pendingActionList = mgr:GetWidgetById(listId)
 end
 
-local function FinishUnitAction()
+local function FinishSelectionAction()
 	local list = pendingActionList
 	if not list then return end
 	-- A supported mode may already be live before its UI event arrives.
@@ -854,7 +854,7 @@ local function OnInterfaceChanged(oldMode, newMode)
 		mode.ModeId = newMode
 		m_caiCurrentInterfaceWidget = mode
 		mgr:Push(mode)
-		FinishUnitAction()
+		FinishSelectionAction()
 		CAICursor:EnsureCityScopePosition()
 	end
 	if previous and (oldMode == InterfaceModeTypes.DISTRICT_PLACEMENT or oldMode == InterfaceModeTypes.BUILDING_PLACEMENT) then
@@ -1032,7 +1032,7 @@ local function OnUpdate()
 		ReleaseModeConfirmation(mode)
 	end
 	-- Commands without a new interface return focus on the next UI update.
-	FinishUnitAction()
+	FinishSelectionAction()
 	worldBuilderInput.Update()
 	MovementActions_CAI:UpdatePendingMovementResult()
 	UnitMoveLog_CAI.Update()
@@ -1076,7 +1076,7 @@ local function OnCAITutorialWorldAnchorChanged()
 end
 
 local function RegisterCAIEvents()
-	LuaEvents.CAIUnitActionDispatched.Add(OnUnitActionDispatched)
+	LuaEvents.CAISelectionActionDispatched.Add(OnSelectionActionDispatched)
 	Events.InterfaceModeChanged.Add(OnInterfaceChanged)
 	Events.CitySelectionChanged.Add(OnCityScopeStateChanged)
 	Events.CityWorkerChanged.Add(OnCityScopeStateChanged)
@@ -1099,7 +1099,7 @@ local function RegisterCAIEvents()
 end
 
 local function UnregisterCAIEvents()
-	LuaEvents.CAIUnitActionDispatched.Remove(OnUnitActionDispatched)
+	LuaEvents.CAISelectionActionDispatched.Remove(OnSelectionActionDispatched)
 	pendingActionList = nil
 	Events.InterfaceModeChanged.Remove(OnInterfaceChanged)
 	Events.CitySelectionChanged.Remove(OnCityScopeStateChanged)

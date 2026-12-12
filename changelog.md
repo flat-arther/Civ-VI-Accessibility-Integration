@@ -17,7 +17,7 @@
 ### Fixed
 
 - Confirming a WMD strike now returns focus directly to the map, including when the game asks you to declare war.
-- Fixed unit actions that briefly returned focus to the map before opening an interface. The action list now closes underneath the new interface.
+- Fixed city and unit actions that briefly returned focus to the map before opening an interface. The action list now closes underneath the new interface.
 - Fixed a repeated pantheon name on the Religion screen. You now hear the Great Prophet instructions before your pantheon name and effect. Your row keeps the My Pantheon label after you found a religion.
 - Opening a Historic Moment no longer reads its internal numeric ID before the history panel.
 - Confirming an exit from the pause menu, Confirming a trade route, choosing a pantheon, or assigning a spy skips speech for the screen that closes. The same applies to several government, diplomacy, and multiplayer confirmations.

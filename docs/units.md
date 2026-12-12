@@ -4,7 +4,7 @@
 
 ## Unit action list closure
 
-All action rows, including build improvements and View Abilities, use `RunUnitListAction`. A callback that opens a widget immediately leaves it on top when the list closes. If the list is still on top, `CAIUnitActionDispatched` gives WorldInput its ID. WorldInput retains the original widget and finishes after pushing the new interface. On the next UI update it checks for a live supported mode still awaiting its widget. Otherwise it finishes even if no new interface opened. This does not wait for later game simulation results.
+All action rows, including build improvements and View Abilities, use `RunUnitListAction`. A callback that opens a widget immediately leaves it on top when the list closes. If the list is still on top, `CAISelectionActionDispatched` gives WorldInput its ID. WorldInput retains the original widget and finishes after pushing the new interface. On the next UI update it checks for a live supported mode still awaiting its widget. Otherwise it finishes even if no new interface opened. This does not wait for later game simulation results.
 
 The list ignores repeat activation while pending. Escape and suspension can still close it. A late completion cannot close a replacement list. Focus speech uses the normal UI manager path.
 

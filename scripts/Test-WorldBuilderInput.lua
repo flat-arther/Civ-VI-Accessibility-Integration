@@ -126,7 +126,7 @@ local function contextFunction(name,env)
     return assert(load(body .. "\nreturn " .. name,"@WorldInput " .. name,"t",setmetatable(env,{__index=_G})))()
 end
 local update=contextFunction("OnUpdate",{
-    FinishUnitAction=function() record("unit action") end,
+    FinishSelectionAction=function() record("unit action") end,
     worldBuilderInput={Update=function() record("sight update") end},
     MovementActions_CAI={UpdatePendingMovementResult=function() record("movement") end},
     UnitMoveLog_CAI={Update=function() record("log") end},RevealAnnouncements_CAI={UpdateVisibility=function() record("reveal") end},

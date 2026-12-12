@@ -443,7 +443,7 @@ do
         mgr = mgr, m_caiGameViewWidget = world, InterfaceModeTypes = {},
         UI = { GetInterfaceMode = function() return modeId end, PlaySound = noop },
         CAICursor = { InvalidateCityScope = noop }, interfaceModes = { Build = noop },
-        FinishUnitAction = noop, worldBuilderInput = { Update = noop },
+        FinishSelectionAction = noop, worldBuilderInput = { Update = noop },
         MovementActions_CAI = { UpdatePendingMovementResult = noop }, UnitMoveLog_CAI = { Update = noop },
         RevealAnnouncements_CAI = { UpdateVisibility = noop }, CheckInput = noop,
     }, { __index = _G })

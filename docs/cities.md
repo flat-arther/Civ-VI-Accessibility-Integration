@@ -52,6 +52,7 @@
   - `ReadSelectionInfo8` -> `NormalFocusYields`
   - `ReadSelectionInfo9` -> `FavoredFocusYields`
   - `ReadSelectionInfo10` -> `IgnoredFocusYields`
+- City actions share `CAISelectionActionDispatched` with unit actions. Manage city keeps the list open until WorldInput pushes city management. An immediate popup keeps focus, and an action without a pending interface returns to the map on the next update. To check speech, activate Manage city from the list and listen for city management without an intervening map announcement.
 - `CityPanel_CAI.lua` now appends dynamic ranged-strike rows to the city `SelectionActions` list:
   - availability is gated by `CityManager.CanStartCommand(target, CityCommandTypes.RANGE_ATTACK)` for both the city center and each district owned by the selected city
   - city rows reuse vanilla city targeting flow: `UI.SelectCity(city)` then `UI.SetInterfaceMode(InterfaceModeTypes.CITY_RANGE_ATTACK)`

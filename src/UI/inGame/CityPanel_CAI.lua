@@ -1076,8 +1076,16 @@ local function MakeCityActionMenuItem(idPrefix, getLabel, getTooltip, onActivate
     })
     item:SetFocusSound("Main_Menu_Mouse_Over")
     item:On("activate", function()
+        local list = CityActionList
+        if not list or list.ActionPending then return end
+        list.ActionPending = true
         onActivate()
-        CloseCityActionList()
+        if CityActionList ~= list then return end
+        if mgr:GetTop() ~= list then
+            CloseCityActionList()
+        else
+            LuaEvents.CAISelectionActionDispatched(list:GetId())
+        end
     end)
     return item
 end
@@ -1089,6 +1097,9 @@ function BuildCityActionList()
         Label = function() return Locale.Lookup("LOC_CAI_SELECTION_ACTIONS_FOR", cityName) end,
     })
 
+    list:On("action_complete", function()
+        if CityActionList == list then CloseCityActionList() end
+    end)
     list:AddInputBindings({
         {
             Key         = Keys.VK_ESCAPE,

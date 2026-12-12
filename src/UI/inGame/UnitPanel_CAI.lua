@@ -2276,7 +2276,7 @@ local function RunUnitListAction(callback, ...)
         CloseUnitActionList()
     else
         -- The native callback can return before WorldInput receives the mode change.
-        LuaEvents.CAIUnitActionDispatched(list:GetId())
+        LuaEvents.CAISelectionActionDispatched(list:GetId())
     end
 end
 

@@ -1999,7 +1999,7 @@
       <Text>Manage city</Text>
     </Row>
     <Row Tag="LOC_CAI_CITY_MANAGE_CITY_TOOLTIP" Language="en_US">
-      <Text>Toggles the worker management and tile purchace interface for this city</Text>
+      <Text>Toggles the worker management and tile purchase interface for this city</Text>
     </Row>
     <Row Tag="LOC_CAI_CITY_PURCHASE_TILE" Language="en_US">
       <Text>Purchase tile</Text>

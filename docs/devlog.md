@@ -2,6 +2,10 @@
 
 ## 2026-12-12
 
+### City actions
+
+City actions now share the unit action completion event. Manage city keeps focus on the list until WorldInput pushes city management. Corrected the English tile purchase tooltip. Repository verification passed. A mocked delayed mode change confirmed one activation and no intermediate map focus. In-game speech remains untested.
+
 ### Targeting confirmations
 
 Kept the accessibility dialog above the targeting widget while the native mode exits after a regular or declare-war confirmation. WorldInput now lets the manager destroy the old mode once and releases the dialog afterward. Normal focus announcements remain enabled. Repository verification passed, including 169 UI layering assertions with mocked native callbacks. In-game speech remains untested.

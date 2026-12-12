@@ -279,9 +279,9 @@ local open, run, update, changed = assert(load(
     section(source, "local function RunUnitListAction", "local function CreateUnitActionMenuItem") ..
     section(source, "local g_unitActionSuspendToken", "local function OpenUnitActionList") ..
     section(world, "local function GetInterfaceWidgetData", "local function OnCityScopeStateChanged") ..
-    [[LuaEvents.CAIUnitActionDispatched.Add(OnUnitActionDispatched)
+    [[LuaEvents.CAISelectionActionDispatched.Add(OnSelectionActionDispatched)
     return function() UnitActionList = BuildUnitActionList({}); mgr:Push(UnitActionList, 100) end,
-        RunUnitListAction, FinishUnitAction, OnInterfaceChanged]], "unit action lifecycle", "t", env))()
+        RunUnitListAction, FinishSelectionAction, OnInterfaceChanged]], "unit action lifecycle", "t", env))()
 for _, id in ipairs({ 1, 2 }) do
     open()
     run(function() mode = id end)
@@ -308,4 +308,33 @@ env.CloseUnitActionList()
 open()
 update()
 check(mgr:GetTop() == env.UnitActionList, "stale completion cannot close a reopened list")
+env.CloseUnitActionList()
+
+local cityFile = assert(io.open("src/UI/inGame/CityPanel_CAI.lua", "rb"))
+local city = cityFile:read("a"); cityFile:close()
+env.UI.GetHeadSelectedCity = function() return {} end
+env.GetCityInfoData = function(c) return {}, c end
+env.GetCityInfoName = function() return "Bursa" end
+env.GetCityRangeStrikeActions = function() return {} end
+env.GetCityWMDStrikeActions = function() return {} end
+env.GetOrderedCityActionIds = function() return { 1 } end
+env.GetActionNameWithBindingText = function() return "Manage city" end
+env.GetActionDescriptionIfDistinct = function() return "" end
+local calls = 0
+env.CityActionMap = { { IsEnabled = function() return true end,
+    helper = function() calls = calls + 1; mode = 3 end } }
+assert(load(section(city, "local CITY_ACTION_LIST_ID", "function BuildCityActionData") ..
+    section(city, "local function MakeCityActionMenuItem", "function OpenCityActionList"),
+    "city action lifecycle", "t", env))()
+local before = mapFocus
+local list = env.BuildCityActionList()
+env.CityActionList = list
+mgr:Push(list, 100)
+list.Children[1]:Emit("activate")
+list.Children[1]:Emit("activate")
+update()
+check(calls == 1 and mgr:GetTop() == list, "Manage city awaits its widget once")
+changed(0, 3)
+check(not env.CityActionList and mgr:GetTop():GetId() == "mode3", "city management takes focus")
+check(mapFocus == before, "no map focus before city management")
 print("Unit browser: " .. assertions .. " assertions passed")
