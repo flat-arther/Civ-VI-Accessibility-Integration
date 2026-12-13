@@ -2,6 +2,59 @@
 
 Run from PowerShell on Windows. No game deployment or global PATH change is required.
 
+## Game testing
+
+On 2026-12-11 the user confirmed that everything works and closed all outstanding game tests. Earlier requests for checks below are historical. Automated checks cover only the behavior exercised by their fixtures.
+
+- [Online pause menu](pause-menu.md)
+- [Nuclear combat announcements](nuclear-results.md)
+- [Floating rewards, pillage and coastal raids](rewards.md)
+- [Dialogs and return focus](dialogs.md)
+- [Notifications](notifications.md)
+- [Cinematic audio and video](cinematics.md)
+- [Anti-air combat previews and results](combat.md)
+- [October refactor checklist](refactor-game-tests.md)
+
+## Setup
+
+Install Visual Studio or Visual Studio Build Tools with the Desktop development with C++ workload. Then run:
+
+```powershell
+./scripts/Install-TestLua.ps1
+```
+
+The script downloads [Lua 5.4.8 from the official source archive](https://www.lua.org/ftp/), checks its published SHA-256, and builds an x64 test interpreter using the installed MSVC toolchain. Source, archive, object files, and executable stay in the ignored `obj/test-lua` directory. It does not modify the game or install a global interpreter. A checksum mismatch stops the build; remove the named archive before retrying a failed download.
+
+## Run checks
+
+```powershell
+./scripts/Verify-Repository.ps1
+```
+
+The default command requires the local vanilla fixture at `decompiled/Assets/Maps/Utility/RiversLakes.lua`. To run the redistributable subset on a fresh checkout without decompiled game sources:
+
+```powershell
+./scripts/Verify-Repository.ps1 -WithoutVanillaRiverFixture
+```
+
+This explicitly skips 264 river assertions that compare against vanilla source. The remaining production geometry, reveal restrictions, formatter, scanner, and destination tests still run. CI uses this mode because decompiled Firaxis code is not tracked or redistributed.
+
+Use `-LuaPath C:/path/to/lua.exe` for an existing Lua 5.4 interpreter. `-StaticOnly` runs just the repository checks and explicitly reports that behavior tests were not run. Neither option silently falls back when a requested test fails.
+
+## Coverage
+
+- Scanner regression repair (2026-10-06): full verification passes 119,954 assertions. Twelve additional mod-support checks load the complete Red Death/Pirates category adapters without retired MapInfo activation aliases and exercise CanScan across standard, both expansions and both scenarios. One additional authored-file syntax check comes from the Red Death adapter's explicit shared-module include. The user subsequently confirmed the scanner retest.
+- XML parsing across `src`, modinfo file existence, duplicate VFS entries, action-file registration, and required replacement properties.
+- Localization Row/Replace uniqueness, language attributes, English tag counterparts, numbered placeholder identities, and full tag parity for the six complete locale directories. Metadata-only locales are checked for their existing entries, without requiring a complete translation.
+- Retired manager calls in registered authored in-game Lua. This is a targeted guard, not a full Lua type checker or dead-code detector.
+- Production Minimap and manager: open/toggle/reopen, Escape, disabled activation, vanilla lens callback, placement/World Builder gates, externally removed roots, modal priority, return focus, stable-key rebuild without repeat speech, and shutdown unsubscription.
+- Production unit browser, widgets and shared record helpers: live names/health, selected-unit focus, filtering and sorting, table/list switching, close-before-selection, cursor jumps, Civilopedia, stale/removed records, empty rosters, local-player identity on reopening, and ready/all unit cycling with fixed distance anchors, remembered sort, and wrapping. The remaining UnitPanel chunk is syntax-checked with the narrow Firaxis annotation transform.
+- Real text composition helpers: nil/empty values, separators, optional values, UTF-8, indentation, CR/LF distinctions, section boundaries and final speech filtering. All in-game callers containing `CAIText` are syntax-checked. A one-time comparison against pre-refactor helper bodies also passed 320 representative cases.
+- Existing Real Era Tracker and river suites. The river test enumerates a snapshot of mock plot owners so adjacency lookups cannot mutate the table being traversed and skip records.
+- Frontend staging lifecycle: production JoiningRoom and StagingRoom accessibility blocks with real widgets; cloud recovery waits, duplicate/completion/cancellation/failure events, preservation of save mods, recycled native controls, changing slot counts, submenu/chat-dropdown focus, missing colour rows, and construction/refresh failures. The optional first argument to `Test-StagingLifecycle.lua` supplies an older StagingRoom source for regression comparison.
+
+The tests load production Lua against narrow game/control mocks. Minimap and browser tests share `scripts/test-support/WidgetHarness.lua` to load the real manager and widgets while substituting game APIs and unrelated helper services. It explicitly suppresses automatic manager initialization so each test owns lifecycle. The Real Era Tracker suite has a narrow transformation for Firaxis type annotations; this is not a general parser for all annotated game Lua. Passing these checks does not establish engine UI-context load order, scenario coverage, or an in-game playthrough.
+
 ## UI priority experiment (2026-10-07)
 
 Full repository verification passed with 120,074 assertions, 57 XML files,
@@ -32,61 +85,17 @@ in `docs/refactor-game-tests.md`; actual reward amounts/world-view speech are de
 Full repository verification passed, including 838 interface-mode assertions
 (14 category-reader checks), Lua syntax and manifest/XML checks.
 
-## Setup
-
-Install Visual Studio or Visual Studio Build Tools with the Desktop development with C++ workload. Then run:
-
-```powershell
-./scripts/Install-TestLua.ps1
-```
-
-The script downloads [Lua 5.4.8 from the official source archive](https://www.lua.org/ftp/), checks its published SHA-256, and builds an x64 test interpreter using the installed MSVC toolchain. Source, archive, object files, and executable stay in the ignored `obj/test-lua` directory. It does not modify the game or install a global interpreter. A checksum mismatch stops the build; remove the named archive before retrying a failed download.
-
-## Run checks
-
-```powershell
-./scripts/Verify-Repository.ps1
-```
-
-The default command requires the local vanilla fixture at `decompiled/Assets/Maps/Utility/RiversLakes.lua`. To run the redistributable subset on a fresh checkout without decompiled game sources:
-
-```powershell
-./scripts/Verify-Repository.ps1 -WithoutVanillaRiverFixture
-```
-
-This explicitly skips 264 river assertions that compare against vanilla source. The remaining production geometry, reveal restrictions, formatter, scanner, and destination tests still run. CI uses this mode because decompiled Firaxis code is not tracked or redistributed.
-
-Use `-LuaPath C:/path/to/lua.exe` for an existing Lua 5.4 interpreter. `-StaticOnly` runs just the repository checks and explicitly reports that behavior tests were not run. Neither option silently falls back when a requested test fails.
-
-## Coverage
-
-- Scanner regression repair (2026-10-06): full verification passes 119,954 assertions. Twelve additional mod-support checks load the complete Red Death/Pirates category adapters without retired MapInfo activation aliases and exercise CanScan across standard, both expansions and both scenarios. One additional authored-file syntax check comes from the Red Death adapter's explicit shared-module include. Live scanner reload/navigation/search/settings retest remains pending.
-- XML parsing across `src`, modinfo file existence, duplicate VFS entries, action-file registration, and required replacement properties.
-- Localization Row/Replace uniqueness, language attributes, English tag counterparts, numbered placeholder identities, and full tag parity for the six complete locale directories. Metadata-only locales are checked for their existing entries, without requiring a complete translation.
-- Retired manager calls in registered authored in-game Lua. This is a targeted guard, not a full Lua type checker or dead-code detector.
-- Production Minimap and manager: open/toggle/reopen, Escape, disabled activation, vanilla lens callback, placement/World Builder gates, externally removed roots, modal priority, return focus, stable-key rebuild without repeat speech, and shutdown unsubscription.
-- Production unit browser, widgets and shared record helpers: live names/health, selected-unit focus, filtering and sorting, table/list switching, close-before-selection, cursor jumps, Civilopedia, stale/removed records, empty rosters, local-player identity on reopening, and ready/all unit cycling with fixed distance anchors, remembered sort, and wrapping. The remaining UnitPanel chunk is syntax-checked with the narrow Firaxis annotation transform.
-- Real text composition helpers: nil/empty values, separators, optional values, UTF-8, indentation, CR/LF distinctions, section boundaries and final speech filtering. All in-game callers containing `CAIText` are syntax-checked. A one-time comparison against pre-refactor helper bodies also passed 320 representative cases.
-- Existing Real Era Tracker and river suites. The river test enumerates a snapshot of mock plot owners so adjacency lookups cannot mutate the table being traversed and skip records.
-- Frontend staging lifecycle: production JoiningRoom and StagingRoom accessibility blocks with real widgets; cloud recovery waits, duplicate/completion/cancellation/failure events, preservation of save mods, recycled native controls, changing slot counts, submenu/chat-dropdown focus, missing colour rows, and construction/refresh failures. The optional first argument to `Test-StagingLifecycle.lua` supplies an older StagingRoom source for regression comparison.
-
-The tests load production Lua against narrow game/control mocks. Minimap and browser tests share `scripts/test-support/WidgetHarness.lua` to load the real manager and widgets while substituting game APIs and unrelated helper services. It explicitly suppresses automatic manager initialization so each test owns lifecycle. The Real Era Tracker suite has a narrow transformation for Firaxis type annotations; this is not a general parser for all annotated game Lua. Passing these checks does not establish engine UI-context load order, scenario coverage, or an in-game playthrough.
-
-## Known packaging exception
-
-`src/CivViAccess.modinfo` still lists `Platforms/Windows/Audio/English(US)/225557858.wem`, which is absent from this checkout. The verifier warns for exactly this path. Other missing registered files fail verification. The existing reference is retained until its intended source or removal is established; verification success does not mean a complete audio package. Once resolved, remove this exception from the verifier and this document.
-
 ## Final handoff results (2026-10-06)
 
 `./scripts/Verify-Repository.ps1` passed again on the final implementation commit `253896d`: 119,941 assertions; 57 XML files, 348 VFS files, 93 replacements and 12 locale directories. The existing missing-audio exception was reported. Expected external-adapter failure diagnostics are test cases, not suite failures.
 
-This run includes the local vanilla river fixture. It does not establish engine behavior, scenario/mod load order or in-game acceptance. All outstanding game checks are consolidated in `docs/refactor-game-tests.md`. No runtime code changed during the handoff; GitHub Actions was not run by this session.
+This run includes the local vanilla river fixture. It does not establish engine behavior, scenario/mod load order or in-game acceptance. The [consolidated game checks](refactor-game-tests.md) subsequently passed. No runtime code changed during the handoff; GitHub Actions was not run by this session.
 
 ## Historical results (2026-10-04 onward)
 
 - Static checks passed: 57 XML files, 342 VFS files, 93 replacements, 12 locale directories.
 - Minimap/manager: 16 assertions; unit browser: 40; staging lifecycle: 74; Real Era Tracker: 161; full river suite: 117,073. Text formatting and caller syntax: 210. Shared utilities and caller checks: 89. Game-state helpers: 31. Research chooser: 51; research trees: 72; research data: 54. Trade data/dropdowns: 30; trade screens: 84. Descriptor/column helpers: 28. View lifecycle: 142. Plot interactions: 41. World Builder input: 74. Total: 118,270. The complete repository suite passed after the initial staging fixes (then 54 lifecycle assertions). After the engine retest exposed the preparatory-leave regression, the corrected lifecycle suite passed all 55 assertions. The subsequent diagnostics-only addition passes 66 lifecycle assertions, including disabled logging without queries, missing parameter versus missing value, deduplication, preserved constructor returns and original exceptions. The subsequent content-preservation fix passes 74 lifecycle assertions, modeling destructive true-mode behavior and checking GUID-only/case-insensitive membership and copied identities. The user confirmed the repaired cloud-save flow works in game on 2026-10-04; no new log was inspected for exact content counts. Unrelated suites were not repeated.
-- The staging lifecycle test fails against the pre-fix source at `CAI_GetRoleStatus` when it accesses a recycled control. The repaired code passes. All three changed frontend/shared replacements preserve their original source byte-for-byte outside the accessibility markers. Cloud-save creation is confirmed working by the user. Remote map-size changes still need engine testing.
+- The staging lifecycle test fails against the pre-fix source at `CAI_GetRoleStatus` when it accesses a recycled control. The repaired code passes. All three changed frontend/shared replacements preserve their original source byte-for-byte outside the accessibility markers. Cloud-save creation is confirmed working by the user. Remote map-size checks were part of the game handoff.
 - The fixture-free mode omits 264 vanilla-source assertions (116,809 remaining river/location checks). That mode passed before the corrective utility batch; it was not rerun for this batch. GitHub Actions itself has not been run in this session.
 - The Minimap regression was also checked against the previous API calls in memory: it fails at the second toggle on undefined `HasWidget`, establishing that the test detects the repaired defect.
 - Minimap confirmed working in game by the user. Browser also confirmed working in game by the user. The recommended browser regression checklist was: open Ctrl+U, sort/filter and switch views, select/jump/open Civilopedia, close/reopen, then cycle ready/all units with remembered sort and wrapping. Check a unit removal and local-player switch where available. Historical checks remain closed.
@@ -101,7 +110,7 @@ This run includes the local vanilla river fixture. It does not establish engine 
 
 - Game-state tests cover the different local-player return contracts, city-state meeting, era ages, religious predicates, unmet/multiplayer names, World Builder state and all supported BBG identities. Caller syntax coverage includes CAIGameState and CAIModSupport consumers.
 
-- Research chooser tests cover queue sentinels, current-first ordering, separately captured header deduplication, completed/current turn precedence, boost descriptions and read-only queue factory arguments. Production-widget checks cover silent stable-key restore, removed-row fallback and sibling focus. Both chooser adapters compile. The full repository suite passed after this extraction; in-game verification remains pending.
+- Research chooser tests cover queue sentinels, current-first ordering, separately captured header deduplication, completed/current turn precedence, boost descriptions and read-only queue factory arguments. Production-widget checks cover silent stable-key restore, removed-row fallback and sibling focus. Both chooser adapters compile. The full repository suite passed after this extraction; the user subsequently confirmed game verification.
 
 - Complete research verification: 177 assertions across chooser controls/turn/queue contracts, shared live data/topology, and both production tree screen adapters using real widgets. Coverage includes grid/graph/tree selection, dropdown persistence, native/fallback operations, disabled/reveal/tutorial gates, search/filter navigation, jump/back, queue inspection, filtered close, government slot focus, missing local player and empty catalogs. Both original adapters passed the same 72 flow checks in a one-time differential run; 338 initial/tree/filter snapshot lines match. Automated checks do not establish DLC context load order or game-engine behavior. The user confirmed the combined research test on 2026-10-04.
 

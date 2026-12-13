@@ -398,14 +398,14 @@ local function BuildPanel()
     if not m_panel then return end
 
     m_gridView = mgr:CreateWidget(GRID_ID, "Grid", {
-        Label = function() return Locale.Lookup("LOC_HUD_UNIT_CHOOSE_PROMOTION_TEXT") end,
+        Label = function() return Locale.Lookup("LOC_CAI_CONTENT_PROMOTION_PATHS") end,
         HiddenPredicate = function() return m_viewMode ~= "grid" end,
     })
     if not m_gridView then return end
     m_panel:AddChild(m_gridView)
 
     m_treeView = mgr:CreateWidget(TREE_ID, "Tree", {
-        Label = function() return Locale.Lookup("LOC_HUD_UNIT_CHOOSE_PROMOTION_TEXT") end,
+        Label = function() return Locale.Lookup("LOC_CAI_CONTENT_PROMOTION_PATHS") end,
         HiddenPredicate = function() return m_viewMode ~= "tree" end,
         SearchDepth = 3,
     })

@@ -1,5 +1,6 @@
 include("caiUtils")
 include("WorldCongressPopup")
+PopupDialog.KeepWidgetThroughButtonActions()
 
 local mgr                = CAI:GetUIManager()
 
@@ -138,9 +139,9 @@ local function RemovePanel()
         ContextPtr:ClearUpdate()
         m_tutorialUpdateArmed = false
     end
+    if m_panel then mgr:RemoveFromStack(PANEL_ID) end
     DismissConfirmDialog()
     if not m_panel then return end
-    mgr:RemoveFromStack(PANEL_ID)
     m_panel = nil
     m_leadersList = nil
     m_body = nil
@@ -1070,6 +1071,7 @@ local function BuildConfirmationDialog()
     )
 
     if m_confirmDialog then
+        m_confirmDialog:On("dismiss", function() Controls.PrevButton:DoLeftClick() end)
         mgr:Push(m_confirmDialog, { priority = PopupPriority.Current })
     end
 end
@@ -1489,7 +1491,7 @@ local function BuildProposalsPage(page)
     page:ClearChildren()
 
     local proposalsList = mgr:CreateWidget(mgr:GenerateWidgetId("CAIWC_ProposalsList"), "List", {
-        Label = function() return Locale.Lookup("LOC_WORLD_CONGRESS_AVAILABLE_PROPOSALS") end,
+        Label = function() return Locale.Lookup("LOC_CAI_CONTENT_PROPOSALS_TO_SUBMIT") end,
     })
 
     local currentCategoryName = ""
@@ -1574,7 +1576,7 @@ local function BuildReviewBody()
     end)
 
     local reviewTree = mgr:CreateWidget(mgr:GenerateWidgetId("CAIWC_RevTree"), "Tree", {
-        Label = function() return Controls.Title:GetText() or "" end,
+        Label = function() return Locale.Lookup("LOC_CAI_CONTENT_RESULTS_AND_EFFECTS") end,
     })
 
     local emptyLabel = Controls.EmptyLabel

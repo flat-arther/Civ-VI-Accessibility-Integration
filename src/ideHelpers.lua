@@ -29,6 +29,7 @@
 ---@field TutorialState? table
 ---@field TutorialWorldAnchor? table
 ---@field MessageBuffer? table MessageBuffer provider; use GetMessageBuffer for the active player's instance.
+---@field PillageRewards? table Bounded actor/target queue owned by the gameplay reward bridge.
 ---@field Active? boolean False means suspended; unset means active.
 ---@field CloudSaveLoadPending? boolean
 ---@field WorldBuilderInjectedMapPath? string
@@ -64,6 +65,9 @@ function CAI:GetTutorialState() end
 function CAI:GetTutorialWorldAnchor() end
 ---@return MessageBuffer|nil
 function CAI:GetMessageBuffer() end
+
+---@return table? rewards Gameplay actor/target records; absent before gameplay initialization.
+function CAI:GetPillageRewards() end
 
 ---@param section string
 ---@param key string
@@ -303,6 +307,7 @@ function CAIText.SplitTextIntoLines(text, maxLength) end
 ---@alias CAIWidgetEvent
 ---| "focus_enter"     # widget or a descendant became part of the current focus path
 ---| "focus_leave"     # widget left the focus path
+---| "dismiss"         # owner cancels a dismissible root without accepting its action
 ---| "activate"        # button / menu item / tree-leaf activation
 ---| "value_changed"   # ValueWidget value changed (Toggle, Increment, EditBox Commit, SetValue without silent)
 ---| "text_changed"    # EditBox buffer changed; emitted after the edit is spoken
@@ -997,7 +1002,7 @@ PanelWidget = {}
 
 ---@class DialogWidget : ContainerWidget
 DialogWidget = {}
----@param child UIWidget
+---@param child UIWidget|nil
 function DialogWidget:SetDefaultActionWidget(child) end
 
 ---Create (or replace) the action button row. The row is Transparent so focus
@@ -1461,6 +1466,9 @@ function DataTableWidget:GetTypeToFindCandidates(includeTooltips) end
 GameViewWidget = {}
 
 ---@class InterfaceModeWidget : ContainerWidget
+---@field ModeId? integer
+---@field PendingConfirmation? DialogWidget
+---@field HoldConfirmation fun(self:InterfaceModeWidget, dialog:DialogWidget):boolean
 InterfaceModeWidget = {}
 
 -- -----------------------------------------------------------------------------
@@ -1580,6 +1588,14 @@ function UIScreenManager:RemoveFromStack(id, announce) end
 
 ---@return UIWidget|nil
 function UIScreenManager:GetTop() end
+
+---@param priority number
+function UIScreenManager:DismissAbovePriority(priority) end
+
+---@class CAIInputHelp
+---@field GetActionKeyBindings fun(actionId:integer):InputBinding[] Resolve both live keyboard gesture slots.
+---@type CAIInputHelp
+CAIWidgetHelpers_InputHelp = {}
 
 ---@return boolean
 function UIScreenManager:IsEmpty() end

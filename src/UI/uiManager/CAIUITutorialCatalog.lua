@@ -517,6 +517,18 @@ local SCREEN_DEFINITIONS = {
             "LOC_CAI_TUTORIAL_NAV_LIST",
         },
     },
+    {
+        Id = "CITY_MANAGEMENT",
+        Roots = { "CAIWorldInputCityManagement" },
+        NameTag = "LOC_CAI_TUTORIAL_NAME_CITY_MANAGEMENT",
+        Content = {
+            "LOC_CAI_TUTORIAL_CITY_MANAGEMENT_CITIZENS",
+            "LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SPECIALISTS",
+            "LOC_CAI_TUTORIAL_CITY_MANAGEMENT_PURCHASE",
+            "LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SWAP",
+            "LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SCANNER",
+        },
+    },
 }
 
 local CONTEXT_DEFINITIONS = {

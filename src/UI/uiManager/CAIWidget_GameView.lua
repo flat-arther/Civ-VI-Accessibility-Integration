@@ -16,6 +16,7 @@ function GameViewWidget.Create(mgr, id, props)
     w.Id = id
     w.Type = "GameView"
     w.Role = "GameView"
+    w.SpeechSettings = { Role = false }
     w.Manager = mgr
     w:SetLabel(function() return Locale.Lookup("LOC_CAI_ROLE_GAME_VIEW") end)
 

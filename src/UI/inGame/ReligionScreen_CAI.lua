@@ -571,7 +571,7 @@ end
 -- Pantheon tooltip helpers
 -- ============================================================================
 
-local function AppendPantheonTooltipParts(parts, playerID)
+local function AppendPantheonTooltipParts(parts, playerID, isMyReligion)
     local ownerPlayer = Players[playerID]
     if not ownerPlayer then return end
 
@@ -582,7 +582,12 @@ local function AppendPantheonTooltipParts(parts, playerID)
     local belief = GameInfo.Beliefs[pantheonIndex]
     if not belief then return end
 
-    table.insert(parts, Locale.Lookup("LOC_CAI_RELIGION_PANTHEON_LINE", Locale.Lookup(belief.Name)))
+    local name = Locale.Lookup(belief.Name)
+    if isMyReligion then
+        table.insert(parts, Locale.Lookup("LOC_CAI_RELIGION_MY_PANTHEON") .. ": " .. name)
+    else
+        table.insert(parts, Locale.Lookup("LOC_CAI_RELIGION_PANTHEON_LINE", name))
+    end
     table.insert(parts, CAIText.ToString(Locale.Lookup(belief.Description)))
 end
 
@@ -607,7 +612,7 @@ local function CreateReligionRow(religionInfo)
             else
                 table.insert(parts, Locale.Lookup("LOC_UI_RELIGION_RELIGION_DOMINANCE_PLURAL", dominantCount))
             end
-            AppendPantheonTooltipParts(parts, religionInfo.Founder)
+            AppendPantheonTooltipParts(parts, religionInfo.Founder, false)
             return table.concat(parts, "[NEWLINE]")
         end,
         FocusKey = "rel:" .. religionType,
@@ -680,10 +685,7 @@ local function GetMyReligionLabel()
         return Locale.Lookup("LOC_CAI_RELIGION_MY_RELIGION") .. ": " .. GetReligionName(cai.playerReligionType)
     end
     if cai.pantheonBelief >= 0 then
-        local belief = GameInfo.Beliefs[cai.pantheonBelief]
-        if belief then
-            return Locale.Lookup("LOC_CAI_RELIGION_MY_PANTHEON") .. ": " .. Locale.Lookup(belief.Name)
-        end
+        return Locale.Lookup("LOC_UI_RELIGION_WORKING_TOWARDS_RELIGION")
     end
     return Locale.Lookup("LOC_CAI_RELIGION_MY_PANTHEON")
 end
@@ -705,18 +707,17 @@ local function GetMyReligionTooltip()
                 else
                     table.insert(parts, Locale.Lookup("LOC_UI_RELIGION_RELIGION_DOMINANCE_PLURAL", dominantCount))
                 end
-                AppendPantheonTooltipParts(parts, displayPlayerID)
+                AppendPantheonTooltipParts(parts, displayPlayerID, true)
                 break
             end
         end
     elseif cai.pantheonBelief >= 0 then
-        table.insert(parts, Locale.Lookup("LOC_UI_RELIGION_WORKING_TOWARDS_RELIGION"))
         if cai.isHasProphet then
             table.insert(parts, Locale.Lookup("LOC_RELIGIONPANEL_NEXT_STEP_USE_PROPHET"))
         else
             table.insert(parts, Locale.Lookup("LOC_RELIGIONPANEL_NEXT_STEP_EARN_PROPHET"))
         end
-        AppendPantheonTooltipParts(parts, GetDisplayPlayerID())
+        AppendPantheonTooltipParts(parts, GetDisplayPlayerID(), true)
     elseif cai.canCreatePantheon then
         table.insert(parts, Locale.Lookup("LOC_UI_RELIGION_CHOOSING_PANTHEON"))
     else
@@ -960,6 +961,7 @@ local function CommitSetup()
         1
     )
     if m_ui.dialog then
+        m_ui.dialog:On("dismiss", CloseConfirmDialog)
         mgr:Push(m_ui.dialog, PopupPriority.Current)
     end
 end
@@ -981,7 +983,7 @@ local function RebuildSetupPanel()
 
     -- Parameter list container (List widget, not Panel)
     local paramList = mgr:CreateWidget(mgr:GenerateWidgetId("CAIRel_ParamList"), "List", {
-        Label = function() return Locale.Lookup("LOC_CAI_RELIGION_SETUP_PANEL") end,
+        Label = function() return Locale.Lookup("LOC_CAI_CONTENT_ICON_AND_BELIEFS") end,
         WrapAround = false,
     })
 
@@ -1117,6 +1119,7 @@ local function RebuildSetupPanel()
                     end
                 },
             })
+            m_ui.beliefList:On("dismiss", function() PopBeliefPicker() end)
             mgr:Push(m_ui.beliefList, PopupPriority.Current)
         end)
         pantheonSlot:AddInputBindings({
@@ -1282,6 +1285,7 @@ local function RebuildSetupPanel()
                         end
                     },
                 })
+                m_ui.beliefList:On("dismiss", function() PopBeliefPicker() end)
                 mgr:Push(m_ui.beliefList, PopupPriority.Current)
             end)
 
@@ -1422,7 +1426,9 @@ local function CAI_RebuildTree()
     end
 
     mgr:RestoreFocus(m_ui.tree, capture)
-    mgr:Refocus()
+    if mgr:GetTop() == m_ui.panel then
+        mgr:Refocus()
+    end
 
     -- Rebuild the setup panel
     RebuildSetupPanel()
@@ -1483,12 +1489,12 @@ local function PushPanel()
 end
 
 local function PopPanel()
-    PopBeliefPicker()
-    CloseConfirmDialog()
-    ResetPendingSelections()
     if mgr and m_ui.panel then
         mgr:RemoveFromStack(PANEL_ID)
     end
+    PopBeliefPicker()
+    CloseConfirmDialog()
+    ResetPendingSelections()
     m_ui = { panel = nil, tree = nil, setupPanel = nil, nameEdit = nil, beliefList = nil, dialog = nil }
 end
 

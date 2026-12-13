@@ -835,6 +835,7 @@ local CAI_AdvancedPage = nil ---@type TabPageWidget
 local CAI_AdvancedList = nil ---@type ListWidget
 local CAI_PlayerSection = nil ---@type SubMenuWidget
 local CAI_Sections = {} ---@type table<string, SubMenuWidget>
+local CAI_Launching = false
 
 local kFixedBasicParameters = {
 	{ id = "Ruleset",       container = function() return Controls.CreateGame_RulesetContainer end },
@@ -1456,7 +1457,7 @@ local function CAI_BuildPanel()
 	})
 	CAI_Tabs = mgr:CreateWidget("CAIScenarioSetup_Tabs", "TabControl")
 
-	CAI_BasicPage = CAI_Tabs:AddPage(function() return Controls.WindowTitle:GetText() end)
+	CAI_BasicPage = CAI_Tabs:AddPage(function() return Locale.Lookup("LOC_CAI_CONTENT_BASIC_SETTINGS") end)
 	CAI_BasicList = mgr:CreateWidget("CAIScenarioSetup_BasicList", "List")
 	CAI_BasicPage:AddChild(CAI_BasicList)
 
@@ -1515,11 +1516,13 @@ local function CAI_BuildPanel()
 end
 
 local function CAI_ClosePanel()
-	if mgr and mgr.WidgetHelpers then
-		mgr.WidgetHelpers.RemoveLeaderPickerPanel("CAIScenario_LeaderPicker")
-	end
-	if mgr and mgr:GetWidgetById("CAIScenarioSetup_Panel") then
-		mgr:RemoveFromStack("CAIScenarioSetup_Panel")
+	if mgr and CAI:GetUIManager() == mgr then
+		if mgr.WidgetHelpers then
+			mgr.WidgetHelpers.RemoveLeaderPickerPanel("CAIScenario_LeaderPicker")
+		end
+		if mgr:GetWidgetById("CAIScenarioSetup_Panel") then
+			mgr:RemoveFromStack("CAIScenarioSetup_Panel")
+		end
 	end
 	CAI_Panel = nil
 	CAI_Tabs = nil
@@ -1529,6 +1532,10 @@ local function CAI_ClosePanel()
 	CAI_AdvancedList = nil
 	CAI_PlayerSection = nil
 	CAI_Sections = {}
+end
+
+local function CAI_ResetLaunch()
+	CAI_Launching = false
 end
 
 RefreshPlayerSlots = WrapFunc(RefreshPlayerSlots, function(orig, ...)
@@ -1552,6 +1559,7 @@ OnAdvancedSetup = WrapFunc(OnAdvancedSetup, function(orig, ...)
 end)
 
 OnBackButton = WrapFunc(OnBackButton, function(orig, ...)
+	if CAI_Launching then return end
 	CAI_ClosePanel()
 	if m_AdvancedMode then
 		Controls.CreateGameWindow:SetHide(false)
@@ -1561,7 +1569,14 @@ OnBackButton = WrapFunc(OnBackButton, function(orig, ...)
 	return orig(...)
 end)
 
+OnStartButton = WrapFunc(OnStartButton, function(orig, ...)
+	if CAI_Launching then return end
+	CAI_Launching = true
+	return orig(...)
+end)
+
 OnShow = WrapFunc(OnShow, function(orig, ...)
+	CAI_ResetLaunch()
 	CAI_ClosePanel()
 	local result = orig(...)
 	CAI_BuildPanel()
@@ -1570,16 +1585,22 @@ OnShow = WrapFunc(OnShow, function(orig, ...)
 end)
 
 OnHide = WrapFunc(OnHide, function(orig, ...)
+	if CAI_Launching and mgr and CAI:GetUIManager() == mgr then
+		mgr:ShutDown()
+	end
 	CAI_ClosePanel()
 	return orig(...)
 end)
 
 OnBeforeMultiplayerInviteProcessing = WrapFunc(OnBeforeMultiplayerInviteProcessing, function(orig, ...)
 	CAI_ClosePanel()
+	CAI_ResetLaunch()
 	return orig(...)
 end)
 Initialize = WrapFunc(Initialize, function(orig)
 	orig()
+	Events.MultiplayerGameLaunchFailed.Add(CAI_ResetLaunch)
+	LuaEvents.MainMenu_LaunchError.Add(CAI_ResetLaunch)
 	ContextPtr:SetInputHandler(function(input)
 		if mgr and not ContextPtr:IsHidden() and mgr:HandleInput(input) then return true end
 		if input:GetMessageType() == KeyEvents.KeyUp and input:GetKey() == Keys.VK_ESCAPE then

@@ -2,6 +2,7 @@ include("CAIModSupport")
 include("caiUtils")
 include("inGameHelpers_CAI")
 include("CAIUnitBrowser")
+include("CAINuclearCombatResults")
 include("interfaceInfoHelpers_CAI")
 include("hexCoordUtils_CAI")
 include("Civ6Common")
@@ -2265,6 +2266,20 @@ local function GetBuildUnitActionEntries(data)
     return data.Actions["BUILD"]
 end
 
+local function RunUnitListAction(callback, ...)
+    local list = UnitActionList
+    if not list or list.ActionPending then return end
+    list.ActionPending = true
+    callback(...)
+    if UnitActionList ~= list then return end
+    if mgr:GetTop() ~= list then
+        CloseUnitActionList()
+    else
+        -- The native callback can return before WorldInput receives the mode change.
+        LuaEvents.CAISelectionActionDispatched(list:GetId())
+    end
+end
+
 local function CreateUnitActionMenuItem(currentAction)
     local function IsAlreadyInMovementMode()
         return currentAction.userTag == UnitOperationTypes.MOVE_TO
@@ -2299,8 +2314,7 @@ local function CreateUnitActionMenuItem(currentAction)
         if currentAction.Sound ~= nil and currentAction.Sound ~= "" then
             UI.PlaySound(currentAction.Sound)
         end
-        currentAction.CallbackFunc(currentAction.CallbackVoid1, currentAction.CallbackVoid2)
-        CloseUnitActionList()
+        RunUnitListAction(currentAction.CallbackFunc, currentAction.CallbackVoid1, currentAction.CallbackVoid2)
     end)
     return w
 end
@@ -2651,6 +2665,9 @@ local function BuildUnitActionList(data)
             return Locale.Lookup("LOC_CAI_SELECTION_ACTIONS_FOR", unitName)
         end,
     })
+    list:On("action_complete", function()
+        if UnitActionList == list then CloseUnitActionList() end
+    end)
 
     list:AddInputBinding({
         Key = Keys.VK_ESCAPE,
@@ -2695,8 +2712,7 @@ local function BuildUnitActionList(data)
         abilities:SetFocusSound("Main_Menu_Mouse_Over")
         abilities:On("activate", function(w, ...)
             UI.PlaySound("Play_UI_Click")
-            CloseUnitActionList()
-            OnUnitPanelSelectionActionInputStarted(unitViewAbilitiesAction)
+            RunUnitListAction(OnUnitPanelSelectionActionInputStarted, unitViewAbilitiesAction)
         end)
         list:AddChild(abilities)
     end
@@ -3144,8 +3160,64 @@ local function OnCAIUnitCommandStarted(playerID, unitID, commandID)
     unitBrowser.OnUnitStateChanged(playerID)
 end
 
-local resultStrings = CAICollection.Invert(CombatResultParameters)
+-- Temporary raw-event diagnostics for the nuclear payload investigation.
+local combatPayloadDump = { sequence = 0 }
+function combatPayloadDump.Write(results)
+    if not CAILogging.ShouldLog("message") then return end
+    combatPayloadDump.sequence = combatPayloadDump.sequence + 1
+    local prefix = "CombatPayload #" .. combatPayloadDump.sequence .. " "
+    local names = {}
+    for name, value in pairs(CombatResultParameters) do names[value] = name end
+    local function scalar(value)
+        if type(value) == "string" then return (string.format("%q", value):gsub("\n", "n")) end
+        return tostring(value)
+    end
+    local function field(key)
+        local label = scalar(key)
+        if type(key) == "number" and names[key] ~= nil then label = label .. " (" .. names[key] .. ")" end
+        return "[" .. label .. "]"
+    end
+    local seen = {}
+    local function dump(value, path)
+        if type(value) ~= "table" then
+            LogMessage(prefix .. path .. " = " .. scalar(value) .. " <" .. type(value) .. ">")
+            return
+        end
+        if seen[value] ~= nil then
+            LogMessage(prefix .. path .. " = <table reference: " .. seen[value] .. ">")
+            return
+        end
+        seen[value] = path
+        LogMessage(prefix .. path .. " = {")
+        local keys = {}
+        for key in pairs(value) do keys[#keys + 1] = key end
+        table.sort(keys, function(left, right)
+            local leftType, rightType = type(left), type(right)
+            if leftType ~= rightType then return leftType < rightType end
+            if leftType == "number" or leftType == "string" then return left < right end
+            return tostring(left) < tostring(right)
+        end)
+        for _, key in ipairs(keys) do dump(value[key], path .. field(key)) end
+        LogMessage(prefix .. path .. " = }")
+    end
+    LogMessage(prefix .. "BEGIN Events.Combat")
+    dump(results, "results")
+    LogMessage(prefix .. "END Events.Combat")
+end
+
+local nuclearResults = CAINuclearCombatResults.New({
+    IsNuclear = IsWMDCombatResult,
+    Visible = function(results)
+        return IsCombatVisibleToLocalPlayer(results, not CAISettings.GetBool("AnnounceUnownedCombatResults"))
+    end,
+    Name = ResolveCombatComponentName,
+    Support = BuildCombatSupportClause,
+    Killed = IsCombatComponentKilled,
+    SameComponent = AreCombatComponentIdsEqual,
+})
 local function OnCombatResolved(results)
+    combatPayloadDump.Write(results)
+    if nuclearResults.Combat(results) then return end
     local text = BuildCombatResultText(results)
     if text == nil or text == "" then
         return

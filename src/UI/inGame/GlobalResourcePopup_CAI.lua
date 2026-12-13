@@ -449,7 +449,7 @@ local function BuildPanel()
     m_treeSortOptions = BuildTreeSortOptions()
 
     m_table = mgr:CreateWidget(TABLE_ID, "DataTable", {
-        Label = function() return Locale.Lookup("LOC_GLOBAL_RESOURCES_TITLE") end,
+        Label = function() return Locale.Lookup("LOC_CAI_CONTENT_RESOURCE_DISTRIBUTION") end,
         HiddenPredicate = function() return m_viewMode ~= "table" end,
     })
     m_table:SetColumns(m_tableColumns)
@@ -508,7 +508,7 @@ local function BuildPanel()
     m_panel:AddChild(m_treeSort)
 
     m_tree = mgr:CreateWidget(TREE_ID, "Tree", {
-        Label = function() return Locale.Lookup("LOC_GLOBAL_RESOURCES_TITLE") end,
+        Label = function() return Locale.Lookup("LOC_CAI_CONTENT_RESOURCE_DISTRIBUTION") end,
         HiddenPredicate = function() return m_viewMode ~= "tree" end,
     })
     m_panel:AddChild(m_tree)

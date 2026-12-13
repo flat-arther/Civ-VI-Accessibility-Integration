@@ -48,7 +48,7 @@ function DialogWidget.Create(mgr, id, props)
     return w
 end
 
----@param child UIWidget
+---@param child UIWidget|nil
 function DialogWidget:SetDefaultActionWidget(child)
     self._defaultActionChild = child
 end

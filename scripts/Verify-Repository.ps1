@@ -37,10 +37,7 @@ if ($null -ne $manifest) {
         if ($registered.ContainsKey($path)) { Fail "Duplicate VFS file: $path" }
         $registered[$path] = $true
         if (-not (Test-Path -LiteralPath (Join-Path $sourceRoot $path) -PathType Leaf)) {
-            # Pre-existing missing asset; see docs/verification.md. No general ignore list.
-            if ($path -eq 'Platforms/Windows/Audio/English(US)/225557858.wem') {
-                Write-Warning "Known packaging exception: $path is absent; its intended source remains unresolved."
-            } else { Fail "Missing VFS file: $path" }
+            Fail "Missing VFS file: $path"
         }
     }
     foreach ($node in $manifest.SelectNodes('//File[not(parent::Files)] | //LuaReplace')) {
@@ -138,7 +135,7 @@ if (-not (Test-Path -LiteralPath $LuaPath -PathType Leaf)) {
 $LuaPath = (Resolve-Path -LiteralPath $LuaPath).Path
 Push-Location $repoRoot
 try {
-    foreach ($test in @('Test-TextProcessing.lua', 'Test-SharedUtilities.lua', 'Test-GameState.lua', 'Test-ModSupport.lua', 'Test-ResearchChooser.lua', 'Test-ResearchTrees.lua', 'Test-ResearchData.lua', 'Test-DescriptorColumns.lua', 'Test-ViewLifecycle.lua', 'Test-PlotInteractions.lua', 'Test-WorldBuilderInput.lua', 'Test-WorldInputModes.lua', 'Test-ScannerContracts.lua', 'Test-ScannerCore.lua', 'Test-ReportSections.lua', 'Test-WorldRankings.lua', 'Test-ProductionQueue.lua', 'Test-FinalUtilityAudit.lua', 'Test-CAINamespace.lua', 'Test-TradeData.lua', 'Test-TradeScreens.lua', 'Test-UILayering.lua', 'Test-MinimapLens.lua', 'Test-UnitBrowser.lua', 'Test-StagingLifecycle.lua', 'Test-RealEraTracker.lua', 'Test-RiverDownstream.lua')) {
+    foreach ($test in @('Test-PausePanel.lua', 'Test-TextProcessing.lua', 'Test-PlotRewards.lua', 'Test-NuclearCombatResults.lua', 'Test-HistoricMoments.lua', 'Test-SharedUtilities.lua', 'Test-GameState.lua', 'Test-ModSupport.lua', 'Test-ResearchChooser.lua', 'Test-ResearchTrees.lua', 'Test-ResearchData.lua', 'Test-DescriptorColumns.lua', 'Test-ViewLifecycle.lua', 'Test-PlotInteractions.lua', 'Test-WorldBuilderInput.lua', 'Test-WorldInputModes.lua', 'Test-ScannerContracts.lua', 'Test-ScannerCore.lua', 'Test-ReportSections.lua', 'Test-WorldRankings.lua', 'Test-ProductionQueue.lua', 'Test-FinalUtilityAudit.lua', 'Test-CAINamespace.lua', 'Test-TradeData.lua', 'Test-TradeScreens.lua', 'Test-UILayering.lua', 'Test-MinimapLens.lua', 'Test-UnitBrowser.lua', 'Test-StagingLifecycle.lua', 'Test-RealEraTracker.lua', 'Test-CinematicMovies.lua', 'Test-RiverDownstream.lua')) {
         $testArgs = @()
         if ($test -eq 'Test-TextProcessing.lua') {
             $testArgs = @(Get-ChildItem -LiteralPath (Join-Path $sourceRoot 'UI') -Recurse -Filter '*.lua' |
@@ -155,4 +152,4 @@ try {
         if ($LASTEXITCODE -ne 0) { throw "Lua test failed: $test" }
     }
 } finally { Pop-Location }
-Write-Host 'Repository verification passed (known audio packaging exception reported above).'
+Write-Host 'Repository verification passed.'

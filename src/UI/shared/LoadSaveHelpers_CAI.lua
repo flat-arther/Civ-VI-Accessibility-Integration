@@ -25,6 +25,16 @@ function LookupBundleOrText(value)
     return ""
 end
 
+function GetSaveTreeLabel()
+    if g_FileType == SaveFileTypes.GAME_CONFIGURATION then
+        return Locale.Lookup("LOC_CAI_CONTENT_SAVED_CONFIGURATIONS")
+    end
+    if g_GameType == SaveTypes.WORLDBUILDER_MAP or g_GameType == SaveTypes.TILED_MAP then
+        return Locale.Lookup("LOC_CAI_CONTENT_SAVED_MAPS")
+    end
+    return Locale.Lookup("LOC_CAI_CONTENT_SAVED_GAMES")
+end
+
 function GetEntryLabel(idx, entry)
     local instance = g_FileEntryInstanceList and g_FileEntryInstanceList[idx] or nil
     if instance and instance.ButtonText and instance.ButtonText.GetText then

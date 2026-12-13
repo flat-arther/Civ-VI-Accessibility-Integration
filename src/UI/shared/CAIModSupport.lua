@@ -1,6 +1,10 @@
 -- Scenario and mod-registry queries shared by CAI screens and helpers.
 CAIModSupport = {}
 
+function CAIModSupport.IsBarbarianClansActive()
+    return GameConfiguration.GetValue("GAMEMODE_BARBARIAN_CLANS") == true
+end
+
 local BBG_MOD_IDS = {
     "cb84075d-5007-4207-b662-c35a5f7be240", -- iElden (current)
     "cb84075d-5007-4207-b662-c35a5f7be217", -- codenaugh

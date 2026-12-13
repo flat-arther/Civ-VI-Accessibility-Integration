@@ -349,3 +349,11 @@ Then build the tabs (dispatcher branch still off), suggested order: Deals (small
 proves the wrap+tree pattern) → Units → Policy → Minor → Cities2 → Resources → Gossip →
 City Status → Yields (largest, most reuse). Finally flip the dispatcher branch on and run
 the §9 checklist.
+
+
+## Better Report Screen (BRS) mod integration
+
+Build spec: `docs/brsSupport.md`. BRS (Infixo, UUID `6f2888d4-79dc-415f-a8ff-f9d81d7afb53`) and CAI both `ReplaceUIScript` the `ReportScreen` context; CAI's higher LoadOrder wins, so BRS's `reportscreen.lua` never runs and its data model (nine `View*Page`/`GetData*` functions, module globals like `m_kCityData`, `m_kResourceData`, `m_kPolicyData`, `m_kCurrentDeals`) is absent under the vanilla path. Plan: detect BRS at runtime (`CAIModSupport.IsBetterReportScreenActive()` in `CAIModSupport.lua`) and hand off to a dedicated `ReportScreen_BetterReportsScreen_CAI.lua` variant, mirroring `TradeOverview_BetterTradeScreen_CAI.lua`. BRS source is vendored under `decompiled/mods/BetterReportsScreen/` for reference.
+
+- Shared game-state readers (§8 #6): `inGameHelpers_CAI.lua` now hosts the unit-record helpers (`BuildLocalUnitRecords`/`ResolveUnitRecord`/`UnitRecordFocusKey`/`CategorizeUnit`, plus `SelectUnitRecord`/`JumpToUnitRecord`/`OpenUnitRecordCivilopedia` which take an injected teardown callback) and the city-state readers (`GetCityStateData`/`GetAllCityStatesData`/`GetRelationshipsWithPlayerIDs`/`FillBonuses`). `UnitPanel_CAI` (Ctrl+U list) and `CityStates_CAI` delegate to them; the report Units and Minor tabs will reuse them.
+- **Cross-context gotcha (Minor tab):** the city-state readers depend on vanilla globals defined only in the `CityStates` partial screen — `GetRelationships`, `GetCityStateType`, `GetQuests`, `GetBonusText`, `GetSuzerainBonusText` (in `decompiled/Assets/UI/PartialScreens/CityStates.lua`). These are present when the readers are called from the CityStates context but NOT in the ReportScreen context. Before the report Minor tab calls `GetCityStateData`, the report variant must make those vanilla helpers resolvable in-context (e.g. include the CityStates partial or vendor the needed helpers); the `~= nil` dispatcher guard does not cover this because it is a call-time global miss, not a load-time one. Resolve and verify in `Lua.log` when building the Minor tab.

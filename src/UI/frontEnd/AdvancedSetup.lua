@@ -1750,6 +1750,7 @@ include("CAISetupParameters")
 include("textProcessing")
 include("CAIControl")
 include("caiUtils")
+PopupDialog.KeepWidgetThroughButtonActions()
 local mgr = CAI:GetUIManager()
 
 local CAI_Panel = nil ---@type PanelWidget
@@ -2674,7 +2675,7 @@ local function BuildPanel()
 	CAI_Tabs = mgr:CreateWidget(mgr:GenerateWidgetId("CAISetup_Tabs"), "TabControl", {})
 
 	-- Basic page with a List container for all options
-	m_basicPage = CAI_Tabs:AddPage(function() return Controls.WindowTitle:GetText() end)
+	m_basicPage = CAI_Tabs:AddPage(function() return Locale.Lookup("LOC_CAI_CONTENT_BASIC_SETTINGS") end)
 	m_basicList = mgr:CreateWidget(mgr:GenerateWidgetId("CAISetup_BasicList"), "List")
 	m_basicPage:AddChild(m_basicList)
 
@@ -3030,21 +3031,19 @@ end)
 -- Close: pop panel from stack
 -- ---------------------------------------------------------------------------
 local function ClosePanel()
-	RemoveConflictDialog()
-	mgr.WidgetHelpers.RemoveLeaderPickerPanel("CAISetup_LeaderPicker")
 	if CAI_Panel then
 		mgr:RemoveFromStack(CAI_Panel:GetId())
 	end
+	mgr.WidgetHelpers.RemoveLeaderPickerPanel("CAISetup_LeaderPicker")
+	RemoveConflictDialog()
 end
 
 -- ---------------------------------------------------------------------------
 -- Lifecycle hooks
 -- ---------------------------------------------------------------------------
 OnShow = WrapFunc(OnShow, function(orig)
-	RemoveConflictDialog()
-	mgr.WidgetHelpers.RemoveLeaderPickerPanel("CAISetup_LeaderPicker")
+	ClosePanel()
 	if CAI_Panel then
-		mgr:RemoveFromStack(CAI_Panel:GetId())
 		CAI_Panel:Destroy()
 	end
 	CAI_Panel = nil
@@ -3103,10 +3102,11 @@ OnBackButton = WrapFunc(OnBackButton, function(orig)
 end)
 
 OnHide = WrapFunc(OnHide, function(orig)
-	RemoveConflictDialog()
 	if m_intentionalClose then
 		ClosePanel()
 		m_intentionalClose = false
+	else
+		RemoveConflictDialog()
 	end
 	orig()
 end)

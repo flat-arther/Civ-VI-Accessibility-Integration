@@ -526,7 +526,7 @@ end
 
 local function BuildTechsPage(page)
     local list = mgr:CreateWidget(mgr:GenerateWidgetId("CAIWBPE_Techs"), "List", {
-        Label = function() return Locale.Lookup("LOC_WORLDBUILDER_TAB_TECHS") end,
+        Label = function() return Locale.Lookup("LOC_CAI_CONTENT_RESEARCH_STATUS") end,
     })
     m_techChecks = {}
     local techs = {}
@@ -555,7 +555,7 @@ end
 
 local function BuildCivicsPage(page)
     local list = mgr:CreateWidget(mgr:GenerateWidgetId("CAIWBPE_Civics"), "List", {
-        Label = function() return Locale.Lookup("LOC_WORLDBUILDER_TAB_CIVICS") end,
+        Label = function() return Locale.Lookup("LOC_CAI_CONTENT_CIVIC_PROGRESS") end,
     })
     m_civicChecks = {}
     local civics = {}
@@ -584,7 +584,7 @@ end
 
 local function BuildCitiesPage(page)
     m_cityTree = mgr:CreateWidget(mgr:GenerateWidgetId("CAIWBPE_Cities"), "Tree", {
-        Label = function() return Locale.Lookup("LOC_WORLDBUILDER_TAB_CITIES") end,
+        Label = function() return Locale.Lookup("LOC_CAI_CITY_DETAILS") end,
     })
     page:AddChild(m_cityTree)
 

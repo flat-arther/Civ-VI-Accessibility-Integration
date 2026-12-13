@@ -13,6 +13,7 @@ include("CAIControl")
 
 include("caiUtils")
 include("DiplomacyStatementSupport")
+PopupDialog.KeepWidgetThroughButtonActions()
 
 local mgr = CAI:GetUIManager()
 local m_alwaysReceivesInput = false
@@ -1304,6 +1305,7 @@ end
 local function PushRoot()
     if not mgr or not m_ui.root then return end
     if not mgr:GetWidgetById(ROOT_ID) then
+        m_ui.root:On("dismiss", function() OnRefuseDeal(true) end)
         mgr:Push(m_ui.root, PopupPriority.Current)
     end
 end

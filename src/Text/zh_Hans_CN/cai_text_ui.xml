@@ -1,6 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
   <LocalizedText>
+    <Row Tag="LOC_CAI_PAUSE_REQUEST" Language="zh_Hans_CN"><Text>请求暂停</Text></Row>
+    <Row Tag="LOC_CAI_PAUSE_CANCEL_REQUEST" Language="zh_Hans_CN"><Text>取消暂停请求</Text></Row>
+    <Row Tag="LOC_CAI_PAUSE_REQUEST_ON" Language="zh_Hans_CN"><Text>你已请求暂停游戏。</Text></Row>
+    <Row Tag="LOC_CAI_PAUSE_REQUEST_OFF" Language="zh_Hans_CN"><Text>你已取消暂停请求。</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_CLAN_DISPERSE" Language="zh_Hans_CN"><Text>{1_Actor}驱散了蛮族氏族哨站。{2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_XP" Language="zh_Hans_CN"><Text>获得了{1_Amount}点经验值。</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_XP_PROMOTION" Language="zh_Hans_CN"><Text>获得了{1_Amount}点经验值。可以升级。</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_PILLAGE_TARGET" Language="zh_Hans_CN"><Text>{1_Actor}掠夺了{2_Target}。{3_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_VILLAGE" Language="zh_Hans_CN"><Text>{1_Actor}探索了部落村庄。{2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_CAMP" Language="zh_Hans_CN"><Text>{1_Actor}清除了蛮族哨站。{2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_CLAN_RAID" Language="zh_Hans_CN"><Text>{1_Actor}劫掠了蛮族氏族。{2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_PILLAGE" Language="zh_Hans_CN"><Text>{1_Actor}进行了掠夺。{2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_RECON" Language="zh_Hans_CN"><Text>获得了一支侦察单位。</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_UPGRADE" Language="zh_Hans_CN"><Text>单位已升级。</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_EXPERIENCE" Language="zh_Hans_CN"><Text>单位获得了经验值。</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_HEALED" Language="zh_Hans_CN"><Text>单位已恢复生命值。</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_GRANTED_UNITS" Language="zh_Hans_CN"><Text>获得单位：{1_Count}个{2_Unit}。</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_HEALTH" Language="zh_Hans_CN"><Text>恢复了{1_Amount}点生命值。</Text></Row>
     <Row Tag="LOC_CAI_RET_EARNED_WORLD_FIRST" Language="zh_Hans_CN"><Text>作为世界首次成就获得</Text></Row>
     <Row Tag="LOC_CAI_RET_FAVORED_CONFIRM" Language="zh_Hans_CN"><Text>已收藏{1_Moment}</Text></Row>
     <Row Tag="LOC_CAI_RET_UNFAVORED_CONFIRM" Language="zh_Hans_CN"><Text>已取消收藏{1_Moment}</Text></Row>
@@ -566,10 +584,13 @@
       <Text>{1_Message}，{2_Turn}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MESSAGE_BUFFER_LIST_ENTRY_WITH_LOCATION" Language="zh_Hans_CN">
-      <Text>{1_Message}，在{2_Location}，{3_Turn}</Text>
+      <Text>{1_Message}，{2_Location}，{3_Turn}</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MESSAGE_BUFFER_LOCATION" Language="zh_Hans_CN">
+      <Text>在{1_Location}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MESSAGE_BUFFER_MESSAGE_WITH_LOCATION" Language="zh_Hans_CN">
-      <Text>{1_Message}，在{2_Location}</Text>
+      <Text>{1_Message}，{2_Location}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MESSAGE_BUFFER_TURN" Language="zh_Hans_CN">
       <Text>第{1_Turn}回合</Text>
@@ -1581,7 +1602,7 @@
       <Text>能力</Text>
     </Replace>
     <Replace Tag="LOC_CAI_GP_HEROES_LIST" Language="zh_Hans_CN">
-      <Text>英雄</Text>
+      <Text>英雄名册</Text>
     </Replace>
     <Replace Tag="LOC_CAI_GP_HEROES_PASSIVES" Language="zh_Hans_CN">
       <Text>被动能力</Text>
@@ -2609,7 +2630,7 @@
       <Text>生产</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PRODUCTION_PANEL_CITY_TITLE" Language="zh_Hans_CN">
-      <Text>{1_Title}，{2_City}</Text>
+      <Text>管理{1_City}的生产项目</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PRODUCTION_TAB_PRODUCTION" Language="zh_Hans_CN">
       <Text>生产</Text>
@@ -4197,9 +4218,6 @@
     </Replace>
 
     <!-- 按键绑定树视图 -->
-    <Replace Tag="LOC_CAI_KEYBINDS_TREE" Language="zh_Hans_CN">
-      <Text>按键绑定</Text>
-    </Replace>
     <Replace Tag="LOC_CAI_KEYBINDS_UNBOUND" Language="zh_Hans_CN">
       <Text>未绑定</Text>
     </Replace>
@@ -8141,5 +8159,104 @@
     <Row Tag="LOC_CAI_RIVER_DESCRIPTION_WITH_DESTINATION" Language="zh_Hans_CN">
       <Text>{1_Description}, {2_Destination}</Text>
     </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_INTRO" Language="zh_Hans_CN">
+      <Text>{1_Attacker}对阵{2_Target}。</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_LAUNCHER" Language="zh_Hans_CN">
+      <Text>{1_Unit}，{2_Weapon}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_TARGET_PLOT" Language="zh_Hans_CN">
+      <Text>单元格</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_WEAPON" Language="zh_Hans_CN">
+      <Text>核武器</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_FAILED" Language="zh_Hans_CN">
+      <Text>核攻击失败</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_POPULATION" Language="zh_Hans_CN">
+      <Text>{1_City}损失{2_Lost}人口</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_IMPROVEMENTS" Language="zh_Hans_CN">
+      <Text>被掠夺的改良设施：{1_Names}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_DISTRICTS" Language="zh_Hans_CN">
+      <Text>被掠夺的区域：{1_Names}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_FALLOUT" Language="zh_Hans_CN">
+      <Text>{1_Count}个单元格受到放射性尘埃污染</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_KILLED_UNITS" Language="zh_Hans_CN">
+      <Text>被消灭的单位：{1_Names}</Text>
+    </Row>
+    <Replace Tag="LOC_CAI_CONTENT_SAVED_GAMES" Language="zh_Hans_CN">
+      <Text>已保存的游戏</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_SAVED_MAPS" Language="zh_Hans_CN">
+      <Text>已保存的地图</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_SAVED_CONFIGURATIONS" Language="zh_Hans_CN">
+      <Text>已保存的配置</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_FILES_AND_FOLDERS" Language="zh_Hans_CN">
+      <Text>文件和文件夹</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_BASIC_SETTINGS" Language="zh_Hans_CN">
+      <Text>基本设置</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_AVAILABLE_GAMES" Language="zh_Hans_CN">
+      <Text>可用游戏</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_SESSIONS" Language="zh_Hans_CN">
+      <Text>游戏场次</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_PLACED_TACKS" Language="zh_Hans_CN">
+      <Text>已放置的标记</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_PROMOTION_PATHS" Language="zh_Hans_CN">
+      <Text>晋升路线</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_ORIGIN_CITIES" Language="zh_Hans_CN">
+      <Text>出发城市</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_ICON_AND_BELIEFS" Language="zh_Hans_CN">
+      <Text>图标和信条</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_RESOURCE_DISTRIBUTION" Language="zh_Hans_CN">
+      <Text>资源分布</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_GOVERNMENT_TYPES" Language="zh_Hans_CN">
+      <Text>政体类型</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_POLICY_CARDS" Language="zh_Hans_CN">
+      <Text>政策卡</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_COMPLETED_MISSIONS" Language="zh_Hans_CN">
+      <Text>已完成的任务</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_RECRUITMENT" Language="zh_Hans_CN">
+      <Text>招募</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_STANDINGS" Language="zh_Hans_CN">
+      <Text>排名</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_RESULTS_AND_EFFECTS" Language="zh_Hans_CN">
+      <Text>结果和效果</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_PROPOSALS_TO_SUBMIT" Language="zh_Hans_CN">
+      <Text>可提交的提案</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_PLACEMENT_TOOLS" Language="zh_Hans_CN">
+      <Text>放置工具</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_TEXT_ENTRIES" Language="zh_Hans_CN">
+      <Text>文本条目</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_RESEARCH_STATUS" Language="zh_Hans_CN">
+      <Text>研究状态</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_CIVIC_PROGRESS" Language="zh_Hans_CN">
+      <Text>市政进度</Text>
+    </Replace>
   </LocalizedText>
 </GameData>

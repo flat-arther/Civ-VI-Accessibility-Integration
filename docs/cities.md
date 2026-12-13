@@ -1,0 +1,144 @@
+# Cities
+
+[Documentation index](index.md)
+
+## Selection and growth
+
+- `CityPanel.lua` exposes the live selected-city data table as local `m_kData` inside the included chunk, so a wrapper can read the same live data after wrapping `Refresh()`.
+- `CitySupport.lua` exposes `GetCityData(city)`, and `CityPanel.lua` includes `CitySupport`, so `CityPanel_CAI.lua` can request fresh city data without wrapping `Refresh()`.
+- `CityManager.GetCity(playerID, cityID)` is available in UI context and can resolve a city for helper-based city info requests.
+- `CityPanel_CAI.lua` now extends `CAI.Info` with:
+  - `CityInfo` helper table. Current single-purpose city-panel helpers are `Name`, `Population`, `Health`, `Growth`, `BorderGrowth`, `Production`, `Housing`, `Religion`, `BuildingsOrLoyalty`, `VisibleYields`, `NormalFocusYields`, `FavoredFocusYields`, and `IgnoredFocusYields`
+  - `CityInfoBuckets`, which define the current main city-panel read buckets:
+  - summary / tilde: direction from the navigation cursor to the selected city on its own speech line, followed by `Name`, `Population`, `Health`, `Production`, `Growth`
+    - `Shift+1`: `Name`, `Health`
+    - `Shift+2`: `Production`
+    - `Shift+3`: `Growth`
+    - `Shift+4`: `BorderGrowth`
+    - `Shift+5`: `Religion`
+    - `Shift+6`: `Population`, `Housing`, `BuildingsOrLoyalty`
+    - `Shift+7`: `VisibleYields`
+    - `Shift+8`: `NormalFocusYields`
+    - `Shift+9`: `FavoredFocusYields`
+    - `Shift+0`: `IgnoredFocusYields`
+  - `RequestCityInfo(cityOrCityID, requestedKeys, playerID)` which defaults to the currently selected city when no city is passed
+- `CityPanel_CAI.lua` now builds city info from `GetCityData(city)` using the same vanilla loc keys / string assembly patterns as `CityPanel.lua`; it does not read back from UI controls or call `ViewMain(data)`.
+- The city-selection speech path is now consistent with manual summary reads: `Events.CitySelectionChanged` requests the same summary bucket instead of a separate summary helper. Its existing `LuaEvents.CAICursorMoveTo(plotId, "select")` call is gated live by the enabled-by-default `AutoMoveCursorToSelectedCity` setting. Direction is not part of the reusable summary bucket: only the `ReadSelectionSummary` input handler prepends the live cursor-to-city direction as its own speech line, so selection-change announcements and other bucket consumers remain unchanged.
+- City growth / production helpers can also expose the visible progress-bar state from `GetCityData(city)`:
+  - growth: `CurrentFoodPercent`, `FoodPercentNextTurn`
+  - production: `CurrentProdPercent`, `ProdPercentNextTurn`
+- City panel border-growth speech now uses the city-panel growth tile as parity target: it speaks the target hex direction relative to the city via `CAIHexCoordUtils.directionString(...)` plus the same live culture values vanilla uses for the tile meters (`GetNextPlot()`, `GetCurrentCulture()`, `GetCultureYield()`, `GetNextPlotCultureCost()`, `GetTurnsUntilExpansion()`).
+- Main `CityPanel` parity rules currently mirrored by CAI:
+  - the old city coords helper was removed from normal city-panel reads
+  - border growth is a dedicated helper built from `city:GetCulture()` (`GetNextPlot()`, `GetNextPlotCultureCost()`, `GetCurrentCulture()`, `GetCultureYield()`, `GetTurnsUntilExpansion()`)
+  - XP1 / XP2 main-panel first-slot parity uses `IsExpansion1Active()` / `IsExpansion2Active()` from `Civ6Common.lua`; when an expansion ruleset is active CAI speaks current loyalty from `city:GetCulturalIdentity():GetLoyalty()`, otherwise it speaks building count like base vanilla
+
+## Yields, actions and overview tabs
+
+- Vanilla does not appear to provide clean city-panel loc tags for labeling the two percentage values as speech output, so `CityPanel_CAI.lua` uses CAI loc tags only for:
+  - `LOC_CAI_CURRENT_PROGRESS`
+  - `LOC_CAI_NEXT_TURN_PROGRESS`
+- The compact city panel writes each yield checkbox as `[ICON_<Yield>]` plus its signed per-turn value. CAI's shared icon processor already replaces that icon with the localized yield name for speech, so city yield-info helpers must return the icon-bearing value directly and must not prepend `GameInfo.Yields[yieldType].Name`; doing both repeats every yield name.
+- `CityPanel_CAI.lua` also listens to `Events.InputActionTriggered(actionId)` and uses an action-id-to-helper map instead of an `if` / `elseif` chain.
+- Current city selection hotkey mapping uses the shared city-panel buckets:
+  - `ReadSelectionSummary` -> `Name`, `Population`, `Health`, `Production`, `Growth`
+  - `ReadSelectionInfo1` -> `Name`, `Health`
+  - `ReadSelectionInfo2` -> `Production`
+  - `ReadSelectionInfo3` -> `Growth`
+  - `ReadSelectionInfo4` -> `BorderGrowth`
+  - `ReadSelectionInfo5` -> `Religion`
+  - `ReadSelectionInfo6` -> `Population`, `Housing`, `BuildingsOrLoyalty`
+  - `ReadSelectionInfo7` -> `VisibleYields`
+  - `ReadSelectionInfo8` -> `NormalFocusYields`
+  - `ReadSelectionInfo9` -> `FavoredFocusYields`
+  - `ReadSelectionInfo10` -> `IgnoredFocusYields`
+- City actions share `CAISelectionActionDispatched` with unit actions. Manage city keeps the list open until WorldInput pushes city management. An immediate popup keeps focus, and an action without a pending interface returns to the map on the next update. To check speech, activate Manage city from the list and listen for city management without an intervening map announcement.
+- `CityPanel_CAI.lua` now appends dynamic ranged-strike rows to the city `SelectionActions` list:
+  - availability is gated by `CityManager.CanStartCommand(target, CityCommandTypes.RANGE_ATTACK)` for both the city center and each district owned by the selected city
+  - city rows reuse vanilla city targeting flow: `UI.SelectCity(city)` then `UI.SetInterfaceMode(InterfaceModeTypes.CITY_RANGE_ATTACK)`
+  - district rows reuse vanilla district targeting flow: `UI.DeselectAll()`, `UI.SelectDistrict(district)`, then `UI.SetInterfaceMode(InterfaceModeTypes.DISTRICT_RANGE_ATTACK)`
+  - these rows are CAI-only synthetic menu items, so they centralize strike-capable city and district attacks even though vanilla normally exposes them only on banners / minibanners
+- `CityPanel_CAI.lua` also appends dynamic WMD strike rows for strike-capable city districts such as missile silos:
+  - availability mirrors vanilla `UpdateWMDBanner()` instead of using `CanStartCommand(...)`: for each supported WMD type, CAI checks local stock through `player:GetWMDs():GetWeaponCount(wmd.Index)` and then calls `CityManager.GetCommandTargets(city, CityCommandTypes.WMD_STRIKE, parameters)` with the district plot as `PARAM_X0` / `PARAM_Y0`
+  - launch flow mirrors vanilla `OnICBMStrikeButtonClick(...)`: if already in `ICBM_STRIKE`, switch back to `SELECTION`, then `UI.SelectCity(city)`, `UILens.SetActive("Default")`, and finally `UI.SetInterfaceMode(InterfaceModeTypes.ICBM_STRIKE, parameters)` using the chosen weapon type and district plot
+  - CAI additionally jumps the cursor to the firing district plot before entering strike mode so the centralized action list stays spatially grounded
+  - `SelectionActions` -> `Tab`
+- City yield focus states in `GetCityData(city)` are stored in `data.YieldFilters[yieldType]` and map to:
+  - `YIELD_STATE.FAVORED`
+  - `YIELD_STATE.IGNORED`
+  - any other value = normal
+- City yield preferences use a native three-state model:
+  - `YIELD_STATE.FAVORED`
+  - `YIELD_STATE.IGNORED`
+  - neither state = normal
+- CityPanel helpers for yield preference changes:
+  - `OnCheckYield(yieldType, yieldName)` transitions normal to favored, or favored to ignored depending on the checkbox visual state
+  - `OnResetYieldToNormal(yieldType, yieldName)` transitions ignored back to normal
+  - `SetYieldFocus(yieldType)` and `SetYieldIgnore(yieldType)` are the lower-level command helpers used underneath
+- Compared against vanilla base `CityPanelOverview.lua`, current `CityPanel_CAI.lua` only exposes compact speech for summary, health, production summary, growth summary, housing summary, amenity/building counts, religion follower count, visible yields, and yield-focus state. It does not yet mirror most of the detailed left-panel overview content.
+- Vanilla base city panel overview exposes these information groups that CAI does not currently speak in structured form:
+  - breakdown tab: district count vs district cap, built districts with pillage state, each built building with pillage state, per-entry yield strings, wonders, and trading-post owners
+  - religion tab: pantheon belief, dominant religion, other religions in the city, and dominant-religion belief list
+  - amenities tab: city mood, growth/yield effect text, amenity advice, required amenities, and the detailed amenity-source breakdown
+  - housing tab: housing growth state, housing advice, and the detailed housing-source breakdown
+  - citizens/growth tab: gross food, food consumption, net food, growth threshold, happiness bonus, other growth modifiers, housing multiplier, occupation multiplier, modified food, and total surplus/deficit
+  - production tab: current production unit stats and explicit production queue rows
+- `CityPanel_CAI.lua` currently opens the same vanilla tabs and toggles through native callbacks / controls, but its spoken info registry in `CityInfo` does not include keys for those detailed overview breakdowns.
+- Base city-management ownership split confirmed from the decompiled UI:
+  - `CityPanel.lua` owns the compact selected-city shell, the overview toggle, the manage-citizens toggle, the purchase-tile toggle, and the enter/leave transitions for `InterfaceModeTypes.CITY_MANAGEMENT`.
+  - `CityPanelOverview.lua` owns the detailed left-side overview tabs and their data views: breakdown, religion, amenities, housing, citizens/growth math, current production detail, and production queue.
+  - `PlotInfo.lua` owns the in-world per-plot city-management overlays. In citizen management it exposes workable plots, specialist capacity meters, and locked-citizen icons; in tile purchase it exposes per-plot gold buttons and affordability tooltip state; it also owns tile-swap buttons and the city-yield overlay.
+  - `WorldInput.lua` does not own the city-management content itself. It only owns the `CITY_MANAGEMENT` mode routing, including enter/leave handlers, Escape-style key handling through `OnPlacementKeyUp`, and a pointer-up no-op so plot overlays, not world selection, consume interaction while the mode is active.
+- Expansion 1 adds loyalty/culture data to the city panel:
+  - main panel swaps the first stat from building count to current loyalty in `CityPanel_Expansion1.lua`
+  - overview adds a loyalty tab (`CityPanelCulture.lua`) with current/max loyalty, loyalty level, per-turn pressure status, detailed source breakdown, loyalty effects, loyalty advice, diplomatic presence, and assigned-governor details including establishment state / turns
+  - XP1 also changes citizens-growth math display to show loyalty growth modifiers instead of the old occupation-only wording, and adds governor-derived amenities in `ViewPanelAmenities`
+- Expansion 2 keeps the XP1 loyalty/governor culture tab and further adds a power tab (`CityPanelPower.lua`) with:
+  - consumed vs required power totals
+  - power status name and description
+  - consumed, required, and generated power-source breakdowns
+  - power advice
+- `CityPanel_CAI.lua` should include the same base / XP1 / XP2 `CityPanel` replacement chain that vanilla would load:
+  - base ruleset -> `CityPanel`
+  - Expansion 1 active -> `CityPanel_Expansion1`
+  - Expansion 2 active -> `CityPanel_Expansion2`
+- The city action list can open the expansion overview tabs through the overview context LuaEvents rather than loading those panels itself:
+  - XP1 / XP2 loyalty-governor overview -> `LuaEvents.CityPanel_ToggleOverviewLoyalty()`
+  - XP2 power overview -> `LuaEvents.CityPanel_ToggleOverviewPower()`
+- For the planned city-panel redo, the largest parity gaps are the overview subpanels and the XP1/XP2 dynamic tabs, not the main action buttons.
+
+## City Overview Panel
+
+- Vanilla city details are split across two UI contexts:
+  - `CityPanel.lua/.xml` is the compact selected-city HUD panel anchored at the bottom right. It shows city name, civ icon/health rings, buildings-or-loyalty summary, religion followers, amenities, housing, growth meter, production card/meter, per-turn yield focus checkboxes, next/previous city buttons, and checkboxes for overview, manage citizens, purchase tile, change production, gold purchase, and faith purchase.
+  - `CityPanelOverview.lua/.xml` is the left slide-out "City Details" panel. `CityPanel.Initialize()` raises `LuaEvents.CityPanel_OpenOverview()` so the context is loaded at startup, and `CityPanelOverview` stays hidden until opened.
+- Base overview visuals:
+  - parchment/blue left panel with city-name header, close button, rename button/edit box for owned cities, a vertical tab/icon rail, and a scrollable content area.
+  - Base tabs are Citizens/Health, Buildings, and Religion when `CAPABILITY_CITY_HUD_RELIGION_TAB` is available.
+  - Citizens/Health tab shows three stacked subpanels: amenities mood and effects, housing status and source breakdown, and citizen growth math.
+  - Buildings tab shows district count, built districts with nested built buildings, wonder list or no-wonders message, and trading-post list or no-trading-posts message. District/building/wonder rows have tooltips from `ToolTipHelper`.
+  - Religion tab shows pantheon belief, dominant religion follower count, dominant-religion beliefs with descriptions, other religions in the city, and a color-key list for founded religions. Selecting the tab activates the Religion lens.
+  - Production details exist in the same base overview file: `ViewPanelProductionNow` reads current production, unit stats, and description; `ViewPanelQueue` builds numbered queue entries. These panels are hidden in `HideAll()` but are still part of the context.
+- Base overview interaction:
+  - `ToggleOverviewTab(tabButton)` opens the panel if needed, selects the tab if different, or closes the panel if the same tab is selected again for the same city.
+  - `CityPanelOverview` listens to `LuaEvents.CityPanel_ToggleOverviewCitizens`, `CityPanel_ToggleOverviewBuildings`, and `CityPanel_ToggleOverviewReligion`.
+  - Close button, Escape, or right-click closes the overview, resets the active lens to Default, and sets interface mode to `SELECTION`.
+  - `RenameCity()` sends `CityManager.RequestCommand(city, CityCommandTypes.NAME_CITY, params)`. The city object does not expose the submitted name synchronously; the authoritative completion signal is `Events.CityNameChanged(playerID, cityID)`. An accessible rename editor must remain focused after submitting a changed nonblank name and close only when that event matches the pending owner/city, so focus restoration reads the updated live name rather than the pre-command name. Blank or unchanged submissions require no command and may close immediately.
+  - Base tab selection sets `CityDetails` lens for local cities and `EnemyCityDetails` plus `LuaEvents.ShowEnemyCityDetails(owner, cityId)` for enemy/espionage city views. Religion tab sets `Religion`.
+  - The compact `CityPanel` summary stat buttons call older event names (`CityPanel_ShowBreakdownTab`, `CityPanel_ShowReligionTab`, `CityPanel_ShowAmenitiesTab`, `CityPanel_ShowHousingTab`, `CityPanel_ShowCitizensTab`), while the overview file registers the `CityPanel_ToggleOverview*` events. Existing CAI code already uses the registered `CityPanel_ToggleOverview*` family for direct tab hotkeys.
+- Rise and Fall / XP1:
+  - `CityPanel_Expansion1.lua` includes base `CityPanel` and changes the compact first stat row from Buildings to Loyalty, using `city:GetCulturalIdentity():GetLoyalty()`. It also deselects a selected city when `Events.CityLoyaltyChanged` fires for that city.
+  - `CityPanelOverview_Expansion1.lua` includes base overview, overrides growth math for the XP1 rule path, adds governor amenity loss to the amenities breakdown, loads `CityPanelCulture` into `PanelDynamicTab`, and adds a Loyalty/Governor dynamic tab with icon `ICON_STAT_GOVERNOR`.
+  - Selecting the XP1 dynamic tab shows `CityPanelCulture`, activates the Loyalty lens, and raises `LuaEvents.CityPanelTabRefresh()`.
+  - `CityPanelCulture.lua/.xml` shows loyalty current/max/status, loyalty pressure tooltip/icon, potential transfer owner, detailed identity-source breakdown, total loyalty-per-turn line, loyalty effects, advisor text, diplomatic influence by civilization, and assigned governor identity/effects/establishment state. It listens to `CityPanelTabRefresh`, governor events, city selection, city loyalty changes, and enemy-city overview.
+- Gathering Storm / XP2:
+  - `CityPanel_Expansion2.lua` includes XP1 and overrides `DisplayGrowthTile()` so World Congress resolutions can suppress culture border growth display.
+  - `CityPanelOverview_Expansion2.lua` includes XP1 overview and, when `CAPABILITY_LENS_POWER` exists, loads `CityPanelPower` into `PanelDynamicTab`, adds a Power dynamic tab with icon `ICON_STAT_POWER`, listens to `LuaEvents.CityPanel_ToggleOverviewPower`, activates the Power lens, and raises `LuaEvents.CityPanelTabRefresh()`.
+  - `CityPanelPower.lua/.xml` shows consumed/current power, required power, power status and description, consumed/required/generated breakdown lines from `city:GetPower()`, advisor text, and a power-lens key. It listens to `CityPanelTabRefresh`, city selection, and enemy-city overview.
+- Accessibility-shape implication:
+  - Treat CityPanel compact actions and CityPanelOverview details as separate but linked surfaces. The compact city panel should continue to expose fast summary buckets and action hotkeys; the overview should get its own new-framework CAI mirror that follows vanilla open/close/tab/lens behavior.
+  - CAI's combined city-management action belongs on the compact city panel as a single input action (`CityManageCity`) that toggles the same combined citizen-management / tile-purchase flow the city action list exposes. Do not reintroduce separate `CityPurchaseTile` or `CityManageCitizens` hotkey entries for that surface.
+  - Best first mirror is a `Panel` containing a `TabControl` with pages for Citizens, Buildings, Religion, XP1 Loyalty/Governor, and XP2 Power. Each page should be rebuilt from live vanilla city data and/or the same API calls used by the vanilla panel, with `FocusKey` rows and manager capture/restore.
+  - Buildings should be a `Tree`: districts as expandable nodes, buildings as children, plus separate Wonder and Trading Post groups. Religion and Loyalty can also be trees/lists because most content is read-only structured rows. Power is a list grouped into status, consumed, required, generated, and lens key. Citizens should be grouped sections for amenities, housing, and growth math.
+  - Activation should preserve vanilla. Tab activation should call the vanilla `LuaEvents.CityPanel_ToggleOverview*` event or live tab button path, not only swap CAI pages, so lenses and close-on-same-tab behavior remain in sync. Close should follow vanilla close/Escape rather than popping CAI only. Rename should mirror the live edit box or call the same `CityCommandTypes.NAME_CITY` path after committing user text.
+  - Prefer live control text/tooltips when vanilla rows are visible, especially district/building/wonder tooltips, religion belief descriptions, loyalty/power status labels, and advisor text. Where vanilla content is built from data without stable controls, use the same APIs documented above and localized vanilla loc keys.

@@ -236,6 +236,7 @@ local function OpenConfirmDialog(rowIndex)
             end,
         },
     })
+    m_dialog:On("dismiss", CloseConfirmDialog)
     mgr:Push(m_dialog, PopupPriority.Current)
 end
 
@@ -277,7 +278,7 @@ local function BuildPanel()
     })
 
     m_list = mgr:CreateWidget(LIST_ID, "List", {
-        Label = function() return CAIText.ToString(Controls.Header_OriginText:GetText()) end,
+        Label = function() return Locale.Lookup("LOC_REPORTS_CITIES") end,
     })
     m_panel:AddChild(m_list)
 
@@ -290,10 +291,10 @@ local function PushPanel()
 end
 
 local function PopPanel()
-    CloseConfirmDialog()
     if mgr and m_panel then
         mgr:RemoveFromStack(PANEL_ID)
     end
+    CloseConfirmDialog()
     m_panel = nil
     m_list = nil
     m_liveRows = {}

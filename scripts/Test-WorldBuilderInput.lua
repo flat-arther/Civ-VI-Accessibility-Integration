@@ -126,12 +126,13 @@ local function contextFunction(name,env)
     return assert(load(body .. "\nreturn " .. name,"@WorldInput " .. name,"t",setmetatable(env,{__index=_G})))()
 end
 local update=contextFunction("OnUpdate",{
+    FinishSelectionAction=function() record("unit action") end,
     worldBuilderInput={Update=function() record("sight update") end},
     MovementActions_CAI={UpdatePendingMovementResult=function() record("movement") end},
     UnitMoveLog_CAI={Update=function() record("log") end},RevealAnnouncements_CAI={UpdateVisibility=function() record("reveal") end},
     CheckInput=function() record("input") end,mgr={OnUpdate=function() record("manager") end},
 })
-reset(); update(); check(trace()=="sight update,movement,log,reveal,input,manager","context retains update order")
+reset(); update(); check(trace()=="unit action,sight update,movement,log,reveal,input,manager","context retains update order")
 local moved=contextFunction("OnCAICursorMoved",{
     worldBuilderInput={OnCursorMoved=function() record("brush") end},
     UI={LookAtPlot=function() record("camera") end,PlaySound=function() record("sound") end},

@@ -585,6 +585,7 @@ function Initialize()
 end
 --#Accessibility integration
 include("caiUtils")
+PopupDialog.KeepWidgetThroughButtonActions()
 mgr = CAI:GetUIManager()
 include("LoadSaveHelpers_CAI")
 g_MenuType = LOAD_GAME
@@ -620,8 +621,8 @@ local function ShowQuickLoadDialog()
 		Label = function() return Locale.Lookup("LOC_YES") end,
 	})
 	yesButton:On("activate", function()
-		CloseQuickLoadDialog()
 		OnInputActionTriggered(m_QuickloadId)
+		CloseQuickLoadDialog()
 	end)
 
 	local noButton = mgr:CreateWidget(mgr:GenerateWidgetId("CAIQuickLoad_No"), "Button", {
@@ -669,11 +670,11 @@ local function OnCAIInputActionStarted(actionId)
 end
 
 local function ClosePanel()
-	CloseQuickLoadDialog()
 	if CAI_Panel then
 		mgr:RemoveFromStack(CAI_Panel:GetId())
         CAI_Panel = nil
 	end
+	CloseQuickLoadDialog()
 	CAI_LoadingFiles = false
     CAI_SaveTree = nil
     CAI_DirList = nil
@@ -864,7 +865,7 @@ local function BuildPanel()
 
 	-- 2a. Save tree (shown when not in directory view)
 	CAI_SaveTree = mgr:CreateWidget(mgr:GenerateWidgetId("CAILoadSaves"), "Tree", {
-		Label = function() return Controls.WindowHeader:GetText() end,
+		Label = GetSaveTreeLabel,
 		HiddenPredicate = function() return IsDirectoryBrowser() end,
 	})
 
@@ -873,7 +874,7 @@ local function BuildPanel()
 
 	-- 2b. Directory list (shown when in directory view)
 	CAI_DirList = mgr:CreateWidget(mgr:GenerateWidgetId("CAILoadDirs"), "List", {
-		Label = function() return Controls.WindowHeader:GetText() end,
+		Label = function() return Locale.Lookup("LOC_CAI_CONTENT_FILES_AND_FOLDERS") end,
 		HiddenPredicate = function() return not IsDirectoryBrowser() end,
 	})
 	CAI_Panel:AddChild(CAI_DirList)
@@ -1015,6 +1016,7 @@ OnFileListQueryResults = WrapFunc(OnFileListQueryResults, function(orig, list, i
     CAI_LoadingFiles = false
     orig(list, id)
 	if CAI_Panel and not mgr:GetWidgetById(CAI_Panel:GetId(), false) then
+		CAI_Panel:On("dismiss", function() OnBack() end)
 		mgr:Push(CAI_Panel, { priority = PopupPriority.Current})
 	end
 end)

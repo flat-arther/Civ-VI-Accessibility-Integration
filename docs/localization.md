@@ -193,3 +193,9 @@ is already registered for all 12 languages) in three blocks:
 4. Perform a final in-game check with Civ VI set to `<lang>` to confirm menus,
    leader picker, Civilopedia, tutorials, descriptions, and spoken key names
    read cleanly with no English fallback.
+
+## Locale
+
+- `Locale.Lookup(tag, ...)` — looks up a localized string by tag, with optional format args
+- `Locale.ToUpper(str)` — uppercase
+- `Locale.Compare(a, b)` — returns -1, 0, or 1

@@ -2244,6 +2244,7 @@ local function OpenBindingCapture(actionId, slot)
     -- our listener then tears down the CAI capture widget.
     bindingCaptureListener = function() CloseBindingCapture() end
     Events.InputGestureRecorded.Add(bindingCaptureListener)
+    bindingCaptureWidget:On("dismiss", function() StopActiveKeyBinding(); CloseBindingCapture() end)
     mgr:Push(bindingCaptureWidget, { priority = PopupPriority.Current })
     -- Defer BeginRecordingGestures by one frame so the activating Enter is
     -- fully drained from the input queue before the recorder turns on —
@@ -2904,14 +2905,10 @@ local function PopulateTabPage(tabEntry, tabPage, tabIdx)
     local panel = tabEntry[2]
     local primary
     if panel == Controls.KeyBindings then
-        keysTree = mgr:CreateWidget("CAIOptions_KeysTree", "Tree", {
-            Label = function() return Locale.Lookup("LOC_CAI_KEYBINDS_TREE") end,
-        })
+        keysTree = mgr:CreateWidget("CAIOptions_KeysTree", "Tree")
         primary = keysTree
     else
-        primary = mgr:CreateWidget("CAIOptions_Page" .. tabIdx .. "_List", "List", {
-            Label = function() return Locale.Lookup(tabEntry[3]) end,
-        })
+        primary = mgr:CreateWidget("CAIOptions_Page" .. tabIdx .. "_List", "List")
         if panel == Controls.GameOptions then
             AddSpecsTo(primary, gameTabSpecs)
         elseif panel == Controls.GraphicsOptions then
@@ -2979,10 +2976,10 @@ local function BuildOptionsRoot()
 end
 
 CloseOptions = function()
-    CloseKeysResetDialog()
     if rootPushed and optionsRoot then
         mgr:RemoveFromStack(optionsRoot:GetId())
     end
+    CloseKeysResetDialog()
     rootPushed   = false
     optionsRoot  = nil
     tabs         = nil
@@ -3000,6 +2997,7 @@ OnShow = WrapFunc(OnShow, function(orig)
     CloseOptions()
     BuildOptionsRoot()
     RebuildKeyBindingsTree()
+    optionsRoot:On("dismiss", function() OnCancel() end)
     mgr:Push(optionsRoot, { priority = PopupPriority.Current })
     rootPushed = true
 end)

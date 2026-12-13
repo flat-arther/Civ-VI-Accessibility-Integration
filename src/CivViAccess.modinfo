@@ -10,6 +10,7 @@
     <CompatibleVersions>2.0</CompatibleVersions>
   </Properties>
   <Files>
+    <File>Gameplay/CAIPillageRewards.lua</File>
     <File>UI/shared/CAIModSupport.lua</File>
     <File>UI/shared/CAIControl.lua</File>
     <File>UI/shared/CAICapturedDropdown.lua</File>
@@ -28,7 +29,49 @@
     <File>UI/inGame/CAITradeOrigin.lua</File>
     <File>UI/inGame/CAITradeOverview.lua</File>
     <File>UI/inGame/CAIUnitBrowser.lua</File>
+    <File>UI/inGame/CAINuclearCombatResults.lua</File>
     <File>Platforms/Windows/Audio/English(US)/225557858.wem</File>
+    <File>Platforms/Windows/Audio/English(US)/XP2_Cinematic_Intro_Speech.bnk</File>
+    <File>Platforms/Windows/Audio/957103901.wem</File>
+    <File>Platforms/Windows/Audio/XP2_Cinematic_Intro_MusicSFX.bnk</File>
+    <File>Platforms/Windows/Audio/English(US)/936544401.wem</File>
+    <File>Platforms/Windows/Audio/217506807.wem</File>
+    <File>Platforms/Windows/Audio/English(US)/912706072.wem</File>
+    <File>Platforms/Windows/Audio/658952642.wem</File>
+    <File>Platforms/Windows/Audio/English(US)/495959861.wem</File>
+    <File>Platforms/Windows/Audio/624257274.wem</File>
+    <File>Platforms/Windows/Audio/English(US)/979119695.wem</File>
+    <File>Platforms/Windows/Audio/858914778.wem</File>
+    <File>Platforms/Windows/Audio/English(US)/780825304.wem</File>
+    <File>Platforms/Windows/Audio/856351109.wem</File>
+    <File>Platforms/Windows/Audio/English(US)/914755412.wem</File>
+    <File>Platforms/Windows/Audio/1003758460.wem</File>
+    <File>Platforms/Windows/Audio/English(US)/596426551.wem</File>
+    <File>Platforms/Windows/Audio/647999551.wem</File>
+    <File>Platforms/Windows/Audio/English(US)/89301900.wem</File>
+    <File>Platforms/Windows/Audio/43049752.wem</File>
+    <File>Platforms/Windows/Audio/English(US)/257540.wem</File>
+    <File>Platforms/Windows/Audio/599094822.wem</File>
+    <File>Platforms/Windows/Audio/English(US)/369144808.wem</File>
+    <File>Platforms/Windows/Audio/758215605.wem</File>
+    <File>Platforms/Windows/Audio/English(US)/1019529763.wem</File>
+    <File>Platforms/Windows/Audio/824760546.wem</File>
+    <File>Platforms/Windows/Audio/English(US)/207798086.wem</File>
+    <File>Platforms/Windows/Audio/850088184.wem</File>
+    <File>Platforms/Windows/Audio/English(US)/Cinematic_Intro_Speech.bnk</File>
+    <File>Platforms/Windows/Audio/Cinematic_Intro_MusicSFX.bnk</File>
+    <File>Platforms/Windows/Audio/English(US)/Cinematic_Tutorials_Speech.bnk</File>
+    <File>Platforms/Windows/Audio/Cinematic_Tutorials_MusicSFX.bnk</File>
+    <File>Platforms/Windows/Audio/English(US)/Cinematics_Endgame_Speech.bnk</File>
+    <File>Platforms/Windows/Audio/Cinematics_Endgame_MusicSFX.bnk</File>
+    <File>Platforms/Windows/Audio/English(US)/XP1_Cinematic_Intro_Speech.bnk</File>
+    <File>Platforms/Windows/Audio/XP1_Cinematic_Intro_MusicSFX.bnk</File>
+    <File>Platforms/Windows/Audio/English(US)/XP2_Cinematics_Endgame_Speech.bnk</File>
+    <File>Platforms/Windows/Audio/XP2_Cinematics_Endgame_MusicSFX.bnk</File>
+    <File>Platforms/Windows/Audio/English(US)/XP3_DLC1_Cinematics_Endgame_Speech.bnk</File>
+    <File>Platforms/Windows/Audio/XP3_DLC1_Cinematics_Endgame_MusicSFX.bnk</File>
+    <File>Platforms/Windows/Movies/CAI_BlackDeath_en_US.bk2</File>
+    <File>Platforms/Windows/Movies/CAI_WarMachine_en_US.bk2</File>
     <File>version_CAI.lua</File>
     <File>UI/Replacements/BlackDeathScenario/MinimapPanel_BlackDeathScenario.lua</File>
     <File>UI/Replacements/PiratesScenario/MinimapPanel_PiratesScenario_CAIBase.lua</File>
@@ -158,6 +201,7 @@
     <File>UI/inGame/GreatWorksOverview_CAI.lua</File>
     <File>UI/inGame/GreatWorkShowcase_CAI.lua</File>
     <File>UI/inGame/InGameTopOptionsMenu_CAI.lua</File>
+    <File>UI/inGame/PausePanel_CAI.lua</File>
     <File>UI/inGame/WorldInput_CAI.lua</File>
     <File>UI/inGame/WorldTracker_CAI.lua</File>
     <File>UI/inGame/ChatPanel_CAI.lua</File>
@@ -379,6 +423,14 @@
     <File>Text/zh_Hans_CN/modinfo_CAI.xml</File>
     <File>Text/zh_Hant_HK/modinfo_CAI.xml</File>
   </Files>
+  <ActionCriteria>
+    <Criteria id="CAICinematicRiseAndFall">
+      <ModInUse>1B28771A-C749-434B-9053-D1380C553DE9</ModInUse>
+    </Criteria>
+    <Criteria id="CAICinematicGranColombia">
+      <ModInUse>9DE86512-DE1A-400D-8C0A-AB46EBBF76B9</ModInUse>
+    </Criteria>
+  </ActionCriteria>
   <!-- FRONTEND -->
   <FrontEndActions>
     <UpdateText id="CAI_LOC_FrontEnd">
@@ -537,10 +589,58 @@
     </ImportFiles>
     <UpdateAudio id="Expansion2Audio" criteria="Expansion2">
       <File>Platforms/Windows/Audio/English(US)/225557858.wem</File>
+      <File>Platforms/Windows/Audio/English(US)/XP2_Cinematic_Intro_Speech.bnk</File>
+      <File>Platforms/Windows/Audio/957103901.wem</File>
+      <File>Platforms/Windows/Audio/XP2_Cinematic_Intro_MusicSFX.bnk</File>
+      <File>Platforms/Windows/Audio/English(US)/1019529763.wem</File>
+      <File>Platforms/Windows/Audio/824760546.wem</File>
+      <File>Platforms/Windows/Audio/English(US)/XP2_Cinematics_Endgame_Speech.bnk</File>
+      <File>Platforms/Windows/Audio/XP2_Cinematics_Endgame_MusicSFX.bnk</File>
+    </UpdateAudio>
+    <UpdateAudio id="CAIBaseCinematicAudio">
+      <File>Platforms/Windows/Audio/English(US)/936544401.wem</File>
+      <File>Platforms/Windows/Audio/217506807.wem</File>
+      <File>Platforms/Windows/Audio/English(US)/912706072.wem</File>
+      <File>Platforms/Windows/Audio/658952642.wem</File>
+      <File>Platforms/Windows/Audio/English(US)/495959861.wem</File>
+      <File>Platforms/Windows/Audio/624257274.wem</File>
+      <File>Platforms/Windows/Audio/English(US)/979119695.wem</File>
+      <File>Platforms/Windows/Audio/858914778.wem</File>
+      <File>Platforms/Windows/Audio/English(US)/780825304.wem</File>
+      <File>Platforms/Windows/Audio/856351109.wem</File>
+      <File>Platforms/Windows/Audio/English(US)/914755412.wem</File>
+      <File>Platforms/Windows/Audio/1003758460.wem</File>
+      <File>Platforms/Windows/Audio/English(US)/596426551.wem</File>
+      <File>Platforms/Windows/Audio/647999551.wem</File>
+      <File>Platforms/Windows/Audio/English(US)/89301900.wem</File>
+      <File>Platforms/Windows/Audio/43049752.wem</File>
+      <File>Platforms/Windows/Audio/English(US)/257540.wem</File>
+      <File>Platforms/Windows/Audio/599094822.wem</File>
+      <File>Platforms/Windows/Audio/English(US)/Cinematic_Intro_Speech.bnk</File>
+      <File>Platforms/Windows/Audio/Cinematic_Intro_MusicSFX.bnk</File>
+      <File>Platforms/Windows/Audio/English(US)/Cinematic_Tutorials_Speech.bnk</File>
+      <File>Platforms/Windows/Audio/Cinematic_Tutorials_MusicSFX.bnk</File>
+      <File>Platforms/Windows/Audio/English(US)/Cinematics_Endgame_Speech.bnk</File>
+      <File>Platforms/Windows/Audio/Cinematics_Endgame_MusicSFX.bnk</File>
+    </UpdateAudio>
+    <UpdateAudio id="CAIRiseAndFallCinematicAudio" criteria="CAICinematicRiseAndFall">
+      <File>Platforms/Windows/Audio/English(US)/369144808.wem</File>
+      <File>Platforms/Windows/Audio/758215605.wem</File>
+      <File>Platforms/Windows/Audio/English(US)/XP1_Cinematic_Intro_Speech.bnk</File>
+      <File>Platforms/Windows/Audio/XP1_Cinematic_Intro_MusicSFX.bnk</File>
+    </UpdateAudio>
+    <UpdateAudio id="CAIClimateDefeatCinematicAudio" criteria="CAICinematicGranColombia">
+      <File>Platforms/Windows/Audio/English(US)/207798086.wem</File>
+      <File>Platforms/Windows/Audio/850088184.wem</File>
+      <File>Platforms/Windows/Audio/English(US)/XP3_DLC1_Cinematics_Endgame_Speech.bnk</File>
+      <File>Platforms/Windows/Audio/XP3_DLC1_Cinematics_Endgame_MusicSFX.bnk</File>
     </UpdateAudio>
   </FrontEndActions>
 
   <InGameActions>
+    <AddGameplayScripts id="CAI_PillageRewards">
+      <File>Gameplay/CAIPillageRewards.lua</File>
+    </AddGameplayScripts>
     <UpdateText id="CAI_LOC_Ingame">
       <File>Text/en_US/cai_text_ui.xml</File>
       <File>Text/en_US/AccessibilityPediaText_CAI.xml</File>
@@ -665,6 +765,7 @@
       <File>UI/inGame/CAITradeOrigin.lua</File>
       <File>UI/inGame/CAITradeOverview.lua</File>
       <File>UI/inGame/CAIUnitBrowser.lua</File>
+      <File>UI/inGame/CAINuclearCombatResults.lua</File>
       <File>version_CAI.lua</File>
       <File>UI/shared/CAI_logging.lua</File>
       <File>UI/shared/caiUtils.lua</File>
@@ -839,6 +940,8 @@
       <!-- RET does not import its original UI script; use the versioned base. -->
       <File>UI/Replacements/RealEraTracker/RealEraTracker_CAIBase.lua</File>
       <File>UI/inGame/ActionPanel_RealEraTracker_CAI.lua</File>
+      <File>Platforms/Windows/Movies/CAI_BlackDeath_en_US.bk2</File>
+      <File>Platforms/Windows/Movies/CAI_WarMachine_en_US.bk2</File>
     </ImportFiles>
 
     <ReplaceUIScript id="CAI_RealEraTracker">
@@ -1080,6 +1183,14 @@
         <LoadOrder>999999999</LoadOrder>
         <LuaContext>InGameTopOptionsMenu</LuaContext>
         <LuaReplace>UI/inGame/InGameTopOptionsMenu_CAI.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+
+    <ReplaceUIScript id="CAI_PausePanel">
+      <Properties>
+        <LoadOrder>999999999</LoadOrder>
+        <LuaContext>PausePanel</LuaContext>
+        <LuaReplace>UI/inGame/PausePanel_CAI.lua</LuaReplace>
       </Properties>
     </ReplaceUIScript>
 

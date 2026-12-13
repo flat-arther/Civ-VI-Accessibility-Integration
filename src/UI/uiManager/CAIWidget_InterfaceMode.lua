@@ -4,8 +4,20 @@
 -- and back to Shell on focus leave.
 
 ---@class InterfaceModeWidget : ContainerWidget
+---@field PendingConfirmation? DialogWidget
 InterfaceModeWidget = setmetatable({}, { __index = ContainerWidget })
 InterfaceModeWidget.__index = InterfaceModeWidget
+
+-- Native controls have closed. Keep only their inert dialog above the mode
+-- until WorldInput processes the corresponding interface change.
+function InterfaceModeWidget:HoldConfirmation(dialog)
+    if not dialog or not self.Manager or self.Manager:GetTop() ~= dialog then return false end
+    dialog:ClearChildren()
+    dialog:SetDefaultActionWidget(nil)
+    dialog.TrapInput = true
+    self.PendingConfirmation = dialog
+    return true
+end
 
 ---@param mgr UIScreenManager
 ---@param id string
@@ -16,6 +28,7 @@ function InterfaceModeWidget.Create(mgr, id, props)
     w.Id = id
     w.Type = "InterfaceMode"
     w.Role = "InterfaceMode"
+    w.SpeechSettings = { Role = false }
     w.Manager = mgr
 
     w:On("focus_enter", function() mgr:SetInputContext(InputContext.World) end)

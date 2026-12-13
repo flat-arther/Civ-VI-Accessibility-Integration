@@ -1,0 +1,67 @@
+# Governors
+
+[Documentation index](index.md)
+
+## Panels and assignments
+
+- `GovernorPanel.lua` / `GovernorDetailsPanel.lua` / `GovernorAssignmentChooser.lua` (decompiled/DLC/Expansion1/UI/Additions/ and decompiled/DLC/Expansion2/UI/Additions/):
+  - Governors are not part of `GovernmentScreen`. They are a separate popup family opened from `LaunchBar.OnOpenGovernors()` through `LuaEvents.GovernorPanel_Open()` / `_Close()`, tracked by `LaunchBar`'s `isGovernorPanelOpen` flag, and treated as one of the mutually exclusive major popups.
+  - There is no base-game governor screen context in `Assets/UI/InGame.xml`; governors are expansion-era content. The screen family consists of:
+    - `GovernorPanel`: the main horizontally scrolling governor roster.
+    - `GovernorDetailsPanel`: an inline child context declared inside `GovernorPanel.xml` (`LuaContext ID="DetailsPanel"`), used for the promotion tree / biography view.
+    - `GovernorAssignmentChooser`: a separate popup used when assigning or reassigning a governor to a city.
+  - Main roster layout (`GovernorPanel.xml`):
+    - Full-screen tiled governor background with top header `LOC_GOVERNORS_TITLE`.
+  - Two summary counters near the top: available governor titles and spent governor titles.
+  - Governor title summaries must not read `Controls.GovernorTitlesAvailable` / `GovernorTitlesSpent`: vanilla refreshes those controls when `Open()` calls `Refresh()`, while its governor event handlers refresh only if the context is visible, so their hidden-screen text can be stale. The shared `GetTitleCountsText()` used by both roster views and the global `O` readout formats live `PlayerGovernors:GetGovernorPoints()` and `GetGovernorPointsSpent()` values directly through `LOC_CAI_GOVERNOR_SUMMARY`.
+    - One horizontal `ScrollPanel` of tall governor columns (`GovernorInstanceStack`), each about `234x680`.
+    - Each standard governor column shows portrait, name plaque, title, turns-to-establish stat, loyalty / identity-pressure stat, a short status block, earned promotions list, available promotions list, and footer buttons for `Details` plus `Assign` or `Appoint`.
+    - Assigned governors swap to the "column on" art; unassigned governors stay on the darker "column off" art. Neutralized governors show a large neutralized overlay plus a dimmed fade layer.
+  - Secret-society pseudo-governors are integrated into the same roster ahead of normal governors. The code identifies them with `IsCannotAssign(governorDef)` and uses the alternate `SocietyGovernorInstance` art (`Secret_Column_BackgroundTile`, `Secret_NamePlaque`, `SocietyIcon`). They never expose assignment, only details / appoint / promote.
+  - Main roster interaction:
+    - `Appoint` triggers `PlayerOperations.APPOINT_GOVERNOR`.
+    - `Assign` opens `GovernorAssignmentChooser` through `LuaEvents.GovernorAssignmentChooser_RequestAssignment(...)`.
+    - `Details` opens `GovernorDetailsPanel` through `LuaEvents.GovernorDetailsPanel_OpenDetails(...)`.
+    - The screen auto-opens or refreshes on governor-related notifications (`NOTIFICATION_GOVERNOR_APPOINTMENT_AVAILABLE`, `_OPPORTUNITY_AVAILABLE`, `_PROMOTION_AVAILABLE`, `_IDLE`, and Secret Society level-up).
+    - Closing with Escape / close button calls `PlayerRequestClose()`, which marks `localPlayer:GetGovernors():SetTitleConsidered(true)` if the player had not yet considered the title prompt.
+  - Details view layout (`GovernorDetailsPanel.xml`):
+    - Left profile card: selected portrait, name/title plaque, scrollable biography text, establish-turn / identity-pressure stats, governor status lines, and an assign / reassign / appoint button for normal governors.
+    - The biography region is a plain `ScrollPanel` containing `GovernorBioLabel`; `GovernorDetailsPanel.Refresh()` fills it directly from `Locale.Lookup(pGovernorDef.Description)`, so CAI can mirror biography text from the governor definition in row tooltips instead of scraping promotion controls.
+    - Right promotion area (`PromotionAnchor`): a large promotion panel with either a 3-column tree for standard governors or a vertical list for secret societies.
+    - Bottom button row: `Back` when nothing is queued, `Confirm` when a promotion is currently selected.
+  - Standard promotion-tree behavior:
+    - Base ability is shown separately at the top.
+    - Non-base promotions are positioned by `GovernorPromotions.Column` and `Level`, producing a fixed 3x3 visual tree with prerequisite connector art (`ReqLinesLeft`, `ReqLinesRight`, `ReqLinesDown`).
+    - Clicking an earnable promotion only selects it first (`m_SelectedPromotion`); confirming the choice is a second explicit step via the `Confirm` button or Enter key.
+    - Already-owned promotions are disabled and shown in a completed visual state; locked promotions are disabled; available promotions stay clickable unless the screen is read-only.
+    - Vanilla uses `playerGovernors:CanEarnPromotion(governorHash, promotionHash)` as the individual promotion clickability test. The UI does not separately expose "missing prerequisite" versus "cannot afford a governor title right now"; both collapse into the disabled / locked branch when `CanEarnPromotion` is false.
+  - Secret-society promotion behavior:
+    - Uses a simple vertical list rather than the 3x3 branch tree.
+    - Hidden promotions use `GetPromotionHiddenName()` / `GetPromotionHiddenDescription()` until prerequisites are met.
+    - Hidden future promotions are marked with `FireFX_SecretSocietySmoke`.
+  - Assignment chooser layout and flow (`GovernorAssignmentChooser.xml` / `.lua`):
+    - A left slide-out panel (`AssignmentChooserSlideAnim`) opens over the world.
+    - Top panel shows the selected city, the incoming governor summary, and when relevant the outgoing governor summary.
+    - Bottom panel is a scrollable list of city rows. Each row mirrors a city-banner card, showing city name, capital marker, current / projected identity pressure, governor icon if one is already present, and establish turns.
+    - On open, the chooser activates the Loyalty lens and usually moves the camera to the governor's currently assigned city or to a newly selected city. Closing restores the default lens unless the player is already in `VIEW_MODAL_LENS`.
+    - Selecting a city updates the top panel preview only; actual assignment requires pressing `Confirm`.
+    - Confirm sends `PlayerOperations.ASSIGN_GOVERNOR`. If the target city already has one of the local player's governors, vanilla shows a yes/no replacement confirmation first.
+  - XP1 versus XP2:
+    - XP1 and XP2 both ship the full governor panel family under their own DLC folders.
+    - The biggest XP2-only behavior difference is read-only gating during World Congress. `GovernorPanel_Expansion2.IsReadOnly()` returns `Game.GetWorldCongress():IsInSession()`, and the XP2 details panel receives that state so appoint / assign / promote affordances disable cleanly during congress.
+    - Secret Society support is already present throughout these later governor-panel files (roster art, icon, hidden-promotion smoke, notification hash), so CAI should treat that as part of the modern governor experience whenever the associated content is active.
+  - Accessibility-shape implication: this is a three-stage flow, not one flat screen:
+    - Stage 1: governor roster across columns.
+    - Stage 2: per-governor promotion / biography details.
+    - Stage 3: city assignment chooser with world-camera / loyalty-lens context.
+    - A good CAI integration should preserve those stages as separate push/pop surfaces, keep normal versus secret-society governors distinct, expose promotion trees structurally, and speak assignment consequences before confirmation instead of flattening everything into one long list.
+  - CAI's Governor roster defaults to a sortable `DataTable`; Alt+2 selects the retained detailed tree and Alt+1 returns to the table. `UI/GovernorPanelViewMode` remembers `table` or `tree`, with absent or invalid values falling back to table. Both views use governor definition indexes as stable row keys and share one sort. The tree-only `Order governors by` dropdown exposes natural order plus both directions for Name, semantic Status, establishment speed, identity pressure, and earned-promotion count. Natural order preserves vanilla's Secret Society appointed/candidate groups before ordinary appointed/candidate groups. Status sorting uses the displayed state bands Established, appointed Secret Society, establishing, needs assignment, neutralized, available for appointment, and unavailable; remaining establishment or neutralization turns refine the applicable bands. Establishment speed reads `PlayerGovernors:GetTurnsToEstablish(governorHash)`, identity pressure reads `GameInfo.Governors.IdentityPressure`, and unassignable Secret Society governors return nil for both so the shared `DataTable`/tree comparators leave them last in either direction. The two stat headers scan the captured vanilla rows for `TransitionStrengthLabel` and `IdentityPressureLabel` tooltips—the same sources used by tree-row speech—and fall back to `LOC_GOVERNOR_TRANSITION_STRENGTH_TOOLTIP` and `LOC_GOVERNOR_IDENTITY_PRESSURE_TOOLTIP`. Earned-promotion counts exclude the automatic base ability; the cell starts with the numeric count and then names and describes every owned non-base promotion. Only the Name cell exposes the governor title, biography, and base ability as its tooltip, preventing repeated tooltip speech while moving across the other columns. The active table header and tree dropdown use the same semantic descriptions: A-to-Z/Z-to-A, active/unavailable first, fastest/slowest first, lowest/highest first, or fewest/most first. Focusing either roster view continues to rebuild the existing promotion grid/list, and row activation preserves vanilla appoint or assign/reassign behavior.
+  - Activating an unappointed governor in either CAI roster view opens a CAI confirmation dialog before spending the title. Ordinary governors ask `Appoint <name>?`; definitions identified by vanilla `IsCannotAssign(governorDef)` ask `Join <society>?`. Confirm rechecks `CanAppoint`, `CanEverAppointGovernor`, read-only state, and current ownership before preserving vanilla `OnAppointGovernor` / `PlayerOperations.APPOINT_GOVERNOR`; cancel or Escape makes no request. `Events.GovernorAppointed` closes the dialog, after which ordinary governors continue into vanilla assignment while Secret Societies remain on the roster.
+  - `GovernorAssignmentChooser_CAI.lua` now uses a Pantheon-style CAI overlay for stage 3:
+    - the CAI chooser itself is only a `List` of city rows, not a mirrored preview panel
+    - row labels speak just city name plus capital marker
+    - row tooltips read the live vanilla row controls for current governor, identity-pressure before/after, establish turns, and disabled reasons
+    - activating a CAI row drives the live vanilla row button's `DoLeftClick()` instead of calling `OnSelectCity(...)` directly, so vanilla keeps ownership of camera movement, loyalty-lens activation, and preview rebuild
+    - the CAI confirmation dialog is populated from the live top preview controls after vanilla selection updates them
+    - when the preview's current-governor slot is the vanilla no-governor placeholder, `AddGovernorInstance(..., nil, nil, ..., true)` hides `IdentityPressureContainer` and `TurnsToEstablishIcon`; CAI must honor those hidden states so stale identity-pressure / establish-turn tooltips are not spoken after `LOC_GOVERNOR_ASSIGNMENT_NO_GOVERNOR`
+    - confirmation drives the live vanilla `ConfirmButton:DoLeftClick()`; dialog-only reselect/escape is CAI-local because vanilla has no equivalent sub-step control

@@ -78,7 +78,7 @@ local function BuildPanel()
     m_vanillaButtons = {}
 
     m_panel = mgr:CreateWidget(PANEL_ID, "Panel", {
-        Label = function() return Locale.Lookup("LOC_CAI_PANTHEON_CHOOSER_LIST") end,
+        Label = function() return Locale.Lookup("LOC_ACTION_PANEL_NEEDS_PANTHEON") end,
     })
 
     m_list = mgr:CreateWidget(LIST_ID, "List", {
@@ -121,10 +121,10 @@ local function PushPanel()
 end
 
 local function PopPanel()
-    CloseConfirmDialog()
     if mgr and m_panel then
         mgr:RemoveFromStack(PANEL_ID)
     end
+    CloseConfirmDialog()
     m_panel = nil
     m_list = nil
     m_vanillaButtons = {}
@@ -145,6 +145,15 @@ Close = WrapFunc(Close, function(orig)
     PopPanel()
     orig()
 end)
+
+ConfirmPantheon = WrapFunc(ConfirmPantheon, function(orig)
+    -- Keep the confirmation above the chooser until vanilla opens Religion.
+    local dialog = m_dialog
+    m_dialog = nil
+    orig()
+    if dialog then mgr:RemoveFromStack(dialog:GetId()) end
+end)
+Controls.ConfirmPantheonButton:RegisterCallback(Mouse.eLClick, ConfirmPantheon)
 
 OnInputHandler = WrapFunc(OnInputHandler, function(orig, input)
     if mgr and mgr:GetWidgetById(PANEL_ID) then

@@ -120,6 +120,7 @@ function Initialize()
 end
 --#Accessibility integration
 include("caiUtils")
+PopupDialog.KeepWidgetThroughButtonActions()
 
 local mgr = CAI:GetUIManager()
 

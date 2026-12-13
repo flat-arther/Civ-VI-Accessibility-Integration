@@ -462,6 +462,7 @@ local function CAI_BuildKickVoteDialog()
 
     if m_caiKickVoteDialog then
         m_caiKickVoteDialog.Id = KICK_DIALOG_ID
+        m_caiKickVoteDialog:On("dismiss", CAI_RemoveKickVoteDialog)
         mgr:Push(m_caiKickVoteDialog, { priority = PopupPriority.Current })
     end
 end
@@ -600,8 +601,8 @@ end
 
 local function CAI_PopPanel()
     if mgr then
-        CAI_RemoveKickVoteDialog()
         mgr:RemoveFromStack(CHAT_PANEL_ROOT_ID)
+        CAI_RemoveKickVoteDialog()
     end
     m_caiPanel = nil
     m_caiChatInput = nil

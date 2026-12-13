@@ -156,4 +156,526 @@ for _, name in ipairs({ "ChooseArtifact", "DisloyalCityChooser", "EspionageEscap
             "dialog close restores its owner")
     end
 end
+do
+    local mgr = Harness.CreateManager()
+    Harness.Run("src/UI/uiManager/helpers/CAIWidgetHelpers_DialogBuilder.lua")
+    CAIWidgetHelpers_DialogBuilder.Install(mgr)
+    local world = mgr:CreateWidget("popup-world", "Panel", { Label = "World" })
+    mgr:Push(world, 99)
+    local owner = mgr:CreateWidget("popup-owner", "Panel", { Label = "Owner" })
+    mgr:Push(owner, PopupPriority.Low)
+
+    local native = { PopupControls = {}, Controls = {} }
+    local title = ""
+    native.Controls.PopupTitle = { GetText = function() return title end }
+    function native:Open()
+        self.shown = true
+    end
+    function native:Close()
+        self.shown = false
+        self.PopupControls = {}
+    end
+    function native:AddButton(label, callback, command)
+        local control = {
+            GetText = function() return label end,
+            GetToolTipString = function() return "" end,
+            IsDisabled = function() return false end,
+            RegisterCallback = function(self, _, handler) self.action = handler end,
+            DoLeftClick = function(self) self.action() end,
+        }
+        local function action()
+            self:Close()
+            if callback then callback() end
+        end
+        control:RegisterCallback(Mouse.eLClick, action)
+        self.PopupControls[#self.PopupControls + 1] = {
+            Type = "Button", Control = control, Callback = action, Command = command,
+        }
+    end
+    local nativeAddButton = native.AddButton
+    native.COMMAND_CONFIRM = "confirm"
+    native.COMMAND_CANCEL = "cancel"
+    PopupDialog = native
+    ContextPtr = { IsHidden = function() return false end }
+    Harness.Run("src/UI/shared/PopupDialog.lua", function(source)
+        return assert(source:match("%-%-#Accessibility integration(.-)%-%-#End of accessibility integration"))
+    end)
+    PopupDialog.KeepWidgetThroughButtonActions()
+
+    local function open(label, callback)
+        title = label
+        native:AddButton("OK", callback, "confirm")
+        native:Open()
+        return mgr:GetTop(), native.PopupControls[1]
+    end
+    local function collectSpeech(action)
+        local speech = {}
+        local speak = Speak
+        Speak = function(line) speech[#speech + 1] = line end
+        action()
+        Speak = speak
+        return speech
+    end
+
+    local _, dismissed = open("Dismiss")
+    local speech = collectSpeech(dismissed.Callback)
+    check(mgr:GetTop() == owner and #speech == 1 and speech[1] == "Owner", "ordinary dismissal returns to the owner")
+
+    local _, refresh = open("Refresh", function() owner:SetLabel("Updated owner") end)
+    speech = collectSpeech(refresh.Callback)
+    check(mgr:GetTop() == owner and #speech == 1 and speech[1] == "Updated owner",
+        "a surviving owner is announced after its callback updates the view")
+
+    local original, handoff = open("Handoff", function()
+        check(not native.shown and #native.PopupControls == 0, "native close precedes the screen action")
+        mgr:RemoveFromStack(owner:GetId())
+        open("Replacement")
+    end)
+    speech = collectSpeech(function() handoff.Control:DoLeftClick() end)
+    check(mgr:GetTop():GetLabel() == "Replacement" and not mgr:GetWidgetById(original:GetId()),
+        "replacement stays open after old dialog cleanup")
+    check(#speech == 2 and speech[1] == "Replacement", "handoff speaks the replacement directly")
+    native:Close()
+    check(mgr:GetTop() == world, "programmatic close removes the replacement")
+
+    owner = mgr:CreateWidget("popup-owner", "Panel", { Label = "Owner" })
+    mgr:Push(owner, PopupPriority.Low)
+    local removal, confirm = open("Confirm", function() mgr:RemoveFromStack(owner:GetId()) end)
+    speech = collectSpeech(confirm.Callback)
+    check(mgr:GetTop() == world and #speech == 1 and speech[1] == "World" and not mgr:GetWidgetById(removal:GetId()),
+        "native confirm command announces only the surviving view")
+
+    local _, rejected = open("Rejected", function() error("native action failed") end)
+    local ok, err = pcall(rejected.Callback)
+    check(not ok and err:find("native action failed", 1, true) and mgr:GetTop() == world,
+        "callback error propagates after dialog cleanup")
+
+    for _, actionName in ipairs({ "OnYes", "OnExitGame" }) do
+        local pause = mgr:CreateWidget("CAIInGameTopOptionsMenu_Panel", "Panel", { Label = "Pause Menu" })
+        mgr:Push(pause, PopupPriority.High)
+        local noop = function() end
+        local hide, exitRequested
+        local function startExit() exitRequested = true end
+        local env = setmetatable({
+            include = noop, fixtureOwner = pause,
+            CAIModSupport = { IsPiratesScenarioActive = noop, IsCivRoyaleScenarioActive = noop },
+            PopupDialog = { KeepWidgetThroughButtonActions = noop },
+            Events = { CloudGameQuit = { Add = noop, Remove = noop }, CloudGameKilled = { Add = noop, Remove = noop } },
+            ContextPtr = { SetHideHandler = function(_, handler) hide = handler end, SetInputHandler = noop },
+            OnYes = startExit, OnExitGame = startExit, OnCloudGameQuit = noop, OnCloudGameKilled = noop,
+        }, { __index = _G })
+        local path = "src/UI/inGame/InGameTopOptionsMenu_CAI.lua"
+        local file = assert(io.open(path, "rb"))
+        local source = file:read("a"); file:close()
+        assert(load(source .. "\nm_Panel = fixtureOwner", "@" .. path, "t", env))()
+        local _, exit = open("Exit", env[actionName])
+        speech = collectSpeech(exit.Callback)
+        check(exitRequested and mgr:GetTop() == world and #speech == 1 and speech[1] == "World",
+            actionName .. " removes the pause menu before dismissing its dialog")
+        hide()
+        check(mgr:GetTop() == world, "later native hide leaves the surviving view in place")
+    end
+
+    native.AddButton = nativeAddButton
+    local pause = mgr:CreateWidget("CAIInGameTopOptionsMenu_Panel", "Panel", { Label = "Pause Menu" })
+    mgr:Push(pause, PopupPriority.High)
+    local cloudExitCalls = 0
+    local pauseEnv = setmetatable({
+        include = function() end, fixtureOwner = pause,
+        CAIModSupport = { IsPiratesScenarioActive = function() end, IsCivRoyaleScenarioActive = function() end },
+        ContextPtr = { SetHideHandler = function() end, SetInputHandler = function() end },
+        OnYes = function() end,
+        DoPBCDelete = function() title = "Deleting"; native:Open() end,
+        OnCloudGameQuit = function() end,
+    }, { __index = _G })
+    pauseEnv.OnCloudGameKilled = function(_, success)
+        cloudExitCalls = cloudExitCalls + 1
+        native:Close()
+        if success then
+            title = "Cloud game deleted"
+            native:Open()
+            pauseEnv.OnYes()
+        end
+    end
+    Events.CloudGameKilled.Add(pauseEnv.OnCloudGameKilled)
+    local pauseFile = assert(io.open("src/UI/inGame/InGameTopOptionsMenu_CAI.lua", "rb"))
+    local pauseSource = pauseFile:read("a"); pauseFile:close()
+    assert(load(pauseSource .. "\nm_Panel = fixtureOwner", "@InGameTopOptionsMenu_CAI.lua", "t", pauseEnv))()
+    pauseEnv.DoPBCDelete()
+    check(mgr:GetTop().TrapInput, "in-game cloud progress traps input")
+    speech = collectSpeech(function() Events.CloudGameKilled(42, true) end)
+    check(cloudExitCalls == 1 and #speech == 1 and speech[1] == "Cloud game deleted",
+        "in-game cloud completion announces success once without the pause menu")
+    native:Close()
+
+    native.AddButton = nativeAddButton
+    local noop = function() end
+    local nativeExit
+    local room = mgr:CreateWidget("CAIStagingRoom_Panel", "Panel", { Label = "Staging" })
+    mgr:Push(room, PopupPriority.Low)
+    local stageEnv = setmetatable({
+        include = noop, ContextPtr = { ClearUpdate = noop },
+        OnQuitGame_Start = function() open("Quitting") end,
+        OnEndGame_Start = function() open("Deleting") end,
+        OnCloudGameQuit = function(_, success)
+            native:Close()
+            if success then nativeExit() else open("Cloud operation failed") end
+        end,
+        OnHandleExitRequest = noop,
+        testRoom = room,
+    }, { __index = _G })
+    stageEnv.OnCloudGameKilled = stageEnv.OnCloudGameQuit
+    local path = "src/UI/frontEnd/Multiplayer/StagingRoom.lua"
+    local file = assert(io.open(path, "rb"))
+    local source = assert(file:read("a"):match("%-%-#Accessibility integration(.-)%-%-#End of accessibility integration"))
+    file:close()
+    assert(load(source .. "\nCAI_Panel = testRoom", "@" .. path, "t", stageEnv))()
+    mgr.WidgetHelpers.RemoveLeaderPickerPanel = noop
+    nativeExit = stageEnv.OnHandleExitRequest
+    stageEnv.OnQuitGame_Start()
+    check(mgr:GetTop().TrapInput, "cloud quit progress traps input while the request is pending")
+    speech = collectSpeech(function() stageEnv.OnCloudGameQuit(42, false) end)
+    check(#speech == 2 and speech[1] == "Cloud operation failed", "cloud failure hands focus directly to the error dialog")
+    native:Close()
+    stageEnv.OnEndGame_Start()
+    speech = collectSpeech(function() stageEnv.OnCloudGameKilled(42, true) end)
+    check(mgr:GetTop() == world and #speech == 1 and speech[1] == "World",
+        "cloud delete completion skips the closing staging room")
+
+    native.AddButton = nativeAddButton
+    local lobby = mgr:CreateWidget("CAILobbyPanel", "Panel", { Label = "Lobby" })
+    mgr:Push(lobby, PopupPriority.Low)
+    local codeAccepted = true
+    local lobbyEnv = setmetatable({
+        include = noop, ContextPtr = { SetInputHandler = noop }, Initialize = noop,
+        m_kPopupDialog = native, Network = { JoinGameByJoinCode = function() return codeAccepted, true end },
+    }, { __index = _G })
+    path = "src/UI/frontEnd/Multiplayer/Lobby.lua"
+    file = assert(io.open(path, "rb"))
+    source = assert(file:read("a"):match("%-%-#Accessibility integration(.-)%-%-#End of accessibility integration"))
+    file:close()
+    assert(load(source, "@" .. path, "t", lobbyEnv))()
+    lobbyEnv.Initialize()
+    local wait, join = open("Join code", function() lobbyEnv.OnJoinCodeCommit("example") end)
+    speech = collectSpeech(join.Callback)
+    check(mgr:GetTop() == wait and #speech == 0 and wait.TrapInput,
+        "accepted join code keeps the dialog until Joining Room is ready")
+    local joining = mgr:CreateWidget("joining-test", "Panel", { Label = "Joining Room" })
+    speech = collectSpeech(function()
+        mgr:Push(joining, PopupPriority.Current)
+        LuaEvents.CAI_JoiningRoomReady()
+    end)
+    check(mgr:GetTop() == joining and #speech == 1 and speech[1] == "Joining Room" and not mgr:GetWidgetById(wait:GetId()),
+        "accepted join code hands focus directly to Joining Room")
+    mgr:RemoveFromStack(joining:GetId())
+    codeAccepted = false
+    local function showJoinFailure() open("Join failed") end
+    LuaEvents.MultiplayerPopup.Add(showJoinFailure)
+    open("Join code")
+    speech = collectSpeech(function() lobbyEnv.OnJoinCodeCommit("example") end)
+    check(#speech == 2 and speech[1] == "Join failed", "an immediately rejected join code skips the lobby")
+    LuaEvents.MultiplayerPopup.Remove(showJoinFailure)
+    native:Close()
+    mgr:RemoveFromStack(lobby:GetId())
+
+    native.AddButton = nativeAddButton
+    local function onPopupOpen(id, callback)
+        title = id
+        native:AddButton("Yes", callback, native.COMMAND_CONFIRM)
+        native:AddButton("No", noop, native.COMMAND_CANCEL)
+        native:Open()
+    end
+    LuaEvents.OnRaisePopupInGame.Add(onPopupOpen)
+    local env = setmetatable({
+        include = noop, OnPopupOpen = onPopupOpen, IsTutorialRunning = function() return false end,
+        ContextPtr = { SetInputHandler = noop, SetShutdown = noop },
+    }, { __index = _G })
+    local file = assert(io.open("src/UI/inGame/InGamePopup_CAI.lua", "rb"))
+    local source = file:read("a"); file:close()
+    assert(load(source, "@src/UI/inGame/InGamePopup_CAI.lua", "t", env))()
+    local placementId = "CAIWorldInputDistrictPlacementMode"
+    local placement = mgr:CreateWidget(placementId, "Panel", { Label = "Placement" })
+    mgr:Push(placement, PopupPriority.Low)
+    LuaEvents.OnRaisePopupInGame("PlaceDistrictAt_X1_Y1", noop)
+    speech = collectSpeech(native.PopupControls[2].Callback)
+    check(mgr:GetTop() == placement and #speech == 1 and speech[1] == "Placement",
+        "declining a district confirmation returns to placement")
+
+    LuaEvents.OnRaisePopupInGame("PlaceDistrictAt_X1_Y1", noop)
+    local placementDialog = mgr:GetTop()
+    speech = collectSpeech(native.PopupControls[1].Callback)
+    check(mgr:GetTop() == placementDialog and #speech == 0 and mgr:HandleInput(Harness.Key(Keys.VK_RETURN)),
+        "accepted district confirmation waits for delayed placement teardown without accepting more input")
+    speech = collectSpeech(function()
+        mgr:RemoveFromStack(placementId)
+        LuaEvents.CAI_PlacementWidgetRemoved(placementId)
+    end)
+    check(mgr:GetTop() == world and #speech == 1 and speech[1] == "World",
+        "placement teardown takes focus directly to the world view")
+
+    placement = mgr:CreateWidget("CAIWorldInputBuildingPlacementMode", "Panel", { Label = "Wonder Placement" })
+    mgr:Push(placement, PopupPriority.Low)
+    LuaEvents.OnRaisePopupInGame("PlaceWonderAt_X1_Y1", noop)
+    placementDialog = mgr:GetTop()
+    speech = collectSpeech(native.PopupControls[1].Callback)
+    check(mgr:GetTop() == placementDialog and #speech == 0,
+        "accepted wonder confirmation waits for delayed placement teardown")
+    speech = collectSpeech(function()
+        mgr:RemoveFromStack(placement:GetId())
+        LuaEvents.CAI_PlacementWidgetRemoved(placement:GetId())
+    end)
+    check(mgr:GetTop() == world and #speech == 1 and speech[1] == "World",
+        "delayed wonder placement announces the world without re-reading placement")
+
+    placement = mgr:CreateWidget("CAIWorldInputBuildingPlacementMode", "Panel", { Label = "Wonder Placement" })
+    mgr:Push(placement, PopupPriority.Low)
+    LuaEvents.OnRaisePopupInGame("PlaceWonderAt_X1_Y1", function()
+        mgr:RemoveFromStack(placement:GetId())
+        LuaEvents.CAI_PlacementWidgetRemoved(placement:GetId())
+    end)
+    speech = collectSpeech(native.PopupControls[1].Callback)
+    check(mgr:GetTop() == world and #speech == 1 and speech[1] == "World",
+        "synchronous wonder placement removes its dialog immediately after the action")
+
+    -- Exercise the real WorldInput teardown and update with a delayed mode event.
+    local modeId = 1
+    local context = setmetatable({
+        mgr = mgr, m_caiGameViewWidget = world, InterfaceModeTypes = {},
+        UI = { GetInterfaceMode = function() return modeId end, PlaySound = noop },
+        CAICursor = { InvalidateCityScope = noop }, interfaceModes = { Build = noop },
+        FinishSelectionAction = noop, worldBuilderInput = { Update = noop },
+        MovementActions_CAI = { UpdatePendingMovementResult = noop }, UnitMoveLog_CAI = { Update = noop },
+        RevealAnnouncements_CAI = { UpdateVisibility = noop }, CheckInput = noop,
+    }, { __index = _G })
+    file = assert(io.open("src/UI/inGame/WorldInput_CAI.lua", "rb"))
+    source = file:read("a"):gsub("\r\n", "\n"); file:close()
+    local changed, update = assert(load(
+        source:match("local function ReleaseModeConfirmation.-local function OnInterfaceChanged.-\nend") ..
+        "\n" .. source:match("local function OnUpdate%(%).-\nend") ..
+        "\nreturn OnInterfaceChanged, OnUpdate", "targeting exit", "t", context))()
+    local function target()
+        modeId = 1
+        local mode = mgr:CreateWidget("CAIWorldInputTargetingMode", "InterfaceMode", { Label = "Targeting" })
+        mode.ModeId = modeId
+        context.m_caiCurrentInterfaceWidget = mode
+        mgr:Push(mode)
+        return mode
+    end
+    local function accept() modeId = 0 end
+    local function finish()
+        local lines = collectSpeech(function() changed(1, 0) end)
+        check(mgr:GetTop() == world and #lines == 1 and lines[1] == "World", "only map focus after confirmation")
+    end
+    for _, id in ipairs({ "ConfirmWMDStrike", "ConfirmICBMStrike" }) do
+        local mode = target()
+        LuaEvents.OnRaisePopupInGame(id, accept)
+        native.PopupControls[2].Callback()
+        check(mgr:GetTop() == mode, "cancel restores targeting")
+        LuaEvents.OnRaisePopupInGame(id, noop)
+        native.PopupControls[1].Callback()
+        update()
+        check(mgr:GetTop() == mode, "unchanged native mode releases rejected confirmation")
+        LuaEvents.OnRaisePopupInGame(id, accept)
+        speech = collectSpeech(native.PopupControls[1].Callback)
+        update()
+        check(#speech == 0 and mgr:GetTop() == mode.PendingConfirmation, "confirmation waits for mode removal")
+        finish()
+    end
+
+    local yes
+    context.include, context.IsExpansion1Active, context.IsExpansion2Active = noop, noop, noop
+    context.ContextPtr = { SetShowHandler = noop, SetHideHandler = noop, SetInputHandler = noop, IsHidden = noop }
+    context.CAIControl = { IsVisible = noop }
+    context.Controls = { Targets = { GetChildren = function() return {} end } }
+    context.Controls.Yes = { GetText = function() return "Yes" end, GetToolTipString = noop,
+        IsDisabled = noop, IsHidden = noop, DoLeftClick = function() yes(); context.OnClose() end }
+    context.Controls.No = context.Controls.Yes
+    context.OnClose = noop
+    context.OnShow = function(_, _, _, callback) yes = callback end
+    file = assert(io.open("src/UI/inGame/DeclareWarPopup_CAI.lua", "rb"))
+    assert(load(file:read("a"), "declare war", "t", context))(); file:close()
+    local mode = target()
+    context.OnShow(0, {}, 0, accept)
+    context.OnClose()
+    check(mgr:GetTop() == mode and modeId == 1, "dismissal leaves targeting active")
+    context.OnShow(0, {}, 0, accept)
+    speech = collectSpeech(function() mgr:GetTop()._defaultActionChild:Emit("activate") end)
+    check(#speech == 0 and mgr:GetTop() == mode.PendingConfirmation, "war confirmation waits for mode removal")
+    finish()
+    target()
+    context.OnShow(0, {}, 0, function() accept(); changed(1, 0) end)
+    speech = collectSpeech(function() mgr:GetTop()._defaultActionChild:Emit("activate") end)
+    check(mgr:GetTop() == world and #speech == 1 and speech[1] == "World", "synchronous war confirmation restores map once")
+end
+
+for _, screen in ipairs({ "PantheonChooser", "EspionageChooser" }) do
+    local mgr = Harness.CreateManager({ [screen] = true })
+    local world = mgr:CreateWidget("handoff-world", "Panel", { Label = "World" })
+    mgr:Push(world, 98)
+    local prefix = screen == "PantheonChooser" and "CAIPantheon" or "CAIEspionageChooser"
+    local owner = mgr:CreateWidget(prefix .. "_Panel", "Panel", { Label = "Chooser" })
+    mgr:Push(owner, 99)
+    local controls = { RegisterCallback = function(self, _, fn) self.action = fn end }
+    local noop = function() end
+    local env = setmetatable({
+        ContextPtr = { SetInputHandler = noop, SetShutdown = noop, IsHidden = function() return false end },
+        Controls = { ConfirmPantheonButton = controls, ConfirmButton = controls,
+            CancelButton = { RegisterCallback = noop }, CloseButton = { RegisterCallback = noop } },
+        Close = noop,
+        fixtureOwner = owner,
+        fixtureDialog = mgr:CreateWidget("handoff-confirmation", "Panel", { Label = "Confirmation" }),
+    }, { __index = _G })
+    local stage, travel, travelRequests, travelAvailable = "destination", false, 0, true
+    if screen == "PantheonChooser" then
+        local religion = mgr:CreateWidget("religion-result", "Panel", { Label = "Religion" })
+        local tree = mgr:CreateWidget("religion-result-tree", "Tree", { Label = "Beliefs" })
+        religion:AddChild(tree)
+        local path = "src/UI/inGame/ReligionScreen_CAI.lua"
+        local file = assert(io.open(path, "rb"))
+        local source = file:read("a"):gsub("\r\n", "\n"); file:close()
+        local rebuildSource = assert(source:match("(local function CAI_RebuildTree%(%)\n.-\nend)"))
+        local rebuildReligion = assert(load(rebuildSource .. "\nreturn CAI_RebuildTree", "@" .. path, "t", {
+            mgr = mgr, m_ui = { panel = religion, tree = tree }, ContextPtr = env.ContextPtr, ipairs = ipairs,
+            CAI_UpdatePlayerData = noop, GetFoundedReligions = function() return {} end, RebuildSetupPanel = noop,
+            CreateMyReligionRow = function()
+                return mgr:CreateWidget("my-religion-row", "TreeItem", { Label = "My Religion" })
+            end,
+        }))()
+        env.fixtureDialog:AddChild(mgr:CreateWidget("pantheon-confirm-test", "Button", { Label = "Confirm Pantheon" }))
+        env.ConfirmPantheon = function()
+            env.Close()
+            rebuildReligion()
+            mgr:Push(religion, PopupPriority.Low)
+        end
+    else
+        env.Controls.MissionPanel = { IsHidden = function() return stage == "destination" end }
+        env.Controls.DestinationPanel = { IsHidden = function() return stage ~= "destination" end }
+        env.Controls.DestinationChooserButtons = { IsHidden = function() return stage ~= "preview" end }
+        env.fixtureDestination = mgr:CreateWidget("spy-destination", "Button", { Label = "Destination" })
+        env.fixtureMission = mgr:CreateWidget("spy-mission", "Button", { Label = "Mission" })
+        owner:AddChildren({ env.fixtureDestination, env.fixtureMission })
+        env.fixtureSpy = {}
+        env.UnitOperationTypes = { PARAM_X = 1, PARAM_Y = 2, SPY_TRAVEL_NEW_CITY = 3 }
+        env.Map = { GetPlot = function() return {} end }
+        env.UnitManager = { CanStartOperation = function() return travelAvailable end }
+        env.Refresh = noop
+        env.OnSelectDestination = function()
+            stage = "preview"
+            env.Refresh()
+        end
+        env.TeleportToSelectedCity = function()
+            if travelAvailable then travelRequests = travelRequests + 1 end
+        end
+        env.OnConfirmPlacement = function()
+            if travel then
+                env.TeleportToSelectedCity()
+            else
+                stage = "mission"
+                env.Refresh()
+            end
+        end
+    end
+    local path = "src/UI/inGame/" .. screen .. "_CAI.lua"
+    local file = assert(io.open(path, "rb"))
+    local source = file:read("a"); file:close()
+    local fixture = "\nm_panel = fixtureOwner\n"
+    if screen == "EspionageChooser" then
+        fixture = fixture .. [[
+RebuildWidgets = function() end
+m_caiSpy, m_destTree, m_missionList = fixtureSpy, fixtureDestination, fixtureMission
+fixtureDestination:SetHiddenPredicate(function() return not m_caiIsDestinationMode end)
+fixtureMission:SetHiddenPredicate(function() return m_caiIsDestinationMode end)
+]]
+    end
+    local setDialog = assert(load(source .. fixture .. "return function(dialog) m_dialog = dialog end", "@" .. path, "t", env))()
+    if screen == "EspionageChooser" then
+        mgr:SetFocus(env.fixtureDestination)
+        local before = #Harness.Speech
+        env.OnSelectDestination({ GetX = function() return 1 end, GetY = function() return 2 end })
+        check(#Harness.Speech == before and mgr:GetFocusedWidget() == env.fixtureDestination,
+            "native mission preview keeps destination focus until placement is confirmed")
+    end
+    setDialog(env.fixtureDialog)
+    mgr:Push(env.fixtureDialog, PopupPriority.Current)
+    local before = #Harness.Speech
+    controls.action()
+    local heard = table.concat(Harness.Speech, " ", before + 1)
+    if screen == "PantheonChooser" then
+        check(heard == "Religion Beliefs My Religion" and mgr:GetTop():GetId() == "religion-result",
+            "pantheon confirm moves directly to Religion")
+    else
+        check(heard:find("Mission", 1, true) and not heard:find("Destination", 1, true)
+            and mgr:GetFocusedWidget():GetId() == "spy-mission", "same-city assignment announces the refreshed mission view")
+        travel = true
+        travelAvailable = false
+        local unavailableDialog = mgr:CreateWidget("unavailable-travel", "Panel", { Label = "Confirmation" })
+        setDialog(unavailableDialog)
+        mgr:Push(unavailableDialog, PopupPriority.Current)
+        controls.action()
+        check(travelRequests == 0 and mgr:GetTop() == owner, "unavailable spy travel returns to the chooser")
+
+        travelAvailable = true
+        local travelDialog = mgr:CreateWidget("travel-confirmation", "Panel", { Label = "Confirmation" })
+        setDialog(travelDialog)
+        mgr:Push(travelDialog, PopupPriority.Current)
+        before = #Harness.Speech
+        controls.action()
+        controls.action()
+        check(travelRequests == 1 and mgr:GetTop() == travelDialog and #Harness.Speech == before,
+            "accepted spy travel keeps its confirmation until the chooser closes")
+        env.Close()
+        check(table.concat(Harness.Speech, " ", before + 1) == "World" and mgr:GetTop() == world,
+            "spy travel announces the surviving world view")
+    end
+end
+do
+    local mgr = Harness.CreateManager()
+    local menu = mgr:CreateWidget("scenario-test-menu", "Panel", { Label = "Main Menu" })
+    local setup = mgr:CreateWidget("CAIScenarioSetup_Panel", "Panel", { Label = "Scenario Setup" })
+    mgr:Push(menu, PopupPriority.Low)
+    mgr:Push(setup, PopupPriority.Current)
+    mgr.WidgetHelpers = { RemoveLeaderPickerPanel = function() end }
+    local starts = 0
+    local noop = function() end
+    local env = setmetatable({
+        include = noop,
+        Initialize = noop, OnHide = noop,
+        ContextPtr = { SetInputHandler = noop },
+        OnStartButton = function() starts = starts + 1 end,
+    }, { __index = _G })
+    local path = "src/UI/frontEnd/ScenarioSetup.lua"
+    local file = assert(io.open(path, "rb"))
+    local source = assert(file:read("a"):match("%-%-#Accessibility integration(.-)%-%-#End of accessibility integration"))
+    file:close()
+    local setPanel = assert(load(source .. "\nreturn function(panel) CAI_Panel = panel end", "@" .. path, "t", env))()
+    setPanel(setup)
+    env.Initialize()
+    env.OnStartButton()
+    env.OnStartButton()
+    check(starts == 1 and mgr:GetTop() == setup, "scenario Start launches once while native setup is still visible")
+    LuaEvents.MainMenu_LaunchError()
+    env.OnHide()
+    check(CAI:GetUIManager() == mgr and mgr:GetTop() == menu, "an aborted launch permits ordinary focus restoration")
+
+    setup = mgr:CreateWidget("CAIScenarioSetup_Panel", "Panel", { Label = "Scenario Setup" })
+    mgr:Push(setup, PopupPriority.Current)
+    setPanel(setup)
+    env.OnStartButton()
+    local before = #Harness.Speech
+    env.OnHide()
+    check(starts == 2 and CAI:GetUIManager() == nil, "hiding a launched scenario shuts down the frontend manager")
+    check(#Harness.Speech == before, "scenario launch does not announce Main Menu or a wait widget")
+
+    local menuPath = "src/UI/frontEnd/MainMenu.lua"
+    file = assert(io.open(menuPath, "rb"))
+    local menuSource = file:read("a"):gsub("\r\n", "\n"); file:close()
+    local shutdownSource = assert(menuSource:match("(OnShutdown = WrapFunc%(OnShutdown, function%(orig, %.%.%.%)\n.-\nend%))"))
+    local menuEnv = setmetatable({ mgr = mgr, OnShutdown = noop }, { __index = _G })
+    assert(load(shutdownSource, "@" .. menuPath, "t", menuEnv))()
+    local loadingManager = mgr:New()
+    CAI.UIManager = loadingManager
+    menuEnv.OnShutdown()
+    check(CAI:GetUIManager() == loadingManager, "late Main Menu shutdown leaves the loading manager active")
+end
+
 print("UI layering: " .. count .. " assertions passed")

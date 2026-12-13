@@ -74,6 +74,27 @@
     <Replace Tag="LOC_CAI_TUTORIAL_MODS_SCREEN_TITLE" Language="pt_BR">
       <Text>Tutorial de Conteúdo Adicional</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_TITLE" Language="pt_BR">
+      <Text>Tutorial de gerenciamento de cidade</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CITY_MANAGEMENT" Language="pt_BR">
+      <Text>Gerenciamento de cidade</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SCANNER" Language="pt_BR">
+      <Text>No scanner mundial, Gerenciamento de cidade agrupa os hexágonos pelo estado atual. Por exemplo, um distrito bloqueado aparece em Hexágonos bloqueados. Em Rendimentos, cada hexágono aparece em cada tipo de rendimento que produz, em ordem decrescente de quantidade. O primeiro hexágono em Alimento é o que mais produz alimento.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_CITIZENS" Language="pt_BR">
+      <Text>Mova o cursor pelo mapa como de costume para ouvir o estado de cada hexágono. Em um hexágono que possa ser trabalhado, pressione Enter para fixar um cidadão nele. Se ninguém estiver trabalhando ali, a cidade alocará um cidadão. Pressione Enter novamente para desbloquear o hexágono e permitir que a cidade realoque esse cidadão.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SPECIALISTS" Language="pt_BR">
+      <Text>Em um distrito com vagas para especialistas, você ouve o número de vagas ocupadas e o total de vagas. Pressione Enter para mudar a alocação e ouça a nova contagem.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_PURCHASE" Language="pt_BR">
+      <Text>Em um hexágono à venda, você ouve o custo em ouro e se pode pagar por ele. Pressione Enter para comprá-lo imediatamente.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SWAP" Language="pt_BR">
+      <Text>Em um hexágono trocável, pressione Control Enter para transferi-lo de outra cidade sua para esta. Pressione Escape para sair do gerenciamento de cidade.</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_TITLE" Language="pt_BR">
       <Text>Tutorial de visão geral da cidade</Text>
     </Replace>

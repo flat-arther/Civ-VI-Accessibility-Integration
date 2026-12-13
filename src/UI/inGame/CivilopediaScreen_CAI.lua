@@ -857,6 +857,7 @@ local function EnsureRootBuilt()
     m_ui.panel = mgr:CreateWidget(PANEL_ID, "Panel", {
         Label = function() return Controls.WindowTitle:GetText() end,
     })
+    m_ui.panel:On("dismiss", function() OnClose() end)
     m_ui.panel:AddInputBindings({
         {
             Key = Keys.VK_LEFT,

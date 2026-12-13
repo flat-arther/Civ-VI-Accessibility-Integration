@@ -205,6 +205,48 @@ local function FormatBinding(binding)
     return table.concat(parts, "+")
 end
 
+---Mirror the engine's live keyboard gesture labels into widget bindings.
+---Key names use the same localized catalog as input help; modifier order may vary.
+---@param actionId number
+---@return InputBinding[]
+function H.GetActionKeyBindings(actionId)
+    local result = {}
+    local modifiers = {
+        { key = Keys.VK_CONTROL, field = "IsControl" },
+        { key = Keys.VK_SHIFT, field = "IsShift" },
+        { key = Keys.VK_ALT, field = "IsAlt" },
+    }
+    for index = 0, 1 do
+        local gesture = Input.GetGestureDisplayString(actionId, index)
+        if gesture and gesture ~= "" then
+            local remaining = gesture:gsub("%s", "")
+            local binding = { IsControl = false, IsShift = false, IsAlt = false }
+            for _ = 1, 3 do
+                local consumed = false
+                for _, modifier in ipairs(modifiers) do
+                    local prefix = GetKeyDisplayName(modifier.key):gsub("%s", "") .. "+"
+                    if remaining:sub(1, #prefix) == prefix then
+                        binding[modifier.field] = true
+                        remaining = remaining:sub(#prefix + 1)
+                        consumed = true
+                        break
+                    end
+                end
+                if not consumed then break end
+            end
+            for key in pairs(KEY_NAMES) do
+                if GetKeyDisplayName(key):gsub("%s", "") == remaining then
+                    binding.Key = key
+                    result[#result + 1] = binding
+                    break
+                end
+            end
+            if not binding.Key then LogWarn("InputHelp: cannot mirror action gesture " .. gesture) end
+        end
+    end
+    return result
+end
+
 --#endregion
 
 --#region Input action collection

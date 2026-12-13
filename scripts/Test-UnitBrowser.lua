@@ -246,4 +246,95 @@ for _, kind in ipairs({ "table", "number", "string", "boolean", "ifunction" }) d
 end
 local chunk, message = load(source, "@UnitPanel_CAI syntax")
 check(chunk ~= nil, "UnitPanel syntax: " .. tostring(message))
+
+-- Exercise the two contexts with the real stack and delayed native mode events.
+local function section(text, first, last)
+    local start = assert(text:find(first, 1, true))
+    return text:sub(start, assert(text:find(last, start, true)) - 1)
+end
+local worldFile = assert(io.open("src/UI/inGame/WorldInput_CAI.lua", "rb"))
+local world = worldFile:read("a"); worldFile:close()
+local mode, mapFocus = 0, 0
+local function root(id)
+    return mgr:CreateWidget(id, "List", { GetLabel = function() return id end })
+end
+mgr:RemoveFromStack(base:GetId())
+local map = root("map")
+map:On("focus_enter", function() mapFocus = mapFocus + 1 end)
+mgr:Push(map, 99)
+local env = setmetatable({
+    mgr = mgr, m_caiGameViewWidget = map, UNIT_ACTION_LIST_ID = "actions",
+    UI = { GetInterfaceMode = function() return mode end },
+    InterfaceModeTypes = { MOVE_TO = 1 },
+    interfaceModes = {
+        GetData = function(id) return id > 0 end,
+        Build = function(id) return root("mode" .. id) end,
+    },
+    CAICursor = { InvalidateCityScope = function() end, EnsureCityScopePosition = function() end },
+    GetSelectedUnit = function() end, GetUnitInfoName = function() return "unit" end,
+    CreateBuildImprovementsSubMenu = function() end, GetUnitActionEntries = function() return {} end,
+    AddSyntheticPromoteActionIfNeeded = function() end,
+}, { __index = _G })
+local open, run, update, changed = assert(load(
+    section(source, "local function RunUnitListAction", "local function CreateUnitActionMenuItem") ..
+    section(source, "local g_unitActionSuspendToken", "local function OpenUnitActionList") ..
+    section(world, "local function GetInterfaceWidgetData", "local function OnCityScopeStateChanged") ..
+    [[LuaEvents.CAISelectionActionDispatched.Add(OnSelectionActionDispatched)
+    return function() UnitActionList = BuildUnitActionList({}); mgr:Push(UnitActionList, 100) end,
+        RunUnitListAction, FinishSelectionAction, OnInterfaceChanged]], "unit action lifecycle", "t", env))()
+for _, id in ipairs({ 1, 2 }) do
+    open()
+    run(function() mode = id end)
+    run(function() error("duplicate action") end)
+    update()
+    check(mgr:GetTop() == env.UnitActionList, "wait for a live mode's pending widget")
+    changed(0, id)
+    check(not env.UnitActionList and mgr:GetTop():GetId() == "mode" .. id, "close beneath new mode")
+    check(mapFocus == id, "no intermediate map focus")
+    mgr:RemoveFromStack("mode" .. id)
+    mode, env.m_caiCurrentInterfaceWidget = 0, nil
+end
+open()
+run(function() mgr:Push(root("popup")) end)
+check(not env.UnitActionList and mgr:GetTop():GetId() == "popup", "immediate popup keeps focus")
+mgr:RemoveFromStack("popup")
+open()
+run(function() end)
+update()
+check(mgr:GetTop() == map and mapFocus == 5, "ordinary action restores normal map focus")
+open()
+run(function() end)
+env.CloseUnitActionList()
+open()
+update()
+check(mgr:GetTop() == env.UnitActionList, "stale completion cannot close a reopened list")
+env.CloseUnitActionList()
+
+local cityFile = assert(io.open("src/UI/inGame/CityPanel_CAI.lua", "rb"))
+local city = cityFile:read("a"); cityFile:close()
+env.UI.GetHeadSelectedCity = function() return {} end
+env.GetCityInfoData = function(c) return {}, c end
+env.GetCityInfoName = function() return "Bursa" end
+env.GetCityRangeStrikeActions = function() return {} end
+env.GetCityWMDStrikeActions = function() return {} end
+env.GetOrderedCityActionIds = function() return { 1 } end
+env.GetActionNameWithBindingText = function() return "Manage city" end
+env.GetActionDescriptionIfDistinct = function() return "" end
+local calls = 0
+env.CityActionMap = { { IsEnabled = function() return true end,
+    helper = function() calls = calls + 1; mode = 3 end } }
+assert(load(section(city, "local CITY_ACTION_LIST_ID", "function BuildCityActionData") ..
+    section(city, "local function MakeCityActionMenuItem", "function OpenCityActionList"),
+    "city action lifecycle", "t", env))()
+local before = mapFocus
+local list = env.BuildCityActionList()
+env.CityActionList = list
+mgr:Push(list, 100)
+list.Children[1]:Emit("activate")
+list.Children[1]:Emit("activate")
+update()
+check(calls == 1 and mgr:GetTop() == list, "Manage city awaits its widget once")
+changed(0, 3)
+check(not env.CityActionList and mgr:GetTop():GetId() == "mode3", "city management takes focus")
+check(mapFocus == before, "no map focus before city management")
 print("Unit browser: " .. assertions .. " assertions passed")

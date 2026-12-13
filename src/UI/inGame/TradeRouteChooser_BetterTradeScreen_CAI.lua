@@ -151,6 +151,18 @@ local function CloseConfirmDialog()
     end
 end
 
+-- BTS builds these parameters inside its native RequestTradeRoute function.
+local function CanStartTradeRoute(trader, destination)
+    if not trader or not destination then return false end
+    local params = {
+        [UnitOperationTypes.PARAM_X0] = destination:GetX(),
+        [UnitOperationTypes.PARAM_Y0] = destination:GetY(),
+        [UnitOperationTypes.PARAM_X1] = trader:GetX(),
+        [UnitOperationTypes.PARAM_Y1] = trader:GetY(),
+    }
+    return UnitManager.CanStartOperation(trader, UnitOperationTypes.MAKE_TRADE_ROUTE, nil, params)
+end
+
 -- bestSorted is true when the dialog was opened from the "repeat the best route"
 -- button: that flow always automates from the top of the CAI sort, so it skips
 -- the per-route repeat checkbox and drives top-sort automation on confirm.
@@ -166,6 +178,7 @@ function OpenConfirmDialog(routeInfo, bestSorted)
     })
 
     local content = { summary }
+    local routeRequested = false
 
     -- "Repeat this route" automation lives inside the dialog for a normal route
     -- pick. The best-sorted flow is itself an automation choice, so it omits it.
@@ -173,6 +186,7 @@ function OpenConfirmDialog(routeInfo, bestSorted)
     if not bestSorted then
         repeatCb = mgr:CreateWidget(mgr:GenerateWidgetId("CAITradeRoute_RepeatCb"), "Checkbox", {
             Label = function() return Locale.Lookup("LOC_CAI_TRADE_REPEAT_ROUTE") end,
+            DisabledPredicate = function() return routeRequested end,
         })
         repeatCb:SetFocusSound(HOVER_SOUND)
         repeatCb:SetChecked(false, true)
@@ -181,6 +195,7 @@ function OpenConfirmDialog(routeInfo, bestSorted)
 
     local confirmBtn = mgr:CreateWidget(mgr:GenerateWidgetId("CAITradeRoute_Confirm"), "Button", {
         Label = function() return Locale.Lookup("LOC_ROUTECHOOSER_BEGIN_ROUTE_BUTTON") end,
+        DisabledPredicate = function() return routeRequested end,
     })
     confirmBtn:SetFocusSound(HOVER_SOUND)
     confirmBtn:On("activate", function()
@@ -188,9 +203,13 @@ function OpenConfirmDialog(routeInfo, bestSorted)
 
         -- Capture the trader before RequestTradeRoute deselects it.
         local traderUnit = UI.GetHeadSelectedUnit()
-        local traderID = traderUnit and traderUnit:GetID() or nil
-
-        CloseConfirmDialog()
+        local destination = CAITradeData.ResolveCity(routeInfo.DestinationCityPlayer, routeInfo.DestinationCityID)
+        if not CanStartTradeRoute(traderUnit, destination) then
+            LogMessage("BTS trade route is no longer available at confirmation")
+            CloseConfirmDialog()
+            return
+        end
+        local traderID = traderUnit:GetID()
 
         -- Drive automation ourselves so "repeat best route" uses the CAI sort,
         -- not BTS's visual sort bar. Clear the vanilla checkboxes so
@@ -198,19 +217,20 @@ function OpenConfirmDialog(routeInfo, bestSorted)
         if Controls.RepeatRouteCheckbox then Controls.RepeatRouteCheckbox:SetCheck(false) end
         if Controls.FromTopSortEntryCheckbox then Controls.FromTopSortEntryCheckbox:SetCheck(false) end
 
+        -- Keep the dialog on top until the native chooser closes.
+        routeRequested = true
         RequestTradeRoute()
 
-        if traderID then
-            if bestSorted then
-                AutomateTrader(traderID, true, BuildCaiSortSettings())
-            elseif repeatChecked then
-                AutomateTrader(traderID, true)
-            end
+        if bestSorted then
+            AutomateTrader(traderID, true, BuildCaiSortSettings())
+        elseif repeatChecked then
+            AutomateTrader(traderID, true)
         end
     end)
 
     local cancelBtn = mgr:CreateWidget(mgr:GenerateWidgetId("CAITradeRoute_Cancel"), "Button", {
         Label = function() return Locale.Lookup("LOC_CAI_TRADE_ROUTE_CANCEL") end,
+        DisabledPredicate = function() return routeRequested end,
     })
     cancelBtn:SetFocusSound(HOVER_SOUND)
     cancelBtn:On("activate", function()
@@ -231,7 +251,7 @@ function OpenConfirmDialog(routeInfo, bestSorted)
                 MSG = KeyEvents.KeyUp,
                 Description = "LOC_CAI_KB_CLOSE",
                 Action = function()
-                    CloseConfirmDialog()
+                    if not routeRequested then CloseConfirmDialog() end
                     return true
                 end,
             },
@@ -457,10 +477,10 @@ local function PushPanel()
 end
 
 local function PopPanel()
-    CloseConfirmDialog()
     if mgr and m_panel then
         mgr:RemoveFromStack(PANEL_ID)
     end
+    CloseConfirmDialog()
     m_panel = nil
     m_filter = nil
     m_tree = nil

@@ -567,27 +567,89 @@ end
 include ("caiUtils")
 local mgr = CAI:GetUIManager()
 local DialogWidget = nil ---@type UIWidget|nil
+local DialogOwner = nil
+
+local function TakeDialogWidget()
+    local widget = DialogWidget
+    DialogWidget = nil
+    DialogOwner = nil
+    return widget
+end
+
+local function RemoveDialogWidget(widget)
+    if widget and mgr:GetWidgetById(widget:GetId()) then
+        mgr:RemoveFromStack(widget:GetId())
+    end
+end
+
+function PopupDialog.KeepWidgetThroughAction(action, holdAfterAction, command)
+    local widget = TakeDialogWidget()
+    if not widget then return action() end
+
+    local ok, err = xpcall(action, debug and debug.traceback or tostring)
+    if not ok or not holdAfterAction or not holdAfterAction(widget, command) then
+        RemoveDialogWidget(widget)
+    end
+    if not ok then error(err, 0) end
+end
+
+function PopupDialog.TrapActiveWidgetInput()
+    if DialogWidget then DialogWidget.TrapInput = true end
+end
+
+-- Opt in from screens whose native button actions can close or replace their owner.
+function PopupDialog.KeepWidgetThroughButtonActions(holdAfterAction)
+    PopupDialog.AddButton = WrapFunc(PopupDialog.AddButton, function(orig, self, label, callback, ...)
+        local count = #self.PopupControls
+        orig(self, label, callback, ...)
+        if not callback or #self.PopupControls == count then return end
+
+        local button = self.PopupControls[#self.PopupControls]
+        if button.Type ~= "Button" then return end
+        local nativeAction = button.Callback
+        local function RunAction()
+            if DialogOwner ~= self then return nativeAction() end
+
+            -- Native Close still resets the controls before the callback. Keep
+            -- this widget on the stack until the screen has finished its action.
+            return PopupDialog.KeepWidgetThroughAction(nativeAction, holdAfterAction, button.Command)
+        end
+        button.Callback = RunAction
+        button.Control:RegisterCallback(Mouse.eLClick, RunAction)
+    end)
+end
 
 PopupDialog.Open = WrapFunc(PopupDialog.Open, function(orig, self, optionalID)
     orig(self, optionalID)
     if ContextPtr:IsHidden() then return end
     
     if not mgr then return end
-    if DialogWidget then
-        mgr:RemoveFromStack(DialogWidget:GetId())
-        DialogWidget = nil
-    end
+    RemoveDialogWidget(TakeDialogWidget())
     DialogWidget = mgr.WidgetHelpers.CreatePopupDialog(self)
     if not DialogWidget then return end
+    DialogOwner = self
+    -- Buttonless progress dialogs represent in-flight native operations.
+    local hasButtons = false
+    local cancelButton
+    for _, control in ipairs(self.PopupControls) do
+        if control.Type == "Button" then
+            hasButtons = true
+            if control.Command == PopupDialog.COMMAND_CANCEL then cancelButton = control end
+        end
+    end
+    if hasButtons then
+        DialogWidget:On("dismiss", function()
+            if cancelButton then cancelButton.Callback() else self:Close() end
+        end)
+    end
     mgr:Push(DialogWidget, { priority = PopupPriority.Current })
 end)
 
 
 PopupDialog.Close = WrapFunc(PopupDialog.Close, function(orig, self)
     orig(self)
-    if DialogWidget then
-        if mgr then mgr:RemoveFromStack(DialogWidget:GetId()) end
-        DialogWidget = nil
+    if DialogOwner == self then
+        RemoveDialogWidget(TakeDialogWidget())
     end
 end)
 --#End of accessibility integration

@@ -1,6 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
   <LocalizedText>
+    <Row Tag="LOC_CAI_PAUSE_REQUEST" Language="pl_PL"><Text>Poproś o pauzę</Text></Row>
+    <Row Tag="LOC_CAI_PAUSE_CANCEL_REQUEST" Language="pl_PL"><Text>Anuluj prośbę o pauzę</Text></Row>
+    <Row Tag="LOC_CAI_PAUSE_REQUEST_ON" Language="pl_PL"><Text>Wysłano prośbę o pauzę.</Text></Row>
+    <Row Tag="LOC_CAI_PAUSE_REQUEST_OFF" Language="pl_PL"><Text>Anulowano twoją prośbę o pauzę.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_CLAN_DISPERSE" Language="pl_PL"><Text>{1_Actor}: rozproszenie posterunku klanu barbarzyńców. {2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_XP" Language="pl_PL"><Text>Zdobyte doświadczenie: {1_Amount}.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_XP_PROMOTION" Language="pl_PL"><Text>Zdobyte doświadczenie: {1_Amount}. Dostępny awans.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_PILLAGE_TARGET" Language="pl_PL"><Text>{1_Actor}: splądrowanie — {2_Target}. {3_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_VILLAGE" Language="pl_PL"><Text>{1_Actor}: zbadanie wioski plemiennej. {2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_CAMP" Language="pl_PL"><Text>{1_Actor}: zlikwidowanie posterunku barbarzyńców. {2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_CLAN_RAID" Language="pl_PL"><Text>{1_Actor}: najazd na klan barbarzyńców. {2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_PILLAGE" Language="pl_PL"><Text>{1_Actor}: splądrowanie. {2_Reward}</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_RECON" Language="pl_PL"><Text>Przyznano jednostkę zwiadowczą.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_UPGRADE" Language="pl_PL"><Text>Jednostka została ulepszona.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_EXPERIENCE" Language="pl_PL"><Text>Jednostka zdobyła doświadczenie.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_HEALED" Language="pl_PL"><Text>Jednostka została uleczona.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_GRANTED_UNITS" Language="pl_PL"><Text>Przyznane jednostki: {1_Count} {2_Unit}.</Text></Row>
+    <Row Tag="LOC_CAI_REWARD_HEALTH" Language="pl_PL"><Text>Przywrócono {1_Amount} punktów zdrowia.</Text></Row>
     <Row Tag="LOC_CAI_RET_EARNED_WORLD_FIRST" Language="pl_PL"><Text>Zdobyto jako pierwsze na świecie</Text></Row>
     <Row Tag="LOC_CAI_RET_FAVORED_CONFIRM" Language="pl_PL"><Text>Dodano do ulubionych: {1_Moment}</Text></Row>
     <Row Tag="LOC_CAI_RET_UNFAVORED_CONFIRM" Language="pl_PL"><Text>Usunięto z ulubionych: {1_Moment}</Text></Row>
@@ -566,10 +584,13 @@
       <Text>{1_Message}, {2_Turn}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MESSAGE_BUFFER_LIST_ENTRY_WITH_LOCATION" Language="pl_PL">
-      <Text>{1_Message}, w {2_Location}, {3_Turn}</Text>
+      <Text>{1_Message}, {2_Location}, {3_Turn}</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MESSAGE_BUFFER_LOCATION" Language="pl_PL">
+      <Text>w {1_Location}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MESSAGE_BUFFER_MESSAGE_WITH_LOCATION" Language="pl_PL">
-      <Text>{1_Message}, w {2_Location}</Text>
+      <Text>{1_Message}, {2_Location}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MESSAGE_BUFFER_TURN" Language="pl_PL">
       <Text>Tura {1_Turn}</Text>
@@ -1581,7 +1602,7 @@
       <Text>Zdolności</Text>
     </Replace>
     <Replace Tag="LOC_CAI_GP_HEROES_LIST" Language="pl_PL">
-      <Text>Bohaterowie</Text>
+      <Text>Spis bohaterów</Text>
     </Replace>
     <Replace Tag="LOC_CAI_GP_HEROES_PASSIVES" Language="pl_PL">
       <Text>Zdolności pasywne</Text>
@@ -2609,7 +2630,7 @@
       <Text>Produkcja</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PRODUCTION_PANEL_CITY_TITLE" Language="pl_PL">
-      <Text>{1_Title}, {2_City}</Text>
+      <Text>Zarządzaj produkcją miasta {1_City}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PRODUCTION_TAB_PRODUCTION" Language="pl_PL">
       <Text>Produkcja</Text>
@@ -4196,9 +4217,6 @@
     </Replace>
 
     <!-- Keybindings tree -->
-    <Replace Tag="LOC_CAI_KEYBINDS_TREE" Language="pl_PL">
-      <Text>Przypisania klawiszy</Text>
-    </Replace>
     <Replace Tag="LOC_CAI_KEYBINDS_UNBOUND" Language="pl_PL">
       <Text>nieprzypisane</Text>
     </Replace>
@@ -8136,5 +8154,104 @@
     <Row Tag="LOC_CAI_RIVER_DESCRIPTION_WITH_DESTINATION" Language="pl_PL">
       <Text>{1_Description}, {2_Destination}</Text>
     </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_INTRO" Language="pl_PL">
+      <Text>{1_Attacker} przeciwko {2_Target}.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_LAUNCHER" Language="pl_PL">
+      <Text>{1_Unit}, {2_Weapon}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_TARGET_PLOT" Language="pl_PL">
+      <Text>pole</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_WEAPON" Language="pl_PL">
+      <Text>Broń jądrowa</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_FAILED" Language="pl_PL">
+      <Text>atak jądrowy nieudany</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_POPULATION" Language="pl_PL">
+      <Text>{1_City}: utrata ludności: {2_Lost}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_IMPROVEMENTS" Language="pl_PL">
+      <Text>Splądrowane ulepszenia: {1_Names}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_DISTRICTS" Language="pl_PL">
+      <Text>Splądrowane dzielnice: {1_Names}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_FALLOUT" Language="pl_PL">
+      <Text>Pola skażone opadem promieniotwórczym: {1_Count}</Text>
+    </Row>
+    <Row Tag="LOC_CAI_NUCLEAR_KILLED_UNITS" Language="pl_PL">
+      <Text>Zabite jednostki: {1_Names}</Text>
+    </Row>
+    <Replace Tag="LOC_CAI_CONTENT_SAVED_GAMES" Language="pl_PL">
+      <Text>Zapisane gry</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_SAVED_MAPS" Language="pl_PL">
+      <Text>Zapisane mapy</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_SAVED_CONFIGURATIONS" Language="pl_PL">
+      <Text>Zapisane konfiguracje</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_FILES_AND_FOLDERS" Language="pl_PL">
+      <Text>Pliki i foldery</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_BASIC_SETTINGS" Language="pl_PL">
+      <Text>Ustawienia podstawowe</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_AVAILABLE_GAMES" Language="pl_PL">
+      <Text>Dostępne gry</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_SESSIONS" Language="pl_PL">
+      <Text>Sesje</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_PLACED_TACKS" Language="pl_PL">
+      <Text>Umieszczone znaczniki</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_PROMOTION_PATHS" Language="pl_PL">
+      <Text>Ścieżki awansu</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_ORIGIN_CITIES" Language="pl_PL">
+      <Text>Miasta początkowe</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_ICON_AND_BELIEFS" Language="pl_PL">
+      <Text>Ikona i wierzenia</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_RESOURCE_DISTRIBUTION" Language="pl_PL">
+      <Text>Rozmieszczenie zasobów</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_GOVERNMENT_TYPES" Language="pl_PL">
+      <Text>Rodzaje ustrojów</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_POLICY_CARDS" Language="pl_PL">
+      <Text>Karty doktryn</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_COMPLETED_MISSIONS" Language="pl_PL">
+      <Text>Ukończone misje</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_RECRUITMENT" Language="pl_PL">
+      <Text>Rekrutacja</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_STANDINGS" Language="pl_PL">
+      <Text>Klasyfikacja</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_RESULTS_AND_EFFECTS" Language="pl_PL">
+      <Text>Wyniki i efekty</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_PROPOSALS_TO_SUBMIT" Language="pl_PL">
+      <Text>Propozycje do zgłoszenia</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_PLACEMENT_TOOLS" Language="pl_PL">
+      <Text>Narzędzia rozmieszczania</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_TEXT_ENTRIES" Language="pl_PL">
+      <Text>Wpisy tekstowe</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_RESEARCH_STATUS" Language="pl_PL">
+      <Text>Stan badań</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_CIVIC_PROGRESS" Language="pl_PL">
+      <Text>Postęp idei</Text>
+    </Replace>
   </LocalizedText>
 </GameData>

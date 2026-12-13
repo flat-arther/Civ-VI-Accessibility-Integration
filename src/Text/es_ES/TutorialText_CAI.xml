@@ -72,6 +72,27 @@
     <Replace Tag="LOC_CAI_TUTORIAL_MODS_SCREEN_TITLE" Language="es_ES">
       <Text>Tutorial de Contenido adicional</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_TITLE" Language="es_ES">
+      <Text>Tutorial de gestión de la ciudad</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CITY_MANAGEMENT" Language="es_ES">
+      <Text>Gestión de la ciudad</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SCANNER" Language="es_ES">
+      <Text>En el escáner mundial, Gestión de la ciudad agrupa las casillas por su estado actual. Por ejemplo, un distrito bloqueado aparece en Casillas bloqueadas. Rendimientos incluye cada casilla en todos los tipos de rendimiento que produce, de mayor a menor cantidad. La primera casilla de Alimentos es la que más alimentos produce.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_CITIZENS" Language="es_ES">
+      <Text>Mueve el cursor por el mapa como de costumbre para oír el estado de cada casilla. En una casilla que se pueda trabajar, pulsa Intro para fijar a un ciudadano en ella. Si nadie la trabaja, la ciudad le asignará un ciudadano. Pulsa Intro de nuevo para desbloquear la casilla y permitir que la ciudad reasigne a ese ciudadano.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SPECIALISTS" Language="es_ES">
+      <Text>En un distrito con puestos de especialista, oirás cuántos están ocupados y cuántos hay en total. Pulsa Intro para cambiar la asignación y escucha la nueva cifra.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_PURCHASE" Language="es_ES">
+      <Text>En una casilla en venta, oirás el coste en oro y si puedes pagarlo. Pulsa Intro para comprarla de inmediato.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SWAP" Language="es_ES">
+      <Text>En una casilla intercambiable, pulsa Control Intro para transferirla de otra de tus ciudades a esta. Pulsa Escape para salir de la gestión de la ciudad.</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_TITLE" Language="es_ES">
       <Text>Tutorial del resumen de la ciudad</Text>
     </Replace>

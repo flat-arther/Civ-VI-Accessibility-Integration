@@ -20,6 +20,7 @@ local function GetInGameTopOptionsMenuIncludeName()
 end
 
 include(GetInGameTopOptionsMenuIncludeName())
+PopupDialog.KeepWidgetThroughButtonActions()
 
 local mgr             = CAI:GetUIManager()
 local isOpening       = false
@@ -81,7 +82,7 @@ end
 
 local function BuildButtonList()
     m_ButtonList = mgr:CreateWidget(BUTTON_LIST_ID, "List", {
-        Label = function() return Controls.WindowTitle:GetText() end,
+        Label = function() return Locale.Lookup("LOC_CAI_DIPLOMACY_ACTIONS") end,
         HiddenPredicate = function() return Controls.MainStack:IsHidden() end,
     })
     m_Panel:AddChild(m_ButtonList)
@@ -155,7 +156,7 @@ local function BuildPanel()
 end
 
 local function PopPausePanel()
-    if not mgr then return end
+    if not m_Panel then return end
     mgr:RemoveFromStack(PANEL_ID)
     m_Panel = nil
     m_ButtonList = nil
@@ -176,6 +177,35 @@ OnExitGameAskAreYouSure = WrapFunc(OnExitGameAskAreYouSure, function(orig)
     CAI.Silence()
     orig()
 end)
+
+OnYes = WrapFunc(OnYes, function(orig)
+    PopPausePanel()
+    orig()
+end)
+
+OnExitGame = WrapFunc(OnExitGame, function(orig)
+    PopPausePanel()
+    orig()
+end)
+
+local function WrapCloudProgress(action)
+    return WrapFunc(action, function(orig)
+        orig()
+        PopupDialog.TrapActiveWidgetInput()
+    end)
+end
+
+local function WrapCloudExitResult(action, event)
+    event.Remove(action)
+    event.Add(WrapFunc(action, function(orig, matchID, success)
+        PopupDialog.KeepWidgetThroughAction(function() orig(matchID, success) end)
+    end))
+end
+
+DoPBCQuit = WrapCloudProgress(DoPBCQuit)
+DoPBCDelete = WrapCloudProgress(DoPBCDelete)
+WrapCloudExitResult(OnCloudGameQuit, Events.CloudGameQuit)
+WrapCloudExitResult(OnCloudGameKilled, Events.CloudGameKilled)
 
 OnInput = WrapFunc(OnInput, function(orig, input)
     if Controls.PauseWindow and Controls.PauseWindow:IsHidden() then

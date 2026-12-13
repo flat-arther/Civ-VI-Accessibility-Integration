@@ -2,14 +2,30 @@
 
 ### Added
 
-- Coastal raid interface information announces the target's pillage reward type without amounts.
+- Added a city management tutorial covering the World Scanner, buying and swapping tiles, locking citizens and assigning specialists.
+- You can now request pause in a multiplayer game (control shift P by default). The online pause dialog shows who paused and lets you request or cancel your own pause. Can't believe I kept forgetting about this one. 
+- Nuclear strikes have combat summaries naming the target and reporting casualties, population losses, pillaged districts and improvements by name, and fallout. I kept forgetting this one too
+- Reward announcements identify the civilization and numbered unit receiving matched tribal village, barbarian outpost and pillage rewards, including local clan raids. Pillage messages also name the visible target and its owner. Matched experience rewards explicitly say how much experience was gained and retain promotion availability.
+- Added English audio descriptions to opening, tutorial, victory and defeat cinematics
+- Coastal raid interface information announces the target's pillage reward type.
 
 ### Changed
 
-- Message buffer entries introduce locations with "at" or its equivalent in every supported UI language.
+- Replaced repeated screen titles with labels that describe each control. For example, the pause menu now announces Actions for its list. The Production panel says "Manage production for" followed by the city name. The City Details tree and Options lists and tree no longer repeat their parent titles.
+- Removed redundant role announcements for the game view and interface modes. You still hear their labels.
+- Message buffer entries introduce locations with "at" or its equivalent in every supported language.
 
 ### Fixed
 
+- Confirming a WMD strike now returns focus directly to the map, including when the game asks you to declare war.
+- Fixed city and unit actions that briefly returned focus to the map before opening an interface. The action list now closes underneath the new interface.
+- Fixed a repeated pantheon name on the Religion screen. You now hear the Great Prophet instructions before your pantheon name and effect. Your row keeps the My Pantheon label after you found a religion.
+- Opening a Historic Moment no longer reads its internal numeric ID before the history panel.
+- Confirming an exit from the pause menu, Confirming a trade route, choosing a pantheon, or assigning a spy skips speech for the screen that closes. The same applies to several government, diplomacy, and multiplayer confirmations.
+- Picking a spy destination announces placement confirmation without falsely announcing mission selection. 
+- Joining a multiplayer game keeps Please Wait active until the Staging Room is ready. Confirming a district or wonder skips reading the placement controls again.
+- Starting a scenario goes from setup to loading without reading the main menu in between.
+- Play by Cloud join, quit, and delete dialogs keep focus through their transitions instead of briefly reading the lobby or Staging Room.
 - The production panel loads Heroes support only when the Babylon pack and Heroes mode are active.
 - Closing Settings or scanner category management restores usable focus when the original item has been rebuilt or removed.
 - Map tack labels remain available if Detailed Map Tacks fails to supply its extra information.

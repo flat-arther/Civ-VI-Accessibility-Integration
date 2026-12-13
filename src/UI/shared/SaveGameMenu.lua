@@ -629,7 +629,7 @@ local function BuildPanel()
 
     -- 2a. Save tree (shown when not in directory view)
     CAI_SaveTree = mgr:CreateWidget(mgr:GenerateWidgetId("CAISaveSaves"), "Tree", {
-        Label = function() return (Controls.WindowHeader and Controls.WindowHeader:GetText()) or "" end,
+        Label = GetSaveTreeLabel,
         HiddenPredicate = function() return IsDirectoryBrowser() end,
     })
 
@@ -637,7 +637,7 @@ local function BuildPanel()
 
     -- 2b. Directory list (shown when in directory view)
     CAI_DirList = mgr:CreateWidget(mgr:GenerateWidgetId("CAISaveDirs"), "List", {
-        Label = function() return (Controls.WindowHeader and Controls.WindowHeader:GetText()) or "" end,
+        Label = function() return Locale.Lookup("LOC_CAI_CONTENT_FILES_AND_FOLDERS") end,
         HiddenPredicate = function() return not IsDirectoryBrowser() end,
     })
     CAI_Panel:AddChild(CAI_DirList)
@@ -809,6 +809,7 @@ OnFileListQueryResults = WrapFunc(OnFileListQueryResults, function(orig, list, i
     CAI_LoadingFiles = false
     orig(list, id)
 	if CAI_Panel and not mgr:GetWidgetById(CAI_Panel:GetId(), false) then
+		CAI_Panel:On("dismiss", function() OnBack() end)
 		mgr:Push(CAI_Panel, { priority = PopupPriority.Current})
 	end
 end)

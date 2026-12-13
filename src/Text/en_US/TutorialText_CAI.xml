@@ -72,6 +72,27 @@
     <Row Tag="LOC_CAI_TUTORIAL_MODS_SCREEN_TITLE" Language="en_US">
       <Text>Additional Content tutorial</Text>
     </Row>
+    <Row Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_TITLE" Language="en_US">
+      <Text>City management tutorial</Text>
+    </Row>
+    <Row Tag="LOC_CAI_TUTORIAL_NAME_CITY_MANAGEMENT" Language="en_US">
+      <Text>City management</Text>
+    </Row>
+    <Row Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SCANNER" Language="en_US">
+      <Text>The World Scanner’s City management category groups tiles by their current status. For example, a locked district appears under Locked tiles. The Yields category lists a tile under each yield it produces, highest amount first. To find your best food tile, check the first item under Food.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_CITIZENS" Language="en_US">
+      <Text>Move the map cursor as usual to hear the status of each tile. On a workable tile, press Enter to lock a citizen there. If the tile is unworked, the city assigns a citizen to it. Press Enter again to unlock the tile and let the city reassign that citizen.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SPECIALISTS" Language="en_US">
+      <Text>On a district with specialist slots, you hear the number of specialists assigned and the total number of slots. Press Enter to change the assignment and listen for the updated count.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_PURCHASE" Language="en_US">
+      <Text>On a tile for sale, you hear the gold cost and whether you can afford it. Press Enter to buy it immediately.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SWAP" Language="en_US">
+      <Text>On a swappable tile, press Control Enter to transfer it from another of your cities to this one. Press Escape to leave city management.</Text>
+    </Row>
     <Row Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_TITLE" Language="en_US">
       <Text>City overview tutorial</Text>
     </Row>

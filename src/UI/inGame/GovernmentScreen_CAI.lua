@@ -795,6 +795,7 @@ local function CreatePolicyPicker(slotIndex, rowIndex)
     if CAIModSupport.IsExtendedPolicyCardsActive() and CAIGovPolicyPickerEPC then
         m_ui.picker = CAIGovPolicyPickerEPC.BuildSlotPicker(BuildPickerContext(), slotIndex, rowIndex)
         UI.PlaySound("UI_Policies_Card_Take")
+        m_ui.picker:On("dismiss", function() ClosePicker(false) end)
         mgr:Push(m_ui.picker, PopupPriority.Current)
         return true
     end
@@ -840,6 +841,7 @@ local function CreatePolicyPicker(slotIndex, rowIndex)
     end
 
     UI.PlaySound("UI_Policies_Card_Take")
+    m_ui.picker:On("dismiss", function() ClosePicker(false) end)
     mgr:Push(m_ui.picker, PopupPriority.Current)
     return true
 end
@@ -850,6 +852,7 @@ local function OpenAllPoliciesTree()
     -- Extended Policy Cards swaps the read-only viewer for a table/tree effect panel.
     if CAIModSupport.IsExtendedPolicyCardsActive() and CAIGovPolicyPickerEPC then
         m_ui.allPolicies = CAIGovPolicyPickerEPC.BuildAllPolicies(BuildPickerContext())
+        m_ui.allPolicies:On("dismiss", CloseAllPolicies)
         mgr:Push(m_ui.allPolicies, PopupPriority.Current)
         return true
     end
@@ -885,6 +888,7 @@ local function OpenAllPoliciesTree()
     else
         BuildPolicyCategoryTree(m_ui.allPolicies, { IncludeActive = true })
     end
+    m_ui.allPolicies:On("dismiss", CloseAllPolicies)
     mgr:Push(m_ui.allPolicies, PopupPriority.Current)
     return true
 end
@@ -1205,13 +1209,13 @@ local function BuildPanel()
     m_ui.polPage = m_ui.tabs:AddPage(function() return ControlText(Controls.ButtonPolicies) end)
 
     m_ui.govList = mgr:CreateWidget(GOV_LIST_ID, "List", {
-        Label = function() return ControlText(Controls.ButtonGovernments) end,
+        Label = function() return Locale.Lookup("LOC_CAI_CONTENT_GOVERNMENT_TYPES") end,
     })
     m_ui.govPage:AddChild(m_ui.govList)
     BuildGovernmentFooter(m_ui.govPage)
 
     m_ui.polTree = mgr:CreateWidget(POL_TREE_ID, "Tree", {
-        Label = function() return ControlText(Controls.ButtonPolicies) end,
+        Label = function() return Locale.Lookup("LOC_CAI_CONTENT_POLICY_CARDS") end,
     })
     m_ui.polPage:AddChild(m_ui.polTree)
     BuildPolicyFooter(m_ui.polPage)

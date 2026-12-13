@@ -54,7 +54,12 @@ function T.Create(kind, bts, sourceRoot, ruleset, bbg)
     START_INDEX, END_INDEX, SORT_ASCENDING, SORT_DESCENDING = 1, 6, 1, 2
     GlobalParameters = {TOURISM_TRADE_ROUTE_BONUS=25}
     Map = {GetPlotDistance=function() return 10 end, GetPlot=function() return {GetIndex=function() return 99 end} end}
-    ActivityTypes, UnitManager = {ACTIVITY_AWAKE=1}, {GetActivityType=function() return 1 end}
+    ActivityTypes = {ACTIVITY_AWAKE=1}
+    UnitOperationTypes = {MAKE_TRADE_ROUTE=1, PARAM_X0=2, PARAM_Y0=3, PARAM_X1=4, PARAM_Y1=5}
+    UnitManager = {GetActivityType=function() return 1 end, CanStartOperation=function(_, _, _, params)
+        s.routeParams = params
+        return not s.routeUnavailable
+    end}
     InterfaceModeTypes = {SELECTION=1}
     UI = {GetHeadSelectedUnit=function() return s.selected end, SetInterfaceMode=function() end}
     ContextPtr = {IsHidden=function() return s.hidden end, SetInputHandler=function(_, fn) s.input=fn end,
@@ -80,7 +85,16 @@ function T.Create(kind, bts, sourceRoot, ruleset, bbg)
     SelectUnit=function(unit) s.selectedUnit=unit end
     SelectFreeTrader=function(unit, owner, id) s.freeTrader={unit,owner,id} end
     OnTradeRouteSelected=function(owner,id) s.destinationSelected={owner,id} end
-    RequestTradeRoute=function() s.requests=s.requests+1; s.selected=nil; Close() end
+    GetDestinationCity = function()
+        local selectedCity = s.destinationSelected
+        if selectedCity then return Players[selectedCity[1]]:GetCities():FindID(selectedCity[2]) end
+    end
+    CheckTradeRoute = function(trader, destination) return trader and destination and not s.routeUnavailable end
+    RequestTradeRoute=function()
+        s.requests=s.requests+1
+        s.selected=nil
+        if not s.deferRouteClose then Close() end
+    end
     Controls.BeginRouteButton.click=function() RequestTradeRoute() end
     Controls.CancelButton.click=function() s.cancelled=true end
     GetOriginCity=function() return s.origin end

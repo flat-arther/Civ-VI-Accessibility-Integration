@@ -92,6 +92,7 @@ end
 Initialize();
 --#Accessibility integration
 include ("caiUtils")
+PopupDialog.KeepWidgetThroughButtonActions()
 local mgr = CAI:GetUIManager()
 ---Mainly here to set the input handler for frontend popups, since popup dialogs don't necessarily have their own context. 
 	ContextPtr:SetInputHandler(function(input)

@@ -63,9 +63,9 @@ local function cloud(options)
     env.OnFinishedGameplayContentConfigure = function(event)
         if not state.hidden and event.Success then env.CheckTransitionToStagingRoom() end
     end
-    env.TestLeaveComplete = block("src/UI/frontEnd/Multiplayer/JoiningRoom.lua", env, [[
+    env.TestLeaveComplete, env.TestStagingReady = block("src/UI/frontEnd/Multiplayer/JoiningRoom.lua", env, [[
         m_CAI_Dialog = { GetId = function() return "joining" end }
-        return CAI_OnLeaveGameComplete
+        return CAI_OnLeaveGameComplete, CAI_OnStagingRoomReady
     ]])
     return env, state
 end
@@ -93,9 +93,13 @@ check(state.transitions==0 and state.pops==0, "must retain joining dialog/focus 
 check(state.enabled and state.adds==1 and state.mods[1].Handle==7, "must preserve save mods")
 env.TestLeaveComplete()
 env.DoTransitionToStagingRoom()
+env.TestStagingReady()
 check(state.adds==1 and state.transitions==0, "late preparatory leave and duplicate join must not bypass barrier")
 env.OnFinishedGameplayContentConfigure({Success=true})
-check(state.transitions==1 and state.pops==1, "successful configure must open staging once")
+check(state.transitions==1 and state.pops==0, "successful configure opens staging and keeps the wait dialog")
+env.TestStagingReady()
+env.TestStagingReady()
+check(state.pops==1, "staging readiness removes the wait dialog once")
 env.OnFinishedGameplayContentConfigure({Success=true})
 check(state.transitions==1, "late completion must not reopen staging")
 
@@ -158,6 +162,8 @@ end
 dofile("src/UI/shared/CAIControl.lua")
 dofile("src/UI/uiManager/helpers/CAIWidgetHelpers_LeaderPicker.lua")
 CAIWidgetHelpers_LeaderPicker.Install(mgr)
+dofile("src/UI/uiManager/helpers/CAIWidgetHelpers_DialogBuilder.lua")
+CAIWidgetHelpers_DialogBuilder.Install(mgr)
 local ids = {0,1,2,3}
 local parameters, entries, configs = {}, {}, {}
 local missingColor, failQuery = false, false
@@ -189,9 +195,13 @@ for id=0,5 do
         PlayerColorAlternate={Value=0}, PlayerDifficulty={Value={Name="Prince"}, Values={{Name="Prince"}}}}}
 end
 local update, vanillaBuild
+local exitRequests = 0
 local traceEnabled, cloudMode, traceQueries = false, false, 0
 local traceLines = {}
 local stagingEnv = {
+    PopupDialog = { KeepWidgetThroughButtonActions = function() end },
+    OnLeaveGameComplete = function() end,
+    Close = function() exitRequests = exitRequests + 1 end,
     CAILogging={ShouldLog=function() return traceEnabled end},
     DB={ConfigurationChanges=function() return 12 end, ConfigurationQuery=function()
         traceQueries=traceQueries+1; return {}
@@ -205,7 +215,7 @@ local stagingEnv = {
     GetTeamCounts=function() end,
     CachedQuery=function() if failQuery then error("injected query failure") end; return missingColor and {} or {{PlayerColor="TEST"}} end,
     UI={GetPlayerColorValues=function() return 1,2 end},
-    Network={GetLocalPlayerID=function() return 0 end},
+    Network={GetLocalPlayerID=function() return 0 end, IsGameHost=function() return false end},
     GameConfiguration={GetMultiplayerPlayerIDs=function() return ids end, IsHotseat=function() return false end,
         IsPlayByCloud=function() return cloudMode end, IsMatchMaking=function() return false end,
         GetValue=function() return false end, GetTeamName=function() return "No team" end, GetGameState=function() return 0 end,
@@ -227,6 +237,8 @@ local api = block(arg[1] or "src/UI/frontEnd/Multiplayer/StagingRoom.lua", stagi
         color=CAI_BuildColorOptions,
         trace=CAI_TracePlayerSetup,
         setChat=function(widget, fn) CAI_ChatTarget=widget; CAI_RebuildChatTarget=fn end,
+        showExit=CAI_ShowStagingExitDialog,
+        pushRoom=CAI_PushPanel,
     }
 ]])
 local panel=mgr:CreateWidget("staging-test", "Panel", {})
@@ -331,6 +343,94 @@ parameters[0].Parameters.PlayerLeader={Domain="Players:StandardPlayers"}
 api.trace("before_update",0)
 check(traceQueries>count and table.concat(traceLines,"\n"):find("PlayerLeader=table",1,true),
     "trace must distinguish missing selected value from missing parameter")
+
+mgr:RemoveFromStack(panel:GetId())
+local lobby = mgr:CreateWidget("staging-lobby", "Panel", { Label = "Lobby" })
+mgr:Push(lobby, PopupPriority.Low)
+local room = mgr:CreateWidget("CAIStagingRoom_Panel", "Panel", { Label = "Room" })
+mgr:Push(room, PopupPriority.Current)
+api.setRoots(room, nil)
+api.showExit()
+local dialog = mgr:GetTop()
+local confirm = dialog:GetActionButtons()[1]
+confirm:Activate()
+confirm:Activate()
+mgr:HandleInput(h.Key(Keys.VK_ESCAPE))
+check(exitRequests==1 and mgr:GetTop()==dialog, "leave confirmation stays active and submits once until exit completes")
+local beforeSpeech = #h.Speech
+stagingEnv.OnLeaveGameComplete()
+check(mgr:GetTop()==lobby and #h.Speech==beforeSpeech+1 and h.Speech[#h.Speech]=="Lobby",
+    "leave completion announces the lobby without announcing the closing room")
+
+local joiningHidden, transitions = false, 0
+local leaveRequests, recoveryRequests = 0, 0
+local noop = function() end
+local joinEnv = {
+    Controls = { TitleLabel = control("Please wait"), JoiningLabel = control("Joining room"), CancelButton = control("Cancel") },
+    ContextPtr = { IsHidden = function() return joiningHidden end, SetInputHandler = noop, SetShutdown = noop },
+    OnShow = function() joiningHidden = false end,
+    OnBeforeMultiplayerInviteProcessing = function() joiningHidden = true end,
+    OnMultiplayerMatchmakingFailed = noop, OnFinishedGameplayContentConfigure = noop,
+    UIManager = { DequeuePopup = function() joiningHidden = true end },
+    Network = { LeaveGame = function() leaveRequests = leaveRequests + 1 end },
+    Modding = { GetModHandle = function() return 42 end, IsModEnabled = function() return true end, EnableMod = noop },
+    GameConfiguration = { UpdateEnabledMods = function() recoveryRequests = recoveryRequests + 1 end },
+    Initialize = noop,
+    DoTransitionToStagingRoom = function()
+        transitions = transitions + 1
+        joiningHidden = true
+    end,
+}
+PopupPriority.JoiningScreen = PopupPriority.Current + 1
+block("src/UI/frontEnd/Multiplayer/JoiningRoom.lua", joinEnv)
+joinEnv.Initialize()
+joinEnv.OnShow()
+local waiting = mgr:GetTop()
+beforeSpeech = #h.Speech
+joinEnv.DoTransitionToStagingRoom()
+joinEnv.DoTransitionToStagingRoom()
+check(joiningHidden and transitions==1 and mgr:GetTop()==waiting and #h.Speech==beforeSpeech,
+    "dequeuing native Joining Room keeps the accessible wait dialog without announcing Lobby")
+check(waiting:GetActionButtons()[1]:IsDisabled() and mgr:HandleInput(h.Key(Keys.VK_ESCAPE)),
+    "input during the handoff stays in the wait dialog")
+
+room = mgr:CreateWidget("CAIStagingRoom_Panel", "Panel", { Label = "Room" })
+local players = mgr:CreateWidget("staging-joined-players", "List", { Label = "Players" })
+room:AddChild(players)
+api.setRoots(room, players)
+stagingEnv.ContextPtr.IsHidden = function() return false end
+api.pushRoom()
+check(mgr:GetTop()==room and mgr:GetFocusedWidget()==players and not mgr:GetWidgetById(waiting:GetId()),
+    "Staging Room readiness moves focus directly to its player list")
+check(table.concat(h.Speech, " ", beforeSpeech+1)=="Room Players", "only Staging Room is announced on readiness")
+
+joinEnv.OnShow()
+joinEnv.DoTransitionToStagingRoom()
+joinEnv.OnBeforeMultiplayerInviteProcessing()
+check(mgr:GetTop()==room, "a replacement invite removes the previous wait dialog")
+
+joinEnv.OnShow()
+waiting = mgr:GetTop()
+beforeSpeech = #h.Speech
+joinEnv.OnMultiplayerMatchmakingFailed()
+check(leaveRequests==1 and mgr:GetTop()==waiting and #h.Speech==beforeSpeech,
+    "a failed join keeps its dialog while the remote configuration is rolled back")
+Events.LeaveGameComplete()
+check(recoveryRequests==1 and mgr:GetTop()==waiting, "the join dialog survives content recovery")
+local failure = mgr:CreateWidget("join-failure-test", "Panel", { Label = "Join failed" })
+local function showFailure() mgr:Push(failure, PopupPriority.JoiningScreen) end
+LuaEvents.MultiplayerPopup.Add(showFailure)
+joinEnv.OnFinishedGameplayContentConfigure({Success=true})
+check(mgr:GetTop()==failure and not mgr:GetWidgetById(waiting:GetId())
+    and table.concat(h.Speech, " ", beforeSpeech+1)=="Join failed", "join failure focus goes directly to the error")
+LuaEvents.MultiplayerPopup.Remove(showFailure)
+mgr:RemoveFromStack(failure:GetId())
+
+joinEnv.OnShow()
+joinEnv.OnMultiplayerMatchmakingFailed()
+Events.LeaveGameComplete()
+joinEnv.OnFinishedGameplayContentConfigure({Success=false})
+check(mgr:GetTop()==room, "failed recovery clears the retained join dialog")
 
 -- Compile all changed authored blocks, including the load marker handoff.
 for _, path in ipairs({"src/UI/shared/LoadGameMenu.lua", "src/UI/frontEnd/Multiplayer/JoiningRoom.lua",

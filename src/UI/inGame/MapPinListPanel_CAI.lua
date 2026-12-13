@@ -285,6 +285,7 @@ local function ShowDeleteConfirmation(pinID)
             return true
         end,
     })
+    m_deleteDialog:On("dismiss", CloseDeleteDialog)
     mgr:Push(m_deleteDialog, { priority = PopupPriority.Current })
 end
 
@@ -434,7 +435,7 @@ local function BuildPanel()
     })
 
     m_list = mgr:CreateWidget(LIST_ID, "List", {
-        Label = function() return Locale.Lookup("LOC_HUD_MAP_PIN_LIST") end,
+        Label = function() return Locale.Lookup("LOC_CAI_CONTENT_PLACED_TACKS") end,
     })
     m_panel:AddChild(m_list)
 
@@ -448,10 +449,10 @@ local function PushPanel()
 end
 
 local function PopPanel()
-    CloseDeleteDialog()
     if mgr and m_panel then
         mgr:RemoveFromStack(PANEL_ID)
     end
+    CloseDeleteDialog()
     m_panel = nil
     m_list = nil
 end

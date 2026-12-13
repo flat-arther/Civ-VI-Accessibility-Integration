@@ -142,6 +142,7 @@ local function BuildDialog()
     m_caiDialog = mgr.WidgetHelpers.MakeGeneralDialog(GetTitle, buttonRow, BuildContentRows(), 1)
     if not m_caiDialog then return end
 
+    m_caiDialog:On("dismiss", function() OnClose() end)
     mgr:Push(m_caiDialog, { priority = PopupPriority.Current })
 end
 
@@ -155,9 +156,21 @@ ContextPtr:SetHideHandler(function()
     RemoveDialog()
 end)
 
-OnShow = WrapFunc(OnShow, function(orig, ...)
+OnShow = WrapFunc(OnShow, function(orig, attacker, defenders, warType, confirm)
+    local owner = confirm and mgr and mgr:GetWidgetById("CAIWorldInputTargetingMode")
+    if owner then
+        local nativeConfirm = confirm
+        confirm = function(...)
+            local dialog = m_caiDialog
+            nativeConfirm(...)
+            if dialog == m_caiDialog and owner:HoldConfirmation(dialog) then
+                -- Native OnClose and the hide handler can now run normally.
+                m_caiDialog = nil
+            end
+        end
+    end
     m_opening = true
-    orig(...)
+    orig(attacker, defenders, warType, confirm)
     m_opening = false
     BuildDialog()
 end)

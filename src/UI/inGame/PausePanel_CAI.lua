@@ -1,0 +1,147 @@
+include("caiUtils")
+include("CAIWidgetHelpers_InputHelp")
+include("PausePanel")
+
+local pauseAction = Input.GetActionId("CAIOnlinePause")
+local mgr = CAI:GetUIManager()
+local dialog
+local status
+local requestButton
+local mirroredBindings = {}
+
+local function GetLocalPauseRequest()
+    local player = PlayerConfigurations[Network.GetLocalPlayerID()]
+    return player ~= nil and player:GetWantsPause()
+end
+
+-- Match WorldInput's OnlinePause eligibility and player-info broadcast.
+local function RequestPause()
+    if CAI.Active == false then return end
+    if not GameConfiguration.IsNetworkMultiplayer() or Network.IsMatchMaking()
+        or GameConfiguration.IsHotseat() or WorldBuilder.IsActive() then return end
+    local player = PlayerConfigurations[Network.GetLocalPlayerID()]
+    if player == nil then
+        LogWarn("PausePanel: no local player configuration for pause request")
+        return
+    end
+    local wantsPause = not player:GetWantsPause()
+    player:SetWantsPause(wantsPause)
+    local tag = wantsPause and "LOC_CAI_PAUSE_REQUEST_ON" or "LOC_CAI_PAUSE_REQUEST_OFF"
+    Speak(Locale.Lookup(tag))
+    Network.BroadcastPlayerInfo()
+end
+
+local function OnPauseAction(actionId)
+    if actionId ~= pauseAction then return end
+    RequestPause()
+end
+
+local function RemoveDialog()
+    if dialog then
+        local id = dialog:GetId()
+        dialog, status, requestButton = nil, nil, nil
+        mirroredBindings = {}
+        mgr:RemoveFromStack(id)
+    end
+end
+
+local function RefreshPauseBindings()
+    -- Resolve both configured keyboard gestures; never hard-code Ctrl+Shift+P.
+    -- Native WorldOrPopup excludes Shell, which the modal manager activates.
+    for _, binding in ipairs(mirroredBindings) do
+        for i = #dialog.InputMap, 1, -1 do
+            if dialog.InputMap[i] == binding then table.remove(dialog.InputMap, i) end
+        end
+    end
+    mirroredBindings = CAIWidgetHelpers_InputHelp.GetActionKeyBindings(pauseAction)
+    for _, binding in ipairs(mirroredBindings) do
+        binding.MSG = KeyEvents.KeyDown
+        binding.Description = "LOC_OPTIONS_HOTKEY_ONLINE_PAUSE"
+        binding.Action = function() RequestPause(); return true end
+        dialog:AddInputBinding(binding)
+    end
+end
+
+local function SyncDialog()
+    if not GameConfiguration.IsPaused() then
+        RemoveDialog()
+        return
+    end
+    if dialog then return end
+    -- A higher native popup temporarily hides PausePanel while it stays queued.
+    -- Keep an existing dialog underneath that popup; wait for show only when
+    -- constructing the first dialog.
+    if ContextPtr:IsHidden() then return end
+    -- Close CAI-only transient views through their existing cleanup callbacks,
+    -- including child help/settings overlays owned by a higher native root.
+    mgr:CloseSuspendModals()
+    dialog = mgr:CreateWidget("CAIOnlinePause_Dialog", "Dialog", {
+        Label = function() return Controls.PauseTitle:GetText() end,
+        TrapInput = true,
+    })
+    status = mgr:CreateWidget("CAIOnlinePause_Status", "StaticText", {
+        Label = function() return Controls.WaitingLabel:GetText() end,
+    })
+    requestButton = mgr:CreateWidget("CAIOnlinePause_Request", "Button", {
+        Label = function()
+            local tag = GetLocalPauseRequest() and "LOC_CAI_PAUSE_CANCEL_REQUEST" or "LOC_CAI_PAUSE_REQUEST"
+            return Locale.Lookup(tag)
+        end,
+    })
+    requestButton:On("activate", RequestPause)
+    dialog:AddChild(status)
+    dialog:SetButtons({ requestButton }, 1)
+    dialog:AddInputBinding({
+        Key = Keys.VK_ESCAPE,
+        MSG = KeyEvents.KeyUp,
+        Description = "LOC_OPTIONS_HOTKEY_GLOBAL_PAUSEMENU",
+        Action = function() OnMenu(); return true end,
+    })
+    RefreshPauseBindings()
+    mgr:Push(dialog, { priority = PopupPriority.PausePanel, focus = status })
+    mgr:DismissAbovePriority(PopupPriority.PausePanel)
+end
+
+local NativeCheckPausedState = CheckPausedState
+CheckPausedState = function()
+    NativeCheckPausedState()
+    SyncDialog()
+end
+
+-- Native Initialize already registered the original function during include.
+if not GameConfiguration.IsHotseat() and not WorldBuilder.IsActive() then
+    for _, event in ipairs({ Events.GameConfigChanged, Events.PlayerInfoChanged, Events.LoadScreenClose }) do
+        event.Remove(NativeCheckPausedState)
+        event.Add(CheckPausedState)
+    end
+    SyncDialog()
+end
+Events.InputActionStarted.Add(OnPauseAction)
+ContextPtr:SetHideHandler(SyncDialog)
+ContextPtr:SetShowHandler(SyncDialog)
+ContextPtr:SetInputHandler(function(input)
+    if not dialog or mgr:GetTop() ~= dialog then return false end
+    if CAI.Active == false then return mgr:HandleInput(input) end
+    -- Read live gestures again after returning from the keyboard settings.
+    RefreshPauseBindings()
+    if input:GetKey() == Keys.VK_ESCAPE then
+        if input:GetMessageType() == KeyEvents.KeyUp then OnMenu() end
+        return true
+    end
+    for _, binding in ipairs(mirroredBindings) do
+        if input:GetKey() == binding.Key and input:IsControlDown() == binding.IsControl
+            and input:IsShiftDown() == binding.IsShift and input:IsAltDown() == binding.IsAlt then
+            if input:GetMessageType() == KeyEvents.KeyDown then binding.Action(dialog) end
+            return true
+        end
+    end
+    if mgr:HandleInput(input) then return true end
+    return true
+end, true)
+
+local NativeOnShutdown = OnShutdown
+ContextPtr:SetShutdown(function()
+    NativeOnShutdown()
+    Events.InputActionStarted.Remove(OnPauseAction)
+    RemoveDialog()
+end)

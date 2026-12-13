@@ -72,6 +72,27 @@
     <Replace Tag="LOC_CAI_TUTORIAL_MODS_SCREEN_TITLE" Language="fr_FR">
       <Text>Tutoriel : Contenu additionnel</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_TITLE" Language="fr_FR">
+      <Text>Didacticiel de gestion de ville</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CITY_MANAGEMENT" Language="fr_FR">
+      <Text>Gestion de ville</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SCANNER" Language="fr_FR">
+      <Text>Dans le scanner mondial, Gestion de ville regroupe les cases selon leur état actuel. Par exemple, un quartier verrouillé figure dans Cases verrouillées. Dans Rendements, chaque case figure sous chaque type de ressource qu’elle produit, par quantité décroissante. La première case sous Nourriture est celle qui en produit le plus.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_CITIZENS" Language="fr_FR">
+      <Text>Déplacez le curseur sur la carte comme d’habitude pour entendre l’état de chaque case. Sur une case exploitable, appuyez sur Entrée pour y verrouiller l’affectation d’un citoyen. Si personne n’y travaille, la ville y affecte un citoyen. Appuyez de nouveau sur Entrée pour déverrouiller la case et permettre à la ville de réaffecter ce citoyen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SPECIALISTS" Language="fr_FR">
+      <Text>Sur un quartier disposant de postes de spécialistes, vous entendez le nombre de postes occupés et le nombre total de postes. Appuyez sur Entrée pour modifier l’affectation et écoutez le nouveau décompte.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_PURCHASE" Language="fr_FR">
+      <Text>Sur une case à vendre, vous entendez son prix en or et si vous avez les moyens de l’acheter. Appuyez sur Entrée pour l’acheter immédiatement.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SWAP" Language="fr_FR">
+      <Text>Sur une case échangeable, appuyez sur Contrôle Entrée pour la transférer d’une autre de vos villes à celle-ci. Appuyez sur Échap pour quitter la gestion de ville.</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_TITLE" Language="fr_FR">
       <Text>Tutoriel : aperçu de la ville</Text>
     </Replace>

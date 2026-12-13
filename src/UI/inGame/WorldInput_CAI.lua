@@ -800,6 +800,33 @@ local function GetInterfaceWidgetData()
 	return interfaceModes.GetData(UI.GetInterfaceMode())
 end
 
+local pendingActionList
+local function OnSelectionActionDispatched(listId)
+	pendingActionList = mgr:GetWidgetById(listId)
+end
+
+local function FinishSelectionAction()
+	local list = pendingActionList
+	if not list then return end
+	-- A supported mode may already be live before its UI event arrives.
+	if mgr:GetTop() == list and GetInterfaceWidgetData()
+		and (not m_caiCurrentInterfaceWidget or m_caiCurrentInterfaceWidget.ModeId ~= UI.GetInterfaceMode()) then
+		return
+	end
+	pendingActionList = nil
+	if mgr:GetWidgetById(list:GetId()) == list then
+		list:Emit("action_complete")
+	end
+end
+
+local function ReleaseModeConfirmation(owner)
+	local dialog = owner.PendingConfirmation
+	owner.PendingConfirmation = nil
+	if dialog and mgr:GetWidgetById(dialog:GetId()) == dialog then
+		mgr:RemoveFromStack(dialog:GetId())
+	end
+end
+
 local function OnInterfaceChanged(oldMode, newMode)
 	-- World Builder stays in WB_SELECT_PLOT and uses its own root widget; none of
 	-- the gameplay targeting interface widgets apply.
@@ -813,21 +840,27 @@ local function OnInterfaceChanged(oldMode, newMode)
 		MovementActions_CAI:ClearReadyForCombat()
 	end
 
-	if m_caiCurrentInterfaceWidget then
-		-- We explicitly remove the widget by id just in case interface mode resets while we are in some other popup
-		mgr:RemoveFromStack(m_caiCurrentInterfaceWidget:GetId())
-		m_caiCurrentInterfaceWidget:Destroy()
+	local previous = m_caiCurrentInterfaceWidget
+	if previous then
+		-- RemoveFromStack destroys the mode even when a dialog covers it.
+		mgr:RemoveFromStack(previous:GetId())
 		m_caiCurrentInterfaceWidget = nil
 	end
 
 	CAICursor:InvalidateCityScope()
 
 	local mode = interfaceModes.Build(newMode)
-	if not mode then return end
-
-	m_caiCurrentInterfaceWidget = mode
-	mgr:Push(mode)
-	CAICursor:EnsureCityScopePosition()
+	if mode then
+		mode.ModeId = newMode
+		m_caiCurrentInterfaceWidget = mode
+		mgr:Push(mode)
+		FinishSelectionAction()
+		CAICursor:EnsureCityScopePosition()
+	end
+	if previous and (oldMode == InterfaceModeTypes.DISTRICT_PLACEMENT or oldMode == InterfaceModeTypes.BUILDING_PLACEMENT) then
+		LuaEvents.CAI_PlacementWidgetRemoved(previous:GetId())
+	end
+	if previous then ReleaseModeConfirmation(previous) end
 end
 
 local function OnCityScopeStateChanged()
@@ -993,6 +1026,13 @@ local function CheckInput()
 end
 
 local function OnUpdate()
+	-- A rejected confirmation leaves the native mode active.
+	local mode = m_caiCurrentInterfaceWidget
+	if mode and mode.PendingConfirmation and UI.GetInterfaceMode() == mode.ModeId then
+		ReleaseModeConfirmation(mode)
+	end
+	-- Commands without a new interface return focus on the next UI update.
+	FinishSelectionAction()
 	worldBuilderInput.Update()
 	MovementActions_CAI:UpdatePendingMovementResult()
 	UnitMoveLog_CAI.Update()
@@ -1014,6 +1054,12 @@ local MESSAGE_BUFFER_SPEECH_SETTINGS = {
 }
 
 local function OnCAIAppendToMessageBuffer(text, category, location, shouldSpeak)
+	if CAILogging.ShouldLog("message") then
+		local plain = ProcessText(tostring(text))
+		if tonumber(plain) ~= nil then
+			LogMessage("MessageBufferTrace numeric: category=" .. tostring(category) .. "; text=" .. tostring(text))
+		end
+	end
 	local m_messageBuffer = MessageBuffer.GetActive()
 	if not m_messageBuffer then return end
 	m_messageBuffer:Append(text, category, location)
@@ -1030,6 +1076,7 @@ local function OnCAITutorialWorldAnchorChanged()
 end
 
 local function RegisterCAIEvents()
+	LuaEvents.CAISelectionActionDispatched.Add(OnSelectionActionDispatched)
 	Events.InterfaceModeChanged.Add(OnInterfaceChanged)
 	Events.CitySelectionChanged.Add(OnCityScopeStateChanged)
 	Events.CityWorkerChanged.Add(OnCityScopeStateChanged)
@@ -1052,6 +1099,8 @@ local function RegisterCAIEvents()
 end
 
 local function UnregisterCAIEvents()
+	LuaEvents.CAISelectionActionDispatched.Remove(OnSelectionActionDispatched)
+	pendingActionList = nil
 	Events.InterfaceModeChanged.Remove(OnInterfaceChanged)
 	Events.CitySelectionChanged.Remove(OnCityScopeStateChanged)
 	Events.CityWorkerChanged.Remove(OnCityScopeStateChanged)
