@@ -12,6 +12,14 @@
 - When modifying UI, follow the [UI manager](docs/ui-manager.md) conventions. Refresh changed controls in place, preserve focus by stable key and let the manager handle closure and focus speech.
 - Use `Speak()` or `SpeakLines()` for [speech](docs/speech.md). Prefer native wording and [localize](docs/localization.md) all player-facing text.
 - Run applicable [checks](docs/verification.md). Distinguish automated results, log observations and player confirmation. The user performs in-game tests.
+- Register every new file in [CivViAccess.modinfo](src/CivViAccess.modinfo). Put DLC or scenario scripts that Firaxis left out of ImportFiles under [Replacements](src/UI/Replacements/readme.txt).
+
+## Commands
+
+- Run once: `./scripts/Install-TestLua.ps1` builds the test interpreter in `obj/test-lua/`.
+- All checks: `./scripts/Verify-Repository.ps1`. Add `-WithoutVanillaRiverFixture` when `decompiled/` is absent, as in CI, or `-StaticOnly` for the static checks alone.
+- One test, from the repository root: `& obj/test-lua/lua.exe scripts/Test-UnitBrowser.lua`. Add each new `scripts/Test-*.lua` to the test list in `Verify-Repository.ps1`, or it never runs.
+- Deploy with `./scripts/Deploy-Mod.ps1` only if the game's Mods folder does not already link to `src/`. Diagnose with `Lua.log` and `Modding.log` under `%LOCALAPPDATA%\Firaxis Games\Sid Meier's Civilization VI\Logs`.
 
 ## Documentation and releases
 
