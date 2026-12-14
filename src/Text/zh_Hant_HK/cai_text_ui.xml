@@ -1452,7 +1452,7 @@
       <Text>警報：{1_Notification}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_NOTIFICATION_AT_LOCATION" Language="zh_Hant_HK">
-      <Text>位於 {1_X}, {2_Y}</Text>
+      <Text>位於 {1_X}，{2_Y}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_NOTIFICATION_GROUP_COUNT" Language="zh_Hant_HK">
       <Text>{1_Count} 則通知</Text>
@@ -1812,7 +1812,7 @@
       <Text>行動</Text>
     </Replace>
     <Replace Tag="LOC_CAI_DIPLOMACY_MOOD_HAPPY" Language="zh_Hant_HK">
-      <Text>友善</Text>
+      <Text>高興</Text>
     </Replace>
     <Replace Tag="LOC_CAI_DIPLOMACY_MOOD_NEUTRAL" Language="zh_Hant_HK">
       <Text>中立</Text>
@@ -1978,7 +1978,7 @@
       <Text>城市摘要</Text>
     </Replace>
     <Replace Tag="LOC_CAI_CITY_DETAILS" Language="zh_Hant_HK">
-      <Text>城市詳細資訊</Text>
+      <Text>城市詳情</Text>
     </Replace>
     <Replace Tag="LOC_CAI_CITY_ACTIONS" Language="zh_Hant_HK">
       <Text>城市行動</Text>
@@ -2023,7 +2023,7 @@
       <Text>人口：{1_Num}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_COORDS_STRING" Language="zh_Hant_HK">
-      <Text>位於 {1_X}, {2_Y}</Text>
+      <Text>位於 {1_X}，{2_Y}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_CITY_HEALTH" Language="zh_Hant_HK">
       <Text>生命值：{1_Current}/{2_Total}</Text>
@@ -2853,7 +2853,7 @@
       <Text>搜尋篩選：{1_Text}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLDTRACKER_UNIT_COORDS" Language="zh_Hant_HK">
-      <Text>位置 {1_X}, {2_Y}</Text>
+      <Text>位置 {1_X}，{2_Y}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLDTRACKER_UNIT_CAN_MOVE" Language="zh_Hant_HK">
       <Text>可移動</Text>
@@ -3932,7 +3932,7 @@
       <Text>大規模殺傷性武器攻擊模式</Text>
     </Replace>
     <Replace Tag="LOC_CAI_ICBM_STRIKE_MODE" Language="zh_Hant_HK">
-      <Text>洲際彈道飛彈攻擊模式</Text>
+      <Text>洲際彈道導彈攻擊模式</Text>
     </Replace>
     <Replace Tag="LOC_CAI_COASTAL_RAID_MODE" Language="zh_Hant_HK">
       <Text>海岸掃蕩模式</Text>
@@ -5075,7 +5075,7 @@
       <Text>間諜</Text>
     </Replace>
     <Replace Tag="LOC_CAI_ESPIONAGE_TAB_MISSION_HISTORY" Language="zh_Hant_HK">
-      <Text>任務記錄</Text>
+      <Text>歷史任務</Text>
     </Replace>
     <Replace Tag="LOC_CAI_ESPIONAGE_CATEGORY_TRAVELING" Language="zh_Hant_HK">
       <Text>移動中</Text>
@@ -5575,7 +5575,7 @@
       <Text>防禦力</Text>
     </Replace>
     <Replace Tag="LOC_CAI_REPORTS_SORT_HAPPINESS" Language="zh_Hant_HK">
-      <Text>幸福度</Text>
+      <Text>幸福感</Text>
     </Replace>
     <Replace Tag="LOC_CAI_REPORTS_SORT_GROWTH" Language="zh_Hant_HK">
       <Text>成長</Text>
@@ -6019,7 +6019,7 @@
       <Text>{1_DistrictName}，遠程攻擊</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TILE_INTERACT_MISSILE_SILO" Language="zh_Hant_HK">
-      <Text>飛彈發射井</Text>
+      <Text>導彈發射井</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TILE_INTERACT_NUCLEAR_STRIKE" Language="zh_Hant_HK">
       <Text>{1_ImprovementName}，核打擊</Text>
@@ -6391,7 +6391,7 @@
       <Text>下一個分頁</Text>
     </Replace>
     <Replace Tag="LOC_CAI_KB_OPEN_CITY_DETAILS" Language="zh_Hant_HK">
-      <Text>開啟城市詳細資訊</Text>
+      <Text>開啟城市詳情</Text>
     </Replace>
     <Replace Tag="LOC_CAI_KB_OPEN_CIVILOPEDIA" Language="zh_Hant_HK">
       <Text>開啟文明百科</Text>

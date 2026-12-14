@@ -6,8 +6,8 @@
     <Replace Tag="LOC_CAI_PAUSE_REQUEST_ON" Language="ja_JP"><Text>ポーズを要求しました。</Text></Replace>
     <Replace Tag="LOC_CAI_PAUSE_REQUEST_OFF" Language="ja_JP"><Text>ポーズ要求をキャンセルしました。</Text></Replace>
     <Replace Tag="LOC_CAI_REWARD_CLAN_DISPERSE" Language="ja_JP"><Text>{1_Actor}が蛮族の部族の前哨地を粉砕しました。{2_Reward}</Text></Replace>
-    <Replace Tag="LOC_CAI_REWARD_XP" Language="ja_JP"><Text>経験値 {1_Amount} を獲得しました。</Text></Replace>
-    <Replace Tag="LOC_CAI_REWARD_XP_PROMOTION" Language="ja_JP"><Text>経験値 {1_Amount} を獲得しました。レベルアップ可能です。</Text></Replace>
+    <Replace Tag="LOC_CAI_REWARD_XP" Language="ja_JP"><Text>経験値{1_Amount}を獲得しました。</Text></Replace>
+    <Replace Tag="LOC_CAI_REWARD_XP_PROMOTION" Language="ja_JP"><Text>経験値{1_Amount}を獲得しました。レベルアップ可能です。</Text></Replace>
     <Replace Tag="LOC_CAI_REWARD_PILLAGE_TARGET" Language="ja_JP"><Text>{1_Actor}が{2_Target}を略奪しました。{3_Reward}</Text></Replace>
     <Replace Tag="LOC_CAI_REWARD_VILLAGE" Language="ja_JP"><Text>{1_Actor}が原住民の集落を探索しました。{2_Reward}</Text></Replace>
     <Replace Tag="LOC_CAI_REWARD_CAMP" Language="ja_JP"><Text>{1_Actor}が蛮族の前哨地を一掃しました。{2_Reward}</Text></Replace>
@@ -18,7 +18,7 @@
     <Replace Tag="LOC_CAI_REWARD_EXPERIENCE" Language="ja_JP"><Text>ユニットが経験値を獲得しました。</Text></Replace>
     <Replace Tag="LOC_CAI_REWARD_HEALED" Language="ja_JP"><Text>ユニットが回復しました。</Text></Replace>
     <Replace Tag="LOC_CAI_REWARD_GRANTED_UNITS" Language="ja_JP"><Text>獲得したユニット: {2_Unit} {1_Count}体。</Text></Replace>
-    <Replace Tag="LOC_CAI_REWARD_HEALTH" Language="ja_JP"><Text>体力が {1_Amount} 回復しました。</Text></Replace>
+    <Replace Tag="LOC_CAI_REWARD_HEALTH" Language="ja_JP"><Text>体力が{1_Amount}回復しました。</Text></Replace>
     <Replace Tag="LOC_CAI_RET_EARNED_WORLD_FIRST" Language="ja_JP"><Text>世界初として達成</Text></Replace>
     <Replace Tag="LOC_CAI_RET_FAVORED_CONFIRM" Language="ja_JP"><Text>{1_Moment}をお気に入りに追加</Text></Replace>
     <Replace Tag="LOC_CAI_RET_UNFAVORED_CONFIRM" Language="ja_JP"><Text>{1_Moment}をお気に入りから解除</Text></Replace>
@@ -400,10 +400,10 @@
       <Text>施設: {1_Text}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_GONE_OUTPOST_PART" Language="ja_JP">
-      <Text>{1_Count : plural 1?蛮族の前哨地 {1_Count}つ; other?蛮族の前哨地 {1_Count}つ;}</Text>
+      <Text>{1_Count : plural 1?蛮族の前哨地{1_Count}つ; other?蛮族の前哨地{1_Count}つ;}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_GONE_TRIBAL_VILLAGE_PART" Language="ja_JP">
-      <Text>{1_Count : plural 1?原住民の集落 {1_Count}つ; other?原住民の集落 {1_Count}つ;}</Text>
+      <Text>{1_Count : plural 1?原住民の集落{1_Count}つ; other?原住民の集落{1_Count}つ;}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_GONE_AND" Language="ja_JP">
       <Text>と</Text>
@@ -1028,10 +1028,10 @@
       <Text>検索結果</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT_BOUND" Language="ja_JP">
-      <Text>{1_Subcategory}をスロット {2_Number} に割り当てました</Text>
+      <Text>{1_Subcategory}をスロット{2_Number}に割り当てました</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT_UNBOUND" Language="ja_JP">
-      <Text>スロット {1_Number} に割り当てられたサブカテゴリはありません</Text>
+      <Text>スロット{1_Number}に割り当てられたサブカテゴリはありません</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT1_ASSIGN" Language="ja_JP">
       <Text>スキャナースロット1にサブカテゴリを割り当て</Text>
@@ -1452,7 +1452,7 @@
       <Text>警告: {1_Notification}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_NOTIFICATION_AT_LOCATION" Language="ja_JP">
-      <Text>座標 {1_X}, {2_Y}</Text>
+      <Text>座標 {1_X}、{2_Y}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_NOTIFICATION_GROUP_COUNT" Language="ja_JP">
       <Text>通知 {1_Count}件</Text>
@@ -1496,7 +1496,7 @@
       <Text>政策を承認</Text>
     </Replace>
     <Replace Tag="LOC_CAI_GOVERNMENT_BLOCKER_SLOT" Language="ja_JP">
-      <Text>{2_Category}のスロット {1_Num} を埋める必要があります</Text>
+      <Text>{2_Category}のスロット{1_Num}を埋める必要があります</Text>
     </Replace>
     <Replace Tag="LOC_CAI_GOVERNMENT_NEW_POLICY" Language="ja_JP">
       <Text>新規</Text>
@@ -1897,7 +1897,7 @@
       <Text>{1_Name}、{2_Status}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_DIPLOMACY_EMERGENCY_TURNS_LEFT" Language="ja_JP">
-      <Text>残り {1_Turns}ターン</Text>
+      <Text>残り{1_Turns}ターン</Text>
     </Replace>
     <Replace Tag="LOC_CAI_DIPLOMACY_EMERGENCY_NONE" Language="ja_JP">
       <Text>共有中の緊急事態はありません</Text>
@@ -2023,7 +2023,7 @@
       <Text>人口: {1_Num}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_COORDS_STRING" Language="ja_JP">
-      <Text>座標 {1_X}, {2_Y}</Text>
+      <Text>座標 {1_X}、{2_Y}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_CITY_HEALTH" Language="ja_JP">
       <Text>体力: {1_Current}/{2_Total}</Text>
@@ -2035,10 +2035,10 @@
       <Text>防壁なし</Text>
     </Replace>
     <Replace Tag="LOC_CAI_CITY_GROWTH_IN_TURNS" Language="ja_JP">
-      <Text>成長まで {1_Turns}ターン</Text>
+      <Text>成長まで{1_Turns}ターン</Text>
     </Replace>
     <Replace Tag="LOC_CAI_CITY_STARVING_IN_TURNS" Language="ja_JP">
-      <Text>飢餓まで {1_Turns}ターン</Text>
+      <Text>飢餓まで{1_Turns}ターン</Text>
     </Replace>
     <Replace Tag="LOC_CAI_CITY_GROWTH_OCCUPIED" Language="ja_JP">
       <Text>占領中は成長なし</Text>
@@ -2053,7 +2053,7 @@
       <Text>現在の生産なし</Text>
     </Replace>
     <Replace Tag="LOC_CAI_CITY_CURRENT_PRODUCTION" Language="ja_JP">
-      <Text>{1_Name}、残り {2_Turns}ターン</Text>
+      <Text>{1_Name}、残り{2_Turns}ターン</Text>
     </Replace>
     <Replace Tag="LOC_CAI_CITY_PRODUCTION_LINE" Language="ja_JP">
       <Text>生産: {1_Text}</Text>
@@ -2755,7 +2755,7 @@
       <Text>ボーナス</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PRODUCTION_BONUSES_MORE" Language="ja_JP">
-      <Text>他 {1_Num}件のボーナス</Text>
+      <Text>他{1_Num}件のボーナス</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PRODUCTION_FAILURE_REASONS_LABEL" Language="ja_JP">
       <Text>失敗理由</Text>
@@ -2841,19 +2841,19 @@
       <Text>社会制度が選択されていません</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLDTRACKER_TURNS_REMAINING" Language="ja_JP">
-      <Text>残り {1_Num}ターン</Text>
+      <Text>残り{1_Num}ターン</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLDTRACKER_UNLOCKS" Language="ja_JP">
       <Text>解放要素: {1_Items}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLDTRACKER_MORE_UNLOCKS" Language="ja_JP">
-      <Text>他 {1_Num}件</Text>
+      <Text>他{1_Num}件</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLDTRACKER_SEARCH_FILTER" Language="ja_JP">
       <Text>検索フィルター: {1_Text}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLDTRACKER_UNIT_COORDS" Language="ja_JP">
-      <Text>座標 {1_X}, {2_Y}</Text>
+      <Text>座標 {1_X}、{2_Y}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLDTRACKER_UNIT_CAN_MOVE" Language="ja_JP">
       <Text>行動可能</Text>
@@ -2886,7 +2886,7 @@
       <Text>レベルアップ {1_Count}件</Text>
     </Replace>
     <Replace Tag="LOC_CAI_UNIT_FLAG_LEVIED_SHORT" Language="ja_JP">
-      <Text>徴用 残り {1_Turns}ターン</Text>
+      <Text>徴用 残り{1_Turns}ターン</Text>
     </Replace>
     <Replace Tag="LOC_CAI_UNIT_FLAG_RELIGION_SHORT" Language="ja_JP">
       <Text>宗教 {1_Name}</Text>
@@ -3262,7 +3262,7 @@
       <Text>このユニットに能力はありません</Text>
     </Replace>
     <Replace Tag="LOC_CAI_UNIT_MORE_ABILITIES" Language="ja_JP">
-      <Text>+ 他 {1_Num}個の能力</Text>
+      <Text>+ 他{1_Num}個の能力</Text>
     </Replace>
     <Replace Tag="LOC_CAI_UNIT_NO_SPECIAL_STATE" Language="ja_JP">
       <Text>特別な状態なし</Text>
@@ -3445,7 +3445,7 @@
       <Text>{1_Target}に与える予測ダメージ: {2_Value}。</Text>
     </Replace>
     <Replace Tag="LOC_CAI_COMBAT_PREVIEW_WALL_DAMAGE_SUFFIX" Language="ja_JP">
-      <Text>防壁に {1_Value}</Text>
+      <Text>防壁に{1_Value}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_COMBAT_PREVIEW_WALLS_DESTROYED_SUFFIX" Language="ja_JP">
       <Text>防壁を破壊</Text>
@@ -3469,25 +3469,25 @@
       <Text>ダメージなし</Text>
     </Replace>
     <Replace Tag="LOC_CAI_COMBAT_RESULT_TOOK_DAMAGE" Language="ja_JP">
-      <Text>{1_Name}が {2_Damage} のダメージを受けました</Text>
+      <Text>{1_Name}が{2_Damage}のダメージを受けました</Text>
     </Replace>
     <Replace Tag="LOC_CAI_COMBAT_RESULT_UNHARMED" Language="ja_JP">
       <Text>{1_Name}は無傷</Text>
     </Replace>
     <Replace Tag="LOC_CAI_COMBAT_RESULT_WALLS_TOOK_DAMAGE" Language="ja_JP">
-      <Text>{1_Name}の防壁が {2_Damage} のダメージを受けました</Text>
+      <Text>{1_Name}の防壁が{2_Damage}のダメージを受けました</Text>
     </Replace>
     <Replace Tag="LOC_CAI_COMBAT_RESULT_INTERCEPTED_BY" Language="ja_JP">
       <Text>{1_Name}が迎撃</Text>
     </Replace>
     <Replace Tag="LOC_CAI_COMBAT_RESULT_INTERCEPTED_BY_DAMAGE" Language="ja_JP">
-      <Text>{1_Name}が迎撃し {2_Damage} のダメージ</Text>
+      <Text>{1_Name}が迎撃し{2_Damage}のダメージ</Text>
     </Replace>
     <Replace Tag="LOC_CAI_COMBAT_RESULT_ANTI_AIR_FROM" Language="ja_JP">
       <Text>{1_Name}からの対空攻撃</Text>
     </Replace>
     <Replace Tag="LOC_CAI_COMBAT_RESULT_ANTI_AIR_FROM_DAMAGE" Language="ja_JP">
-      <Text>{1_Name}からの対空攻撃で {2_Damage} のダメージ</Text>
+      <Text>{1_Name}からの対空攻撃で{2_Damage}のダメージ</Text>
     </Replace>
     <Replace Tag="LOC_CAI_COMBAT_RESULT_KILLED" Language="ja_JP">
       <Text>{1_Name}を撃破</Text>
@@ -4040,7 +4040,7 @@
       <Text>予約済み移動: {1_Direction}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_VALID_TARGET_PLOT" Language="ja_JP">
-      <Text>ターゲットタイル {1_X}, {2_Y}</Text>
+      <Text>ターゲットタイル {1_X}、{2_Y}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_CITY_MANAGEMENT_LOCKED" Language="ja_JP">
       <Text>固定中</Text>
@@ -4335,7 +4335,7 @@
       <Text>残り{1_Num}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_ENVOYS_SENT" Language="ja_JP">
-      <Text>代表団 {1_Num} 派遣済み</Text>
+      <Text>代表団{1_Num}派遣済み</Text>
     </Replace>
     <Replace Tag="LOC_CAI_CITYSTATES_ENVOYS" Language="ja_JP">
       <Text>代表団 {1_Num}</Text>
@@ -4362,7 +4362,7 @@
       <Text>{1_Num} 遭遇済み</Text>
     </Replace>
     <Replace Tag="LOC_CAI_CITYSTATES_LEVY_COST" Language="ja_JP">
-      <Text>{1_Num} ゴールド</Text>
+      <Text>{1_Num}ゴールド</Text>
     </Replace>
     <Replace Tag="LOC_CAI_CITYSTATES_QUEST_AVAILABLE" Language="ja_JP">
       <Text>クエスト</Text>
@@ -4523,7 +4523,7 @@
       <Text>信者の信仰を選択する必要があります</Text>
     </Replace>
     <Replace Tag="LOC_CAI_RELIGION_BLOCKER_SLOT" Language="ja_JP">
-      <Text>信仰スロット {1_Num} を埋める必要があります</Text>
+      <Text>信仰スロット{1_Num}を埋める必要があります</Text>
     </Replace>
     <Replace Tag="LOC_CAI_RELIGION_BLOCKER_PANTHEON" Language="ja_JP">
       <Text>パンテオンの信仰を選択する必要があります</Text>
@@ -5832,10 +5832,10 @@
       <Text>ブックマーク {1_Num}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_BOOKMARK_ASSIGNED" Language="ja_JP">
-      <Text>ブックマーク {1_Num} を割り当てました。</Text>
+      <Text>ブックマーク{1_Num}を割り当てました。</Text>
     </Replace>
     <Replace Tag="LOC_CAI_BOOKMARK_EMPTY" Language="ja_JP">
-      <Text>ブックマーク {1_Num} は空です。</Text>
+      <Text>ブックマーク{1_Num}は空です。</Text>
     </Replace>
     <Replace Tag="LOC_CAI_BOOKMARK_UNAVAILABLE" Language="ja_JP">
       <Text>現在、マップピンブックマークは利用できません。</Text>
@@ -7257,16 +7257,16 @@
     </Replace>
 
     <Replace Tag="LOC_CAI_UNIT_MOVE_LOG_PATH" Language="ja_JP">
-      <Text>{1_Unit} が {2_Path} へ移動しました</Text>
+      <Text>{1_Unit}が{2_Path}へ移動しました</Text>
     </Replace>
     <Replace Tag="LOC_CAI_UNIT_MOVE_LOG_VISIBLE_PATH" Language="ja_JP">
-      <Text>{1_Unit} の可視移動: {2_Path}</Text>
+      <Text>{1_Unit}の可視移動: {2_Path}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_UNIT_MOVE_LOG_GENERIC" Language="ja_JP">
-      <Text>{1_Unit} が移動しました</Text>
+      <Text>{1_Unit}が移動しました</Text>
     </Replace>
     <Replace Tag="LOC_CAI_UNIT_MOVE_LOG_RELOCATED" Language="ja_JP">
-      <Text>{1_Unit} が再配置されました</Text>
+      <Text>{1_Unit}が再配置されました</Text>
     </Replace>
     <!-- UI-opening hotkey failure feedback -->
     <Replace Tag="LOC_CAI_UI_UNAVAILABLE_IN_CURRENT_GAME" Language="ja_JP">
@@ -7821,7 +7821,7 @@
       <Text>なし</Text>
     </Replace>
     <Replace Tag="LOC_CAI_QD_GOLD_AMOUNT" Language="ja_JP">
-      <Text>{1_Amount} ゴールド</Text>
+      <Text>{1_Amount}ゴールド</Text>
     </Replace>
     <Replace Tag="LOC_CAI_QD_INVENTORY_ITEM" Language="ja_JP">
       <Text>{1_Name}、最大 {2_Amount}</Text>
@@ -7830,13 +7830,13 @@
       <Text>{1_Name}、{2_Amount}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_QD_OFFER_ONE_TIME" Language="ja_JP">
-      <Text>即時 {1_Amount} ゴールド</Text>
+      <Text>即時{1_Amount}ゴールド</Text>
     </Replace>
     <Replace Tag="LOC_CAI_QD_OFFER_MULTI_TURN" Language="ja_JP">
-      <Text>30ターンの間 {1_Amount} ゴールド</Text>
+      <Text>30ターンの間{1_Amount}ゴールド</Text>
     </Replace>
     <Replace Tag="LOC_CAI_QD_OFFER_PER_UNIT" Language="ja_JP">
-      <Text>1つあたり {1_Amount} ゴールド</Text>
+      <Text>1つあたり{1_Amount}ゴールド</Text>
     </Replace>
     <Replace Tag="LOC_CAI_QD_SWITCH_TO_TABLE" Language="ja_JP">
       <Text>表表示に切り替え</Text>
@@ -7878,10 +7878,10 @@
       <Text>提示するゴールド</Text>
     </Replace>
     <Replace Tag="LOC_CAI_QD_YOU_GIVE_MTG" Language="ja_JP">
-      <Text>30ターンの間 {1_Amount} ゴールドを提示</Text>
+      <Text>30ターンの間{1_Amount}ゴールドを提示</Text>
     </Replace>
     <Replace Tag="LOC_CAI_QD_YOU_GIVE_OTG" Language="ja_JP">
-      <Text>即時 {1_Amount} ゴールドを提示</Text>
+      <Text>即時{1_Amount}ゴールドを提示</Text>
     </Replace>
     <Replace Tag="LOC_CAI_QD_COL_AI_PAYS_NOW" Language="ja_JP">
       <Text>AIの即時払い</Text>
@@ -7923,13 +7923,13 @@
       <Text>合計価値</Text>
     </Replace>
     <Replace Tag="LOC_CAI_QD_OFFER_BALANCE" Language="ja_JP">
-      <Text>国庫に {1_Amount} ゴールド</Text>
+      <Text>国庫に{1_Amount}ゴールド</Text>
     </Replace>
     <Replace Tag="LOC_CAI_QD_OFFER_TOTAL" Language="ja_JP">
-      <Text>合計 {1_Amount} ゴールド</Text>
+      <Text>合計{1_Amount}ゴールド</Text>
     </Replace>
     <Replace Tag="LOC_CAI_QD_OFFER_RATIO" Language="ja_JP">
-      <Text>毎ターン 1 に対して {1_Amount}</Text>
+      <Text>毎ターン1に対して{1_Amount}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_QD_FILTER_RECOMMENDED_TYPE" Language="ja_JP">
       <Text>プレビューするアイテムの種類</Text>
@@ -8189,7 +8189,7 @@
       <Text>核攻撃失敗</Text>
     </Replace>
     <Replace Tag="LOC_CAI_NUCLEAR_POPULATION" Language="ja_JP">
-      <Text>{1_City} は人口を {2_Lost} 失った</Text>
+      <Text>{1_City}は人口を{2_Lost}失いました</Text>
     </Replace>
     <Replace Tag="LOC_CAI_NUCLEAR_IMPROVEMENTS" Language="ja_JP">
       <Text>略奪された施設: {1_Names}</Text>

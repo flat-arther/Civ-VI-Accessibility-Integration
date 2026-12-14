@@ -27,7 +27,7 @@
     <Replace Tag="LOC_CAI_RET_NOT_EARNED" Language="ru_RU"><Text>Не получено</Text></Replace>
     <Replace Tag="LOC_CAI_RET_EARNED" Language="ru_RU"><Text>Получено</Text></Replace>
     <Replace Tag="LOC_CAI_RET_UNAVAILABLE" Language="ru_RU"><Text>Недоступно</Text></Replace>
-    <Replace Tag="LOC_CAI_RET_ERA_RANGE" Language="ru_RU"><Text>От {1_First} до {2_Last}</Text></Replace>
+    <Replace Tag="LOC_CAI_RET_ERA_RANGE" Language="ru_RU"><Text>{1_First} - {2_Last}</Text></Replace>
     <Replace Tag="LOC_CAI_RET_ERA_FROM" Language="ru_RU"><Text>Начиная с: {1_Era}</Text></Replace>
     <Replace Tag="LOC_CAI_RET_ERA_UNTIL" Language="ru_RU"><Text>До: {1_Era}</Text></Replace>
     <Replace Tag="LOC_CAI_RET_ANY_ERA" Language="ru_RU"><Text>Любая эпоха</Text></Replace>
@@ -3884,13 +3884,13 @@
       <Text>{1_Moves : plural 1?Перемещение выполнено, осталось {1_Moves} очко перемещения; 2?Перемещение выполнено, осталось {1_Moves} очка перемещения; other?Перемещение выполнено, осталось {1_Moves} очков перемещения;}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MOVEMENT_RESULT_STOPPED_SHORT_TURNS" Language="ru_RU">
-      <Text>{1_Turns : plural 1?Остановка до цели, 1 ход до прибытия; 2?Остановка до цели, {1_Turns} хода до прибытия; other?Остановка до цели, {1_Turns} ходов до прибытия;}</Text>
+      <Text>{1_Turns : plural 1?Остановка до цели, {1_Turns} ход до прибытия; 2?Остановка до цели, {1_Turns} хода до прибытия; other?Остановка до цели, {1_Turns} ходов до прибытия;}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MOVEMENT_RESULT_STOPPED_SHORT" Language="ru_RU">
       <Text>Остановка до цели</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MOVEMENT_RESULT_QUEUED_TURNS" Language="ru_RU">
-      <Text>{1_Turns : plural 1?Путь запланирован, 1 ход до прибытия; 2?Путь запланирован, {1_Turns} хода до прибытия; other?Путь запланирован, {1_Turns} ходов до прибытия;}</Text>
+      <Text>{1_Turns : plural 1?Путь запланирован, {1_Turns} ход до прибытия; 2?Путь запланирован, {1_Turns} хода до прибытия; other?Путь запланирован, {1_Turns} ходов до прибытия;}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MOVEMENT_RESULT_QUEUED" Language="ru_RU">
       <Text>Путь запланирован</Text>
@@ -4205,10 +4205,10 @@
       <Text>Список линз</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MINIMAP_OPEN_MAP_PIN_LIST" Language="ru_RU">
-      <Text>Открыть список отметок на карте</Text>
+      <Text>Открыть список меток на карте</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MINIMAP_OPEN_MAP_PIN_LIST_TOOLTIP" Language="ru_RU">
-      <Text>Открывает панель списка отметок на карте.</Text>
+      <Text>Открывает панель списка меток на карте.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_GOAL_ADDED_ALERT" Language="ru_RU">
       <Text>Добавлена цель обучения: {1_Goal}</Text>
@@ -6037,10 +6037,10 @@
       <Text>Рекомендации</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_CATEGORY_MAP_TACS" Language="ru_RU">
-      <Text>Отметки на карте</Text>
+      <Text>Метки на карте</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PLOT_MAP_TACS" Language="ru_RU">
-      <Text>Отметки на карте: {1_MapPinList}</Text>
+      <Text>Метки на карте: {1_MapPinList}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SUBCATEGORY_BUILDER_RECOMMENDATIONS" Language="ru_RU">
       <Text>Рекомендации для строителей</Text>
@@ -7369,13 +7369,13 @@
       <Text>Список линз сейчас недоступен.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_UI_MAP_PINS_UNAVAILABLE" Language="ru_RU">
-      <Text>Отметки на карте сейчас недоступны.</Text>
+      <Text>Метки на карте сейчас недоступны.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_UI_MAP_PINS_DISTRICT_PLACEMENT" Language="ru_RU">
-      <Text>Список отметок на карте нельзя открыть во время размещения района.</Text>
+      <Text>Список меток на карте нельзя открыть во время размещения района.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_UI_MAP_PINS_WORLD_BUILDER" Language="ru_RU">
-      <Text>Отметки на карте недоступны в режиме "Создание мира".</Text>
+      <Text>Метки на карте недоступны в режиме "Создание мира".</Text>
     </Replace>
     <Replace Tag="LOC_CAI_UI_MAP_SEARCH_UNAVAILABLE" Language="ru_RU">
       <Text>Поиск на карте сейчас недоступен.</Text>
@@ -7702,7 +7702,7 @@
       <Text>Название</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MODS_SORT_ENABLED" Language="ru_RU">
-      <Text>Включен</Text>
+      <Text>Включенные</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MODS_STATE_CHANGED" Language="ru_RU">
       <Text>{1_Name}: {2_State}</Text>
@@ -8225,7 +8225,7 @@
       <Text>Сеансы</Text>
     </Replace>
     <Replace Tag="LOC_CAI_CONTENT_PLACED_TACKS" Language="ru_RU">
-      <Text>Установленные отметки</Text>
+      <Text>Установленные метки</Text>
     </Replace>
     <Replace Tag="LOC_CAI_CONTENT_PROMOTION_PATHS" Language="ru_RU">
       <Text>Пути повышений</Text>

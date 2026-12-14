@@ -371,10 +371,10 @@
       <Text>Klappt Abschnitte und Zeilen auf, um ihre Details zu lesen. Wechselt mit Tab nach dem Baum zu Stadt umbenennen. Das Eingabefeld zum Umbenennen bestätigt mit Eingabe und bricht mit Escape ab. Escape außerhalb des Eingabefelds schließt die Übersicht.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES" Language="de_DE">
-      <Text>Die standardmäßige Tabellenansicht hat eine Zeile für jeden bekannten Stadtstaat. Ihre Spalten vergleichen Typ, Eure Beziehung, Eure Gesandten und Bonusse, den aktuellen Suzerän, aktive Quests, Beziehungen anderer und fremden Einfluss. Das Fokussieren einer Zelle wählt diesen Stadtstaat aus und aktualisiert die Steuerelemente nach der Tabelle.</Text>
+      <Text>Die standardmäßige Tabellenansicht hat eine Zeile für jeden bekannten Stadtstaat. Ihre Spalten vergleichen Typ, Eure Beziehung, Eure Gesandten und Boni, den aktuellen Suzerän, aktive Quests, Beziehungen anderer und fremden Einfluss. Das Fokussieren einer Zelle wählt diesen Stadtstaat aus und aktualisiert die Steuerelemente nach der Tabelle.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_SECTIONS" Language="de_DE">
-      <Text>Nutzt die Tabellenköpfe, um Stadtstaaten zu sortieren. Die Zelle Gesandte nennt Eure Anzahl an Gesandten, gefolgt von der Aufschlüsselung aller 1-, 3-, 6-Gesandten- und Suzerän-Bonusse. Aktive Quests nennt die Anzahl, gefolgt von jeder Questbeschreibung. Beziehungen anderer fasst jede bekannte Beziehung zu anderen Zivilisationen und Stadtstaaten zusammen, wobei jene im Krieg mit dem Stadtstaat zuerst genannt und die einzelnen Gruppen alphabetisch geordnet werden. Jede bekannte fremde Zivilisation mit Gesandten hat außerdem ihre eigene Einflussspalte, während unentdeckte Zivilisationen anonym in einer gemeinsamen Einflussspalte zusammengefasst bleiben.</Text>
+      <Text>Nutzt die Tabellenköpfe, um Stadtstaaten zu sortieren. Die Zelle Gesandte nennt Eure Anzahl an Gesandten, gefolgt von der Aufschlüsselung aller 1-, 3-, 6-Gesandten- und Suzerän-Boni. Aktive Quests nennt die Anzahl, gefolgt von jeder Questbeschreibung. Beziehungen anderer fasst jede bekannte Beziehung zu anderen Zivilisationen und Stadtstaaten zusammen, wobei jene im Krieg mit dem Stadtstaat zuerst genannt und die einzelnen Gruppen alphabetisch geordnet werden. Jede bekannte fremde Zivilisation mit Gesandten hat außerdem ihre eigene Einflussspalte, während unentdeckte Zivilisationen anonym in einer gemeinsamen Einflussspalte zusammengefasst bleiben.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_ENVOYS" Language="de_DE">
       <Text>Auf jeder Datenzelle der Tabelle entfernt Umschalt plus Links einen vorgemerkten Gesandten und Umschalt plus Rechts fügt einen hinzu. Strg plus Eingabe bestätigt alle vorgemerkten Gesandtenänderungen. Der Gesandten-Schieberegler und die Schaltfläche Gesandte bestätigen nach der Tabelle bieten dieselben Vorgänge.</Text>
@@ -524,7 +524,7 @@
       <Text>Außerhalb des Piraten-Szenarios hat dieser Bildschirm die Tabs Regierungen und Politiken. Im Piraten-Szenario wird das Politik-Layout für die drei Reliktplätze genutzt.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_GOVERNMENTS" Language="de_DE">
-      <Text>Regierungen ist eine flache Liste. Jede Zeile nennt Stufe, Politikplatz-Verteilung, Bonusse, Vermächtnis-Informationen, Freischaltbedingungen und aktuellen Status. Eingabe übernimmt eine verfügbare Regierung. Umschalt plus Eingabe öffnet ihren Zivilopädie-Artikel.</Text>
+      <Text>Regierungen ist eine flache Liste. Jede Zeile nennt Stufe, Politikplatz-Verteilung, Boni, Vermächtnis-Informationen, Freischaltbedingungen und aktuellen Status. Eingabe übernimmt eine verfügbare Regierung. Umschalt plus Eingabe öffnet ihren Zivilopädie-Artikel.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_POLICIES" Language="de_DE">
       <Text>Politiken ist ein Baum aus Politikzeilen und Plätzen. Eingabe auf einem Platz öffnet einen temporären Politikauswahl-Baum, gruppiert nach Militär-, Wirtschafts-, Diplomatie- und Joker-Kategorien, je nach Verfügbarkeit. Eingabe auf einer Politik weist sie zu und schließt die Auswahl; Escape bricht die Auswahl ab.</Text>
@@ -629,7 +629,7 @@
       <Text>Dieser Bereich steuert Produktion und Käufe der gewählten Stadt. Seine Tabs sind Produktion, Mit Gold kaufen, Mit Glauben kaufen falls verfügbar und Warteschlange.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_LAYOUT" Language="de_DE">
-      <Text>Jede Seite ist ein Baum aus Kategorien und Einträgen. Das Aufklappen eines Eintrags zeigt Bonusse und Freischaltungen, falls verfügbar. Nach dem Tab-Steuerelement folgen die Stadtliste und das Auswahlfeld Sortieren nach.</Text>
+      <Text>Jede Seite ist ein Baum aus Kategorien und Einträgen. Das Aufklappen eines Eintrags zeigt Boni und Freischaltungen, falls verfügbar. Nach dem Tab-Steuerelement folgen die Stadtliste und das Auswahlfeld Sortieren nach.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_BINDINGS" Language="de_DE">
       <Text>Eingabe auf einem Eintrag produziert oder kauft ihn. Bei Produktionseinträgen hängt Strg plus Eingabe ihn an die Warteschlange an. Umschalt plus Eingabe öffnet seinen Zivilopädie-Artikel. Alt plus Links und Alt plus Rechts wählen die vorherige oder nächste Stadt. Das Fokussieren einer Stadtzeile wählt diese Stadt aus und aktualisiert den Bereich.</Text>

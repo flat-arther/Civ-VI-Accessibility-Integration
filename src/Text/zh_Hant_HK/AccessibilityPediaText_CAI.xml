@@ -587,7 +587,7 @@
       <Text>在導覽游標位置，按 S 或數字鍵盤 5 朗讀單位；W 或數字鍵盤 8 朗讀產出、公民工作狀態、淡水與擁有權；X 或數字鍵盤 2 朗讀單元格統計資料；Shift 加 S 或 Shift 加數字鍵盤 5 朗讀相對於原始首都的座標；以及按 B 朗讀地理資訊。</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_INFORMATION_BANNERS" Language="zh_Hant_HK">
-      <Text>數字鍵 1 到 7 可朗讀游標處可用的對應城市、區域、軍營、空軍基地、飛彈發射井、改良設施或村莊與哨站橫幅資訊。</Text>
+      <Text>數字鍵 1 到 7 可朗讀游標處可用的對應城市、區域、營地、空軍基地、導彈發射井、改良設施或村莊與哨站橫幅資訊。</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_CITY_TITLE" Language="zh_Hant_HK">
       <Text>城市</Text>

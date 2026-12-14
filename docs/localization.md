@@ -5,14 +5,14 @@ into one of the game's supported languages. It combines the workflow from
 `.claude/skills/localize-language/SKILL.md` with the mod's terminology,
 register, formatting, and validation rules.
 
-`en_US` is the source of truth for every tag. `de_DE`, `es_ES`, `fr_FR`, `it_IT`, `ja_JP`, `ko_KR`, `pl_PL`, `pt_BR`, `ru_RU`, `zh_Hans_CN`, and `zh_Hant_HK` are complete translations.
+`en_US` is the source of truth for every tag. `cs_CZ`, `de_DE`, `es_ES`, `fr_FR`, `it_IT`, `ja_JP`, `ko_KR`, `pl_PL`, `pt_BR`, `ru_RU`, `zh_Hans_CN`, and `zh_Hant_HK` are complete translations.
 
 ## The language folders
 
 Each language lives in `src/Text/<lang>/`, where `<lang>` is the Civ VI locale
 code:
 
-`de_DE` (German), `en_US` (English), `es_ES` (Spanish), `fr_FR` (French),
+`cs_CZ` (Czech, unofficial — requires game-level registration), `de_DE` (German), `en_US` (English), `es_ES` (Spanish), `fr_FR` (French),
 `it_IT` (Italian), `ja_JP` (Japanese), `ko_KR` (Korean), `pl_PL` (Polish),
 `pt_BR` (Brazilian Portuguese), `ru_RU` (Russian), `zh_Hans_CN` (Simplified
 Chinese), and `zh_Hant_HK` (Traditional Chinese).
@@ -192,6 +192,40 @@ is already registered for all 12 languages) in three blocks:
 4. Perform a final in-game check with Civ VI set to `<lang>` to confirm menus,
    leader picker, Civilopedia, tutorials, descriptions, and spoken key names
    read cleanly with no English fallback.
+
+## Unofficial language registration (Czech `cs_CZ`)
+
+Civilization VI does not include Czech in its base localization database. CAI
+treats `cs_CZ` identically to official languages inside `src/Text/cs_CZ/` and
+`src/CivViAccess.modinfo`, and provides a reversible PowerShell script to
+register `cs_CZ` in the game's `Base\Assets\Text\LocalizationDatabase_Data.sql`:
+
+```powershell
+# Register Czech (creates a one-time .cai-backup and adds a marker-delimited cs_CZ block)
+.\scripts\Register-CzechLanguage.ps1
+
+# Check registration status
+.\scripts\Register-CzechLanguage.ps1 -Action Status
+
+# Revert the game file cleanly
+.\scripts\Register-CzechLanguage.ps1 -Action Unregister
+```
+
+Run PowerShell as Administrator when Civilization VI is installed under
+`Program Files`. Steam updates or verifying game files will overwrite
+`LocalizationDatabase_Data.sql`, in which case re-run the script to restore
+the `cs_CZ` registration.
+
+Because Civ VI ships no base `cs_CZ` rows in `LocalizedText`, `src/Text/cs_CZ/hotkey_symbol_names.sql`
+and `src/Text/cs_CZ/tutorial_advisor_text_CAI.sql` use `INSERT OR REPLACE INTO LocalizedText`
+instead of `UPDATE` so all 116 strings are inserted even without a separate
+`cs_CZ` base-game pack.
+
+The registration block follows `pl_PL` structurally, sets Czech's 3-form plural
+rule (`PluralRule = 9`: `1?`, `2?`, `other?`), uses `en_US` as the fallback
+language (`LanguagePriorities`: `cs_CZ` at 100, `en_US` at 50) and default
+audio language (`English(US)`), and uses `Civ6_FontStyles_EFIGS.xml` with
+`MinionPro-Medium.otf`.
 
 ## Locale
 

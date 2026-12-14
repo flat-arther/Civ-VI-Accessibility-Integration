@@ -6096,7 +6096,7 @@
       <Text>Backspace</Text>
     </Replace>
     <Replace Tag="LOC_CAI_KEY_SLASH" Language="it_IT">
-      <Text>Barra</Text>
+      <Text>/</Text>
     </Replace>
     <Replace Tag="LOC_CAI_KEY_CTRL" Language="it_IT">
       <Text>Ctrl</Text>

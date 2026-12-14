@@ -54,7 +54,7 @@
       <Text>Leggere banner di città, distretti, barbari e industrie</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_BANNERS" Language="it_IT">
-      <Text>Quando il cursore si trova su un banner visibile di città o distretto, i comandi della fila numerica leggono le sezioni disponibili. Il comando di identità copre anche i banner supportati di clan barbarici, industrie e corporazioni. Le informazioni appartenenti a un'espansione vengono omesse quando quell'espansione non è attiva.</Text>
+      <Text>Quando il cursore si trova su un banner visibile di città o distretto, i comandi della fila numerica leggono le sezioni disponibili. Il comando di identità copre anche i banner supportati di clan di barbari, industrie e corporazioni. Le informazioni appartenenti a un'espansione vengono omesse quando quell'espansione non è attiva.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_BANNER_KEYS" Language="it_IT">
       <Text>Premi 1 per identità, salute e stato; 2 per crescita e produzione; 3 per religione; 4 per proprietà, diplomazia, missioni e stato della base commerciale; 5 per lealtà; 6 per governatori; e 7 per energia. Lealtà e governatori richiedono i dati di Rise and Fall o Gathering Storm, mentre energia richiede Gathering Storm.</Text>
@@ -485,7 +485,7 @@
       <Text>Mappa e comunicazione</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_MAP" Language="it_IT">
-      <Text>Premi Ctrl più J per l'elenco delle lenti, Ctrl più M per gli spilli mappa, Ctrl più Maiusc più F per Ricerca mappa, Ctrl più Barra per la chat di gioco e Ctrl più N per il Centro segnalazioni. Ricerca mappa e ricerca dello Scanner sono separate: Ricerca mappa cerca concetti e luoghi conosciuti della mappa, mentre la ricerca dello Scanner cerca nelle fonti attive attuali dello Scanner.</Text>
+      <Text>Premi Ctrl più J per l'elenco delle lenti, Ctrl più M per gli spilli mappa, Ctrl più Maiusc più F per Ricerca sulla mappa, Ctrl più Barra per la chat di gioco e Ctrl più N per il Centro segnalazioni. Ricerca sulla mappa e ricerca dello Scanner sono separate: Ricerca sulla mappa cerca concetti e luoghi conosciuti della mappa, mentre la ricerca dello Scanner cerca nelle fonti attive attuali dello Scanner.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_AVAILABILITY_TITLE" Language="it_IT">
       <Text>Disponibilità e riassegnazione</Text>
@@ -609,7 +609,7 @@
       <Text>Premi Ctrl più V per Città-stato, Ctrl più E per Spionaggio, Ctrl più T per Rotte commerciali, Ctrl più U per Unità, Ctrl più K per Congresso Mondiale, Ctrl più W per Emergenze e competizioni e Ctrl più Q per Risorse globali. In Unità, Alt più 1 seleziona la tabella e Alt più 2 seleziona l'elenco piatto.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UI_MAP" Language="it_IT">
-      <Text>Premi Ctrl più N per il Centro segnalazioni, Ctrl più Maiusc più T per gli obiettivi del tutorial, Ctrl più J per l'elenco accessibile delle lenti, Ctrl più M per gli spilli mappa e Ctrl più Maiusc più F per Ricerca mappa. I rapporti per Risorse, Stato città e Gossip non hanno assegnamenti predefiniti.</Text>
+      <Text>Premi Ctrl più N per il Centro segnalazioni, Ctrl più Maiusc più T per gli obiettivi del tutorial, Ctrl più J per l'elenco accessibile delle lenti, Ctrl più M per gli spilli mappa e Ctrl più Maiusc più F per Ricerca sulla mappa. I rapporti per Risorse, Stato città e Gossip non hanno assegnamenti predefiniti.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UNIT_TITLE" Language="it_IT">
       <Text>Unità</Text>

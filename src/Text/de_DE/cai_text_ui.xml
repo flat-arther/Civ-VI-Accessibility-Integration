@@ -51,7 +51,7 @@
     <Replace Tag="LOC_CAI_ZOOM_IN_TOOLTIP" Language="de_DE"><Text>Vergrößert die Ansicht und sagt den Zoomwert in Prozent an.</Text></Replace>
     <Replace Tag="LOC_CAI_ZOOM_OUT_TOOLTIP" Language="de_DE"><Text>Verkleinert die Ansicht und sagt den Zoomwert in Prozent an.</Text></Replace>
     <Replace Tag="LOC_CAI_ZOOM_LEVEL" Language="de_DE"><Text>Zoom {1_Percent} Prozent</Text></Replace>
-    <Replace Tag="LOC_CAI_DISTRICT_NEIGHBOR_BONUSES" Language="de_DE"><Text>{1_District}-Bonusse: {2_Yields}</Text></Replace>
+    <Replace Tag="LOC_CAI_DISTRICT_NEIGHBOR_BONUSES" Language="de_DE"><Text>{1_District}-Boni: {2_Yields}</Text></Replace>
     <Replace Tag="LOC_CAI_DISTRICT_NEIGHBOR_YIELD_CHANGE" Language="de_DE"><Text>{1_Amount : number +#.#;-#.#} {2_Yield}</Text></Replace>
     <Replace Tag="LOC_CAI_UNIT_ALREADY_IN_MOVEMENT_MODE" Language="de_DE"><Text>Bereits im Bewegungsmodus</Text></Replace>
     <Replace Tag="LOC_CAI_SETTING_FOCUS_TAB_STRIP" Language="de_DE"><Text>Tab-Leiste beim ersten Betreten fokussieren</Text></Replace>
@@ -114,7 +114,7 @@
       <Text>Tab-Seite</Text>
     </Replace>
     <Replace Tag="LOC_UIWidget_Role_TabControl" Language="de_DE">
-      <Text>Registersteuerelement</Text>
+      <Text>Tab-Steuerelement</Text>
     </Replace>
     <Replace Tag="LOC_UIWidget_Role_MenuItem" Language="de_DE">
       <Text>Menüpunkt</Text>
@@ -692,7 +692,7 @@
       <Text>Wegpunkte</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_CATEGORY_QUEUED_PATH" Language="de_DE">
-      <Text>Warteschlangenpfad</Text>
+      <Text>Eingereihter Pfad</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SUBCATEGORY_MY" Language="de_DE">
       <Text>Eigene</Text>
@@ -4300,7 +4300,7 @@
       <Text>Tastenbelegung konnte nicht zurückgesetzt werden.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TAB_STRIP_LABEL" Language="de_DE">
-      <Text>Registerkarte</Text>
+      <Text>Tab-Steuerelement</Text>
     </Replace>
 
     <!-- City-States screen -->
@@ -4317,7 +4317,7 @@
       <Text>Aktive Quests</Text>
     </Replace>
     <Replace Tag="LOC_CAI_CITYSTATES_COLUMN_BONUSES" Language="de_DE">
-      <Text>Bonusse</Text>
+      <Text>Boni</Text>
     </Replace>
     <Replace Tag="LOC_CAI_CITYSTATES_ORDER_BY" Language="de_DE">
       <Text>Stadtstaaten sortieren nach</Text>
@@ -5273,7 +5273,7 @@
       <Text>{1_Place} Platz</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_RANKINGS_VICTORY_PROGRESS" Language="de_DE">
-      <Text>Siegesfortschritt: {1_Percent}%</Text>
+      <Text>Siegfortschritt: {1_Percent}%</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_RANKINGS_HUMAN_PLAYER_NAME" Language="de_DE">
       <Text>Spieler: {1_PlayerName}</Text>
@@ -5285,7 +5285,7 @@
       <Text>Euer Team</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_RANKINGS_DIPLO_POINTS" Language="de_DE">
-      <Text>{1_Current} von {2_Required} Diplomatiesiegpunkten</Text>
+      <Text>{1_Current} von {2_Required} Diplomatie-Siegpunkten</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_RANKINGS_COMPLETE_REQ" Language="de_DE">
       <Text>Abgeschlossen: {1_Text}</Text>
@@ -5369,7 +5369,7 @@
       <Text>Benötigte Touristen</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_RANKINGS_VICTORY_PROGRESS_HEADER" Language="de_DE">
-      <Text>Siegesfortschritt</Text>
+      <Text>Siegfortschritt</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_RANKINGS_DOMESTIC_TOURISTS" Language="de_DE">
       <Text>Heimattouristen</Text>
@@ -5390,10 +5390,10 @@
       <Text>Religion</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_RANKINGS_CIVILIZATIONS_CONVERTED" Language="de_DE">
-      <Text>Bekehrte Zivilisationen</Text>
+      <Text>Konvertierte Zivilisationen</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_RANKINGS_DIPLOMATIC_POINTS" Language="de_DE">
-      <Text>Diplomatiesiegpunkte</Text>
+      <Text>Diplomatie-Siegpunkte</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_RANKINGS_SWITCH_ALL_TO_TREE" Language="de_DE">
       <Text>Alle Ranglisten zur Baumansicht wechseln</Text>
@@ -6600,7 +6600,7 @@
       <Text>Karte</Text>
     </Replace>
     <Replace Tag="LOC_CAI_LOBBY_SORT_GameSpeed" Language="de_DE">
-      <Text>Spielgeschwindigkeit</Text>
+      <Text>Spieltempo</Text>
     </Replace>
     <Replace Tag="LOC_CAI_LOBBY_SORT_MembersSort" Language="de_DE">
       <Text>Spieler</Text>
@@ -6639,10 +6639,10 @@
       <Text>Spieler: {1}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_LOBBY_OFFICIAL_CONTENT" Language="de_DE">
-      <Text>Offizielle Zusatzinhalte</Text>
+      <Text>Offizielle zusätzliche Inhalte</Text>
     </Replace>
     <Replace Tag="LOC_CAI_LOBBY_COMMUNITY_CONTENT" Language="de_DE">
-      <Text>Community-Zusatzinhalte</Text>
+      <Text>Zusätzliche Community-Inhalte</Text>
     </Replace>
     <Replace Tag="LOC_CAI_LOBBY_NO_CONTENT" Language="de_DE">
       <Text>Keine</Text>

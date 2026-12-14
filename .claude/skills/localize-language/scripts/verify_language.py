@@ -60,6 +60,11 @@ SQL_UPDATE_RE = re.compile(
     r"^\s*UPDATE\s+LocalizedText\s+SET\s+Text\s*=\s*'((?:[^']|'')*)'\s+"
     r"WHERE\s+Tag\s*=\s*'([^']+)'\s+AND\s+Language\s*=\s*'([^']+)'\s*;\s*$"
 )
+SQL_INSERT_REPLACE_RE = re.compile(
+    r"^\s*INSERT\s+OR\s+REPLACE\s+INTO\s+LocalizedText\s*"
+    r"\(\s*Language\s*,\s*Tag\s*,\s*Text\s*\)\s+VALUES\s*"
+    r"\(\s*'([^']+)'\s*,\s*'([^']+)'\s*,\s*'((?:[^']|'')*)'\s*\)\s*;\s*$"
+)
 
 
 def extract_tokens(text: str) -> tuple[list[str], list[str], list[str], int]:
@@ -149,10 +154,14 @@ def load_sql_entries(
             )
             continue
         m = SQL_UPDATE_RE.match(line)
-        if not m:
-            problems.append(f"{path}:{lineno}: unexpected SQL format")
-            continue
-        raw_text, tag, row_lang = m.group(1), m.group(2), m.group(3)
+        if m:
+            raw_text, tag, row_lang = m.group(1), m.group(2), m.group(3)
+        else:
+            m2 = SQL_INSERT_REPLACE_RE.match(line)
+            if not m2:
+                problems.append(f"{path}:{lineno}: unexpected SQL format")
+                continue
+            row_lang, tag, raw_text = m2.group(1), m2.group(2), m2.group(3)
         if row_lang != lang:
             problems.append(
                 f"{path}:{lineno}: {tag}: Language={row_lang!r}, expected {lang!r}"

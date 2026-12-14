@@ -479,7 +479,7 @@
       <Text>Weltinformationen</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_WORLD" Language="de_DE">
-      <Text>Drückt F1 für die Zivilopädie, F3 für Große Persönlichkeiten, F7 für Große Werke, F8 für die Weltrangliste, F9 für Weltklima, F10 für Zeitalterfortschritt und F11 für Historische Momente. Drückt F4 für die Diplomatieleiste, Strg plus K für den Weltkongress, Strg plus W für aktive Notfälle und Wettkämpfe sowie Strg plus Umschalt plus T für aktuelle Tutorial-Ziele.</Text>
+      <Text>Drückt F1 für die Zivilopädie, F3 für Große Persönlichkeiten, F7 für Große Werke, F8 für die Weltrangliste, F9 für Weltklima, F10 für Zeitalterfortschritt und F11 für Historische Momente. Drückt F4 für die Diplomatie-Leiste, Strg plus K für den Weltkongress, Strg plus W für aktive Notfälle und Wettkämpfe sowie Strg plus Umschalt plus T für aktuelle Tutorial-Ziele.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_MAP_TITLE" Language="de_DE">
       <Text>Karte und Kommunikation</Text>
@@ -512,7 +512,7 @@
       <Text>Befehle verwenden</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_COMMON" Language="de_DE">
-      <Text>Die folgenden Befehle stehen auf jedem fokussierten Barrierefreiheits-Steuerelement zur Verfügung. Drückt F12, um die Einstellungen des Barrierefreiheits-Mods zu öffnen. Drückt Strg plus I, um den fokussierten Eintrag in der Zivilopädie nachzuschlagen.</Text>
+      <Text>Die folgenden Befehle stehen auf jedem fokussierten Barrierefreiheits-Steuerelement zur Verfügung. Drückt F12, um die Einstellungen der Barrierefreiheits-Mod zu öffnen. Drückt Strg plus I, um den fokussierten Eintrag in der Zivilopädie nachzuschlagen.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_HELP" Language="de_DE">
       <Text>Drückt Strg plus H, um die kontextsensitive Eingabehilfe zu öffnen. Sie sammelt die aktuell verfügbaren Befehle des fokussierten Steuerelements und seiner übergeordneten Container; das Aktivieren eines Befehls in der Eingabehilfe führt ihn direkt aus. Drückt Umschalt plus F1, um dieselben verfügbaren Befehle ohne Öffnen der Hilfeansicht vorzulesen. Drückt Umschalt plus F2, um den vollständigen Fokuspfad vom Bildschirm bis zum fokussierten Steuerelement vorzulesen.</Text>
@@ -670,7 +670,7 @@
       <Text>Tippt im Suchfeld in das Eingabefeld, um die Ergebnisse zu aktualisieren. Tab und Umschalt plus Tab wechseln zwischen Eingabefeld und Ergebnissen. Eingabe im Eingabefeld aktiviert das erste Ergebnis; Eingabe auf einem Ergebnis aktiviert dieses Ergebnis. Bild auf und Bild ab im Eingabefeld blättern durch bis zu zehn frühere Suchen für diesen Suchkontext. Escape schließt das Suchfeld, und Tippen oder Rücktaste während des Prüfens der Ergebnisse wird an das Eingabefeld weitergeleitet.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_SEARCH_SETTINGS" Language="de_DE">
-      <Text>Einstellungen des Barrierefreiheits-Mods legen fest, ob die Direkteingabe Tooltips einbezieht, ob Oben und Unten durch dauerhafte Ergebnisse navigieren, wie lang das Zeitlimit für nicht-dauerhafte Suchen ist und ob das erste Ergebnis von Strg plus F automatisch den Fokus erhält.</Text>
+      <Text>Einstellungen der Barrierefreiheits-Mod legen fest, ob die Direkteingabe Tooltips einbezieht, ob Oben und Unten durch dauerhafte Ergebnisse navigieren, wie lang das Zeitlimit für nicht-dauerhafte Suchen ist und ob das erste Ergebnis von Strg plus F automatisch den Fokus erhält.</Text>
     </Replace>
 
     <!-- UI widgets -->

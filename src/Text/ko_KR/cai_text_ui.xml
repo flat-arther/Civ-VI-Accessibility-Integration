@@ -23,7 +23,7 @@
     <Replace Tag="LOC_CAI_RET_FAVORED_CONFIRM" Language="ko_KR"><Text>선호함: {1_Moment}</Text></Replace>
     <Replace Tag="LOC_CAI_RET_UNFAVORED_CONFIRM" Language="ko_KR"><Text>선호 해제함: {1_Moment}</Text></Replace>
     <Replace Tag="LOC_CAI_RET_MOMENT" Language="ko_KR"><Text>역사적 순간</Text></Replace>
-    <Replace Tag="LOC_CAI_RET_CATEGORY" Language="ko_KR"><Text>범주</Text></Replace>
+    <Replace Tag="LOC_CAI_RET_CATEGORY" Language="ko_KR"><Text>카테고리</Text></Replace>
     <Replace Tag="LOC_CAI_RET_NOT_EARNED" Language="ko_KR"><Text>미달성</Text></Replace>
     <Replace Tag="LOC_CAI_RET_EARNED" Language="ko_KR"><Text>달성함</Text></Replace>
     <Replace Tag="LOC_CAI_RET_UNAVAILABLE" Language="ko_KR"><Text>사용 불가</Text></Replace>
@@ -54,8 +54,8 @@
     <Replace Tag="LOC_CAI_DISTRICT_NEIGHBOR_BONUSES" Language="ko_KR"><Text>{1_District} 보너스: {2_Yields}</Text></Replace>
     <Replace Tag="LOC_CAI_DISTRICT_NEIGHBOR_YIELD_CHANGE" Language="ko_KR"><Text>{2_Yield} {1_Amount : number +#.#;-#.#}</Text></Replace>
     <Replace Tag="LOC_CAI_UNIT_ALREADY_IN_MOVEMENT_MODE" Language="ko_KR"><Text>이미 이동 모드입니다</Text></Replace>
-    <Replace Tag="LOC_CAI_SETTING_FOCUS_TAB_STRIP" Language="ko_KR"><Text>첫 진입 시 탭 모음에 포커스</Text></Replace>
-    <Replace Tag="LOC_CAI_SETTING_FOCUS_TAB_STRIP_TOOLTIP" Language="ko_KR"><Text>탭 컨트롤에 처음 진입할 때 페이지 내용 대신 활성 탭에 포커스를 맞춥니다.</Text></Replace>
+    <Replace Tag="LOC_CAI_SETTING_FOCUS_TAB_STRIP" Language="ko_KR"><Text>첫 진입 시 탭 모음에 초점 맞추기</Text></Replace>
+    <Replace Tag="LOC_CAI_SETTING_FOCUS_TAB_STRIP_TOOLTIP" Language="ko_KR"><Text>탭 컨트롤에 처음 진입할 때 페이지 내용 대신 활성 탭에 초점을 맞춥니다.</Text></Replace>
     <Replace Tag="LOC_CAI_CITY_WARNINGS_ACTION" Language="ko_KR"><Text>도시 경고 수 읽기</Text></Replace>
     <Replace Tag="LOC_CAI_CITY_WARNINGS_ACTION_TOOLTIP" Language="ko_KR"><Text>주거공간, 쾌적도, 식량, 충성심, 전력 또는 포위 경고가 있는 도시의 수를 읽습니다.</Text></Replace>
     <Replace Tag="LOC_CAI_CITY_WARNINGS_DETAILS_ACTION" Language="ko_KR"><Text>모든 도시 경고 읽기</Text></Replace>
@@ -302,7 +302,7 @@
       <Text>하위 메뉴</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PLAY_NOW" Language="ko_KR">
-      <Text>지금 플레이</Text>
+      <Text>바로 시작</Text>
     </Replace>
     <Replace Tag="LOC_CAI_HELP" Language="ko_KR">
       <Text>도움말</Text>
@@ -504,11 +504,11 @@
     </Replace>
 
     <Replace Tag="LOC_CAI_MESSAGE_BUFFER_PREVIOUS_CATEGORY" Language="ko_KR">
-      <Text>이전 메시지 버퍼 범주</Text>
+      <Text>이전 메시지 버퍼 카테고리</Text>
     </Replace>
 
     <Replace Tag="LOC_CAI_MESSAGE_BUFFER_NEXT_CATEGORY" Language="ko_KR">
-      <Text>다음 메시지 버퍼 범주</Text>
+      <Text>다음 메시지 버퍼 카테고리</Text>
     </Replace>
 
     <Replace Tag="LOC_CAI_MESSAGE_BUFFER_JUMP_CURSOR_TOOLTIP" Language="ko_KR">
@@ -523,19 +523,19 @@
     </Replace>
 
     <Replace Tag="LOC_CAI_MESSAGE_BUFFER_FIRST_TOOLTIP" Language="ko_KR">
-      <Text>현재 범주에서 가장 오래된 메시지로 이동하여 읽습니다.</Text>
+      <Text>현재 카테고리에서 가장 오래된 메시지로 이동하여 읽습니다.</Text>
     </Replace>
 
     <Replace Tag="LOC_CAI_MESSAGE_BUFFER_LAST_TOOLTIP" Language="ko_KR">
-      <Text>현재 범주에서 가장 최신 메시지로 이동하여 읽습니다.</Text>
+      <Text>현재 카테고리에서 가장 최신 메시지로 이동하여 읽습니다.</Text>
     </Replace>
 
     <Replace Tag="LOC_CAI_MESSAGE_BUFFER_PREVIOUS_CATEGORY_TOOLTIP" Language="ko_KR">
-      <Text>이전 메시지 범주로 순환합니다.</Text>
+      <Text>이전 메시지 카테고리로 순환합니다.</Text>
     </Replace>
 
     <Replace Tag="LOC_CAI_MESSAGE_BUFFER_NEXT_CATEGORY_TOOLTIP" Language="ko_KR">
-      <Text>다음 메시지 범주로 순환합니다.</Text>
+      <Text>다음 메시지 카테고리로 순환합니다.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MESSAGE_BUFFER_CAT_ALL" Language="ko_KR">
       <Text>전체</Text>
@@ -578,7 +578,7 @@
       <Text>메시지 버퍼</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MESSAGE_BUFFER_FILTER" Language="ko_KR">
-      <Text>메시지 범주</Text>
+      <Text>메시지 카테고리</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MESSAGE_BUFFER_LIST_ENTRY" Language="ko_KR">
       <Text>{1_Message}, {2_Turn}</Text>
@@ -599,7 +599,7 @@
       <Text>버퍼 복사</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MESSAGE_BUFFER_COPY_TOOLTIP" Language="ko_KR">
-      <Text>선택한 범주의 메시지를 클립보드에 복사합니다.</Text>
+      <Text>선택한 카테고리의 메시지를 클립보드에 복사합니다.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MESSAGE_BUFFER_COPIED" Language="ko_KR">
       <Text>메시지 버퍼가 클립보드에 복사되었습니다.</Text>
@@ -944,40 +944,40 @@
       <Text>낮은 관광</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_PREV_CATEGORY" Language="ko_KR">
-      <Text>이전 월드 스캐너 범주</Text>
+      <Text>이전 월드 스캐너 카테고리</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_PREV_CATEGORY_TOOLTIP" Language="ko_KR">
-      <Text>이전 월드 스캐너 범주로 순환합니다.</Text>
+      <Text>이전 월드 스캐너 카테고리로 순환합니다.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_NEXT_CATEGORY" Language="ko_KR">
-      <Text>다음 월드 스캐너 범주</Text>
+      <Text>다음 월드 스캐너 카테고리</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_NEXT_CATEGORY_TOOLTIP" Language="ko_KR">
-      <Text>다음 월드 스캐너 범주로 순환합니다.</Text>
+      <Text>다음 월드 스캐너 카테고리로 순환합니다.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_PREV_SUBCATEGORY" Language="ko_KR">
-      <Text>이전 월드 스캐너 하위 범주</Text>
+      <Text>이전 월드 스캐너 하위 카테고리</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_PREV_SUBCATEGORY_TOOLTIP" Language="ko_KR">
-      <Text>현재 월드 스캐너 범주의 이전 하위 범주로 순환합니다.</Text>
+      <Text>현재 월드 스캐너 카테고리의 이전 하위 카테고리로 순환합니다.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_NEXT_SUBCATEGORY" Language="ko_KR">
-      <Text>다음 월드 스캐너 하위 범주</Text>
+      <Text>다음 월드 스캐너 하위 카테고리</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_NEXT_SUBCATEGORY_TOOLTIP" Language="ko_KR">
-      <Text>현재 월드 스캐너 범주의 다음 하위 범주로 순환합니다.</Text>
+      <Text>현재 월드 스캐너 카테고리의 다음 하위 카테고리로 순환합니다.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_PREV_GROUP" Language="ko_KR">
       <Text>이전 월드 스캐너 그룹</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_PREV_GROUP_TOOLTIP" Language="ko_KR">
-      <Text>현재 월드 스캐너 하위 범주의 이전 그룹으로 순환합니다.</Text>
+      <Text>현재 월드 스캐너 하위 카테고리의 이전 그룹으로 순환합니다.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_NEXT_GROUP" Language="ko_KR">
       <Text>다음 월드 스캐너 그룹</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_NEXT_GROUP_TOOLTIP" Language="ko_KR">
-      <Text>현재 월드 스캐너 하위 범주의 다음 그룹으로 순환합니다.</Text>
+      <Text>현재 월드 스캐너 하위 카테고리의 다음 그룹으로 순환합니다.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_PREV_ITEM" Language="ko_KR">
       <Text>이전 월드 스캐너 항목</Text>
@@ -1013,7 +1013,7 @@
       <Text>스캐너 검색</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SEARCH_TOOLTIP" Language="ko_KR">
-      <Text>모든 월드 스캐너 범주에서 검색합니다.</Text>
+      <Text>모든 월드 스캐너 카테고리에서 검색합니다.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SEARCH_EDIT" Language="ko_KR">
       <Text>스캐너 검색</Text>
@@ -1031,97 +1031,97 @@
       <Text>{1_Subcategory}을(를) 슬롯 {2_Number}에 지정했습니다</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT_UNBOUND" Language="ko_KR">
-      <Text>슬롯 {1_Number}에 지정된 하위 범주가 없습니다</Text>
+      <Text>슬롯 {1_Number}에 지정된 하위 카테고리가 없습니다</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT1_ASSIGN" Language="ko_KR">
-      <Text>스캐너 슬롯 1에 하위 범주 지정</Text>
+      <Text>스캐너 슬롯 1에 하위 카테고리 지정</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT1_ASSIGN_TOOLTIP" Language="ko_KR">
-      <Text>빠른 접근을 위해 현재 월드 스캐너 하위 범주를 슬롯 1에 지정합니다.</Text>
+      <Text>빠른 접근을 위해 현재 월드 스캐너 하위 카테고리를 슬롯 1에 지정합니다.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT1_NEXT" Language="ko_KR">
       <Text>스캐너 슬롯 1의 다음 항목</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT1_NEXT_TOOLTIP" Language="ko_KR">
-      <Text>슬롯 1에 지정된 하위 범주의 다음 항목으로 이동합니다 (가까운 순 정렬).</Text>
+      <Text>슬롯 1에 지정된 하위 카테고리의 다음 항목으로 이동합니다(가까운 순 정렬).</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT1_PREV" Language="ko_KR">
       <Text>스캐너 슬롯 1의 이전 항목</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT1_PREV_TOOLTIP" Language="ko_KR">
-      <Text>슬롯 1에 지정된 하위 범주의 이전 항목으로 이동합니다 (가까운 순 정렬).</Text>
+      <Text>슬롯 1에 지정된 하위 카테고리의 이전 항목으로 이동합니다(가까운 순 정렬).</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT2_ASSIGN" Language="ko_KR">
-      <Text>스캐너 슬롯 2에 하위 범주 지정</Text>
+      <Text>스캐너 슬롯 2에 하위 카테고리 지정</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT2_ASSIGN_TOOLTIP" Language="ko_KR">
-      <Text>빠른 접근을 위해 현재 월드 스캐너 하위 범주를 슬롯 2에 지정합니다.</Text>
+      <Text>빠른 접근을 위해 현재 월드 스캐너 하위 카테고리를 슬롯 2에 지정합니다.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT2_NEXT" Language="ko_KR">
       <Text>스캐너 슬롯 2의 다음 항목</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT2_NEXT_TOOLTIP" Language="ko_KR">
-      <Text>슬롯 2에 지정된 하위 범주의 다음 항목으로 이동합니다 (가까운 순 정렬).</Text>
+      <Text>슬롯 2에 지정된 하위 카테고리의 다음 항목으로 이동합니다(가까운 순 정렬).</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT2_PREV" Language="ko_KR">
       <Text>스캐너 슬롯 2의 이전 항목</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT2_PREV_TOOLTIP" Language="ko_KR">
-      <Text>슬롯 2에 지정된 하위 범주의 이전 항목으로 이동합니다 (가까운 순 정렬).</Text>
+      <Text>슬롯 2에 지정된 하위 카테고리의 이전 항목으로 이동합니다(가까운 순 정렬).</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT3_ASSIGN" Language="ko_KR">
-      <Text>스캐너 슬롯 3에 하위 범주 지정</Text>
+      <Text>스캐너 슬롯 3에 하위 카테고리 지정</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT3_ASSIGN_TOOLTIP" Language="ko_KR">
-      <Text>빠른 접근을 위해 현재 월드 스캐너 하위 범주를 슬롯 3에 지정합니다.</Text>
+      <Text>빠른 접근을 위해 현재 월드 스캐너 하위 카테고리를 슬롯 3에 지정합니다.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT3_NEXT" Language="ko_KR">
       <Text>스캐너 슬롯 3의 다음 항목</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT3_NEXT_TOOLTIP" Language="ko_KR">
-      <Text>슬롯 3에 지정된 하위 범주의 다음 항목으로 이동합니다 (가까운 순 정렬).</Text>
+      <Text>슬롯 3에 지정된 하위 카테고리의 다음 항목으로 이동합니다(가까운 순 정렬).</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT3_PREV" Language="ko_KR">
       <Text>스캐너 슬롯 3의 이전 항목</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT3_PREV_TOOLTIP" Language="ko_KR">
-      <Text>슬롯 3에 지정된 하위 범주의 이전 항목으로 이동합니다 (가까운 순 정렬).</Text>
+      <Text>슬롯 3에 지정된 하위 카테고리의 이전 항목으로 이동합니다(가까운 순 정렬).</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT4_ASSIGN" Language="ko_KR">
-      <Text>스캐너 슬롯 4에 하위 범주 지정</Text>
+      <Text>스캐너 슬롯 4에 하위 카테고리 지정</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT4_ASSIGN_TOOLTIP" Language="ko_KR">
-      <Text>빠른 접근을 위해 현재 월드 스캐너 하위 범주를 슬롯 4에 지정합니다.</Text>
+      <Text>빠른 접근을 위해 현재 월드 스캐너 하위 카테고리를 슬롯 4에 지정합니다.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT4_NEXT" Language="ko_KR">
       <Text>스캐너 슬롯 4의 다음 항목</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT4_NEXT_TOOLTIP" Language="ko_KR">
-      <Text>슬롯 4에 지정된 하위 범주의 다음 항목으로 이동합니다 (가까운 순 정렬).</Text>
+      <Text>슬롯 4에 지정된 하위 카테고리의 다음 항목으로 이동합니다(가까운 순 정렬).</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT4_PREV" Language="ko_KR">
       <Text>스캐너 슬롯 4의 이전 항목</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT4_PREV_TOOLTIP" Language="ko_KR">
-      <Text>슬롯 4에 지정된 하위 범주의 이전 항목으로 이동합니다 (가까운 순 정렬).</Text>
+      <Text>슬롯 4에 지정된 하위 카테고리의 이전 항목으로 이동합니다(가까운 순 정렬).</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT5_ASSIGN" Language="ko_KR">
-      <Text>스캐너 슬롯 5에 하위 범주 지정</Text>
+      <Text>스캐너 슬롯 5에 하위 카테고리 지정</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT5_ASSIGN_TOOLTIP" Language="ko_KR">
-      <Text>빠른 접근을 위해 현재 월드 스캐너 하위 범주를 슬롯 5에 지정합니다.</Text>
+      <Text>빠른 접근을 위해 현재 월드 스캐너 하위 카테고리를 슬롯 5에 지정합니다.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT5_NEXT" Language="ko_KR">
       <Text>스캐너 슬롯 5의 다음 항목</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT5_NEXT_TOOLTIP" Language="ko_KR">
-      <Text>슬롯 5에 지정된 하위 범주의 다음 항목으로 이동합니다 (가까운 순 정렬).</Text>
+      <Text>슬롯 5에 지정된 하위 카테고리의 다음 항목으로 이동합니다(가까운 순 정렬).</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT5_PREV" Language="ko_KR">
       <Text>스캐너 슬롯 5의 이전 항목</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_SLOT5_PREV_TOOLTIP" Language="ko_KR">
-      <Text>슬롯 5에 지정된 하위 범주의 이전 항목으로 이동합니다 (가까운 순 정렬).</Text>
+      <Text>슬롯 5에 지정된 하위 카테고리의 이전 항목으로 이동합니다(가까운 순 정렬).</Text>
     </Replace>
 
     <!-- LaunchBar / PartialScreenHooks / Civilopedia screen shortcuts -->
@@ -1725,7 +1725,7 @@
       <Text>제국 경제 보고서</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TOP_PANEL_YIELD_INFO_TOOLTIP" Language="ko_KR">
-      <Text>보고서 화면의 생산량 탭을 열고 제국 경제에 포커스를 맞춥니다.</Text>
+      <Text>보고서 화면의 생산량 탭을 열고 제국 경제에 초점을 맞춥니다.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TOP_PANEL_OPEN_DIPLOMACY" Language="ko_KR">
       <Text>외교 열기</Text>
@@ -3151,7 +3151,7 @@
       <Text>유닛 목록</Text>
     </Replace>
     <Replace Tag="LOC_CAI_UNIT_LIST_FILTER" Language="ko_KR">
-      <Text>유닛 범주별 필터</Text>
+      <Text>유닛 카테고리별 필터</Text>
     </Replace>
     <Replace Tag="LOC_CAI_UNIT_LIST_SORT" Language="ko_KR">
       <Text>유닛 정렬</Text>
@@ -3899,13 +3899,13 @@
       <Text>기본 인터페이스 행동</Text>
     </Replace>
     <Replace Tag="LOC_CAI_INTERFACE_PRIMARY_ACTION_TOOLTIP" Language="ko_KR">
-      <Text>포커스된 접근성 위젯 또는 현재 인터페이스 행동을 실행합니다.</Text>
+      <Text>초점이 있는 접근성 위젯 또는 현재 인터페이스 행동을 실행합니다.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_INTERFACE_SECONDARY_ACTION" Language="ko_KR">
       <Text>보조 인터페이스 행동</Text>
     </Replace>
     <Replace Tag="LOC_CAI_INTERFACE_SECONDARY_ACTION_TOOLTIP" Language="ko_KR">
-      <Text>포커스된 접근성 위젯 또는 현재 인터페이스 행동의 보조 행동을 실행합니다.</Text>
+      <Text>초점이 있는 접근성 위젯 또는 현재 인터페이스 행동의 보조 행동을 실행합니다.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_END_TURN" Language="ko_KR">
       <Text>턴 종료</Text>
@@ -5575,7 +5575,7 @@
       <Text>방어력</Text>
     </Replace>
     <Replace Tag="LOC_CAI_REPORTS_SORT_HAPPINESS" Language="ko_KR">
-      <Text>행복</Text>
+      <Text>만족도</Text>
     </Replace>
     <Replace Tag="LOC_CAI_REPORTS_SORT_GROWTH" Language="ko_KR">
       <Text>성장</Text>
@@ -6049,7 +6049,7 @@
       <Text>개척자 추천</Text>
     </Replace>
     <Replace Tag="LOC_CAI_WORLD_SCANNER_RECOMMENDED_SETTLEMENT" Language="ko_KR">
-      <Text>추천 정착 위치</Text>
+      <Text>추천 개척지 위치</Text>
     </Replace>
 
     <!-- Key display names for input help overlay -->
