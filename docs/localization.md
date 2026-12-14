@@ -5,8 +5,7 @@ into one of the game's supported languages. It combines the workflow from
 `.claude/skills/localize-language/SKILL.md` with the mod's terminology,
 register, formatting, and validation rules.
 
-`en_US` is the source of truth for every tag. `es_ES`, `fr_FR`, `pl_PL`,
-`pt_BR`, and `zh_Hans_CN` are complete translations.
+`en_US` is the source of truth for every tag. `de_DE`, `es_ES`, `fr_FR`, `it_IT`, `ja_JP`, `ko_KR`, `pl_PL`, `pt_BR`, `ru_RU`, `zh_Hans_CN`, and `zh_Hant_HK` are complete translations.
 
 ## The language folders
 
@@ -23,13 +22,13 @@ Chinese), and `zh_Hant_HK` (Traditional Chinese).
 A fully localized language contains ten files, translated from the matching
 `en_US` file in exact key order:
 
-1. `cai_text_ui.xml` — the main string table (~2,684 entries): widget roles,
+1. `cai_text_ui.xml` — the main string table (~2,735 entries): widget roles,
    screen labels, hotkey descriptions, spoken key names, settings, and feedback
    messages.
 2. `AccessibilityPediaText_CAI.xml` — in-game Civilopedia articles (~289
    entries) documenting the mod's cursor, Surveyor, World Scanner, lenses,
    widgets, and key bindings.
-3. `TutorialText_CAI.xml` — per-screen tutorial text (~303 entries).
+3. `TutorialText_CAI.xml` — per-screen tutorial text (~310 entries).
 4. `LeaderDescStrings_CAI.xml` — diplomatic leader scene descriptions (82
    entries), read on demand in the FrontEnd leader picker and InGame diplomacy
    views.

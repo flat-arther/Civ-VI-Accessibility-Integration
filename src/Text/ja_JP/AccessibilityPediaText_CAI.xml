@@ -1,0 +1,921 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <!-- JAPANESE -->
+    <!-- Civilopedia structure -->
+    <Replace Tag="LOC_CAI_PEDIA_ACCESSIBILITY_SECTION_NAME" Language="ja_JP">
+      <Text>アクセシビリティMOD</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SCREEN_TUTORIALS_GROUP_NAME" Language="ja_JP">
+      <Text>画面チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_UI_WIDGETS_GROUP_NAME" Language="ja_JP">
+      <Text>UIウィジェット</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_GROUP_NAME" Language="ja_JP">
+      <Text>ゲームプレイ</Text>
+    </Replace>
+
+    <!-- Gameplay: navigation cursor -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_TITLE" Language="ja_JP">
+      <Text>ナビゲーションカーソル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_OVERVIEW_TITLE" Language="ja_JP">
+      <Text>概要</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_OVERVIEW" Language="ja_JP">
+      <Text>ナビゲーションカーソルは独立したマップカーソルです。選択中の都市やユニットを切り替えずに、タイルを探索して操作を行えます。『シヴィライゼーション VI』は六角形のマップで隣接する6方向を使うため、カーソルには北西、北東、西、東、南西、南東への移動コマンドがあります。カーソルを動かすとカメラも移動し、移動先タイルについて判明している最も重要な情報が読み上げられます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_VISIBILITY" Language="ja_JP">
+      <Text>カーソル情報はローカルプレイヤーの視界に従います。未発見のタイルは中身を明かさず「未探索」と読み上げられ、発見済みのタイルでは判明している地形が保持される一方、隠れたユニットや現在見えていない情報は伏せられます。ホットシートのゲームでは、カーソル位置、記憶された地形エリア、サーベイヤーの状態は各ローカルプレイヤーごとに分離されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_MOVING_TITLE" Language="ja_JP">
+      <Text>カーソルの移動</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_MOVING" Language="ja_JP">
+      <Text>デフォルトの移動キーは、北西が Q またはテンキー7、北東が E またはテンキー9、西が A またはテンキー4、東が D またはテンキー6、南西が Z またはテンキー1、南東が C またはテンキー3です。これらのコマンドはキー割り当てで変更できます。移動は現在のマップの折り返しや端のルールに従います。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_JUMPS" Language="ja_JP">
+      <Text>スラッシュを押すと選択中のユニットへジャンプし、ユニットが選択されていない場合は選択中の都市へジャンプします。Ctrl プラス S を押すと首都へジャンプします。ゲーム開始時も、カーソルは選択可能な対象または首都の位置から始まります。スキャナーの結果、メッセージ、通知、マップピン、またはブックマークからジャンプすると、カーソルとカメラの両方が移動します。その後の方向読み上げは新しいカーソル位置を基準にします。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_READING_TITLE" Language="ja_JP">
+      <Text>現在のタイルの読み上げ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_READING_PRIMARY" Language="ja_JP">
+      <Text>S またはテンキー5 でユニットを読み上げます。W またはテンキー8 で産出量、労働者の状態、真水、所有権を読み上げます。X またはテンキー2 で汚染、移動コスト、防御修正、アピールを読み上げます。Shift プラス S または Shift プラス テンキー5 で最初の首都からの相対座標を読み上げます。これらの読み上げはタイルと自文明の現在の状態を反映します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_READING_GEOGRAPHY" Language="ja_JP">
+      <Text>B を押すと地形と建造物を読み上げます。結果にはルート、沿岸の低地、火山や災害の状態、大陸、領土、崖、川、国立公園、区域、建造物、傑作などが含まれることがあります。シナリオ固有の公開マップ情報も、公開ルールで許可されている場合は含まれます。通常の移動時の読み上げは、これらのオンデマンド読み上げより意図的に短くなっています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_INTERFACE" Language="ja_JP">
+      <Text>Space を押すと、カーソル位置にある現在のインターフェース対象についての情報を読み上げます。これは移動、戦闘プレビュー、都市管理、タイル購入、配置などのターゲット指定モードで特に便利です。Enter を押すとそのモードの主アクションを実行します。都市管理タイルの入れ替えなど副アクションがある場合は、Ctrl プラス Enter で実行できます。ターゲットの有効性はアクセシビリティ側の推測ではなく、ゲーム標準の操作やコマンドに基づいています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_BANNERS_TITLE" Language="ja_JP">
+      <Text>都市、区域、蛮族、産業バナーの読み上げ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_BANNERS" Language="ja_JP">
+      <Text>表示されている都市や区域のバナー上にカーソルがある場合、数字キー列のコマンドでそれぞれの利用可能なセクションを読み上げられます。基本情報コマンドは、対応している蛮族の部族、産業、大企業のバナーにも対応しています。拡張パックに属する情報は、その拡張パックが有効でない場合は省略されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_BANNER_KEYS" Language="ja_JP">
+      <Text>1 で基本情報・体力・状態、2 で成長と生産力、3 で宗教、4 で所有・外交・クエスト・交易施設の状態、5 で忠誠心、6 で総督、7 で電力を読み上げます。忠誠心と総督には「文明の興亡」または「嵐の訪れ」のデータが必要で、電力には「嵐の訪れ」が必要です。</Text>
+    </Replace>
+
+    <!-- Gameplay: Surveyor -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_TITLE" Language="ja_JP">
+      <Text>サーベイヤー</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_OVERVIEW_TITLE" Language="ja_JP">
+      <Text>調査範囲と半径</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_OVERVIEW" Language="ja_JP">
+      <Text>サーベイヤーは、ナビゲーションカーソルを中心とした円形のヘックス範囲を要約します。半径は1から5タイルの間で制限され、各ローカルプレイヤーごとに記憶されます。Shift プラス W で半径を広げ、Shift プラス X で狭めます。音声応答では新しい半径と、最小または最大に達したことが案内されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_PRIVACY" Language="ja_JP">
+      <Text>サーベイヤーは自文明が知ることを許されている情報のみを報告します。未発見のタイルは未探索の数にのみ数えられます。未発見の戦略資源、隠れた敵ユニット、未遭遇の文明などの非公開情報は開示されません。ほとんどの結果は件数として要約され、個別の都市やユニットはカーソルからの距離と方向順に並びます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_BASIC_TITLE" Language="ja_JP">
+      <Text>基本の読み上げ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_BASIC" Language="ja_JP">
+      <Text>Shift プラス Q で合計産出量、Shift プラス A でプレイヤーから見えている資源、Shift プラス Z で地形・特徴・標高・真水タイル・未探索タイル、Shift プラス E で味方ユニット、Shift プラス D で現在見えている敵、Shift プラス C で判明している都市と蛮族の前哨地を読み上げます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_COUNTS_TITLE" Language="ja_JP">
+      <Text>追加の集計</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_COUNTS" Language="ja_JP">
+      <Text>Ctrl プラス Shift プラス A または Ctrl プラス Shift プラス テンキー4 で施設を集計します。同じ修飾キーと D またはテンキー6 で見えている中立ユニット、Z またはテンキー1 でタイル所有権、Q またはテンキー7 で区域、X またはテンキー2 でアピールを集計します。施設には蛮族の野営地、原住民の集落、ルートは含まれません。区域には都心は含まれません。アピールは発見済みの陸地タイルをゲームの「最高」から「最悪」までの段階ごとに数え、アピールレンズがないゲームでは利用できません。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_DETAILS_TITLE" Language="ja_JP">
+      <Text>結果の分類方法</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_DETAILS" Language="ja_JP">
+      <Text>所有権は未遭遇の文明を明かさずに、自国、未所有、既知の文明、または所有者不明として分類します。中立ユニットは、遭遇済みで蛮族ではなく、味方でも交戦中でもないプレイヤーのユニットを指します。他国の宗教ユニットは該当する場合、神学上の関係に基づいて分類されます。資源は自文明が発見済みになった後にのみ含まれます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_TERRAIN" Language="ja_JP">
+      <Text>地形の結果は同じ事実を二重に数えず、有用な情報を分けて集計します。丘陵は元となる平地地形と丘陵の両方に加算されます。通常の山岳は山岳のみ、自然遺産はその遺産名のみに数えられます。特徴が特定の地形や標高を常に伴う場合、サーベイヤーは重複するラベルを省略します。別の特徴が地形説明の中心になっていても、真水は独立して数えられます。</Text>
+    </Replace>
+
+    <!-- Gameplay: World Scanner -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_TITLE" Language="ja_JP">
+      <Text>ワールドスキャナー</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_OVERVIEW_TITLE" Language="ja_JP">
+      <Text>概要</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_OVERVIEW" Language="ja_JP">
+      <Text>ワールドスキャナーは、1タイルずつ移動しなくても判明しているマップ上の対象を見つけられます。結果にはカテゴリ、サブカテゴリ、グループ、項目の4階層があります。標準ソースでは都市、ユニット、地形と地理領域、資源、区域と遺産、施設、マップピン、その他のマップ対象を扱います。また、有効なレンズ、有効なターゲット、推奨タイル、都市管理、予約済み移動経路、対応シナリオに応じた状況依存ソースも表示されます。空のカテゴリやサブカテゴリはスキップされます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_LIVE_DATA" Language="ja_JP">
+      <Text>スキャナーは閲覧中に結果を更新します。存在しなくなった対象や見えなくなった対象は自動的に消え、新しく利用可能になった対象はそのカテゴリが次に更新されたときに現れます。通常の探索、外交、ユニット視界、資源発見のルールに従うため、自文明が知るはずのない情報は開示しません。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_NAVIGATION_TITLE" Language="ja_JP">
+      <Text>結果のナビゲーション</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_NAVIGATION" Language="ja_JP">
+      <Text>Ctrl プラス Page Up または Page Down で前後のカテゴリに移動します。Shift プラス Page Up または Page Down でサブカテゴリ、Page Up または Page Down でグループ、Alt プラス Page Up または Page Down で項目を移動します。各階層は端で折り返し、境界でクリック音が鳴ります。通常のカテゴリはすべて、そのカテゴリの全項目を含む「すべて」サブカテゴリから始まります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_LOCATION" Language="ja_JP">
+      <Text>結果は閲覧を始めたときの順序を保つため、調べたりジャンプしたりしてもリストが途中で並び替わることはありません。方向と距離は常に現在のナビゲーションカーソル位置から計測されます。Home を押すと現在の項目または領域グループ内で最も近いタイルへカーソルを移動し、Backspace で直前のスキャナージャンプ前の位置に戻り、End で現在の方向をもう一度読み上げます。設定で座標を先頭または末尾に付けたり、項目を読み上げた後にカーソルを自動追従させたりできます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_SEARCH_TITLE" Language="ja_JP">
+      <Text>検索</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_SEARCH" Language="ja_JP">
+      <Text>Ctrl プラス F を押すとスキャナー検索を開きます。検索語を入力すると現在の世界を検索し、単語完全一致、前方一致、語頭一致、部分一致、略語一致の順で名前を順位付けします。同じ名前は最も近いものから順にグループ化され、元のスキャナーカテゴリが結果のサブカテゴリになります。語の前にハイフンを2つ付けると、その名前に一致する結果を除外できます。検索欄で Page Up や Page Down を押すと最近のスキャナー検索履歴を呼び出せます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_MANAGEMENT_TITLE" Language="ja_JP">
+      <Text>スキャナーカテゴリの管理</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_MANAGEMENT" Language="ja_JP">
+      <Text>F12 を押し、ワールドスキャナー設定を開いて「スキャナーカテゴリの管理」を実行します。各行は名前、種類、および有効または無効の状態を読み上げます。Shift プラス 上矢印または Shift プラス 下矢印で順序を変更します。行のサブメニューを開くと、有効の切り替え、標準または状況依存カテゴリ全体からのカスタムカテゴリ作成、デフォルト位置への戻しができます。変更は自動保存され、別のゲームにも引き継がれます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_TYPES" Language="ja_JP">
+      <Text>標準カテゴリは通常の常設ソースです。状況依存カテゴリはそのゲーム情報が関係している間だけ存在し、自動フォーカス設定が用意されている場合があります。カスタムカテゴリは選択したソースと名前ルールを組み合わせます。無効にしたカテゴリは設定が保持されたまま、ナビゲーション時にスキップされます。リセットはカスタムカテゴリを削除せずに、標準カテゴリの順序と有効状態を元に戻します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_CUSTOM_TITLE" Language="ja_JP">
+      <Text>カスタムカテゴリ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_CUSTOM" Language="ja_JP">
+      <Text>「カスタムカテゴリの追加」を実行すると、有効な「カスタム N」行が作成されます。名前を変更し、ソースの「すべて」全体または個別のサブカテゴリを選択し、「含める名前」や「除外する名前」の語句を追加します。選択した各ソースや含める語句は、カスタム結果内のサブカテゴリになります。削除を実行すると確認後にカスタムカテゴリを削除します。管理行で Delete を押しても同じ確認画面が開きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_MATCHING" Language="ja_JP">
+      <Text>名前の一致判定では大文字と小文字を区別せず、単語全体、前方一致、単語の一部、略語を認識します。含める語句を使うと、元のソースを選択していない項目でも一致するものを追加できます。除外する語句は統合後の結果に適用されます。同じ項目が複数の選択済みサブカテゴリに表示される場合があります。</Text>
+    </Replace>
+
+    <!-- Gameplay: lenses -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_TITLE" Language="ja_JP">
+      <Text>レンズ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_OVERVIEW_TITLE" Language="ja_JP">
+      <Text>概要</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_OVERVIEW" Language="ja_JP">
+      <Text>レンズは宗教、アピール、政治的国境、電力など、マップ上の特定の情報1種類を表示します。Ctrl プラス J を押してレンズリストを開き、目的のレンズに移動して Enter を押します。Escape を押すか、リストを開いて有効中のレンズをもう一度実行するとオフになります。利用できるレンズはルールセットや拡張パックによって異なります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_ACTIVATION" Language="ja_JP">
+      <Text>対応レンズを有効にしてナビゲーションカーソルを動かすと、現在のタイルの情報が読み上げられます。より詳しい読み上げがある場合は Space を押すと確認できます。また、ワールドスキャナーに「有効なレンズ」カテゴリが追加され、判明している世界中の該当タイルを閲覧できることもあります。一部のゲーム操作ではレンズが自動的にオンになります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_RELIGION_TITLE" Language="ja_JP">
+      <Text>宗教レンズ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_RELIGION" Language="ja_JP">
+      <Text>宗教レンズは都市の宗教的圧力とその影響下にある領土を示します。都市タイルまたはその購入済みタイル上では、カーソル情報が主流宗教とその信者数を読み上げ、続いて他の宗教の信者数を列挙します。主流宗教がない都市はその旨が通知されます。有効なレンズのスキャナーは都市を主流宗教ごとにグループ化します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_CONTINENT_TITLE" Language="ja_JP">
+      <Text>大陸レンズ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_CONTINENT" Language="ja_JP">
+      <Text>大陸レンズは発見済みの陸地を大陸ごとに区分します。ナビゲーションカーソルの通常の地形読み上げでも、カーソル下の大陸名が読み上げられます。有効なレンズのスキャナーは発見済みタイルを大陸別にグループ化し、つながったタイルを領域にまとめるため、各大陸の最も近い場所へ移動できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_APPEAL_TITLE" Language="ja_JP">
+      <Text>アピールレンズ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_APPEAL" Language="ja_JP">
+      <Text>アピールレンズは発見済みの陸地を「最高」「素敵」「平凡」「不快」「最悪」に分類します。カーソル情報では段階と正確なアピール値の両方を読み上げます。有効なレンズのスキャナーはこの5段階でタイルをグループ化します。アピールは近郊部の住宅、シーサイドリゾート、国立公園、その他いくつかの能力や施設に影響します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_SETTLER_TITLE" Language="ja_JP">
+      <Text>開拓者レンズ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_SETTLER" Language="ja_JP">
+      <Text>開拓者レンズは都市建設に適した土地を評価します。カーソル情報では「真水」「沿岸水域」「水域なし」「都市建設不可」のいずれかを読み上げます。「文明の興亡」または「嵐の訪れ」では、新しい都市の予想忠誠心変化も読み上げます。「嵐の訪れ」では洪水、火山、沿岸の低地のリスクも特定します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_SETTLER_SCANNER" Language="ja_JP">
+      <Text>有効なレンズのスキャナーは、水の有無、忠誠心、災害警告をサブカテゴリに分けます。水のグループは真水、沿岸水域、水域なし、都市建設不可です。忠誠心のグループは正確な予想忠誠心変化を使用します。災害のグループは氾濫原、火山、および3段階の沿岸の低地を区別します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_GOVERNMENT_TITLE" Language="ja_JP">
+      <Text>政府レンズ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_GOVERNMENT" Language="ja_JP">
+      <Text>政府レンズは、発見済みの各タイルを所有する文明の現在の政府を特定します。該当する場合は無政府状態も読み上げられます。有効なレンズのスキャナーは自国領土、友好領土、中立領土、敵領土を分け、政府ごとに結果をグループ化します。異なる文明や都市に属する隣接領土は別々に保たれます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_POLITICAL_TITLE" Language="ja_JP">
+      <Text>政治レンズ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_POLITICAL" Language="ja_JP">
+      <Text>政治レンズは発見済み領土の所有者を示します。カーソルのタイル情報では判明している所有者名を読み上げます。有効なレンズのスキャナーは自国領土、友好領土、中立領土、敵領土を分け、文明ごとにグループ化し、つながったタイルを領域にまとめます。未遭遇の文明は特定されません。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_TOURISM_TITLE" Language="ja_JP">
+      <Text>観光力レンズ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_TOURISM" Language="ja_JP">
+      <Text>観光力レンズは自国の都市で観光力を生み出しているタイルを示します。カーソル情報では観光力の値、強さ(高、中、低)、および外国人観光客数を読み上げます。16以上が高、8以上が中、それより少ない正の値が低となります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_TOURISM_DETAILS" Language="ja_JP">
+      <Text>観光力バナー上で Space を押すと、ゲームが表示する発生源や修正値を含む完全な内訳を読み上げます。有効なレンズのスキャナーには観光力バナーごとに1項目が入り、強さ(高、中、低)ごとにバナーをグループ化します。観光力バナーがないタイルで詳細情報を要求すると、バナーがないことが報告されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_EMPIRE_TITLE" Language="ja_JP">
+      <Text>帝国レンズ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_EMPIRE" Language="ja_JP">
+      <Text>帝国レンズは Ctrl プラス J のアクセシブルなレンズリストから意図的に除外されています。自国の都市、区域、遺産、活用中の領土に関する有用な情報は、すでにナビゲーションカーソルの情報や都市・区域バナーの読み上げに含まれているためです。通常のワールドスキャナーのカテゴリでもこれらの対象へ直接移動できるため、別途帝国レンズを用意すると同じ情報の繰り返しになってしまいます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_LOYALTY_TITLE" Language="ja_JP">
+      <Text>忠誠心レンズ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_LOYALTY" Language="ja_JP">
+      <Text>忠誠心レンズは「文明の興亡」または「嵐の訪れ」で利用できます。都市タイルまたはその購入済みタイル上では、カーソル情報が都市の忠誠心レベル、最大値に対する現在の忠誠心、1ターンあたりの忠誠心変化、および上昇中、低下中、離反の危機、常に忠実のいずれかを読み上げます。有効なレンズのスキャナーはこれらの忠誠心状態ごとに都市をグループ化します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_POWER_TITLE" Language="ja_JP">
+      <Text>電力レンズ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_POWER" Language="ja_JP">
+      <Text>電力レンズは「嵐の訪れ」で利用できます。カーソル情報は電力供給源のタイルと、所有都市に電力が供給されているか電力不足かを特定します。有効なレンズのスキャナーは電力供給源、供給範囲、電力充足都市タイル、電力不足都市タイルを提供します。供給範囲は地域電力を供給している都市ごとにグループ化されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_PLAGUE_TITLE" Language="ja_JP">
+      <Text>疫病レンズ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_PLAGUE" Language="ja_JP">
+      <Text>疫病レンズは「黒い死神」シナリオでのみ表示されます。現在疫病の影響を受けているタイルと残りの疫病ターン数を特定します。有効なレンズのスキャナーは影響を受けたタイルを残り期間ごとにグループ化します。このレンズは通常のゲームには存在しません。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_SCANNER_TITLE" Language="ja_JP">
+      <Text>有効なレンズのスキャナーカテゴリ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_SCANNER" Language="ja_JP">
+      <Text>この状況依存のスキャナーカテゴリには、現在有効なレンズだけが表示されます。空の結果はスキップされます。デフォルトではレンズをオンにしてもスキャナーのフォーカスは移動しませんが、ワールドスキャナー設定で「有効なレンズ」の自動フォーカスを有効にできます。スキャナー結果にはプレイヤーが知ることを許されている情報のみが含まれます。</Text>
+    </Replace>
+
+    <!-- Gameplay: map tacs -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_TITLE" Language="ja_JP">
+      <Text>マップピン</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_OVERVIEW_TITLE" Language="ja_JP">
+      <Text>概要</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_OVERVIEW" Language="ja_JP">
+      <Text>マップピンは 『シヴィライゼーション VI』標準のラベル付きマップマーカーです。見えているマップピンはナビゲーションカーソルのタイル情報や、ワールドスキャナーのマップピンカテゴリに含まれます。他のプレイヤーのマップピンが見えている場合は所有者も示されます。ナビゲーションカーソル上で M を押すと、そのタイルにマップピンを作成したり、自分の既存マップピンを編集したりできます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_LIST" Language="ja_JP">
+      <Text>Ctrl プラス M を押すとアクセシブルなマップピンリストを開閉できます。行を実行するとナビゲーションカーソルがそのマップピンへジャンプします。自分の行は Delete を押して確認後に削除できます。削除はゲーム通常のプレイヤー設定更新を使用し、そのマップピンを参照していたブックマークスロットもクリアします。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_BOOKMARKS_TITLE" Language="ja_JP">
+      <Text>ブックマーク</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_BOOKMARKS" Language="ja_JP">
+      <Text>10個のブックマークスロットに、現在のプレイヤーの保存設定としてマップピンのIDが格納されます。自分のマップピンがあるタイルに割り当てると、そのピンを名前変更して再利用します。ピンがないタイルに割り当てると新しいマップピンが作成されます。手動削除などでマップピンが失われた場合、保存されていたスロットは次に参照された時点で空になります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_BOOKMARK_RULES" Language="ja_JP">
+      <Text>すでに割り当て済みのスロットに再割り当てすると、以前のマップピンは削除されます。同じマップピンを別のスロットに割り当てると元のスロットがクリアされるため、1つのマップピンが2つのブックマークを兼ねることはありません。スロットとマップピンの所有権はプレイヤー固有であるため、通常のマルチプレイ視界でピンを共有していない限り、同じセーブデータ内のローカルプレイヤー同士でブックマークの割り当ては共有されません。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_KEYS_TITLE" Language="ja_JP">
+      <Text>ブックマークコマンド</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_KEYS" Language="ja_JP">
+      <Text>Ctrl プラス Shift プラス 1 から 0 を押すと、カーソル位置にブックマーク 1 から 10 を割り当てます。Ctrl プラス 1 から 0 でそのブックマークへジャンプし、Alt プラス 1 から 0 でカーソルからの現在の方向を読み上げます。数字の 0 はスロット 10 を表します。これらのコマンドは表示名や座標をキャッシュせず、使用時にその都度マップピンを再取得します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_SHARING_TITLE" Language="ja_JP">
+      <Text>マルチプレイでの公開範囲</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_SHARING" Language="ja_JP">
+      <Text>マルチプレイでは、アクセシブルなマップピンエディターがゲーム標準の公開範囲選択肢を反映し、マップピンを即座に更新します。ネットワークマルチプレイでは、現在のチャット相手から見える非公開でないマップピンに対して「チャットに送信」も利用できます。ホットシートはピンの公開先設定には対応していますが、リアルタイムの「チャットに送信」コントロールはありません。</Text>
+    </Replace>
+
+    <!-- Gameplay: empire information -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_TITLE" Language="ja_JP">
+      <Text>帝国情報</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_OVERVIEW_TITLE" Language="ja_JP">
+      <Text>概要</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_OVERVIEW" Language="ja_JP">
+      <Text>帝国情報コマンドは、画面全体を開かずに頻繁に必要な合計値や進行状況を読み上げます。値はキーを押した時点で取得されるため、現在のゲーム状況を反映します。ルールセットでそのシステムが使われていない場合や未解除の場合は、その値が省略されるか利用不可と通知されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_PROGRESS_TITLE" Language="ja_JP">
+      <Text>時間、研究、文化</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_PROGRESS" Language="ja_JP">
+      <Text>T で現在のターン、時刻、ゲーム内の日付、有効なターンタイマーを読み上げます。R で1ターンあたりの科学と現在の技術研究の進行状況を読み上げます。P で1ターンあたりの文化力と現在の社会制度の進行状況を読み上げますが、無政府状態の間は政府解除メッセージの代わりに無政府状態と残りターン数を報告します。時代システムがある場合は、Y で時代スコア、時代区分、しきい値、有効な公約を読み上げます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_YIELDS_TITLE" Language="ja_JP">
+      <Text>国庫、産出物、資源</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_YIELDS" Language="ja_JP">
+      <Text>G でゴールド残高、1ターンあたりのゴールド、交易路の上限を読み上げます。F で信仰力残高と1ターンあたりの信仰力を読み上げます。I で1ターンあたりの観光力を読み上げます。これらの読み上げは現在のルールセットの公式書式を保ち、レポートや別のポップアップを開きません。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_DIPLOMACY_TITLE" Language="ja_JP">
+      <Text>外交と政府</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_DIPLOMACY" Language="ja_JP">
+      <Text>V で利用可能な代表団、現在の影響力、次の代表団までの進行状況を読み上げます。K で外交的支持の収入と世界会議の開催時期または会合情報を読み上げます。O で利用可能な総督の称号と使用済みの総督の称号を読み上げます。N で所有している核分裂兵器と核融合兵器の数を読み上げます。現在のシナリオでその帝国システムが使われていない場合、コマンドは利用不可と通知します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_RULESETS_TITLE" Language="ja_JP">
+      <Text>ルールセット固有の読み上げ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_RULESETS" Language="ja_JP">
+      <Text>シナリオでは、該当しない情報の代わりにそのシナリオ固有の情報が読み上げられます。「レッドデス」では、T で安全地帯のタイミング、放射性降下物ダメージ、兵器、危険な状態の民間人、勢力能力の状態も読み上げます。「海賊」では、T で船員の士気も読み上げます。科学、文化力、政府、外交のシステムが取り除かれているシナリオでは、通常の該当情報は利用不可のままになります。</Text>
+    </Replace>
+
+    <!-- Gameplay: ending the turn -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_TITLE" Language="ja_JP">
+      <Text>ターンの終了</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_OVERVIEW_TITLE" Language="ja_JP">
+      <Text>ターン終了前に必要な操作</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_OVERVIEW" Language="ja_JP">
+      <Text>ゲームはターンを終了する前に必要な次のアクションを追跡しています。ユニットへの命令、生産の選択、研究または社会制度の選択、通知への応答、その他のブロッカーの解決が求められる場合があり、何も残っていなければターンを終了できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_AUTOMATIC" Language="ja_JP">
+      <Text>デフォルトでは、次のアクションが変化すると自動的に読み上げられ、ターン間には待機メッセージが読み上げられます。この2つの通知はイベント設定で個別に管理できます。Shift プラス Space を押すと、いつでも現在のブロッカーまたは待機メッセージを再読上げできます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_ACTIONS_TITLE" Language="ja_JP">
+      <Text>次のアクションの実行</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_ACTIONS" Language="ja_JP">
+      <Text>Ctrl プラス Space を押すと現在の次のアクションを実行します。ターン終了の準備ができていればターンを終了します。ターン終了を妨げているものがある場合は、対処が必要な対象を選択・巡回するか、該当画面を開きます。このコマンドは押された時点で再確認するため、前回の読み上げ後にゲーム状態が変わっていても現在の要求を使用します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_LIST_TITLE" Language="ja_JP">
+      <Text>ターンブロッカーリスト</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_LIST" Language="ja_JP">
+      <Text>Ctrl プラス Shift プラス Space を押すと、現在の次のアクションに続いて他の重複しない有効なブロッカーを並べたリストが開きます。通常のリスト操作で移動し、行を実行するとその場所へ移動するか対処画面を開きます。必要な操作が完了するとリストは更新されます。Escape で閉じます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_TUTORIAL" Language="ja_JP">
+      <Text>『シヴィライゼーション VI』内蔵のチュートリアル中は、これらのショートカットは現在のチュートリアル手順に従い、ターン終了がまだ許可されていない段階で先へ飛ばすことはできません。シナリオ固有の必須条件も自動的に含まれます。</Text>
+    </Replace>
+
+    <!-- Gameplay: notifications and history -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_TITLE" Language="ja_JP">
+      <Text>通知とメッセージ履歴</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_OVERVIEW_TITLE" Language="ja_JP">
+      <Text>概要</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_OVERVIEW" Language="ja_JP">
+      <Text>通知センターとメッセージバッファはそれぞれ異なる役割を持ちます。通知センターは現在有効なゲーム通知とそのアクションを提示します。メッセージバッファは通知、発見、戦闘、ゴシップ、移動、チャットなど、読み上げられたイベントの履歴をプレイヤーごとに上限数まで保持します。対応を行うには通知センターを使い、振り返りや再訪問には履歴を使います。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_CENTER_TITLE" Language="ja_JP">
+      <Text>通知センター</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_CENTER" Language="ja_JP">
+      <Text>新しい表示通知は読み上げられ、履歴に追加されます。Ctrl プラス N を押すと最新の通知にフォーカスした状態で通知センターが開きます。同じ種類の通知が複数ある場合は展開可能なツリーグループになります。通知センターは各通知の概要と説明を読み上げ、有効な場所がある場合はカーソルを自動移動せずにその場所を含めて案内します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_CENTER_ACTIONS" Language="ja_JP">
+      <Text>Enter または Space を押すと通知の通常のアクションを実行します。ゲーム側で却下が許可されている場合は Delete で通知を閉じられます。グループ上で Delete を押すと、そのグループ内の閉じられる通知をすべて閉じます。場所を伴うアクションでは、適切な場合にナビゲーションカーソルも移動します。Escape で通知センターを閉じます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_REVEALS_TITLE" Language="ja_JP">
+      <Text>発見通知の読み上げ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_REVEALS" Language="ja_JP">
+      <Text>発見通知は自文明の視界に生じた変化を要約します。味方ユニットの移動後、自分のターン開始時、および他プレイヤーのターン中に通知できます。F12 を押してイベント設定を開くと、これら3つのタイミングを個別に制御できます。新たに探索されたタイルは数が数えられます。新しく発見された他国の都市、見えている資源、区域、施設、敵ユニット、その他他国ユニットは、ゲームが公開した時点で名前が読み上げられます。同じ名前が複数ある場合は数にまとめられます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_REVEALS_LINES" Language="ja_JP">
+      <Text>「発見」行には新しく探索されたタイルと新しく見えた対象が含まれます。「見失った」行は、まだ存在しているものの視界から外れた他国ユニットを示します。「消失」行は、以前判明していた蛮族の前哨地や原住民の集落が視界内でなくなったことを報告します。自然遺産、新しく見つけた前哨地、新しく見つけた原住民の集落はゲーム独自の通知を使うため、通常の発見行には重複しません。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_REVEALS_SETTINGS" Language="ja_JP">
+      <Text>F12 のイベント設定では、自分のターン開始時の視界変化通知と移動中の視界変化通知がデフォルトで有効になっています。自分のターン外での視界変化通知はデフォルトで無効であり、ホットシートでは常に保留されます。生成された通知はメッセージバッファの「発見」カテゴリに保存されます。F12 のメッセージバッファ設定にある「発見メッセージを読み上げる」で、新しい履歴項目を自動で読み上げるかどうかを制御でき、無効にしても履歴項目は確認用に残ります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_BUFFER_TITLE" Language="ja_JP">
+      <Text>メッセージバッファ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_BUFFER" Language="ja_JP">
+      <Text>メッセージバッファは現在のローカルプレイヤーに紐づき、設定で指定した履歴上限まで新しい項目を保持します。「すべて」に加えて、空でない「通知」「発見」「戦闘」「ゴシップ」「移動」「チャット」の各フィルタに対応しています。カテゴリを切り替えると空のフィルタをスキップし、該当する最新のメッセージを読み上げます。メッセージは生成元の画面が閉じた後でもマップ座標を保持している場合があります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_BUFFER_KEYS" Language="ja_JP">
+      <Text>セミコロンまたはクォートで前後のメッセージに移動し、Ctrl プラス セミコロンで最古、Ctrl プラス クォートで最新のメッセージに移動します。Shift プラス セミコロンまたは Shift プラス クォートで前後の空でないカテゴリに移動します。Shift プラス バックスラッシュを押すと、現在のメッセージに位置情報がある場合にナビゲーションカーソルをそこへ移動します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_MOVEMENT_TITLE" Language="ja_JP">
+      <Text>移動履歴と読み上げ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_MOVEMENT" Language="ja_JP">
+      <Text>見えているユニットの移動は、観測された移動方向の経路と最後に確認されたタイルを記録します。そのためジャンプコマンドは、すでに見えなくなったユニットを追跡するのではなく、最後に観測された位置へ移動します。ホットシートで別のローカルプレイヤー向けに収集された移動情報は、そのプレイヤーの次のターンが始まったときにだけ読み上げられます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_SETTINGS" Language="ja_JP">
+      <Text>ナビゲーション設定では、自国ユニット、味方、敵対文明、中立文明、都市国家、蛮族のそれぞれについて、軍事ユニット、非戦闘ユニット、両方、またはどちらも読み上げないかを個別に選べます。デフォルトでは蛮族の移動のみが有効です。メッセージバッファ設定では、自動読み上げするカテゴリと保持する最大件数を個別に設定できます。読み上げを無効にしても履歴項目は削除されません。</Text>
+    </Replace>
+
+    <!-- Gameplay: world actions -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_TITLE" Language="ja_JP">
+      <Text>ワールドアクション</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_OVERVIEW_TITLE" Language="ja_JP">
+      <Text>概要</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_OVERVIEW" Language="ja_JP">
+      <Text>ワールドアクションはメインマップから利用できるコマンドです。別のアクセシビリティメニューを開かずに動作し、「オプション」の「キー割り当て」で変更できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_SAVES_TITLE" Language="ja_JP">
+      <Text>クイックセーブとクイックロード</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_SAVES" Language="ja_JP">
+      <Text>F5 でクイックセーブします。F6 でクイックロードを要求します。アクセシビリティ機能は現在のセッションを置き換える前に確認を求めます。利用可能かどうかは、マルチプレイ、チュートリアル、シナリオのセーブ制限に従います。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_MAP_TITLE" Language="ja_JP">
+      <Text>マップ操作</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_MAP" Language="ja_JP">
+      <Text>M を押すとナビゲーションカーソル位置にマップピンを作成するか、そこにある自分の既存マップピンを編集します。通常のエディタでアイコン、ラベル、マルチプレイの公開範囲を選択できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_TURN_TITLE" Language="ja_JP">
+      <Text>ターン操作</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_TURN" Language="ja_JP">
+      <Text>Ctrl プラス Space で現在の次のアクションを実行し、Shift プラス Space で現在のブロッカーまたは待機状態を読み上げ、Ctrl プラス Shift プラス Space でターンブロッカーリストを開きます。これらのコマンドの詳細は「ターンの終了」の記事で説明しています。</Text>
+    </Replace>
+
+    <!-- Gameplay: selection -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_TITLE" Language="ja_JP">
+      <Text>選択</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_OVERVIEW_TITLE" Language="ja_JP">
+      <Text>概要</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_OVERVIEW" Language="ja_JP">
+      <Text>『シヴィライゼーション VI』では1つのユニットまたは1つの都市を選択できます。片方を選択するともう片方は選択解除され、利用できるアクション、情報、ターゲットが切り替わります。選択はナビゲーションカーソルとは独立しているため、選択中の対象を失うことなく遠くのタイルを調べられます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_ACTION_LIST" Language="ja_JP">
+      <Text>都市またはユニットを選択した状態で Tab を押すと、アクセシブルなアクションリストが開きます。各行は現在のゲーム標準の都市アクション、ユニット操作、ユニットコマンドから構築され、無効時の理由や割り当てられているキーも含まれます。行を実行すると該当アクションが実行されます。マップ上で Ctrl プラス H を押すと現在使えるコマンドを確認でき、「オプション」の「キー割り当て」で一覧確認や変更ができます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_MOVING_TITLE" Language="ja_JP">
+      <Text>選択アクション</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_MOVING" Language="ja_JP">
+      <Text>カンマまたはピリオドを押すと、命令待ちの前後ユニットを選択します。Shift を加えると残り行動力のないユニットも含まれます。左角括弧または右角括弧で前後の都市を選択し、バックスラッシュで首都を選択します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_SUMMARY_TITLE" Language="ja_JP">
+      <Text>選択情報</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_SUMMARY" Language="ja_JP">
+      <Text>通常 1 の左にあるグレーブアクセント（チルダ）を押すと、選択中の対象の短い要約とナビゲーションカーソルからの方向を読み上げます。Shift プラス 1 から Shift プラス 0 を押すと、各情報項目を個別に読み上げます。各項目はその都度選択対象を再取得するため、体力、移動力、生産力、成長、チャージなどの変化する値は常に最新です。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_CITY_TITLE" Language="ja_JP">
+      <Text>選択中の都市の読み上げ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_CITY" Language="ja_JP">
+      <Text>都市の場合、Shift プラス 1 で基本情報と体力、2 で生産力、3 で成長、4 で国境の拡大、5 で宗教、6 で人口・住宅・建造物または忠誠心、7 で産出量、8 で通常の市民配置フォーカス項目、9 で重視している産出項目、0 で無視している産出項目を読み上げます。要約では都市名、人口、体力、生産力、成長をまとめて読み上げます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_UNIT_TITLE" Language="ja_JP">
+      <Text>選択中のユニットの読み上げ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_UNIT" Language="ja_JP">
+      <Text>ユニットの場合、Shift プラス 1 で基本情報と体力、2 で移動力、3 で行動状態、4 でチャージ、5 でレベルアップ、6 で能力値、7 で特殊能力、8 で特別情報、9 で予約済み移動経路、0 で隣接ヘックスに見えている敵ユニット数を読み上げます。移動先が予約されている場合、行動状態は「移動中」と報告されます。ユニットの要約には能力値がある場合にそれを含め、特殊能力を省略し、最後に隣接する敵の数を付けます。これらの読み上げには現在の編隊、所有者、視認状態、戦闘プレビュー、および現在の活動固有の詳細が含まれます。</Text>
+    </Replace>
+
+    <!-- Gameplay: user interfaces -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_TITLE" Language="ja_JP">
+      <Text>ユーザーインターフェース</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_OVERVIEW_TITLE" Language="ja_JP">
+      <Text>画面の構造</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_OVERVIEW" Language="ja_JP">
+      <Text>アクセシブルなゲーム画面の多くは、本体がツリー、リスト、またはテーブルになっているパネルです。そのコンテナの通常のナビゲーションコマンドを使ってください。Tab と Shift プラス Tab で本体とその外にある操作コントロールの間を移動します。フォーカスの読み上げでは、入れ子のパス、役割、状態、位置、および各画面が提供する有用なツールチップ情報が報告されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_TABS" Language="ja_JP">
+      <Text>世界ランキング、生産、レポート、世界の気候など複数ページを持つ画面ではタブコントロールを使います。コントロール内のどこからでも Ctrl プラス Tab または Ctrl プラス Shift プラス Tab を押すと次または前のページへ移ります。タブストリップ上では左矢印と右矢印でもページを切り替えられます。フォーカスや検索の対象になるのはアクティブなページだけです。画面チュートリアルグループに、各画面固有のレイアウトとコマンドが記載されています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_RESEARCH_TITLE" Language="ja_JP">
+      <Text>研究、社会制度、政府</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_RESEARCH" Language="ja_JP">
+      <Text>デフォルトの画面呼び出しコマンドは、Ctrl プラス R で研究を選択、Ctrl プラス C で社会制度を選択、Ctrl プラス Shift プラス R で技術ツリー、Ctrl プラス Shift プラス C で社会制度ツリー、Ctrl プラス P で政府、Ctrl プラス O で総督、Ctrl プラス L で宗教です。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_EMPIRE_TITLE" Language="ja_JP">
+      <Text>都市と帝国の管理</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_EMPIRE" Language="ja_JP">
+      <Text>F2 で帝国報告、Ctrl プラス V で都市国家、Ctrl プラス T で交易路、Ctrl プラス E でスパイ活動、Ctrl プラス U で自国のユニットリスト、Ctrl プラス Q で既知の文明全体の世界の資源を開きます。ユニットリストのデフォルトは並べ替え可能なテーブルで、現在体力、現在・最大移動力、近接・長距離・砲撃・宗教・対空の各戦闘力、射程、チャージ、レベルアップ、隣接する敵を表示します。値がゼロの数値セルはゼロと読み上げられます。カテゴリフィルタは両方の表示形式に適用されます。Alt プラス 2 で並べ替えドロップダウン付きのフラットリストに切り替え、Alt プラス 1 でテーブルに戻ります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_WORLD_TITLE" Language="ja_JP">
+      <Text>世界情報</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_WORLD" Language="ja_JP">
+      <Text>F1 でシヴィロペディア、F3 で偉人、F7 で傑作、F8 で世界ランキング、F9 で世界の気候、F10 で時代の進行状況、F11 で歴史的瞬間を開きます。F4 で外交リボン、Ctrl プラス K で世界会議、Ctrl プラス W で開催中の緊急事態とコンペ、Ctrl プラス Shift プラス T で現在のチュートリアル目標を開きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_MAP_TITLE" Language="ja_JP">
+      <Text>マップとコミュニケーション</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_MAP" Language="ja_JP">
+      <Text>Ctrl プラス J でレンズリスト、Ctrl プラス M でマップピン、Ctrl プラス Shift プラス F でマップの検索、Ctrl プラス スラッシュでゲーム内チャット、Ctrl プラス N で通知センターを開きます。マップの検索とスキャナー検索は別物です。マップの検索は既知のマップ上の概念や場所を検索し、スキャナー検索は現在生きているスキャナーソースを検索します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_AVAILABILITY_TITLE" Language="ja_JP">
+      <Text>利用可否とキー変更</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_AVAILABILITY" Language="ja_JP">
+      <Text>これらはデフォルトのキー割り当てであり、「オプション」の「キー割り当て」で変更できます。シナリオによっては科学、文化力、政府、外交、宗教、気候、世界会議、またはシヴィロペディアが取り除かれている場合があります。現在のゲームにその画面が存在しない場合、コマンドは利用不可と読み上げます。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_FAMILY_LEAF_TITLE" Language="ja_JP">
+      <Text>リーフウィジェット</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_FAMILY_VALUE_TITLE" Language="ja_JP">
+      <Text>値ウィジェット</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_FAMILY_CONTAINER_TITLE" Language="ja_JP">
+      <Text>コンテナウィジェット</Text>
+    </Replace>
+
+    <!-- General reference -->
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_TITLE" Language="ja_JP">
+      <Text>キー割り当てリファレンス</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_USING_TITLE" Language="ja_JP">
+      <Text>コマンドの使い方</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_COMMON" Language="ja_JP">
+      <Text>次のコマンドは、フォーカスされているすべてのアクセシビリティウィジェットから利用できます。F12 を押すとアクセシビリティMOD設定を開きます。Ctrl プラス I を押すとフォーカス中の項目をシヴィロペディアで調べます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_HELP" Language="ja_JP">
+      <Text>Ctrl プラス H を押すと状況依存の入力ヘルプが開きます。フォーカス中のウィジェットとそれを含むコントロールから現在利用可能なコマンドを収集し、入力ヘルプ内でコマンドを実行するとそのコマンドが動作します。Shift プラス F1 を押すとヘルプ画面を開かずに同じ利用可能コマンドを読み上げます。Shift プラス F2 を押すと画面からフォーカス中のコントロールまでの完全なフォーカスパスを読み上げます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_FOCUSED_WIDGET_READER" Language="ja_JP">
+      <Text>詳細読み上げを使うと、現在フォーカスされているコントロールの詳細情報を1セクションずつ聞き取れます。Alt プラス 上矢印または Alt プラス 下矢印で前または次のセクションへ移動して読み上げます。Alt プラス Home または Alt プラス End で最初または最後のセクションへジャンプして読み上げます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_NAVIGATION" Language="ja_JP">
+      <Text>通常は Tab と Shift プラス Tab でグループやコントロール間を移動します。リストは上矢印と下矢印、テーブルは4方向すべての矢印キー、ツリーは表示項目間の移動に上矢印と下矢印、階層移動に左矢印と右矢印を使います。Home、End、Page Up、Page Down はフォーカス中のウィジェットが対応している場合に大きく移動できます。タブコントロールは Ctrl プラス Tab と Ctrl プラス Shift プラス Tab にも対応しています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_ACTIVATION" Language="ja_JP">
+      <Text>ボタンとチェックボックスは Enter または Space で実行できます。アクションを持つツリー項目は Enter で実行し、アクションを持たないツリー分岐では Enter で展開を切り替えます。無効なコントロールでも画面が有用な情報を公開している場合は読み上げられますが、アクションは実行されません。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CONTEXT" Language="ja_JP">
+      <Text>画面ごとに独自のアクション用コマンドを追加でき、プレイ可能なワールドでは 『シヴィライゼーション VI』の通常のゲームプレイ用キー割り当てが使われます。その場で使えるコマンド一覧は対象のコントロール上で Ctrl プラス H または Shift プラス F1 を使って確認してください。画面チュートリアルグループには、対応している各画面のレイアウトと状況依存コマンドがまとめられています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_REMAPPING_TITLE" Language="ja_JP">
+      <Text>キー割り当ての変更</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_REMAPPING_OPEN" Language="ja_JP">
+      <Text>Escape でゲームメニューを開き、「オプション」を選んで「キー割り当て」タブを選択します。メインメニューからもオプションを開けます。コマンドは以降の章と同じカテゴリ名で並んでいます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_REMAPPING_CHANGE" Language="ja_JP">
+      <Text>各コマンドには主割り当てと代替割り当てがあります。いずれかを選び、使いたいキーまたはキーの組み合わせを押します。ゲームがキー入力を待っている間に「割り当てを解除」を選ぶとその枠を未割り当てにでき、Escape を押すと変更せずにキャンセルします。完了したら「承認」を選んで新しいキー割り当てを保存してください。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_REMAPPING_CONFLICTS" Language="ja_JP">
+      <Text>キーを再利用する前に、別のコマンドの横にすでに割り当てられていないか確認してください。異なる状況でのみ使われるコマンド同士であれば同じキーを共有できて便利ですが、両方が同時に使える場合は曖昧になります。意図しないコマンドが動く場合は、どちらかの割り当てを解除するか変更してください。オプションの他のタブにある「デフォルトに戻す」は、「キー割り当て」タブの設定を置き換えません。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_MESSAGE_BUFFER_TITLE" Language="ja_JP">
+      <Text>メッセージバッファ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_MESSAGE_BUFFER" Language="ja_JP">
+      <Text>セミコロンまたはクォートで前後のメッセージに移動します。Ctrl を加えると最古または最新のメッセージへジャンプし、Shift を加えると前後のメッセージカテゴリへ移動します。Shift プラス バックスラッシュを押すと、現在のメッセージに紐づく場所へナビゲーションカーソルを移動します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_NAVIGATION_CURSOR_TITLE" Language="ja_JP">
+      <Text>ナビゲーションカーソル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_NAVIGATION_CURSOR_MOVEMENT" Language="ja_JP">
+      <Text>Q またはテンキー7 で北西、E またはテンキー9 で北東、A またはテンキー4 で西、D またはテンキー6 で東、Z またはテンキー1 で南西、C またはテンキー3 で南東へ移動します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_NAVIGATION_CURSOR_ACTIONS" Language="ja_JP">
+      <Text>Enter でカーソルタイルの主アクション、Ctrl プラス Enter で副アクションを実行します。スラッシュで現在の選択対象へジャンプし、Ctrl プラス S で首都へジャンプし、Delete でカーソル位置にある自分のマップピンを削除します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_NAVIGATION_CURSOR_BOOKMARKS" Language="ja_JP">
+      <Text>Ctrl プラス Shift プラス 1 から 0 までの数字でそのブックマークを割り当てます。Ctrl プラス 数字でそこへ戻ります。Alt プラス 数字で移動せずにブックマークの方向と距離を聞きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_WORLD_SCANNER_TITLE" Language="ja_JP">
+      <Text>ワールドスキャナー</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_WORLD_SCANNER" Language="ja_JP">
+      <Text>Ctrl プラス Page Up または Page Down でカテゴリ、Shift プラス Page Up または Page Down でサブカテゴリ、Page Up または Page Down でグループ、Alt プラス Page Up または Page Down で個別結果を移動します。Home で現在の結果へジャンプし、Backspace で直前のカーソル位置へ戻り、End で方向と距離を聞き、Ctrl プラス F でスキャナー結果を検索します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_SURVEYOR_TITLE" Language="ja_JP">
+      <Text>サーベイヤー</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_SURVEYOR_BASIC" Language="ja_JP">
+      <Text>Shift プラス W または Shift プラス X で調査半径を増減します。Shift プラス Q で産出量、Shift プラス A で資源、Shift プラス Z で地形、Shift プラス E で自国ユニット、Shift プラス D で敵ユニット、Shift プラス C で都市を読み上げます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_SURVEYOR_ADDITIONAL" Language="ja_JP">
+      <Text>Ctrl プラス Shift プラス A またはテンキー4 で施設、Ctrl プラス Shift プラス D またはテンキー6 で中立ユニット、Ctrl プラス Shift プラス Z またはテンキー1 で所有権、Ctrl プラス Shift プラス Q またはテンキー7 で区域、Ctrl プラス Shift プラス X またはテンキー2 でアピールを読み上げます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_INFORMATION_TITLE" Language="ja_JP">
+      <Text>情報</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_INFORMATION_SELECTION" Language="ja_JP">
+      <Text>チルダとも呼ばれるグレーブキーを押すと、選択中のユニットまたは都市の要約を読み上げます。Shift プラス 1 から 0 までの数字で選択対象の特定セクションを読み上げます。Space で現在のワールドインタラクションに関する情報を読み上げます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_INFORMATION_EMPIRE" Language="ja_JP">
+      <Text>Y で時代区分と時代スコア、O で総督の称号、T で時刻とターン、R で科学、P で文化力、G でゴールド、F で信仰力、I で観光力、V で影響力、N で核兵器、Ctrl プラス Y で産出物情報リスト、K で世界会議または外交的支持を読み上げます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_INFORMATION_PLOT" Language="ja_JP">
+      <Text>ナビゲーションカーソル上で、S またはテンキー5 でユニット、W またはテンキー8 で産出量・労働者・真水・所有権、X またはテンキー2 でタイル統計、Shift プラス S または Shift プラス テンキー5 で最初の首都からの相対座標、B で地形を読み上げます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_INFORMATION_BANNERS" Language="ja_JP">
+      <Text>数字キー 1 から 7 で、カーソル位置にある都市、区域、兵営、滑走路、ミサイル格納庫、施設、または集落や前哨地の対応するバナー情報を読み上げます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_CITY_TITLE" Language="ja_JP">
+      <Text>都市</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_CITY" Language="ja_JP">
+      <Text>Alt プラス 右角括弧で都市の概要、Alt プラス 左角括弧で市民の管理、Alt プラス バックスラッシュで生産を開きます。ゴールドで購入、信仰力で購入、市民の優先産出変更にはデフォルトの割り当てがないため、直接コマンドを使いたい場合は「キー割り当て」タブで設定してください。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UI_TITLE" Language="ja_JP">
+      <Text>ユーザーインターフェース</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UI_CORE" Language="ja_JP">
+      <Text>F1 でシヴィロペディア、F2 でレポート、F3 で偉人、F4 で外交、F7 で傑作、F8 で世界ランキング、F9 で世界の気候、F10 で時代の進行状況、F11 で歴史的瞬間年表を開きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UI_RESEARCH" Language="ja_JP">
+      <Text>Ctrl プラス R で研究を選択、Ctrl プラス C で社会制度を選択、Ctrl プラス Shift プラス R で技術ツリー、Ctrl プラス Shift プラス C で社会制度ツリー、Ctrl プラス P で政府、Ctrl プラス L で宗教、Ctrl プラス O で総督を開きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UI_WORLD" Language="ja_JP">
+      <Text>Ctrl プラス V で都市国家、Ctrl プラス E でスパイ活動、Ctrl プラス T で交易路、Ctrl プラス U でユニット、Ctrl プラス K で世界会議、Ctrl プラス W で緊急事態とコンペ、Ctrl プラス Q で世界の資源を開きます。ユニット画面では Alt プラス 1 でテーブル表示、Alt プラス 2 でフラットリスト表示を選びます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UI_MAP" Language="ja_JP">
+      <Text>Ctrl プラス N で通知センター、Ctrl プラス Shift プラス T でチュートリアル目標、Ctrl プラス J でアクセシブルなレンズリスト、Ctrl プラス M でマップピン、Ctrl プラス Shift プラス F でマップの検索を開きます。資源、都市の状態、ゴシップの各レポートにはデフォルトの割り当てがありません。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UNIT_TITLE" Language="ja_JP">
+      <Text>ユニット</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UNIT_MOVEMENT" Language="ja_JP">
+      <Text>Alt を押しながら Q、E、A、D、Z、または C を押すと、選択中のユニットをその方向へ1ヘックス移動します。対応するテンキーの 7、9、4、6、1、3 も同様に使えます。Alt プラス M で「移動先」を使用します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UNIT_ACTIONS" Language="ja_JP">
+      <Text>Alt プラス B で都市を建設、F で守りを固める、H で回復するまで守りを固める、R で長距離攻撃、X で自動探索、Space でスキップ、S で休眠、V で警戒、U でアップグレード、P でレベルアップ、W でアクティブ化、Delete でユニットを消去、Backspace で現在の命令をキャンセルします。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UNIT_OTHER" Language="ja_JP">
+      <Text>その他のデフォルト割り当ては、Alt プラス Y で展開、J で資源を収穫、I で交易路を築く、L で略奪、K で特徴を削除、O で施設を削除、N で修復、G で布教、T でスパイの移動またはテレポート、スラッシュでユニットの特殊能力一覧です。専門的なユニットアクションの多くにはデフォルトの割り当てがありません。Tab を押すと選択中のユニットが現在使えるアクションを閲覧できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_GLOBAL_TITLE" Language="ja_JP">
+      <Text>グローバル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_GLOBAL_SELECTION" Language="ja_JP">
+      <Text>Tab で選択対象のアクションを閲覧します。カンマまたはピリオドで命令待ちの前後のユニットに切り替え、Shift を加えるとすべてのユニットを対象にします。左角括弧または右角括弧で前後の都市、バックスラッシュで首都に切り替えます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_GLOBAL_WORLD" Language="ja_JP">
+      <Text>Ctrl プラス Space で次に必要なアクションを実行するかターンを終了します。Shift プラス Space で現在のブロッカーまたは待機状態を聞き、Ctrl プラス Shift プラス Space で完全なブロッカーリストを開きます。M でマップピン、F5 でクイックセーブ、F6 でクイックロードを実行します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_ONLINE_TITLE" Language="ja_JP">
+      <Text>オンライン</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_ONLINE" Language="ja_JP">
+      <Text>Ctrl プラス スラッシュでゲーム内チャットを開閉します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_LENSES_TITLE" Language="ja_JP">
+      <Text>レンズ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_LENSES" Language="ja_JP">
+      <Text>現在、レンズカテゴリにはデフォルト割り当てのあるコマンドはありません。アクセシブルなレンズリストはユーザーインターフェースカテゴリの Ctrl プラス J です。各レンズの詳細は、ゲームプレイグループの「レンズ」の記事に記載されています。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_TITLE" Language="ja_JP">
+      <Text>検索とタイプアヘッド</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_TYPEAHEAD" Language="ja_JP">
+      <Text>リスト、ツリー、テーブル、グリッドはタイプアヘッドに対応しています。項目にフォーカスがある状態で文字を入力すると、その親コンテナを検索します。一致結果はラベルに基づき、単語の先頭、全体の先頭、完全な単語、語の接頭辞、部分文字列、語頭略語の順で順位付けされます。リストとツリーでは入れ子の行情報も含まれます。テーブルは主行ラベルのみを検索し、グリッドはすべてのセルを検索します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_CYCLING" Language="ja_JP">
+      <Text>有効な検索語が1文字のとき、同じ文字をもう一度押すと2文字連続の検索語にするのではなく、その文字で始まる次の項目へ巡回します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_RESULTS" Language="ja_JP">
+      <Text>デフォルトでは、有効なタイプアヘッド検索語が順位付けされた結果リストを保持します。上矢印と下矢印でその結果を移動し、端で折り返します。「タイプアヘッド検索にツールチップを含める」設定が有効な場合、ツールチップのみに一致する項目はラベル一致の後ろに続きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_CLEARING" Language="ja_JP">
+      <Text>Backspace で最後に入力した文字を削除します。Escape で空でないタイプアヘッド検索語をクリアし、クリアされたことを読み上げます。所属コンテナの外へ移動するか、コントロールを実行または変更すると、検索語は読み上げなしでクリアされます。結果の保持移動が無効な場合、検索語は設定されたタイムアウト時間後に期限切れになります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_PANEL" Language="ja_JP">
+      <Text>検索可能なコンテナ上で Ctrl プラス F を押すと検索パネルが開きます。リストとツリーはデフォルトで検索可能であり、他のコンテナで検索を有効にしたり独自の検索インデックスを提供したりする画面もあります。標準検索は子孫のラベル、値、ツールチップを索引化し、選択した結果へフォーカスを移動できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_QUERY" Language="ja_JP">
+      <Text>標準検索モードでは、スペースで区切られた各単語が必須条件となり、入力したすべての語に一致する必要があります。たとえば cavalry --light のように単語の前にハイフンを2つ付けると一致結果を除外できます。全文検索プロバイダを使う画面では、検索語句全体をそのまま渡し、そのプロバイダのフレーズ順位付けとプレビューを保持することがあります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_PANEL_KEYS" Language="ja_JP">
+      <Text>検索パネルでは、エディットボックスに入力すると結果が更新されます。Tab と Shift プラス Tab でエディットボックスと結果リストの間を移動します。エディットボックスから Enter を押すと最初の結果を実行し、結果上で Enter を押すとその結果を実行します。エディットボックス内で Page Up と Page Down を押すと、その検索コンテキストの最新10件までの検索履歴を移動します。Escape でパネルを閉じ、結果の閲覧中に入力した文字や Backspace はエディットボックスへ送られます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_SETTINGS" Language="ja_JP">
+      <Text>アクセシビリティMOD設定では、タイプアヘッドにツールチップを含めるか、上矢印と下矢印で保持された結果を移動するか、非保持検索のタイムアウト時間、および Ctrl プラス F の最初の結果に自動でフォーカスを移すかを設定できます。</Text>
+    </Replace>
+
+    <!-- UI widgets -->
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_BUTTON_TITLE" Language="ja_JP">
+      <Text>ボタン</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_BUTTON_FUNCTION" Language="ja_JP">
+      <Text>ボタンはアクションを表します。フォーカスの読み上げには、ラベル、ボタンという役割、無効状態、位置、ツールチップが含まれます。Enter または Space を押してアクションを実行します。無効なボタンは読み上げ可能ですが実行できません。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_BUTTON_KEYS" Language="ja_JP">
+      <Text>Enter または Space を押して実行します。無効なボタンでは操作が消費され、アクションは実行されません。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_CHECKBOX_TITLE" Language="ja_JP">
+      <Text>チェックボックス</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_CHECKBOX_FUNCTION" Language="ja_JP">
+      <Text>チェックボックスは真偽値の設定やオプションを表し、値として「チェック」または「未チェック」を読み上げます。切り替えると画面上の元の値が更新され、新しい値が読み上げられます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_CHECKBOX_KEYS" Language="ja_JP">
+      <Text>Enter または Space を押してチェックボックスを切り替えます。無効なチェックボックスは読み上げ可能ですが変更されません。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DIALOG_TITLE" Language="ja_JP">
+      <Text>ダイアログ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DIALOG_FUNCTION" Language="ja_JP">
+      <Text>ダイアログは、コンテンツ行に続いてアクションボタン行が配置されたモーダルグループです。ボタン行はナビゲーション補助用であり、余分なコンテナとしては読み上げられません。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DIALOG_NAVIGATION" Language="ja_JP">
+      <Text>Tab または下矢印で次のダイアログ行へ、Shift プラス Tab または上矢印で前の行へ移動します。Home を押すと最初のコントロールへ、End を押すと最後のコントロールへジャンプします。ダイアログのボタン行は、利用可能なアクションをコンテンツの末尾にまとめています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DIALOG_ACTIONS" Language="ja_JP">
+      <Text>ダイアログのコンテンツ上で Enter を押すと、指定されたデフォルトボタンが表示かつ有効な場合に実行されます。ボタンにフォーカスがあるときに Enter または Space を押すとそのボタンを実行します。ほとんどのダイアログは Escape で閉じられますが、閉じることが許可されていない一部のダイアログでは Escape が予約または無効化される場合があります。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DROPDOWN_TITLE" Language="ja_JP">
+      <Text>ドロップダウン</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DROPDOWN_FUNCTION" Language="ja_JP">
+      <Text>閉じているドロップダウンは、ラベルと現在確定している選択肢を読み上げます。開くと選択肢がリストとして表示され、最初は確定済みの項目、または該当項目がない場合は最初の項目にフォーカスします。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DROPDOWN_KEYS" Language="ja_JP">
+      <Text>閉じているドロップダウンで Enter を押すと開きます。開いたリストでは、上矢印、下矢印、Home、End、Page Up、Page Down、またはタイプアヘッドで選択肢を探します。Escape を押すと確定値を変えずに閉じます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DROPDOWN_COMMIT" Language="ja_JP">
+      <Text>選択肢で Enter を押すと確定し、元の値を更新してリストを閉じ、フォーカスをドロップダウンに戻します。非表示の選択肢はスキップされます。無効な選択肢は読み上げ可能ですが確定できません。ドロップダウンからフォーカスを外すと、フォーカスを変えずに開いたリストを閉じます。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_TITLE" Language="ja_JP">
+      <Text>エディットボックス</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_FUNCTION" Language="ja_JP">
+      <Text>エディットボックスはテキストを保持し、編集バッファ、カーソル、選択範囲を管理します。フォーカスの読み上げでは、複数行の値をすべて繰り返すのではなく、現在の選択範囲またはカーソルがある行を読み上げます。パスワード欄は伏せ字を読み上げます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_ENTRY" Language="ja_JP">
+      <Text>エディットボックスには2つの操作スタイルがあります。常時アクティブ型はフォーカスを得た時点で編集状態に入り有効なままとなるため、すぐに入力できます。実行必須型は Enter を押すまで編集せずに読み上げだけを行い、もう一度 Enter を押すと確定し、Escape を押すとキャンセルします。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_HINT" Language="ja_JP">
+      <Text>ツールチップで操作スタイルを確認できます。常時アクティブ型エディットボックスのツールチップは「テキストを入力してください。」で始まります。非アクティブな実行必須型エディットボックスのツールチップは「Enter を押して編集します。」で始まります。一度編集中になると、その実行ヒントは含まれなくなります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_MOVEMENT" Language="ja_JP">
+      <Text>左矢印と右矢印で文字単位、Ctrl プラス 左矢印または右矢印で単語単位に移動します。上矢印と下矢印で行間を移動します。Home と End で現在行の先頭または末尾へ、Ctrl プラス Home または End でテキスト全体の先頭または末尾へ移動します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_SELECTION" Language="ja_JP">
+      <Text>左矢印、右矢印、上矢印、下矢印、Home、または End に Shift を加えると、その移動分だけ選択範囲を広げます。Ctrl プラス Shift プラス 左矢印または右矢印で単語単位に選択し、Ctrl プラス Shift プラス Home または End でテキストの先頭または末尾まで選択します。Ctrl プラス A で全選択します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_EDITING" Language="ja_JP">
+      <Text>Backspace と Delete で1文字または選択範囲を削除します。Ctrl プラス Backspace と Ctrl プラス Delete で単語単位に削除します。Ctrl プラス C で選択範囲をコピーし、何も選択されていない場合はカーソル位置の文字をコピーします。書き込み可能な欄では Ctrl プラス V で貼り付けます。読み取り専用エディットボックスでは移動、選択、コピーはできますが、変更は受け付けません。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GAMEVIEW_TITLE" Language="ja_JP">
+      <Text>ゲームビュー</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GAMEVIEW_FUNCTION" Language="ja_JP">
+      <Text>ゲームビューは、プレイ可能なワールドマップにおけるアクセシビリティのフォーカス停止位置です。ここに入ると入力がメニュー操作から 『シヴィライゼーション VI』のワールド入力コンテキストに切り替わり、離れるとアクセシビリティのシェルコンテキストに戻ります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GAMEVIEW_KEYS" Language="ja_JP">
+      <Text>ゲームビュー自体は独自のナビゲーションキーを追加しません。フォーカスされている間は、通常のゲームプレイ用キー割り当てやワールドビュー内で公開されている状況依存コントロールを使ってください。そのフォーカス位置で現在使えるコマンドは Ctrl プラス H または Shift プラス F1 で確認できます。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_INTERFACEMODE_TITLE" Language="ja_JP">
+      <Text>インターフェースモード</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_INTERFACEMODE_FUNCTION" Language="ja_JP">
+      <Text>インターフェースモードは、ターゲットや目的地、配置場所の選択など、ワールドマップ上の一時的な作業を表します。フォーカスされている間は、通常のワールド操作を使ってその作業を完了またはキャンセルします。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_INTERFACEMODE_KEYS" Language="ja_JP">
+      <Text>このウィジェット自体は共通のアクションキーを追加しません。子要素や有効なゲームモードが確定、キャンセル、ターゲット指定、配置の各コマンドを定義します。現在使えるコマンド一覧は Ctrl プラス H または Shift プラス F1 で確認してください。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_LIST_TITLE" Language="ja_JP">
+      <Text>リスト</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_LIST_FUNCTION" Language="ja_JP">
+      <Text>リストは表示されている項目の縦方向の並びを提示します。非表示の項目はスキップされます。無効な項目は、その情報と無効状態を読み上げられるよう並びの中に残ることがあります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_LIST_KEYS" Language="ja_JP">
+      <Text>上矢印と下矢印で1項目ずつ移動し、Home と End で最初または最後の項目へ移動し、Page Up または Page Down でリストに設定されたページサイズ分だけ移動します。リストはデフォルトで端から反対側へ折り返しますが、画面によっては折り返しをオフにしています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_LIST_SEARCH" Language="ja_JP">
+      <Text>リストはデフォルトでタイプアヘッド検索と Ctrl プラス F 検索が有効です。タイプアヘッドでは各行と入れ子の行情報が検索対象になります。保持された検索語が有効な間は、上矢印と下矢印で隣接項目ではなく順位付けされた一致結果を移動します。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_PANEL_TITLE" Language="ja_JP">
+      <Text>パネル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_PANEL_FUNCTION" Language="ja_JP">
+      <Text>パネルは関連する子コントロールをまとめ、通常は画面のメインコンテナになります。画面を小さなグループに分けるためにパネルを入れ子にすることもできます。Tab で入ると最初に表示されている子から始まり、Shift プラス Tab で後ろから入ると最後の子から始まります。プログラムによる再入場では記憶していた子へフォーカスを戻すことがあります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_PANEL_KEYS" Language="ja_JP">
+      <Text>Tab と Shift プラス Tab を使ってパネル内の表示中の子コントロール間を移動します。これはアクセシビリティ画面での通常のトップレベル移動です。画面が折り返しをオフにしていない限り、パネルはデフォルトで端で折り返します。レイアウト専用の透過パネルは余分な読み上げを行いません。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SEARCHPANEL_TITLE" Language="ja_JP">
+      <Text>検索パネル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SEARCHPANEL_FUNCTION" Language="ja_JP">
+      <Text>検索パネルは、検索可能なコンテナ上で Ctrl プラス F を押すと開くオーバーレイです。常時入力可能な検索欄と結果リストを備えています。標準検索では子孫のラベル、値、ツールチップを索引化し、画面によっては専用の検索プロバイダを提供します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SEARCHPANEL_QUERY" Language="ja_JP">
+      <Text>標準検索ではスペースで区切られたすべての語を必須とし、ハイフンを2つ付けた語を除外します。入力バッファが変わると結果が更新されます。結果を実行するとパネルが閉じ、一致したウィジェットへフォーカスを移すか、画面側で定義された結果アクションを実行します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SEARCHPANEL_KEYS" Language="ja_JP">
+      <Text>Tab と Shift プラス Tab でエディットボックスと結果を行き来します。エディットボックスで Enter を押すと最初の結果を実行し、結果上で Enter を押すとその結果を実行します。エディットボックスで Page Up と Page Down を押すと古い検索履歴や新しい検索履歴を閲覧できます。Escape でパネルを閉じます。結果リストから入力した印字可能文字や Backspace はエディットボックスへ送られます。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SLIDER_TITLE" Language="ja_JP">
+      <Text>スライダー</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SLIDER_FUNCTION" Language="ja_JP">
+      <Text>スライダーは最小値、最大値、通常ステップ、ページステップを持つ数値を表します。各変更は許容範囲内に収められ、画面上の元の値に書き込まれて読み上げられます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SLIDER_KEYS" Language="ja_JP">
+      <Text>左矢印と右矢印で1ステップずつ増減します。Page Down と Page Up でページステップ分ずつ増減します。Home で最小値に、End で最大値に設定します。値がすでに上限または下限に達している場合でも、これらのキー入力は消費されます。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_STATICTEXT_TITLE" Language="ja_JP">
+      <Text>静的テキスト</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_STATICTEXT_FUNCTION" Language="ja_JP">
+      <Text>静的テキストは、見出し、説明、状態行などの情報を読むための読み取り専用のフォーカス停止位置です。役割は意図的に読み上げられません。画面がテキストとツールチップの両方を提供する場合、ツールチップは別の読み上げチャンネルになるのではなく、別の行としてテキストの後ろに追加されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_STATICTEXT_KEYS" Language="ja_JP">
+      <Text>静的テキストにはウィジェット固有の実行キーや移動キーはありません。所属しているパネル、リスト、ツリー、テーブル、タブページ、またはダイアログの操作を使って次の項目へ移動してください。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SUBMENU_TITLE" Language="ja_JP">
+      <Text>サブメニュー</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SUBMENU_FUNCTION" Language="ja_JP">
+      <Text>サブメニューは折りたたみ可能なメニューグループです。折りたたまれているときは1つのフォーカス停止位置になり、子孫には入りません。展開されると子コントロールが公開され、再入場時には以前フォーカスしていた子を復元できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SUBMENU_KEYS" Language="ja_JP">
+      <Text>Enter または右矢印を押すと展開し、最初の子へ入ります。展開されたサブメニュー内のどこからでも左矢印を押すと、子孫ツリー全体を折りたたんでフォーカスをサブメニューに戻します。展開中は上矢印、下矢印、Home、End、Page Up、Page Down で子コントロールを移動できます。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TAB_TITLE" Language="ja_JP">
+      <Text>タブ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TAB_FUNCTION" Language="ja_JP">
+      <Text>タブは、タブコントロール内の1つのページと対になったフォーカス可能な見出しです。タブにフォーカスすると即座にそのページが有効になるため、別途実行コマンドを押す必要はありません。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TAB_KEYS" Language="ja_JP">
+      <Text>タブストリップでは左矢印と右矢印で前後のタブにフォーカスしてページを切り替えます。Home と End で最初または最後のタブへ移動し、Page Up または Page Down でストリップのページサイズ分移動します。Tab で有効なページに入り、Shift プラス Tab で後ろ向きにタブコントロールから出ます。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABCONTROL_TITLE" Language="ja_JP">
+      <Text>タブコントロール</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABCONTROL_FUNCTION" Language="ja_JP">
+      <Text>タブコントロールはタブストリップと複数の対応ページを管理します。アクセシブルツリーに組み込まれるのは有効なページだけなので、非表示のページへ移動や検索が入ることはありません。タブへフォーカスを移すと即座に有効ページが切り替わります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABCONTROL_KEYS" Language="ja_JP">
+      <Text>コントロール内のどこからでも Ctrl プラス Tab で次のページ、Ctrl プラス Shift プラス Tab で前のページを選択します。ページ切り替えは最後のページから最初へ、最初のページから最後へと循環します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABCONTROL_TRAVERSAL" Language="ja_JP">
+      <Text>Tab で順方向に入るとタブストリップに着地します。ストリップから Tab を押すと有効ページの最初のコントロールに入ります。ページから Shift プラス Tab を押すと有効なタブに戻ります。ページの最後のコントロールから Tab を押すとタブコントロールを順方向に抜け、ストリップから Shift プラス Tab を押すと逆方向に抜けます。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABPAGE_TITLE" Language="ja_JP">
+      <Text>タブページ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABPAGE_FUNCTION" Language="ja_JP">
+      <Text>タブページは1つのタブに属するコントロールのコンテナです。対応するタブが有効な間だけ利用できます。無効なページは現在のアクセシブルツリーの外にあるため、ページは兄弟ページ内での位置を読み上げません。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABPAGE_KEYS" Language="ja_JP">
+      <Text>Tab と Shift プラス Tab でページ内の表示中の子コントロール間を移動します。順方向に入ると最初の子から、逆方向に入ると最後の子から始まります。ページは端で折り返さず、境界での移動はタブコントロールへ渡されるため、フォーカスはタブストリップに戻るかコントロールの外へ出ます。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_TITLE" Language="ja_JP">
+      <Text>テーブルとグリッド</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GRAPH_TITLE" Language="ja_JP">
+      <Text>グラフ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GRAPH_FUNCTION" Language="ja_JP">
+      <Text>グラフは項目間の有向な関係を表します。技術および社会制度のグラフ表示では、各接続は前提条件からそれが解除する項目へと向かいます。時代グループもフォーカスパスの一部であるため、別の時代に入ると自動的に時代名が読み上げられます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GRAPH_KEYS" Language="ja_JP">
+      <Text>右矢印を押すと最初の出力先接続をたどり、左矢印を押すと最初の入力元接続をたどります。どちらの移動後も、上矢印と下矢印で同じ接続元からの他の候補を巡回し、端で折り返します。左矢印で入力元接続のないルートに着いた場合、候補は表示中のすべてのルートになります。Home と End で現在候補の最初と最後へ移動します。Ctrl プラス Home と Ctrl プラス End で表示中の最初と最後のルートへ移動します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GRAPH_SEARCH" Language="ja_JP">
+      <Text>文字を入力すると表示中のグラフノードを検索でき、設定が有効な場合はツールチップの文言も含まれます。検索語が有効な間は、通常のグラフ候補より先に上矢印と下矢印で順位付けされた一致結果を閲覧できます。検索、フォーカス復元、直接ジャンプはいずれも通常のUIマネージャーのフォーカスを移動するため、次のグラフコマンドは実際にフォーカスされている項目から続行されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_FUNCTION" Language="ja_JP">
+      <Text>テーブルとグリッドはどちらも情報をセルに整理し、方向移動に対応し、非表示セルをスキップし、通常移動では端で折り返さず、上矢印と下矢印で順位付け結果を見られるタイプアヘッドに対応しています。両者の違いは表す構造にあります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_TABLES" Language="ja_JP">
+      <Text>テーブルには行とラベル付き列として整然と並んだレコードが入ります。上矢印と下矢印で現在の列内のレコード間を移動し、左矢印と右矢印で列を切り替えます。Home と End で列内の最初または最後のレコードへ移動します。Shift プラス Home と Shift プラス End で現在行の最初または最後の列へ移動し、Ctrl プラス Home または Ctrl プラス End で最初または最後のセルへ移動します。テーブルには並べ替え可能な列ヘッダーがある場合があり、ヘッダー上で Enter または Space を押すと利用可能な並べ替え順を切り替えます。並べ替え済みヘッダーは、AからZ、近い順、高い順など実際の順序を読み上げます。タイプアヘッドは主行ラベルのみを検索し、現在の列を保ちます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_GRIDS" Language="ja_JP">
+      <Text>グリッドは、各列に複数の段が横並びに入ることがあり、セルごとに異なる役割を持ち得る視覚的または進行上のレイアウトを表します。上矢印と下矢印で段の中を移動し、左矢印と右矢印で最も近い行位置を保ちながら段を横断します。Home と End で段の境界へ移動します。Ctrl プラス 左矢印または Ctrl プラス 右矢印で列間をジャンプし、Ctrl プラス Home または Ctrl プラス End でグリッドの最初または最後のセルへ移動します。列をまたぐとそのヘッダーが読み上げられます。グリッドは並べ替え機能を提供しません。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_TYPEAHEAD" Language="ja_JP">
+      <Text>文字を入力すると内容を探せます。テーブルは個々の値、状態、ヘッダー、ツールチップを検索せず、行ラベルのみを検索します。グリッドはすべてのセルを検索し、設定が有効な場合はツールチップのみに一致する項目も含めます。検索語が有効な間は、上矢印と下矢印で順位付けされた一致結果を移動し、端で折り返します。同じ頭文字を繰り返し押すと一致項目を巡回し、Backspace で検索語を編集し、Escape でクリアします。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_TITLE" Language="ja_JP">
+      <Text>ツリー</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_FUNCTION" Language="ja_JP">
+      <Text>ツリーは階層構造の行を1つの表示順シーケンスとして提示します。折りたたまれた子孫は除外されます。分岐行は「折りたたみ」、または「展開」に加えて表示中の子項目数を読み上げ、末端の項目には展開状態がありません。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_KEYS" Language="ja_JP">
+      <Text>上矢印と下矢印で表示中の行間を移動し、Page Up または Page Down でページ単位に移動します。右矢印で折りたたまれた分岐を展開するか、展開済み分岐の子へ降ります。左矢印で展開済み分岐を折りたたむか、親へ戻ります。ツリーの移動は端で折り返しません。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_EDGES" Language="ja_JP">
+      <Text>「現在の階層内で Home と End を使う」設定が有効な場合、Home と End は現在の深さにおける最初または最後の行へ移動します。無効な場合はツリー全体の最初または最後の行へ移動します。Ctrl プラス Home と Ctrl プラス End は常にツリー全体の端へ移動します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_SEARCH" Language="ja_JP">
+      <Text>ツリーはデフォルトでタイプアヘッド検索と Ctrl プラス F 検索が有効であり、入れ子になった情報も検索します。保持された検索語が有効な間は、上矢印と下矢印で順位付けされた一致結果を移動します。Enter はフォーカスされているツリー項目によって処理され、アクション可能な項目なら実行し、アクションを持たない分岐なら展開状態を切り替えます。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_TITLE" Language="ja_JP">
+      <Text>ツリー項目</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_FUNCTION" Language="ja_JP">
+      <Text>ツリー項目はツリー内の1行であり、分岐または末端項目になります。分岐は展開されているかどうかを読み上げ、展開されている分岐は表示中の子項目数も読み上げます。分岐を折りたたむと子孫も再帰的に折りたたまれるため、次に展開したときは1階層だけのすっきりした状態から始まります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_KEYS" Language="ja_JP">
+      <Text>階層移動は親のツリーが担当し、右矢印で展開または進入、左矢印で折りたたみまたは親への移動、上矢印と下矢印で表示行の移動を行います。分岐がアクションを持っている場合でも、これらのコマンドは引き続き利用できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_ACTION" Language="ja_JP">
+      <Text>画面側で定義されたアクションを持つツリー項目上で Enter を押すと、そのアクションを実行します。そうでない場合、Enter はツリーへ渡されて分岐の展開状態を切り替えます。つまり、アクションを持つ分岐は Enter で実行し、右矢印と左矢印で展開・折りたたみを行います。無効なアクション付き項目は実行されません。</Text>
+    </Replace>
+  </LocalizedText>
+</GameData>

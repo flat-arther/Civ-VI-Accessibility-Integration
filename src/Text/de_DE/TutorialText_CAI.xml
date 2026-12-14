@@ -73,6 +73,27 @@
     <Replace Tag="LOC_CAI_TUTORIAL_MODS_SCREEN_TITLE" Language="de_DE">
       <Text>Tutorial: Zusätzliche Inhalte</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_TITLE" Language="de_DE">
+      <Text>Stadtverwaltung-Tutorial</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CITY_MANAGEMENT" Language="de_DE">
+      <Text>Stadtverwaltung</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SCANNER" Language="de_DE">
+      <Text>Die Kategorie Stadtverwaltung des Weltscanners gruppiert Geländefelder nach ihrem aktuellen Status. Ein fixierter Bezirk erscheint beispielsweise unter Fixierte Geländefelder. Die Kategorie Erträge führt ein Geländefeld unter jedem Ertrag auf, den es liefert, beginnend mit dem höchsten Wert. Um Euer bestes Nahrungsfeld zu finden, prüft den ersten Eintrag unter Nahrung.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_CITIZENS" Language="de_DE">
+      <Text>Bewegt den Kartencursor wie gewohnt, um den Status jedes Geländefelds zu hören. Drückt auf einem bearbeitbaren Geländefeld Eingabe, um einen Bürger dort zu fixieren. Wenn das Geländefeld nicht bewirtschaftet wird, weist die Stadt ihm einen Bürger zu. Drückt erneut Eingabe, um die Fixierung aufzuheben und der Stadt die Neuzuweisung des Bürgers zu überlassen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SPECIALISTS" Language="de_DE">
+      <Text>Auf einem Bezirk mit Spezialistenplätzen hört Ihr die Anzahl der zugewiesenen Spezialisten und die Gesamtzahl der Plätze. Drückt Eingabe, um die Zuweisung zu ändern, und achtet auf die aktualisierte Anzahl.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_PURCHASE" Language="de_DE">
+      <Text>Auf einem zum Kauf verfügbaren Geländefeld hört Ihr die Goldkosten und ob Ihr es Euch leisten könnt. Drückt Eingabe, um es sofort zu kaufen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SWAP" Language="de_DE">
+      <Text>Auf einem tauschbaren Geländefeld drückt Strg plus Eingabe, um es von einer anderen Eurer Städte in diese zu übertragen. Drückt Escape, um die Stadtverwaltung zu verlassen.</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_TITLE" Language="de_DE">
       <Text>Stadtübersicht-Tutorial</Text>
     </Replace>

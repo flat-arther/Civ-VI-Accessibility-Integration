@@ -48,7 +48,7 @@
       <Text>Negli elenchi, negli alberi, nelle tabelle, nelle griglie e nei grafi, inizia a digitare per trovare un elemento. Le tabelle cercano nelle etichette delle righe, mentre le griglie cercano in ogni cella e i grafi in ogni nodo visibile. Backspace cancella l'ultimo carattere digitato ed Escape azzera la ricerca. Premi Ctrl più F, dove disponibile, per aprire il pannello di ricerca per una ricerca più dettagliata.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_FOCUSED_WIDGET_READER" Language="it_IT">
-      <Text>Il Lettore dettagli elemento ti consente di ascoltare informazioni dettagliate sul controllo attualmente focalizzato, una sezione alla volta. Usa Alt più Su e Alt più Giù per passare alla sezione precedente o successiva e leggerla. Usa Alt più Inizio e Alt più Fine per saltare alla prima o all'ultima sezione e leggerla.</Text>
+      <Text>Il Lettore dettagli elemento ti consente di ascoltare informazioni dettagliate sul controllo attualmente focalizzato, una sezione alla volta. Usa Alt più Freccia su e Alt più Freccia giù per passare alla sezione precedente o successiva e leggerla. Usa Alt più Inizio e Alt più Fine per saltare alla prima o all'ultima sezione e leggerla.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_HELP" Language="it_IT">
       <Text>Premi Ctrl più H per la Guida ai comandi sensibile al contesto. Premi Maiusc più F1 per ascoltare i comandi disponibili per il controllo con il focus.</Text>
@@ -72,6 +72,27 @@
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_MODS_SCREEN_TITLE" Language="it_IT">
       <Text>Tutorial: Contenuti Aggiuntivi</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_TITLE" Language="it_IT">
+      <Text>Tutorial: gestione città</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CITY_MANAGEMENT" Language="it_IT">
+      <Text>Gestione città</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SCANNER" Language="it_IT">
+      <Text>La categoria Gestione città dello Scanner del mondo raggruppa le caselle in base allo stato attuale. Ad esempio, un distretto bloccato compare sotto Caselle bloccate. La categoria Rese elenca una casella sotto ciascuna resa che produce, dalla quantità più alta alla più bassa. Per trovare la tua casella migliore per il cibo, controlla la prima voce sotto Cibo.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_CITIZENS" Language="it_IT">
+      <Text>Sposta il cursore sulla mappa come di consueto per ascoltare lo stato di ciascuna casella. Su una casella lavorabile, premi Invio per bloccarvi un cittadino. Se la casella non è lavorata, la città vi assegna un cittadino. Premi di nuovo Invio per sbloccare la casella e lasciare che la città riassegni quel cittadino.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SPECIALISTS" Language="it_IT">
+      <Text>Su un distretto con slot per specialisti, ascolti il numero di specialisti assegnati e il numero totale di slot. Premi Invio per cambiare l'assegnazione e ascoltare il conteggio aggiornato.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_PURCHASE" Language="it_IT">
+      <Text>Su una casella in vendita, ascolti il costo in Oro e se puoi permettertela. Premi Invio per acquistarla subito.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SWAP" Language="it_IT">
+      <Text>Su una casella scambiabile, premi Ctrl più Invio per trasferirla da un'altra tua città a questa. Premi Escape per uscire dalla gestione città.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_TITLE" Language="it_IT">
       <Text>Tutorial: panoramica città</Text>
@@ -173,19 +194,19 @@
       <Text>Tutorial: Classifica Mondiale</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_NAV_LIST" Language="it_IT">
-      <Text>In un elenco, usa Su e Giù per spostarti di un elemento, Inizio e Fine per il primo e l'ultimo elemento, e Pag su e Pag giù per scorrere per pagine. Invio o Spazio attiva pulsanti e voci di menu. Inizia a digitare per trovare un elemento, oppure usa Ctrl più F per aprire il pannello di ricerca quando l'elenco supporta la ricerca.</Text>
+      <Text>In un elenco, usa Freccia su e Freccia giù per spostarti di un elemento, Inizio e Fine per il primo e l'ultimo elemento, e Pag su e Pag giù per scorrere per pagine. Invio o Spazio attiva pulsanti e voci di menu. Inizia a digitare per trovare un elemento, oppure usa Ctrl più F per aprire il pannello di ricerca quando l'elenco supporta la ricerca.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_NAV_TREE" Language="it_IT">
-      <Text>In un albero, Su e Giù scorrono le righe visibili. Destra espande o entra nei figli; Sinistra comprime o torna al genitore. Inizio e Fine si spostano entro la profondità attuale; Ctrl più Inizio e Ctrl più Fine vanno all'inizio o alla fine dell'intero albero. Invio attiva una foglia o apre e chiude un ramo. Pag su e Pag giù scorrono per pagine. Inizia a digitare per trovare un elemento, oppure premi Ctrl più F per cercare.</Text>
+      <Text>In un albero, Freccia su e Freccia giù scorrono le righe visibili. Freccia destra espande o entra nei figli; Freccia sinistra comprime o torna al genitore. Inizio e Fine si spostano entro la profondità attuale; Ctrl più Inizio e Ctrl più Fine vanno all'inizio o alla fine dell'intero albero. Invio attiva una foglia o apre e chiude un ramo. Pag su e Pag giù scorrono per pagine. Inizia a digitare per trovare un elemento, oppure premi Ctrl più F per cercare.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_NAV_TABS" Language="it_IT">
-      <Text>Usa Tab e Maiusc più Tab per spostarti attraverso le pagine delle schede. Sinistra e Destra cambiano scheda quando la barra delle schede ha il focus. Ctrl più Tab e Ctrl più Maiusc più Tab cambiano scheda da qualsiasi punto all'interno del controllo a schede.</Text>
+      <Text>Usa Tab e Maiusc più Tab per spostarti attraverso le pagine delle schede. Freccia sinistra e Freccia destra cambiano scheda quando la barra delle schede ha il focus. Ctrl più Tab e Ctrl più Maiusc più Tab cambiano scheda da qualsiasi punto all'interno del controllo a schede.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_GRID_NAVIGATION" Language="it_IT">
-      <Text>In una griglia, Su e Giù si spostano entro il livello attuale. Sinistra e Destra si spostano al livello adiacente mantenendo una riga simile. Inizio e Fine vanno al primo e all'ultimo elemento del livello. Ctrl più Inizio e Ctrl più Fine vanno al primo e all'ultimo elemento della griglia. Ctrl più Sinistra e Ctrl più Destra saltano all'epoca o alla colonna precedente o successiva. Inizia a digitare per cercare in ogni cella.</Text>
+      <Text>In una griglia, Freccia su e Freccia giù si spostano entro il livello attuale. Freccia sinistra e Freccia destra si spostano al livello adiacente mantenendo una riga simile. Inizio e Fine vanno al primo e all'ultimo elemento del livello. Ctrl più Inizio e Ctrl più Fine vanno al primo e all'ultimo elemento della griglia. Ctrl più Freccia sinistra e Ctrl più Freccia destra saltano all'epoca o alla colonna precedente o successiva. Inizia a digitare per cercare in ogni cella.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_GRAPH_NAVIGATION" Language="it_IT">
-      <Text>In vista Grafo, Destra segue il primo progresso civico o la prima tecnologia sbloccata dall'elemento focalizzato, mentre Sinistra segue il suo primo prerequisito. Dopo uno di questi spostamenti, Su e Giù scorrono le altre scelte di quello stesso collegamento. Quando Sinistra arriva su un elemento senza prerequisiti, Su e Giù scorrono invece tutti questi elementi radice. Inizio e Fine vanno alla prima e all'ultima alternativa attuale. Ctrl più Inizio e Ctrl più Fine vanno alla prima e all'ultima radice. Inizia a digitare per cercare in ogni nodo del grafo.</Text>
+      <Text>In vista Grafo, Freccia destra segue il primo progresso civico o la prima tecnologia sbloccata dall'elemento focalizzato, mentre Freccia sinistra segue il suo primo prerequisito. Dopo uno di questi spostamenti, Freccia su e Freccia giù scorrono le altre scelte di quello stesso collegamento. Quando Freccia sinistra arriva su un elemento senza prerequisiti, Freccia su e Freccia giù scorrono invece tutti questi elementi radice. Inizio e Fine vanno alla prima e all'ultima alternativa attuale. Ctrl più Inizio e Ctrl più Fine vanno alla prima e all'ultima radice. Inizia a digitare per cercare in ogni nodo del grafo.</Text>
     </Replace>
 
     <!-- Front-end screens -->
@@ -223,7 +244,7 @@
       <Text>La pagina Installato contiene, in ordine: l'albero delle mod installate, il menu a discesa Ordina per, la casella Contenuti ufficiali, la casella Contenuti community, una casella condizionale Ignora avviso di compatibilità, il menu a discesa Gruppo di mod, Crea gruppo, Elimina gruppo, Attiva tutti e Disattiva tutti.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_MODS_ROWS" Language="it_IT">
-      <Text>Ogni mod è una riga dell'albero. La sua etichetta indica nome, stato attivo o disattivato, tipo di contenuto ed eventuali avvisi di possesso o compatibilità. Invio attiva o disattiva quella mod. Destra espande i dettagli di sola lettura come descrizione, autore, supporto per salvataggi e multigiocatore e dipendenze effettive; Sinistra li comprime.</Text>
+      <Text>Ogni mod è una riga dell'albero. La sua etichetta indica nome, stato attivo o disattivato, tipo di contenuto ed eventuali avvisi di possesso o compatibilità. Invio attiva o disattiva quella mod. Freccia destra espande i dettagli di sola lettura come descrizione, autore, supporto per salvataggi e multigiocatore e dipendenze effettive; Freccia sinistra li comprime.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_MODS_GROUPS" Language="it_IT">
       <Text>I gruppi di mod sono configurazioni separate e salvate di mod attivate. Cambiando Gruppo di mod dal menu a discesa cambi la configurazione che stai modificando. Crea gruppo chiede un nome e clona lo stato di attivazione del gruppo attuale. Elimina gruppo elimina immediatamente il gruppo selezionato quando è consentito eliminarlo; non c'è conferma.</Text>
@@ -356,7 +377,7 @@
       <Text>Usa le intestazioni della tabella per ordinare le Città-stato. La cella Emissari indica il numero dei tuoi emissari seguito dal dettaglio di tutti i bonus a 1, 3, 6 e da Sovrano. Missioni attive indica il conteggio seguito dalla descrizione di ciascuna missione. Relazioni estere riunisce tutte le relazioni con le civiltà incontrate e le Città-stato, elencando per prime quelle in guerra con la Città-stato e ordinando alfabeticamente ciascun gruppo. Ogni civiltà straniera conosciuta con emissari ha anche una propria colonna di influenza, mentre le civiltà non incontrate restano anonime in un'unica colonna combinata.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_ENVOYS" Language="it_IT">
-      <Text>Su qualsiasi cella di dati della tabella, Maiusc più Sinistra rimuove un emissario in sospeso e Maiusc più Destra ne aggiunge uno. Ctrl più Invio conferma tutte le modifiche agli emissari in sospeso. Il cursore Emissari e il pulsante Conferma emissari dopo la tabella offrono le stesse operazioni.</Text>
+      <Text>Su qualsiasi cella di dati della tabella, Maiusc più Freccia sinistra rimuove un emissario in sospeso e Maiusc più Freccia destra ne aggiunge uno. Ctrl più Invio conferma tutte le modifiche agli emissari in sospeso. Il cursore Emissari e il pulsante Conferma emissari dopo la tabella offrono le stesse operazioni.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_ACTIONS" Language="it_IT">
       <Text>Dopo i controlli degli emissari ci sono Visualizza Città-stato, Dichiara guerra o Fai la pace, Leva militare quando disponibile e il pulsante per cambiare vista. La vista ad albero inizia con un menu a discesa Ordina Città-stato per, poi una riga espandibile per ogni Città-stato con le sezioni stato della relazione più bonus, influenza, missione e relazioni. Il menu a discesa offre l'ordine naturale più due scelte descritte in modo esplicito per ogni colonna della tabella attuale, come dalla A alla Z, prima in guerra o prima il valore più alto. Le intestazioni della tabella usano le stesse descrizioni ed entrambe le viste condividono l'ordinamento scelto. Alt più 1 seleziona la vista tabella e Alt più 2 seleziona la vista ad albero; la vista scelta viene ricordata. Invio attiva il pulsante focalizzato. Escape chiude la schermata.</Text>
@@ -398,7 +419,7 @@
       <Text>Ctrl più F sull'albero Sezioni esegue una ricerca a testo pieno nella Civilopedia su tutta la query, incluso il testo del corpo degli articoli. I risultati della ricerca aprono la pagina corrispondente. L'elenco Cronologia registra le pagine visitate.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA_BINDINGS" Language="it_IT">
-      <Text>Alt più Sinistra torna indietro e Alt più Destra va avanti nella cronologia degli articoli. Escape chiude la Civilopedia.</Text>
+      <Text>Alt più Freccia sinistra torna indietro e Alt più Freccia destra va avanti nella cronologia degli articoli. Escape chiude la Civilopedia.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE" Language="it_IT">
       <Text>La schermata Clima mondiale ha le schede Panoramica, Livelli CO2 e Cronologia eventi.</Text>
@@ -410,7 +431,7 @@
       <Text>Livelli CO2 è un albero raggruppato prima per civiltà e poi per risorsa. Include i contributi delle tue risorse e i contributori globali conosciuti con totali in tempo reale.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE_HISTORY" Language="it_IT">
-      <Text>Cronologia eventi è un albero cronologico. Usa Destra per espandere la riga di un disastro ed entrare nei dettagli che mostrano esattamente cosa è stato aggiunto, danneggiato, rimosso, modificato o perso. Premi Invio sulla riga di un disastro per spostare il Cursore di navigazione sulla casella iniziale dell'evento, anche quando la riga ha dettagli espandibili. Premi Invio su una voce interessata per spostare il cursore sulla casella di quella voce. Questi salti non chiudono la schermata. Gli eventi localizzati e rivelati includono la direzione dal cursore. Sinistra comprime una riga ed Escape chiude la schermata Clima.</Text>
+      <Text>Cronologia eventi è un albero cronologico. Usa Freccia destra per espandere la riga di un disastro ed entrare nei dettagli che mostrano esattamente cosa è stato aggiunto, danneggiato, rimosso, modificato o perso. Premi Invio sulla riga di un disastro per spostare il Cursore di navigazione sulla casella iniziale dell'evento, anche quando la riga ha dettagli espandibili. Premi Invio su una voce interessata per spostare il cursore sulla casella di quella voce. Questi salti non chiudono la schermata. Gli eventi localizzati e rivelati includono la direzione dal cursore. Freccia sinistra comprime una riga ed Escape chiude la schermata Clima.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_OVERVIEW" Language="it_IT">
       <Text>La panoramica normale contiene un albero Leader seguito da un elenco Azioni. Focalizzare un altro leader seleziona quel leader nel gioco e aggiorna le azioni successive.</Text>
@@ -422,7 +443,7 @@
       <Text>Quando la diplomazia entra in modalità conversazione, la panoramica viene nascosta e sostituita da un elenco di conversazione. Contiene la dichiarazione del leader, il motivo e le tue risposte disponibili. Invio o Spazio attiva una risposta. Durante un filmato del leader, l'interfaccia attende in silenzio finché i controlli della conversazione non diventano disponibili.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_NAVIGATION" Language="it_IT">
-      <Text>Usa la navigazione completa dell'albero nell'albero Leader, poi Tab fino ad Azioni. Un'azione può essere un pulsante o un sottomenu; Destra o Invio apre un sottomenu, Sinistra lo chiude e Su o Giù si sposta al suo interno. Escape segue il normale comportamento di uscita della diplomazia o della conversazione del gioco.</Text>
+      <Text>Usa la navigazione completa dell'albero nell'albero Leader, poi Tab fino ad Azioni. Un'azione può essere un pulsante o un sottomenu; Freccia destra o Invio apre un sottomenu, Freccia sinistra lo chiude e Freccia su o Freccia giù si sposta al suo interno. Escape segue il normale comportamento di uscita della diplomazia o della conversazione del gioco.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_DEAL_LAYOUT" Language="it_IT">
       <Text>Lo scambio ha le schede La mia offerta e La loro offerta. Ogni pagina contiene, in ordine, un albero Offerte, un albero Inventario e un elenco Azioni. Le due pagine mostrano i lati opposti dello stesso scambio dal vivo.</Text>
@@ -431,7 +452,7 @@
       <Text>L'Inventario è raggruppato per tipo di elemento di scambio, come oro, risorse, accordi, città, Capolavori o prigionieri quando disponibili. Invio su un elemento dell'inventario lo aggiunge. Gli elementi che richiedono una quantità, una durata, una città o un'altra scelta aprono un editor o un elenco di scelte; Invio conferma ed Escape annulla quell'editor temporaneo.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_DEAL_BINDINGS" Language="it_IT">
-      <Text>In Offerte, Canc rimuove l'elemento offerto focalizzato. Maiusc più Canc smette di offrire un elemento che l'altro leader ti ha richiesto. Destra espande gli elementi offerti che contengono dettagli su città o altri elementi figli; Sinistra li comprime. Ctrl più Tab passa tra La mia offerta e La loro offerta.</Text>
+      <Text>In Offerte, Canc rimuove l'elemento offerto focalizzato. Maiusc più Canc smette di offrire un elemento che l'altro leader ti ha richiesto. Freccia destra espande gli elementi offerti che contengono dettagli su città o altri elementi figli; Freccia sinistra li comprime. Ctrl più Tab passa tra La mia offerta e La loro offerta.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_DEAL_ACTIONS" Language="it_IT">
       <Text>Premi Tab oltre Inventario per raggiungere Azioni. La prima riga disabilitata legge la reazione attuale del leader. I pulsanti attivi successivi possono includere Accetta lo scambio, Esigi scambio, Rendi lo scambio più equo, Rifiuta scambio e Riprendi.</Text>
@@ -455,7 +476,7 @@
       <Text>Questa schermata è un unico albero. Escape la chiude.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_ERA_PROGRESS_LAYOUT" Language="it_IT">
-      <Text>L'albero inizia con un riepilogo del Punteggio Epoca e le informazioni sulla dedica o sull'età precedente. Contiene poi le sezioni delle soglie e delle dediche di Età oscura, Età normale ed Età dell'oro quando applicabili, seguite dalle informazioni sullo stato d'epoca delle civiltà conosciute.</Text>
+      <Text>L'albero inizia con un riepilogo del Punteggio Epoca e le informazioni sulla dedizione o sull'età precedente. Contiene poi le sezioni delle soglie e delle dedizioni di Età oscura, Età normale ed Età dell'oro quando applicabili, seguite dalle informazioni sullo stato d'epoca delle civiltà conosciute.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_MODES" Language="it_IT">
       <Text>Il Selettore spionaggio ha due modalità separate, e solo la modalità attuale è disponibile per la navigazione. La modalità destinazione è un albero per assegnare la spia a una città. La modalità missione è un elenco per scegliere cosa farà una spia già insediata in una città. Il pannello annuncia la modalità attuale e sposta il focus sull'albero o sull'elenco corretto quando la modalità cambia.</Text>
@@ -464,7 +485,7 @@
       <Text>In modalità destinazione, ogni riga dell'albero identifica una città e la sua civiltà e segnala le capitali. Il suo suggerimento riporta il tempo di viaggio e insediamento, il numero di missioni possibili e i distretti completati della città che non sono meraviglie. Le città disponibili seguono le regole attuali della partita, comprese visibilità, restrizioni diplomatiche e gestione dell'espansione per le Città libere.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_PREVIEWS" Language="it_IT">
-      <Text>Premi Destra su una riga di destinazione per espandere i figli di sola lettura delle missioni possibili. Queste anteprime identificano l'operazione e, quando applicabile, il distretto bersaglio, la durata, la probabilità di successo, i dettagli dell'effetto o i motivi del fallimento. Sono solo informative; la scelta della destinazione avviene dalla riga della città stessa.</Text>
+      <Text>Premi Freccia destra su una riga di destinazione per espandere i figli di sola lettura delle missioni possibili. Queste anteprime identificano l'operazione e, quando applicabile, il distretto bersaglio, la durata, la probabilità di successo, i dettagli dell'effetto o i motivi del fallimento. Sono solo informative; la scelta della destinazione avviene dalla riga della città stessa.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_PLACEMENT" Language="it_IT">
       <Text>Attiva una riga città per selezionare quella destinazione, spostarvi la visuale del gioco e aprire Conferma posizionamento spia. Esamina il riepilogo della città e dei tempi, poi scegli Conferma o Riseleziona destinazione. Conferma invia la spia a viaggiare e insediarsi in un'altra città. Se confermi la città locale in cui la spia si trova già, il selettore passa alla modalità missione in modo che tu possa invece scegliere un distretto per Controspionaggio. Riseleziona destinazione o Escape torna all'albero delle destinazioni senza confermare.</Text>
@@ -548,7 +569,7 @@
       <Text>Storico Ingaggi è un elenco semplice dei Grandi Personaggi acquisiti, della loro classe, di chi li ha ingaggiati e del relativo stato. Serve solo per la consultazione.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_HEROES" Language="it_IT">
-      <Text>Eroi si apre per impostazione predefinita su una tabella ordinabile con le colonne Nome, Stato, Aspettativa di vita, Movimento, Forza, Forza a distanza, Portata attacco, Cariche, Abilità passive e Comandi. Alt più 2 passa all'elenco dettagliato seguito dal menu a discesa Ordina eroi; Alt più 1 torna alla tabella e la vista scelta viene ricordata. Non esiste alcun filtro per gli Eroi. Entrambe le viste condividono l'ordinamento scelto. Invio o Spazio esegue l'azione attiva dell'eroe, Maiusc più Invio apre la voce della Civilopedia dell'eroe focalizzato e Richiama in cambio di Fede segue la vista attuale quando disponibile.</Text>
+      <Text>Eroi si apre per impostazione predefinita su una tabella ordinabile con le colonne Nome, Stato, Aspettativa di vita, Movimento, Forza in mischia, Forza a distanza, Raggio d'attacco, Cariche, Abilità passive e Comandi. Alt più 2 passa all'elenco dettagliato seguito dal menu a discesa Ordina eroi; Alt più 1 torna alla tabella e la vista scelta viene ricordata. Non esiste alcun filtro per gli Eroi. Entrambe le viste condividono l'ordinamento scelto. Invio o Spazio esegue l'azione attiva dell'eroe, Maiusc più Invio apre la voce della Civilopedia dell'eroe focalizzato e Richiama in cambio di Fede segue la vista attuale quando disponibile.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS" Language="it_IT">
       <Text>La panoramica contiene un albero dei Capolavori seguito da Visualizza Capolavoro, Visualizza Galleria e da una casella Raggruppa per edifici.</Text>
@@ -566,7 +587,7 @@
       <Text>La vetrina contiene un'unica riga completa di dettagli seguita dai pulsanti Precedente, Successivo e Indietro quando queste azioni sono disponibili.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORK_SHOWCASE_BINDINGS" Language="it_IT">
-      <Text>Sinistra o Su seleziona il Capolavoro precedente. Destra o Giù seleziona il successivo. I pulsanti eseguono le stesse azioni. Indietro torna alla panoramica e interrompe l'audio della vetrina come fa normalmente il gioco.</Text>
+      <Text>Freccia sinistra o Freccia su seleziona il Capolavoro precedente. Freccia destra o Freccia giù seleziona il successivo. I pulsanti eseguono le stesse azioni. Indietro torna alla panoramica e interrompe l'audio della vetrina come fa normalmente il gioco.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_HISTORIC_MOMENTS" Language="it_IT">
       <Text>Questa schermata è un unico albero cronologico. Escape la chiude.</Text>
@@ -611,7 +632,7 @@
       <Text>Ogni pagina è un albero di categorie ed elementi. Espandendo un elemento si mostrano bonus e sblocchi quando disponibili. Dopo il controllo a schede si trovano l'elenco città e il menu a discesa Ordina per.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_BINDINGS" Language="it_IT">
-      <Text>Invio su un elemento lo produce o lo acquista. Sugli elementi di Produzione, Ctrl più Invio lo accoda. Maiusc più Invio apre la relativa voce nella Civilopedia. Alt più Sinistra e Alt più Destra selezionano la città precedente o successiva. Focalizzare la riga di una città seleziona quella città e aggiorna il pannello.</Text>
+      <Text>Invio su un elemento lo produce o lo acquista. Sugli elementi di Produzione, Ctrl più Invio lo accoda. Maiusc più Invio apre la relativa voce nella Civilopedia. Alt più Freccia sinistra e Alt più Freccia destra selezionano la città precedente o successiva. Focalizzare la riga di una città seleziona quella città e aggiorna il pannello.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_RELIGION" Language="it_IT">
       <Text>Questa schermata alterna tra un albero panoramica religioni e un pannello di configurazione per la fondazione o il potenziamento. È visibile solo la vista adatta allo stato attuale della religione.</Text>
@@ -742,7 +763,7 @@
       <Text>Per aggiungere qualcosa, torna alla scheda Produzione e premi Ctrl più Invio su una scelta di produzione. Invio da solo sostituisce o avvia la produzione normale anziché accodare.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_QUEUE_BINDINGS" Language="it_IT">
-      <Text>Nella coda, premi Maiusc più Su o Maiusc più Giù per spostare l'elemento focalizzato, oppure Canc per rimuoverlo. Anche l'elemento attuale può essere rimosso, rendendo attuale l'elemento successivo in coda.</Text>
+      <Text>Nella coda, premi Maiusc più Freccia su o Maiusc più Freccia giù per spostare l'elemento focalizzato, oppure Canc per rimuoverlo. Anche l'elemento attuale può essere rimosso, rendendo attuale l'elemento successivo in coda.</Text>
     </Replace>
 
     <!-- World Congress action stages -->
@@ -864,7 +885,7 @@
       <Text>Il posizionamento funziona preparando uno strumento con un tipo di oggetto e impostazioni come la dimensione del pennello, quindi premendo Invio per applicarlo alla casella del cursore. Un pennello più grande copre un anello di caselle intorno al cursore anziché una singola casella.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_QUICKNAV" Language="it_IT">
-      <Text>Puoi cambiare lo strumento preparato e regolarne i parametri direttamente dalla mappa, senza aprire il pannello. Sinistra e Destra si spostano tra i parametri; il primo parametro è lo strumento stesso, e i restanti sono le impostazioni dello strumento preparato. Su e Giù cambiano il valore del parametro focalizzato, quindi sul primo parametro cambiano lo strumento preparato. Tenendo premuto Maiusc con questi tasti salti al primo o all'ultimo parametro, oppure al primo o all'ultimo valore.</Text>
+      <Text>Puoi cambiare lo strumento preparato e regolarne i parametri direttamente dalla mappa, senza aprire il pannello. Freccia sinistra e Freccia destra si spostano tra i parametri; il primo parametro è lo strumento stesso, e i restanti sono le impostazioni dello strumento preparato. Freccia su e Freccia giù cambiano il valore del parametro focalizzato, quindi sul primo parametro cambiano lo strumento preparato. Tenendo premuto Maiusc con questi tasti salti al primo o all'ultimo parametro, oppure al primo o all'ultimo valore.</Text>
     </Replace>
 
     <!-- World Builder tools panel -->

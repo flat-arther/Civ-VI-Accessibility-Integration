@@ -127,7 +127,7 @@
       <Text>Gestire le categorie dello Scanner</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_MANAGEMENT" Language="it_IT">
-      <Text>Premi F12, apri le impostazioni dello Scanner del mondo e attiva Gestisci categorie dello scanner. Ogni riga annuncia il proprio nome, il tipo e lo stato Attivata o Disattivata. Premi Maiusc più Su o Maiusc più Giù per cambiare ordine. Apri il sottomenu della riga per attivare o disattivare, creare una categoria personalizzata da una categoria integrata o contestuale completa oppure riportarla alla posizione predefinita. Le modifiche vengono salvate automaticamente e persistono tra le partite.</Text>
+      <Text>Premi F12, apri le impostazioni dello Scanner del mondo e attiva Gestisci categorie dello scanner. Ogni riga annuncia il proprio nome, il tipo e lo stato Attivata o Disattivata. Premi Maiusc più Freccia su o Maiusc più Freccia giù per cambiare ordine. Apri il sottomenu della riga per attivare o disattivare, creare una categoria personalizzata da una categoria integrata o contestuale completa oppure riportarla alla posizione predefinita. Le modifiche vengono salvate automaticamente e persistono tra le partite.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_TYPES" Language="it_IT">
       <Text>Le categorie integrate sono normali fonti persistenti. Le categorie contestuali esistono solo mentre le relative informazioni di gioco sono rilevanti e possono esporre un'impostazione di focus automatico. Le categorie personalizzate combinano fonti selezionate e regole sui nomi. Le categorie disattivate restano configurate ma vengono saltate durante la navigazione. Ripristina reimposta l'ordine integrato e lo stato attivo senza eliminare le categorie personalizzate.</Text>
@@ -283,7 +283,7 @@
       <Text>Tempo, ricerca e cultura</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_PROGRESS" Language="it_IT">
-      <Text>Premi T per turno attuale, ora dell'orologio, data di gioco e timer del turno attivo. Premi R per scienza per turno e progresso tecnologico attuale. Premi P per cultura per turno e progresso del progresso civico attuale; durante l'anarchia segnala Anarchia e i turni rimanenti anziché un messaggio di sblocco del governo. Premi Y per punteggio epoca, epoca, soglie e dediche attive ove il sistema delle epoche esista.</Text>
+      <Text>Premi T per turno attuale, ora dell'orologio, data di gioco e timer del turno attivo. Premi R per scienza per turno e progresso tecnologico attuale. Premi P per cultura per turno e progresso del progresso civico attuale; durante l'anarchia segnala Anarchia e i turni rimanenti anziché un messaggio di sblocco del governo. Premi Y per punteggio epoca, epoca, soglie e dedizioni attive ove il sistema delle epoche esista.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_YIELDS_TITLE" Language="it_IT">
       <Text>Tesoreria, rese e risorse</Text>
@@ -461,7 +461,7 @@
       <Text>La maggior parte delle schermate di gioco accessibili è composta da pannelli il cui corpo principale è un albero, un elenco o una tabella. Usa i normali comandi di navigazione di quel contenitore. Tab e Maiusc più Tab si spostano tra il corpo principale e i controlli di azione esterni. La lettura del focus segnala il percorso annidato, il ruolo, lo stato, la posizione e le informazioni utili dei suggerimenti fornite da ciascuna schermata.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_TABS" Language="it_IT">
-      <Text>Le schermate a più pagine come Classifica Mondiale, Produzione, Rapporti e Clima mondiale usano controlli a schede. Premi Ctrl più Tab o Ctrl più Maiusc più Tab ovunque dentro il controllo per passare alla pagina successiva o precedente. Sulla barra delle schede, anche Sinistra e Destra cambiano pagina. Solo la pagina attiva partecipa al focus e alla ricerca. Il gruppo Tutorial delle schermate contiene layout e comandi specifici per ogni schermata.</Text>
+      <Text>Le schermate a più pagine come Classifica Mondiale, Produzione, Rapporti e Clima mondiale usano controlli a schede. Premi Ctrl più Tab o Ctrl più Maiusc più Tab ovunque dentro il controllo per passare alla pagina successiva o precedente. Sulla barra delle schede, anche Freccia sinistra e Freccia destra cambiano pagina. Solo la pagina attiva partecipa al focus e alla ricerca. Il gruppo Tutorial delle schermate contiene layout e comandi specifici per ogni schermata.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_RESEARCH_TITLE" Language="it_IT">
       <Text>Ricerca, progressi civici e governo</Text>
@@ -518,10 +518,10 @@
       <Text>Premi Ctrl più H per aprire la Guida ai comandi sensibile al contesto. Raccoglie i comandi attualmente disponibili dal widget focalizzato e dai suoi contenitori; attivare un comando nella Guida ai comandi esegue quel comando. Premi Maiusc più F1 per pronunciare gli stessi comandi disponibili senza aprire la vista della guida. Premi Maiusc più F2 per pronunciare il percorso completo del focus dalla schermata fino al controllo focalizzato.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_FOCUSED_WIDGET_READER" Language="it_IT">
-      <Text>Il Lettore dettagli elemento ti consente di ascoltare informazioni dettagliate sul controllo attualmente focalizzato, una sezione alla volta. Premi Alt più Su o Alt più Giù per passare alla sezione precedente o successiva e leggerla. Premi Alt più Inizio o Alt più Fine per saltare alla prima o all'ultima sezione e leggerla.</Text>
+      <Text>Il Lettore dettagli elemento ti consente di ascoltare informazioni dettagliate sul controllo attualmente focalizzato, una sezione alla volta. Premi Alt più Freccia su o Alt più Freccia giù per passare alla sezione precedente o successiva e leggerla. Premi Alt più Inizio o Alt più Fine per saltare alla prima o all'ultima sezione e leggerla.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_NAVIGATION" Language="it_IT">
-      <Text>Tab e Maiusc più Tab si spostano normalmente tra gruppi o controlli. Gli elenchi usano Su e Giù; le tabelle usano tutti e quattro i tasti freccia; gli alberi usano Su e Giù tra gli elementi visibili e Sinistra e Destra per la gerarchia. Inizio, Fine, Pag su e Pag giù offrono spostamenti più ampi dove il widget focalizzato li supporta. I controlli a schede supportano anche Ctrl più Tab e Ctrl più Maiusc più Tab.</Text>
+      <Text>Tab e Maiusc più Tab si spostano normalmente tra gruppi o controlli. Gli elenchi usano Freccia su e Freccia giù; le tabelle usano tutti e quattro i tasti freccia; gli alberi usano Freccia su e Freccia giù tra gli elementi visibili e Freccia sinistra e Freccia destra per la gerarchia. Inizio, Fine, Pag su e Pag giù offrono spostamenti più ampi dove il widget focalizzato li supporta. I controlli a schede supportano anche Ctrl più Tab e Ctrl più Maiusc più Tab.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_ACTIVATION" Language="it_IT">
       <Text>Pulsanti e caselle di controllo accettano Invio o Spazio. Una voce d'albero con un'azione accetta Invio; un ramo d'albero senza azione permette a Invio di attivarne o chiuderne l'espansione. I controlli disabilitati restano leggibili quando una schermata espone informazioni utili, ma le loro azioni non vengono eseguite.</Text>
@@ -655,7 +655,7 @@
       <Text>Se la ricerca attiva contiene una sola lettera, premere nuovamente la stessa lettera passa all'elemento successivo che inizia con essa anziché produrre una ricerca con lettera raddoppiata.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_SEARCH_RESULTS" Language="it_IT">
-      <Text>Per impostazione predefinita, la ricerca rapida attiva conserva un elenco ordinato di risultati. Su e Giù si spostano tra quei risultati e ripartono ciclicamente dalle estremità. Le corrispondenze solo nei suggerimenti seguono le corrispondenze nelle etichette quando l'impostazione Includi suggerimenti nella digitazione rapida è attiva.</Text>
+      <Text>Per impostazione predefinita, la ricerca rapida attiva conserva un elenco ordinato di risultati. Freccia su e Freccia giù si spostano tra quei risultati e ripartono ciclicamente dalle estremità. Le corrispondenze solo nei suggerimenti seguono le corrispondenze nelle etichette quando l'impostazione Includi suggerimenti nella digitazione rapida è attiva.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_SEARCH_CLEARING" Language="it_IT">
       <Text>Backspace rimuove l'ultimo carattere digitato. Escape cancella una ricerca rapida non vuota e annuncia che è stata cancellata. Spostarsi fuori dal contenitore di appartenenza, oppure attivare o modificare correttamente un controllo, la cancella silenziosamente. Se la navigazione persistente nei risultati è disattivata, la ricerca scade invece dopo il timeout di ricerca configurato.</Text>
@@ -670,7 +670,7 @@
       <Text>Nel pannello di ricerca, digita nel campo di modifica per aggiornare i risultati. Tab e Maiusc più Tab si spostano tra il campo di modifica e i risultati. Invio dal campo di modifica attiva il primo risultato; Invio su un risultato attiva quel risultato. Pag su e Pag giù nel campo di modifica scorrono fino a dieci ricerche recenti per quel contesto di ricerca. Escape chiude il pannello e digitare o premere Backspace mentre si esaminano i risultati viene inoltrato al campo di modifica.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_SEARCH_SETTINGS" Language="it_IT">
-      <Text>Le impostazioni della Mod di accessibilità controllano se la digitazione rapida include i suggerimenti, se Su e Giù navigano risultati persistenti, il timeout della ricerca non persistente e se il primo risultato di Ctrl più F riceve automaticamente il focus.</Text>
+      <Text>Le impostazioni della Mod di accessibilità controllano se la digitazione rapida include i suggerimenti, se Freccia su e Freccia giù navigano risultati persistenti, il timeout della ricerca non persistente e se il primo risultato di Ctrl più F riceve automaticamente il focus.</Text>
     </Replace>
 
     <!-- UI widgets -->
@@ -701,7 +701,7 @@
       <Text>Una finestra di dialogo è un gruppo modale di righe di contenuto seguito da una riga di pulsanti azione. La riga dei pulsanti è un ausilio alla navigazione e non viene annunciata come contenitore aggiuntivo.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_DIALOG_NAVIGATION" Language="it_IT">
-      <Text>Usa Tab o Giù per spostarti alla riga successiva della finestra di dialogo e Maiusc più Tab o Su per spostarti alla riga precedente. Premi Inizio per saltare al primo controllo e Fine per saltare all'ultimo controllo. La riga dei pulsanti della finestra raggruppa le azioni disponibili alla fine del suo contenuto.</Text>
+      <Text>Usa Tab o Freccia giù per spostarti alla riga successiva della finestra di dialogo e Maiusc più Tab o Freccia su per spostarti alla riga precedente. Premi Inizio per saltare al primo controllo e Fine per saltare all'ultimo controllo. La riga dei pulsanti della finestra raggruppa le azioni disponibili alla fine del suo contenuto.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_DIALOG_ACTIONS" Language="it_IT">
       <Text>Premi Invio dal contenuto della finestra di dialogo per eseguire il pulsante predefinito designato quando è visibile e abilitato. Invio o Spazio su un pulsante focalizzato esegue quel pulsante. Escape chiude la maggior parte delle finestre di dialogo, anche se una singola finestra può riservarlo o bloccarlo quando la chiusura non è consentita.</Text>
@@ -714,7 +714,7 @@
       <Text>Un menu a discesa chiuso annuncia la propria etichetta e l'opzione confermata. Aprirlo presenta le opzioni come elenco e focalizza inizialmente l'opzione confermata, oppure la prima opzione quando nessun elemento confermato è disponibile.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_DROPDOWN_KEYS" Language="it_IT">
-      <Text>Premi Invio sul menu a discesa chiuso per aprirlo. Nell'elenco aperto, usa Su, Giù, Inizio, Fine, Pag su, Pag giù o la digitazione rapida per trovare un'opzione. Premi Escape per chiudere senza modificare il valore confermato.</Text>
+      <Text>Premi Invio sul menu a discesa chiuso per aprirlo. Nell'elenco aperto, usa Freccia su, Freccia giù, Inizio, Fine, Pag su, Pag giù o la digitazione rapida per trovare un'opzione. Premi Escape per chiudere senza modificare il valore confermato.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_DROPDOWN_COMMIT" Language="it_IT">
       <Text>Premi Invio su un'opzione per confermarla, aggiornare il valore sottostante, chiudere l'elenco e riportare il focus al menu a discesa. Le opzioni nascoste vengono saltate. Le opzioni disabilitate restano leggibili ma non possono essere confermate. Uscire dal menu a discesa chiude un elenco aperto senza spostare il focus.</Text>
@@ -733,10 +733,10 @@
       <Text>Il suggerimento identifica lo stile di interazione. Un campo sempre attivo inizia il suggerimento con Digita il testo. Un campo con attivazione richiesta inattivo inizia il suggerimento con Premi Invio per modificare. Una volta che quel campo è attivamente in modifica, il suggerimento di attivazione non viene più incluso.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_MOVEMENT" Language="it_IT">
-      <Text>Sinistra e Destra si spostano per carattere; Ctrl più Sinistra o Destra si sposta per parola. Su e Giù si spostano tra le righe. Inizio e Fine si spostano all'inizio o alla fine della riga attuale; Ctrl più Inizio o Fine si sposta all'inizio o alla fine del testo.</Text>
+      <Text>Freccia sinistra e Freccia destra si spostano per carattere; Ctrl più Freccia sinistra o Freccia destra si sposta per parola. Freccia su e Freccia giù si spostano tra le righe. Inizio e Fine si spostano all'inizio o alla fine della riga attuale; Ctrl più Inizio o Fine si sposta all'inizio o alla fine del testo.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_SELECTION" Language="it_IT">
-      <Text>Aggiungi Maiusc a Sinistra, Destra, Su, Giù, Inizio o Fine per estendere la selezione con quello spostamento. Ctrl più Maiusc più Sinistra o Destra seleziona per parola e Ctrl più Maiusc più Inizio o Fine seleziona fino all'inizio o alla fine del testo. Ctrl più A seleziona tutto il testo.</Text>
+      <Text>Aggiungi Maiusc a Freccia sinistra, Freccia destra, Freccia su, Freccia giù, Inizio o Fine per estendere la selezione con quello spostamento. Ctrl più Maiusc più Freccia sinistra o Freccia destra seleziona per parola e Ctrl più Maiusc più Inizio o Fine seleziona fino all'inizio o alla fine del testo. Ctrl più A seleziona tutto il testo.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_EDITING" Language="it_IT">
       <Text>Backspace e Canc rimuovono un carattere o la selezione. Ctrl più Backspace e Ctrl più Canc rimuovono per parola. Ctrl più C copia la selezione, oppure il carattere al cursore quando nulla è selezionato. Ctrl più V incolla quando il campo è scrivibile. I campi di sola lettura consentono movimento, selezione e copia ma non accettano modifiche.</Text>
@@ -769,10 +769,10 @@
       <Text>Un elenco presenta una sequenza verticale di elementi visibili. Gli elementi nascosti vengono saltati. Gli elementi disabilitati possono rimanere nella sequenza affinché le relative informazioni e lo stato disabilitato possano essere letti.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_LIST_KEYS" Language="it_IT">
-      <Text>Usa Su e Giù per spostarti di un elemento, Inizio e Fine per spostarti al primo o all'ultimo elemento e Pag su o Pag giù per spostarti della dimensione pagina configurata per l'elenco. Gli elenchi ripartono ciclicamente alle estremità per impostazione predefinita, anche se una schermata può disattivare il ciclo.</Text>
+      <Text>Usa Freccia su e Freccia giù per spostarti di un elemento, Inizio e Fine per spostarti al primo o all'ultimo elemento e Pag su o Pag giù per spostarti della dimensione pagina configurata per l'elenco. Gli elenchi ripartono ciclicamente alle estremità per impostazione predefinita, anche se una schermata può disattivare il ciclo.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_LIST_SEARCH" Language="it_IT">
-      <Text>Gli elenchi attivano per impostazione predefinita la digitazione rapida e la ricerca con Ctrl più F. La digitazione rapida esamina ciascuna riga e le relative informazioni annidate. Mentre una ricerca persistente è attiva, Su e Giù si spostano tra le corrispondenze ordinate anziché tra i normali elementi adiacenti.</Text>
+      <Text>Gli elenchi attivano per impostazione predefinita la digitazione rapida e la ricerca con Ctrl più F. La digitazione rapida esamina ciascuna riga e le relative informazioni annidate. Mentre una ricerca persistente è attiva, Freccia su e Freccia giù si spostano tra le corrispondenze ordinate anziché tra i normali elementi adiacenti.</Text>
     </Replace>
 
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_PANEL_TITLE" Language="it_IT">
@@ -805,7 +805,7 @@
       <Text>Un cursore di scorrimento rappresenta un valore numerico con un minimo, un massimo, un passo normale e un passo pagina. Ogni variazione è limitata all'intervallo consentito, scritta nel valore sottostante della schermata e annunciata.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_SLIDER_KEYS" Language="it_IT">
-      <Text>Usa Sinistra e Destra per diminuire o aumentare di un passo. Pag giù e Pag su diminuiscono o aumentano del passo pagina. Inizio imposta il minimo e Fine imposta il massimo. Questi tasti vengono intercettati anche quando il valore è già a un limite.</Text>
+      <Text>Usa Freccia sinistra e Freccia destra per diminuire o aumentare di un passo. Pag giù e Pag su diminuiscono o aumentano del passo pagina. Inizio imposta il minimo e Fine imposta il massimo. Questi tasti vengono intercettati anche quando il valore è già a un limite.</Text>
     </Replace>
 
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_STATICTEXT_TITLE" Language="it_IT">
@@ -825,7 +825,7 @@
       <Text>Un sottomenu è un gruppo di menu comprimibile. Quando è compresso è un'unica tappa di focus e i suoi discendenti non vengono raggiunti. Quando è espanso espone i propri controlli figli e può ripristinare un figlio precedentemente focalizzato al rientro.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_SUBMENU_KEYS" Language="it_IT">
-      <Text>Premi Invio o Destra per espandere ed entrare nel primo figlio. Premi Sinistra da qualsiasi punto dentro il sottomenu espanso per comprimere l'intero sottoalbero discendente e riportare il focus al sottomenu. Quando è espanso, usa Su, Giù, Inizio, Fine, Pag su e Pag giù per navigare tra i suoi figli.</Text>
+      <Text>Premi Invio o Freccia destra per espandere ed entrare nel primo figlio. Premi Freccia sinistra da qualsiasi punto dentro il sottomenu espanso per comprimere l'intero sottoalbero discendente e riportare il focus al sottomenu. Quando è espanso, usa Freccia su, Freccia giù, Inizio, Fine, Pag su e Pag giù per navigare tra i suoi figli.</Text>
     </Replace>
 
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TAB_TITLE" Language="it_IT">
@@ -835,7 +835,7 @@
       <Text>Una scheda è un'intestazione focalizzabile abbinata a una pagina in un controllo a schede. Focalizzare una scheda rende immediatamente attiva la sua pagina; non è richiesto alcun comando di attivazione separato.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TAB_KEYS" Language="it_IT">
-      <Text>Nella barra delle schede, usa Sinistra e Destra per focalizzare la scheda precedente o successiva e cambiare pagina. Inizio e Fine si spostano alla prima o all'ultima scheda e Pag su o Pag giù si spostano della dimensione pagina della barra. Tab entra nella pagina attiva; Maiusc più Tab esce all'indietro dal controllo a schede.</Text>
+      <Text>Nella barra delle schede, usa Freccia sinistra e Freccia destra per focalizzare la scheda precedente o successiva e cambiare pagina. Inizio e Fine si spostano alla prima o all'ultima scheda e Pag su o Pag giù si spostano della dimensione pagina della barra. Tab entra nella pagina attiva; Maiusc più Tab esce all'indietro dal controllo a schede.</Text>
     </Replace>
 
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABCONTROL_TITLE" Language="it_IT">
@@ -871,22 +871,22 @@
       <Text>Un grafo rappresenta relazioni dirette tra elementi. Nelle viste Grafo di Tecnologie e Progressi civici, ogni collegamento va da un prerequisito a un elemento che sblocca. I gruppi di epoca fanno parte del percorso di focus, quindi entrare in un'altra epoca la annuncia automaticamente.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_GRAPH_KEYS" Language="it_IT">
-      <Text>Premi Destra per seguire il primo collegamento in uscita e Sinistra per seguire il primo collegamento in entrata. Dopo uno di questi spostamenti, Su e Giù scorrono le altre alternative dello stesso collegamento ripartendo ciclicamente alle estremità. Quando Sinistra arriva su una radice senza collegamento in entrata, le alternative diventano tutte le radici visibili. Inizio e Fine si spostano alla prima e all'ultima alternativa attuale. Ctrl più Inizio e Ctrl più Fine si spostano alla prima e all'ultima radice visibile.</Text>
+      <Text>Premi Freccia destra per seguire il primo collegamento in uscita e Freccia sinistra per seguire il primo collegamento in entrata. Dopo uno di questi spostamenti, Freccia su e Freccia giù scorrono le altre alternative dello stesso collegamento ripartendo ciclicamente alle estremità. Quando Freccia sinistra arriva su una radice senza collegamento in entrata, le alternative diventano tutte le radici visibili. Inizio e Fine si spostano alla prima e all'ultima alternativa attuale. Ctrl più Inizio e Ctrl più Fine si spostano alla prima e all'ultima radice visibile.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_GRAPH_SEARCH" Language="it_IT">
-      <Text>Inizia a digitare per cercare i nodi visibili del grafo, incluso il testo dei suggerimenti quando tale impostazione è attiva. Mentre una ricerca è attiva, Su e Giù sfogliano le corrispondenze ordinate prima delle normali alternative del grafo. Ricerca, ripristino del focus e salti diretti spostano tutti il normale focus del gestore interfaccia; il comando grafo successivo continua dall'elemento effettivamente focalizzato.</Text>
+      <Text>Inizia a digitare per cercare i nodi visibili del grafo, incluso il testo dei suggerimenti quando tale impostazione è attiva. Mentre una ricerca è attiva, Freccia su e Freccia giù sfogliano le corrispondenze ordinate prima delle normali alternative del grafo. Ricerca, ripristino del focus e salti diretti spostano tutti il normale focus del gestore interfaccia; il comando grafo successivo continua dall'elemento effettivamente focalizzato.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_FUNCTION" Language="it_IT">
-      <Text>Tabelle e griglie organizzano entrambe le informazioni in celle, supportano il movimento direzionale, saltano le celle nascoste, non ripartono ciclicamente durante la navigazione ordinaria e supportano la digitazione rapida con risultati ordinati su Su e Giù. La loro differenza è la struttura che rappresentano.</Text>
+      <Text>Tabelle e griglie organizzano entrambe le informazioni in celle, supportano il movimento direzionale, saltano le celle nascoste, non ripartono ciclicamente durante la navigazione ordinaria e supportano la digitazione rapida con risultati ordinati su Freccia su e Freccia giù. La loro differenza è la struttura che rappresentano.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_TABLES" Language="it_IT">
-      <Text>Una tabella contiene record uniformi disposti in righe e colonne con intestazione. Su e Giù si spostano tra i record nella colonna attuale; Sinistra e Destra cambiano colonna. Inizio e Fine si spostano al primo o all'ultimo record nella colonna. Maiusc più Inizio e Maiusc più Fine si spostano alla prima o all'ultima colonna sulla riga attuale, mentre Ctrl più Inizio o Ctrl più Fine si spostano alla prima o all'ultima cella. Una tabella può esporre intestazioni di colonna ordinabili: premi Invio o Spazio su una di esse per scorrere gli ordinamenti disponibili. Un'intestazione ordinata dichiara l'ordine effettivo, come dalla A alla Z, più vicino prima o più alto prima. La digitazione rapida cerca solo nelle etichette principali di riga e mantiene la colonna attuale.</Text>
+      <Text>Una tabella contiene record uniformi disposti in righe e colonne con intestazione. Freccia su e Freccia giù si spostano tra i record nella colonna attuale; Freccia sinistra e Freccia destra cambiano colonna. Inizio e Fine si spostano al primo o all'ultimo record nella colonna. Maiusc più Inizio e Maiusc più Fine si spostano alla prima o all'ultima colonna sulla riga attuale, mentre Ctrl più Inizio o Ctrl più Fine si spostano alla prima o all'ultima cella. Una tabella può esporre intestazioni di colonna ordinabili: premi Invio o Spazio su una di esse per scorrere gli ordinamenti disponibili. Un'intestazione ordinata dichiara l'ordine effettivo, come dalla A alla Z, più vicino prima o più alto prima. La digitazione rapida cerca solo nelle etichette principali di riga e mantiene la colonna attuale.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_GRIDS" Language="it_IT">
-      <Text>Una griglia rappresenta un layout visivo o di progressione le cui colonne possono contenere diversi livelli affiancati e le cui celle possono avere ruoli diversi. Su e Giù si spostano entro un livello; Sinistra e Destra attraversano i livelli mantenendo la posizione di riga più vicina. Inizio e Fine si spostano ai limiti del livello. Ctrl più Sinistra o Ctrl più Destra salta tra le colonne, mentre Ctrl più Inizio o Ctrl più Fine si sposta alla prima o all'ultima cella nella griglia. Attraversare una colonna annuncia la sua intestazione. Le griglie non forniscono ordinamento.</Text>
+      <Text>Una griglia rappresenta un layout visivo o di progressione le cui colonne possono contenere diversi livelli affiancati e le cui celle possono avere ruoli diversi. Freccia su e Freccia giù si spostano entro un livello; Freccia sinistra e Freccia destra attraversano i livelli mantenendo la posizione di riga più vicina. Inizio e Fine si spostano ai limiti del livello. Ctrl più Freccia sinistra o Ctrl più Freccia destra salta tra le colonne, mentre Ctrl più Inizio o Ctrl più Fine si sposta alla prima o all'ultima cella nella griglia. Attraversare una colonna annuncia la sua intestazione. Le griglie non forniscono ordinamento.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_TYPEAHEAD" Language="it_IT">
-      <Text>Inizia a digitare per trovare contenuti. Una tabella cerca nelle etichette di riga senza cercare nei singoli valori, stati, intestazioni o suggerimenti. Una griglia cerca in ogni cella e include corrispondenze solo nei suggerimenti quando quell'impostazione è attiva. Mentre una ricerca è attiva, Su e Giù si spostano tra le corrispondenze ordinate ripartendo ciclicamente alle estremità. Ripetere una singola lettera iniziale scorre le relative corrispondenze, Backspace modifica la ricerca ed Escape la cancella.</Text>
+      <Text>Inizia a digitare per trovare contenuti. Una tabella cerca nelle etichette di riga senza cercare nei singoli valori, stati, intestazioni o suggerimenti. Una griglia cerca in ogni cella e include corrispondenze solo nei suggerimenti quando quell'impostazione è attiva. Mentre una ricerca è attiva, Freccia su e Freccia giù si spostano tra le corrispondenze ordinate ripartendo ciclicamente alle estremità. Ripetere una singola lettera iniziale scorre le relative corrispondenze, Backspace modifica la ricerca ed Escape la cancella.</Text>
     </Replace>
 
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_TITLE" Language="it_IT">
@@ -896,13 +896,13 @@
       <Text>Un albero presenta righe gerarchiche come un'unica sequenza visibile in pre-ordine. I discendenti compressi sono esclusi. Le righe ramo annunciano Compresso, oppure Espanso più il conteggio dei figli visibili; le righe foglia non hanno stato di espansione.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_KEYS" Language="it_IT">
-      <Text>Usa Su e Giù per spostarti tra le righe visibili e Pag su o Pag giù per spostarti di una pagina. Destra espande un ramo compresso o scende in un ramo espanso. Sinistra comprime un ramo espanso o si sposta al suo genitore. La navigazione nell'albero non riparte ciclicamente.</Text>
+      <Text>Usa Freccia su e Freccia giù per spostarti tra le righe visibili e Pag su o Pag giù per spostarti di una pagina. Freccia destra espande un ramo compresso o scende in un ramo espanso. Freccia sinistra comprime un ramo espanso o si sposta al suo genitore. La navigazione nell'albero non riparte ciclicamente.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_EDGES" Language="it_IT">
       <Text>Inizio e Fine si spostano alla prima o all'ultima riga alla profondità attuale quando l'impostazione Mantieni Inizio e Fine dell'albero alla profondità attuale è attiva; altrimenti si spostano alla prima o all'ultima riga dell'intero albero. Ctrl più Inizio e Ctrl più Fine si spostano sempre ai limiti dell'intero albero.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_SEARCH" Language="it_IT">
-      <Text>Gli alberi attivano per impostazione predefinita la digitazione rapida e la ricerca con Ctrl più F, esaminando le informazioni annidate. Mentre una ricerca persistente è attiva, Su e Giù si spostano tra le corrispondenze ordinate. Invio viene gestito dalla voce d'albero focalizzata: attiva una voce con azione, oppure alterna l'espansione di un ramo senza azione.</Text>
+      <Text>Gli alberi attivano per impostazione predefinita la digitazione rapida e la ricerca con Ctrl più F, esaminando le informazioni annidate. Mentre una ricerca persistente è attiva, Freccia su e Freccia giù si spostano tra le corrispondenze ordinate. Invio viene gestito dalla voce d'albero focalizzata: attiva una voce con azione, oppure alterna l'espansione di un ramo senza azione.</Text>
     </Replace>
 
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_TITLE" Language="it_IT">
@@ -912,10 +912,10 @@
       <Text>Un elemento albero è una riga in un albero e può essere un ramo o una foglia. Un ramo annuncia se è espanso; un ramo espanso annuncia anche il conteggio dei figli visibili. Comprimere un ramo comprime ricorsivamente i suoi discendenti affinché la successiva espansione parta con un solo livello ordinato.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_KEYS" Language="it_IT">
-      <Text>Il movimento nella gerarchia appartiene all'albero contenitore: Destra espande o entra, Sinistra comprime o risale e Su o Giù si sposta tra le righe visibili. Questi comandi restano disponibili anche quando un ramo ha anche un'azione.</Text>
+      <Text>Il movimento nella gerarchia appartiene all'albero contenitore: Freccia destra espande o entra, Freccia sinistra comprime o risale e Freccia su o Freccia giù si sposta tra le righe visibili. Questi comandi restano disponibili anche quando un ramo ha anche un'azione.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_ACTION" Language="it_IT">
-      <Text>Premi Invio su un elemento albero con un'azione definita dalla schermata per eseguire quell'azione. Altrimenti Invio risale all'albero e alterna l'espansione del ramo. Ciò significa che un ramo con azione si attiva con Invio e si espande o comprime con Destra e Sinistra. Gli elementi con azione disabilitati non vengono eseguiti.</Text>
+      <Text>Premi Invio su un elemento albero con un'azione definita dalla schermata per eseguire quell'azione. Altrimenti Invio risale all'albero e alterna l'espansione del ramo. Ciò significa che un ramo con azione si attiva con Invio e si espande o comprime con Freccia destra e Freccia sinistra. Gli elementi con azione disabilitati non vengono eseguiti.</Text>
     </Replace>
   </LocalizedText>
 </GameData>

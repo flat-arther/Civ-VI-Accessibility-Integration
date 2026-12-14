@@ -1,6 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
   <LocalizedText>
+    <Replace Tag="LOC_CAI_PAUSE_REQUEST" Language="it_IT"><Text>Richiedi pausa</Text></Replace>
+    <Replace Tag="LOC_CAI_PAUSE_CANCEL_REQUEST" Language="it_IT"><Text>Annulla richiesta di pausa</Text></Replace>
+    <Replace Tag="LOC_CAI_PAUSE_REQUEST_ON" Language="it_IT"><Text>Hai richiesto una pausa.</Text></Replace>
+    <Replace Tag="LOC_CAI_PAUSE_REQUEST_OFF" Language="it_IT"><Text>Hai annullato la richiesta di pausa.</Text></Replace>
+    <Replace Tag="LOC_CAI_REWARD_CLAN_DISPERSE" Language="it_IT"><Text>{1_Actor} ha disperso un avamposto di clan di barbari. {2_Reward}</Text></Replace>
+    <Replace Tag="LOC_CAI_REWARD_XP" Language="it_IT"><Text>{1_Amount} esperienza guadagnata.</Text></Replace>
+    <Replace Tag="LOC_CAI_REWARD_XP_PROMOTION" Language="it_IT"><Text>{1_Amount} esperienza guadagnata. Promozione disponibile.</Text></Replace>
+    <Replace Tag="LOC_CAI_REWARD_PILLAGE_TARGET" Language="it_IT"><Text>{1_Actor} ha saccheggiato {2_Target}. {3_Reward}</Text></Replace>
+    <Replace Tag="LOC_CAI_REWARD_VILLAGE" Language="it_IT"><Text>{1_Actor} ha esplorato un villaggio tribale. {2_Reward}</Text></Replace>
+    <Replace Tag="LOC_CAI_REWARD_CAMP" Language="it_IT"><Text>{1_Actor} ha eliminato un avamposto barbarico. {2_Reward}</Text></Replace>
+    <Replace Tag="LOC_CAI_REWARD_CLAN_RAID" Language="it_IT"><Text>{1_Actor} ha assaltato un clan di barbari. {2_Reward}</Text></Replace>
+    <Replace Tag="LOC_CAI_REWARD_PILLAGE" Language="it_IT"><Text>{1_Actor} ha saccheggiato. {2_Reward}</Text></Replace>
+    <Replace Tag="LOC_CAI_REWARD_RECON" Language="it_IT"><Text>È stata assegnata un'unità da ricognizione.</Text></Replace>
+    <Replace Tag="LOC_CAI_REWARD_UPGRADE" Language="it_IT"><Text>L'unità è stata aggiornata.</Text></Replace>
+    <Replace Tag="LOC_CAI_REWARD_EXPERIENCE" Language="it_IT"><Text>L'unità ha guadagnato esperienza.</Text></Replace>
+    <Replace Tag="LOC_CAI_REWARD_HEALED" Language="it_IT"><Text>L'unità è stata curata.</Text></Replace>
+    <Replace Tag="LOC_CAI_REWARD_GRANTED_UNITS" Language="it_IT"><Text>Unità assegnate: {1_Count} {2_Unit}.</Text></Replace>
+    <Replace Tag="LOC_CAI_REWARD_HEALTH" Language="it_IT"><Text>{1_Amount} salute ripristinata.</Text></Replace>
     <Replace Tag="LOC_CAI_RET_EARNED_WORLD_FIRST" Language="it_IT"><Text>Ottenuto come primato mondiale</Text></Replace>
     <Replace Tag="LOC_CAI_RET_FAVORED_CONFIRM" Language="it_IT"><Text>Preferito: {1_Moment}</Text></Replace>
     <Replace Tag="LOC_CAI_RET_UNFAVORED_CONFIRM" Language="it_IT"><Text>Rimosso dai preferiti: {1_Moment}</Text></Replace>
@@ -566,10 +584,13 @@
       <Text>{1_Message}, {2_Turn}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MESSAGE_BUFFER_LIST_ENTRY_WITH_LOCATION" Language="it_IT">
-      <Text>{1_Message}, a {2_Location}, {3_Turn}</Text>
+      <Text>{1_Message}, {2_Location}, {3_Turn}</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MESSAGE_BUFFER_LOCATION" Language="it_IT">
+      <Text>a {1_Location}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MESSAGE_BUFFER_MESSAGE_WITH_LOCATION" Language="it_IT">
-      <Text>{1_Message}, a {2_Location}</Text>
+      <Text>{1_Message}, {2_Location}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MESSAGE_BUFFER_TURN" Language="it_IT">
       <Text>Turno {1_Turn}</Text>
@@ -1581,7 +1602,7 @@
       <Text>Abilità</Text>
     </Replace>
     <Replace Tag="LOC_CAI_GP_HEROES_LIST" Language="it_IT">
-      <Text>Eroi</Text>
+      <Text>Elenco eroi</Text>
     </Replace>
     <Replace Tag="LOC_CAI_GP_HEROES_PASSIVES" Language="it_IT">
       <Text>Abilità passive</Text>
@@ -1635,7 +1656,7 @@
       <Text>Mecenatismo con Fede, {1_Cost} [ICON_Faith]</Text>
     </Replace>
     <Replace Tag="LOC_CAI_GP_RECALL_WITH_FAITH_LABEL" Language="it_IT">
-      <Text>Richiama con Fede, {1_Cost} [ICON_Faith]</Text>
+      <Text>Richiama in cambio di Fede, {1_Cost} [ICON_Faith]</Text>
     </Replace>
 
     <!-- Top panel hotkeys -->
@@ -2523,7 +2544,7 @@
       <Text>Passa alla vista albero</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TREE_SWITCH_TO_GRAPH" Language="it_IT">
-      <Text>Passa alla vista grafico</Text>
+      <Text>Passa alla vista grafo</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TREE_VIEW_MODE" Language="it_IT">
       <Text>Vista</Text>
@@ -2532,7 +2553,7 @@
       <Text>Griglia</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TREE_VIEW_GRAPH" Language="it_IT">
-      <Text>Grafico</Text>
+      <Text>Grafo</Text>
     </Replace>
     <Replace Tag="LOC_CAI_TREE_VIEW_TREE" Language="it_IT">
       <Text>Albero</Text>
@@ -2656,7 +2677,7 @@
       <Text>Produzione</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PRODUCTION_PANEL_CITY_TITLE" Language="it_IT">
-      <Text>{1_Title}, {2_City}</Text>
+      <Text>Gestisci produzione per {1_City}</Text>
     </Replace>
     <Replace Tag="LOC_CAI_PRODUCTION_TAB_PRODUCTION" Language="it_IT">
       <Text>Produzione</Text>
@@ -4242,9 +4263,6 @@
     </Replace>
 
     <!-- Keybindings tree -->
-    <Replace Tag="LOC_CAI_KEYBINDS_TREE" Language="it_IT">
-      <Text>Assegnamento tasti</Text>
-    </Replace>
     <Replace Tag="LOC_CAI_KEYBINDS_UNBOUND" Language="it_IT">
       <Text>non assegnato</Text>
     </Replace>
@@ -6822,7 +6840,7 @@
       <Text>Pronuncia suggerimento</Text>
     </Replace>
     <Replace Tag="LOC_CAI_SETTING_SPEAK_TOOLTIP_TOOLTIP" Language="it_IT">
-      <Text>Pronuncia il suggerimento del controllo focalizzato quando disponibile. Nota: anche se disattivato, puoi comunque leggere i suggerimenti usando Alt + Su e Giù.</Text>
+      <Text>Pronuncia il suggerimento del controllo focalizzato quando disponibile. Nota: anche se disattivato, puoi comunque leggere i suggerimenti usando Alt più Freccia su e Freccia giù.</Text>
     </Replace>
 
     <Replace Tag="LOC_CAI_SETTING_SPEAK_POSITION" Language="it_IT">
@@ -6857,7 +6875,7 @@
       <Text>Semplifica navigazione nell'albero</Text>
     </Replace>
     <Replace Tag="LOC_CAI_SETTING_SIMPLIFY_TREE_NAVIGATION_TOOLTIP" Language="it_IT">
-      <Text>Destra o Invio espande un elemento dell'albero e si sposta sul suo primo figlio con una sola pressione. Sinistra da un figlio torna al genitore e lo comprime.</Text>
+      <Text>Freccia destra o Invio espande un elemento dell'albero e si sposta sul suo primo figlio con una sola pressione. Freccia sinistra da un figlio torna al genitore e lo comprime.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_SETTING_SPEAK_TREE_ITEM_COUNT" Language="it_IT">
       <Text>Leggi conteggio elementi dell'albero</Text>
@@ -6884,7 +6902,7 @@
       <Text>Naviga nei risultati della digitazione rapida</Text>
     </Replace>
     <Replace Tag="LOC_CAI_SETTING_TYPE_TO_FIND_RESULT_NAVIGATION_TOOLTIP" Language="it_IT">
-      <Text>Quando è attivo, Su e Giù si spostano tra i risultati della digitazione rapida. La ricerca si azzera quando attivi, modifichi, apri, entri in, espandi o comprimi un controllo; esci dal relativo elenco o albero; la cancelli con Backspace; oppure la annulli con Escape.</Text>
+      <Text>Quando è attivo, Freccia su e Freccia giù si spostano tra i risultati della digitazione rapida. La ricerca si azzera quando attivi, modifichi, apri, entri in, espandi o comprimi un controllo; esci dal relativo elenco o albero; la cancelli con Backspace; oppure la annulli con Escape.</Text>
     </Replace>
 
     <Replace Tag="LOC_CAI_SETTING_SEARCH_TIMEOUT" Language="it_IT">
@@ -8153,6 +8171,105 @@
     </Replace>
     <Replace Tag="LOC_CAI_RIVER_DESCRIPTION_WITH_DESTINATION" Language="it_IT">
       <Text>{1_Description}, {2_Destination}</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_NUCLEAR_INTRO" Language="it_IT">
+      <Text>{1_Attacker} contro {2_Target}.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_NUCLEAR_LAUNCHER" Language="it_IT">
+      <Text>{1_Unit}, {2_Weapon}</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_NUCLEAR_TARGET_PLOT" Language="it_IT">
+      <Text>casella</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_NUCLEAR_WEAPON" Language="it_IT">
+      <Text>Arma nucleare</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_NUCLEAR_FAILED" Language="it_IT">
+      <Text>attacco nucleare fallito</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_NUCLEAR_POPULATION" Language="it_IT">
+      <Text>{1_City} ha perso {2_Lost} di popolazione</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_NUCLEAR_IMPROVEMENTS" Language="it_IT">
+      <Text>Miglioramenti saccheggiati: {1_Names}</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_NUCLEAR_DISTRICTS" Language="it_IT">
+      <Text>Distretti saccheggiati: {1_Names}</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_NUCLEAR_FALLOUT" Language="it_IT">
+      <Text>{1_Count} {1_Count: plural 1?casella contaminata; other?caselle contaminate;} da fallout</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_NUCLEAR_KILLED_UNITS" Language="it_IT">
+      <Text>Unità uccise: {1_Names}</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_SAVED_GAMES" Language="it_IT">
+      <Text>Partite salvate</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_SAVED_MAPS" Language="it_IT">
+      <Text>Mappe salvate</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_SAVED_CONFIGURATIONS" Language="it_IT">
+      <Text>Configurazioni salvate</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_FILES_AND_FOLDERS" Language="it_IT">
+      <Text>File e cartelle</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_BASIC_SETTINGS" Language="it_IT">
+      <Text>Impostazioni di base</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_AVAILABLE_GAMES" Language="it_IT">
+      <Text>Partite disponibili</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_SESSIONS" Language="it_IT">
+      <Text>Sessioni</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_PLACED_TACKS" Language="it_IT">
+      <Text>Spilli mappa posizionati</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_PROMOTION_PATHS" Language="it_IT">
+      <Text>Percorsi di promozione</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_ORIGIN_CITIES" Language="it_IT">
+      <Text>Città di origine</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_ICON_AND_BELIEFS" Language="it_IT">
+      <Text>Icona e credenze</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_RESOURCE_DISTRIBUTION" Language="it_IT">
+      <Text>Distribuzione risorse</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_GOVERNMENT_TYPES" Language="it_IT">
+      <Text>Tipi di governo</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_POLICY_CARDS" Language="it_IT">
+      <Text>Carte politiche</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_COMPLETED_MISSIONS" Language="it_IT">
+      <Text>Missioni completate</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_RECRUITMENT" Language="it_IT">
+      <Text>Reclutamento</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_STANDINGS" Language="it_IT">
+      <Text>Classifiche</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_RESULTS_AND_EFFECTS" Language="it_IT">
+      <Text>Risultati ed effetti</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_PROPOSALS_TO_SUBMIT" Language="it_IT">
+      <Text>Proposte da inviare</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_PLACEMENT_TOOLS" Language="it_IT">
+      <Text>Strumenti di posizionamento</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_TEXT_ENTRIES" Language="it_IT">
+      <Text>Voci di testo</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_RESEARCH_STATUS" Language="it_IT">
+      <Text>Stato ricerca</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_CONTENT_CIVIC_PROGRESS" Language="it_IT">
+      <Text>Avanzamento progresso civico</Text>
     </Replace>
   </LocalizedText>
 </GameData>

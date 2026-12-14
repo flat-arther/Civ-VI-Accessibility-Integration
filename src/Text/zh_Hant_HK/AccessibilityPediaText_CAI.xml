@@ -1,0 +1,920 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <!-- Civilopedia structure -->
+    <Replace Tag="LOC_CAI_PEDIA_ACCESSIBILITY_SECTION_NAME" Language="zh_Hant_HK">
+      <Text>無障礙模組</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SCREEN_TUTORIALS_GROUP_NAME" Language="zh_Hant_HK">
+      <Text>畫面教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_UI_WIDGETS_GROUP_NAME" Language="zh_Hant_HK">
+      <Text>介面元件</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_GROUP_NAME" Language="zh_Hant_HK">
+      <Text>遊戲玩法</Text>
+    </Replace>
+
+    <!-- Gameplay: navigation cursor -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_TITLE" Language="zh_Hant_HK">
+      <Text>導覽游標</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_OVERVIEW_TITLE" Language="zh_Hant_HK">
+      <Text>概覽</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_OVERVIEW" Language="zh_Hant_HK">
+      <Text>導覽游標是一個獨立的地圖游標，能讓您探索單元格並對其執行操作，而不會取代目前選定的城市或單位。《文明帝國VI》在六角形地圖上使用六個相鄰方向，因此游標提供西北、東北、西、東、西南與東南的移動指令。移動游標時也會同步移動鏡頭，並播報目標單元格上最重要的已知資訊。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_VISIBILITY" Language="zh_Hant_HK">
+      <Text>游標資訊會遵守本地玩家的能見度規則。未探索的單元格會播報為未探索，不會洩漏其內容；已探索的單元格則會保留已知地理資訊，同時隱藏目前看不見的單位與其他隱蔽資訊。在熱座模式遊戲中，游標位置、記憶的地理區域以及測繪儀狀態在各本地玩家之間彼此獨立。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_MOVING_TITLE" Language="zh_Hant_HK">
+      <Text>移動游標</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_MOVING" Language="zh_Hant_HK">
+      <Text>預設的移動按鍵為：Q 或數字鍵盤 7 往西北、E 或數字鍵盤 9 往東北、A 或數字鍵盤 4 往西、D 或數字鍵盤 6 往東、Z 或數字鍵盤 1 往西南，以及 C 或數字鍵盤 3 往東南。這些指令可在「快速鍵」中變更。移動時會遵循目前地圖的環繞與邊界規則。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_JUMPS" Language="zh_Hant_HK">
+      <Text>按斜線鍵（/）可跳至選定的單位，若未選定單位則跳至選定的城市。按 Ctrl 加 S 可跳至您的首都。遊戲開始時，游標也會位在可用的選定項目或您的首都上。從掃描器結果、訊息、通知、地圖針或書籤進行跳轉時，游標與鏡頭會同時移動。之後的方向朗讀將以新的游標位置為基準。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_READING_TITLE" Language="zh_Hant_HK">
+      <Text>朗讀目前單元格</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_READING_PRIMARY" Language="zh_Hant_HK">
+      <Text>按 S 或數字鍵盤 5 可朗讀單位。按 W 或數字鍵盤 8 可朗讀產出、公民工作狀態、淡水與擁有權。按 X 或數字鍵盤 2 可朗讀污染、移動力消耗、防禦修正與魅力。按 Shift 加 S 或 Shift 加數字鍵盤 5 可朗讀相對於您原始首都的座標。這些朗讀結果皆反映單元格與您文明的目前狀態。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_READING_GEOGRAPHY" Language="zh_Hant_HK">
+      <Text>按 B 可朗讀地理與建造內容。結果可能包含道路、海岸低地、火山與災害狀態、大陸、政治領土、懸崖、河流、國家公園、區域、建築以及巨作。若劇本的揭露規則允許，也會包含劇本專屬的公開地圖資訊。一般移動時的語音刻意比這些隨需朗讀更為精簡。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_INTERFACE" Language="zh_Hant_HK">
+      <Text>按空白鍵可取得游標處目前介面目標的相關資訊。這對移動、戰鬥預覽、城市管理、購買單元格、放置以及其他瞄準模式特別實用。按 Enter鍵 可執行該模式的主要行動；若存在次要行動（例如在城市管理中交換單元格），則按 Ctrl 加 Enter鍵 執行。目標是否合法直接取自目前啟用的遊戲原版操作或指令，而非無障礙模組的推測。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_BANNERS_TITLE" Language="zh_Hant_HK">
+      <Text>朗讀城市、區域、蠻族與產業橫幅</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_BANNERS" Language="zh_Hant_HK">
+      <Text>當游標位於可見的城市或區域橫幅上時，數字列指令會朗讀其可用的區段。身分資訊指令也涵蓋受支援的蠻族部族、產業與企業橫幅。若相關資料片未啟用，屬於該資料片的資訊將會省略。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_BANNER_KEYS" Language="zh_Hant_HK">
+      <Text>按 1 朗讀身分、生命值與狀態；2 朗讀成長與生產；3 朗讀宗教；4 朗讀擁有權、外交、任務與貿易站狀態；5 朗讀忠誠度；6 朗讀行政長官；7 朗讀電力。忠誠度與行政長官需要《迭起興衰》或《風雲際會》資料，電力則需要《風雲際會》。</Text>
+    </Replace>
+
+    <!-- Gameplay: Surveyor -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_TITLE" Language="zh_Hant_HK">
+      <Text>測繪儀</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_OVERVIEW_TITLE" Language="zh_Hant_HK">
+      <Text>範圍與半徑</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_OVERVIEW" Language="zh_Hant_HK">
+      <Text>測繪儀會彙總以導覽游標為中心的圓形六角格區域資訊。其半徑限制在 1 到 5 個單元格之間，並會為每位本地玩家分別記憶。按 Shift 加 W 可擴大半徑，按 Shift 加 X 可縮小半徑；語音回饋會報出新的半徑，並在達到最小值或最大值時通知您。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_PRIVACY" Language="zh_Hant_HK">
+      <Text>測繪儀只會回報您的文明被允許知道的資訊。未探索的單元格僅會計入未探索數量。尚未發現的戰略資源、隱藏的敵方單位、未遇見的文明身分及其他私密資訊都不會揭露。多數結果會以數量彙總，而個別城市與單位則會依與游標的距離及方向排序。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_BASIC_TITLE" Language="zh_Hant_HK">
+      <Text>核心朗讀項目</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_BASIC" Language="zh_Hant_HK">
+      <Text>按 Shift 加 Q 統計總產出；Shift 加 A 朗讀玩家可見的資源；Shift 加 Z 朗讀地形、地貌、海拔、淡水單元格與未探索單元格；Shift 加 E 朗讀友方單位；Shift 加 D 朗讀目前可見的敵人；Shift 加 C 朗讀已知城市與蠻族哨站。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_COUNTS_TITLE" Language="zh_Hant_HK">
+      <Text>進階統計項目</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_COUNTS" Language="zh_Hant_HK">
+      <Text>按 Ctrl 加 Shift 加 A，或 Ctrl 加 Shift 加數字鍵盤 4，可統計改良設施。使用相同的組合鍵搭配 D 或數字鍵盤 6 統計可見的中立單位、Z 或數字鍵盤 1 統計單元格擁有權、Q 或數字鍵盤 7 統計區域，以及 X 或數字鍵盤 2 統計魅力。改良設施不含蠻族營地、部落村莊與道路；區域不含市中心。魅力會依遊戲中從「極大魅力的」到「令人厭惡的」等區間統計已探索的非水域單元格；若目前遊戲不包含魅力濾鏡，則該項目不可用。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_DETAILS_TITLE" Language="zh_Hant_HK">
+      <Text>結果分類方式</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_DETAILS" Language="zh_Hant_HK">
+      <Text>擁有權會將單元格分類為「您的」、「無主」、已知文明名稱或「未知擁有者」，不會洩漏尚未遇見的文明。中立單位必須屬於已遇見且既非友好也未與您交戰的非蠻族玩家；外國宗教單位在適用情況下會依神學敵對關係進行分類。資源只有在您的文明發現後才會納入統計。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_TERRAIN" Language="zh_Hant_HK">
+      <Text>地形結果會將有用資訊分開呈現且不重複計算。丘陵會同時計入底層平地地形與丘陵；一般山脈僅計入山脈；自然奇觀則僅計入其奇觀名稱。當某種地貌必定對應特定地形或海拔時，測繪儀會省略該多餘標籤。即使其他地貌佔據了主要地形描述，淡水仍會獨立計算。</Text>
+    </Replace>
+
+    <!-- Gameplay: World Scanner -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_TITLE" Language="zh_Hant_HK">
+      <Text>世界掃描器</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_OVERVIEW_TITLE" Language="zh_Hant_HK">
+      <Text>概覽</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_OVERVIEW" Language="zh_Hant_HK">
+      <Text>世界掃描器可讓您不必逐格移動游標就能尋找已知的地圖物件。結果分為四個層級：類別、子類別、群組與項目。內建來源涵蓋城市、單位、地形與地理區域、資源、區域與奇觀、改良設施、地圖針及其他地圖物件。情境來源則會在作用中濾鏡、有效目標、推薦、城市管理、佇列路徑及受支援的劇本出現時顯示。空的類別與空的子類別會自動跳過。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_LIVE_DATA" Language="zh_Hant_HK">
+      <Text>掃描器會在您瀏覽時即時更新結果。不再存在或不再可見的物件會自動消失，而新出現的物件會在下次更新該類別時顯示。它遵守正常的探索、外交、單位能見度與資源發現規則，因此不會洩漏您的文明不應得知的資訊。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_NAVIGATION_TITLE" Language="zh_Hant_HK">
+      <Text>瀏覽掃描結果</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_NAVIGATION" Language="zh_Hant_HK">
+      <Text>按 Ctrl 加 Page Up鍵 或 Page Down鍵 可切換至上一個或下一個類別。按 Shift 加 Page Up鍵 或 Page Down鍵 切換子類別，按 Page Up鍵 或 Page Down鍵 切換群組，按 Alt 加 Page Up鍵 或 Page Down鍵 切換項目。每個層級皆可循環，並在到達邊界時播放提示音效。每個一般類別都以「全部」子類別開頭，其中包含該類別的所有項目。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_LOCATION" Language="zh_Hant_HK">
+      <Text>結果會保持您開始瀏覽時的順序，因此檢視或跳轉不會讓清單在您操作期間重新排序。方向與距離一律以導覽游標目前的位置為起點測量。按 Home鍵 可將游標移至目前項目或區域群組中最近的單元格，按 Backspace鍵 可返回上次掃描器跳轉前的位置，按 End鍵 可重複朗讀目前方向。您可在設定中選擇將座標加於播報之前或之後，並可設定讓游標在每個選定項目播報後自動跟隨移動。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_SEARCH_TITLE" Language="zh_Hant_HK">
+      <Text>搜尋</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_SEARCH" Language="zh_Hant_HK">
+      <Text>按 Ctrl 加 F 可開啟掃描器搜尋。輸入查詢詞彙會搜尋目前的世界，並依完整字詞、開頭前綴、詞首、子字串與縮寫比對進行排名。相同名稱會分在同一群組並以最近實例優先排序，其原本的掃描器類別會成為結果子類別。在詞彙前加上兩個連字號可排除符合該名稱的項目。在搜尋編輯框中按 Page Up鍵 與 Page Down鍵 可調出最近的掃描器搜尋紀錄。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_MANAGEMENT_TITLE" Language="zh_Hant_HK">
+      <Text>管理掃描器類別</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_MANAGEMENT" Language="zh_Hant_HK">
+      <Text>按 F12 開啟「世界掃描器」設定，並啟動「管理掃描器類別」。每一列都會播報其名稱、類型以及「已啟用」或「已停用」狀態。按 Shift 加 上方向鍵 或 Shift 加 下方向鍵 可變更順序。開啟該列的子選單可切換「已啟用」狀態、從完整的內建或情境類別建立自訂類別，或將其移回預設位置。變更會自動儲存並在各場遊戲間保留。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_TYPES" Language="zh_Hant_HK">
+      <Text>內建類別為一般的常駐來源。情境類別僅在相關遊戲資訊有效時存在，且可能提供自動聚焦設定。自訂類別會結合選定的來源與名稱規則。已停用的類別仍會保留設定，但在瀏覽時會跳過。重設會恢復內建類別的順序與啟用狀態，但不會刪除自訂類別。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_CUSTOM_TITLE" Language="zh_Hant_HK">
+      <Text>自訂類別</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_CUSTOM" Language="zh_Hant_HK">
+      <Text>啟動「新增自訂類別」可建立一個已啟用的「自訂 N」列。您可以重新命名它、選擇來源的完整「全部」檢視或個別子類別，並新增「包含名稱」或「排除名稱」詞彙。每個選定的來源或包含詞彙都會成為自訂結果中的子類別。在確認後選擇刪除會移除該自訂類別；在管理列上按 Delete鍵 也會開啟相同的確認視窗。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_MATCHING" Language="zh_Hant_HK">
+      <Text>名稱比對會忽略大小寫，並能辨識完整字詞、開頭前綴、部分字詞與縮寫。即使未選擇項目的原始來源，包含詞彙仍可加入符合的項目。排除詞彙會套用於合併後的結果。同一個項目可能會同時出現在多個選定的子類別下。</Text>
+    </Replace>
+
+    <!-- Gameplay: lenses -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_TITLE" Language="zh_Hant_HK">
+      <Text>濾鏡</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_OVERVIEW_TITLE" Language="zh_Hant_HK">
+      <Text>概覽</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_OVERVIEW" Language="zh_Hant_HK">
+      <Text>濾鏡一次會顯示一種類型的地圖資訊，例如宗教、魅力、政治邊界或電力。按 Ctrl 加 J 開啟濾鏡清單，移至所需的濾鏡並按 Enter鍵 即可啟用。按 Escape鍵，或重新開啟清單並再次啟動作用中的濾鏡，即可將其關閉。可用的濾鏡取決於您的規則集與資料片。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_ACTIVATION" Language="zh_Hant_HK">
+      <Text>在支援的濾鏡開啟時移動導覽游標，會朗讀目前單元格的對應資訊。若有更詳細的內容，可按 空白鍵 朗讀完整資訊。世界掃描器也可能會加入「作用中濾鏡」類別，讓您瀏覽整個已知世界中符合條件的單元格。部分遊戲行動會自動開啟特定濾鏡。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_RELIGION_TITLE" Language="zh_Hant_HK">
+      <Text>宗教濾鏡</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_RELIGION" Language="zh_Hant_HK">
+      <Text>宗教濾鏡會顯示城市的宗教壓力以及受其影響的領土。在城市單元格或其購買的單元格上，游標資訊會報出主流宗教及其信徒人數，接著列出其他宗教的信徒人數。若城市沒有主流宗教，會播報為無主流宗教。作用中濾鏡掃描器會依城市的主流宗教進行分組。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_CONTINENT_TITLE" Language="zh_Hant_HK">
+      <Text>大陸濾鏡</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_CONTINENT" Language="zh_Hant_HK">
+      <Text>大陸濾鏡會依大陸劃分已探索的陸地。導覽游標在一般地理朗讀中即會報出所在的大陸名稱。作用中濾鏡掃描器會依大陸將已探索單元格分組，並將相連的單元格合併為區域，讓您能直接移動至每座大陸最近的位置。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_APPEAL_TITLE" Language="zh_Hant_HK">
+      <Text>魅力濾鏡</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_APPEAL" Language="zh_Hant_HK">
+      <Text>魅力濾鏡會將已探索的陸地分類為極大魅力的、迷人的、普通的、無吸引力的或令人厭惡的。游標資訊會同時提供魅力等級與確切數值。作用中濾鏡掃描器會依這五個等級將單元格分組。魅力會影響社區的住房、海濱度假區、國家公園以及其他多項能力與改良設施。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_SETTLER_TITLE" Language="zh_Hant_HK">
+      <Text>開拓者濾鏡</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_SETTLER" Language="zh_Hant_HK">
+      <Text>開拓者濾鏡會評估土地是否適合建立城市。游標資訊會報出「淡水」、「沿海水域」、「無水」或「無法建立城市」。啟用《迭起興衰》或《風雲際會》時，還會提供新城市的預期忠誠度變化。啟用《風雲際會》時，則會標示洪水、火山與海岸低地風險。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_SETTLER_SCANNER" Language="zh_Hant_HK">
+      <Text>作用中濾鏡掃描器會將水源供應、忠誠度與災害警告區分為不同子類別。水源群組包含淡水、沿海水域、無水與無法建立城市。忠誠度群組會依確切的預期忠誠度變化分組。災害群組則會區分氾濫平原、火山以及三個海岸低地等級。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_GOVERNMENT_TITLE" Language="zh_Hant_HK">
+      <Text>政體濾鏡</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_GOVERNMENT" Language="zh_Hant_HK">
+      <Text>政體濾鏡會指出擁有各個已探索單元格的文明目前所採用的政體，若處於無政府狀態也會一併標示。作用中濾鏡掃描器會區分您的領土、友好領土、中立領土與敵對領土，再依政體分組。屬於不同文明或城市的相連領土仍會分開計算。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_POLITICAL_TITLE" Language="zh_Hant_HK">
+      <Text>政治濾鏡</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_POLITICAL" Language="zh_Hant_HK">
+      <Text>政治濾鏡會顯示已探索領土的擁有者。游標單元格資訊會報出已知的擁有者。作用中濾鏡掃描器會區分您的領土、友好領土、中立領土與敵對領土，依文明分組並將相連的單元格合併為區域。尚未遇見的文明不會揭露其身分。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_TOURISM_TITLE" Language="zh_Hant_HK">
+      <Text>旅遊業績濾鏡</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_TOURISM" Language="zh_Hant_HK">
+      <Text>旅遊業績濾鏡會標記您城市中產生旅遊業績的單元格。游標資訊會報出旅遊業績數值、高／中／低強度等級，以及國際觀光客數量。「高」代表至少 16 點旅遊業績，「中」代表至少 8 點，較低的正數值則為「低」。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_TOURISM_DETAILS" Language="zh_Hant_HK">
+      <Text>在旅遊業績橫幅上按空白鍵可朗讀完整明細，包含遊戲顯示的來源與修正值。作用中濾鏡掃描器會為每個旅遊業績橫幅建立一個項目，並依高、中、低強度分組。若在沒有旅遊業績橫幅的單元格上請求詳細資訊，系統會回報沒有橫幅。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_EMPIRE_TITLE" Language="zh_Hant_HK">
+      <Text>帝國濾鏡</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_EMPIRE" Language="zh_Hant_HK">
+      <Text>Ctrl 加 J 的無障礙濾鏡清單刻意省略了帝國濾鏡。關於您的城市、區域、奇觀與已工作領土的實用資訊，已包含在導覽游標資訊與城市或區域橫幅朗讀中。一般的世界掃描器類別也已提供直接前往這些物件的導覽功能，因此額外提供帝國濾鏡只會重複相同的資訊。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_LOYALTY_TITLE" Language="zh_Hant_HK">
+      <Text>忠誠度濾鏡</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_LOYALTY" Language="zh_Hant_HK">
+      <Text>忠誠度濾鏡在啟用《迭起興衰》或《風雲際會》時可用。在城市單元格或其購買的單元格上，游標資訊會提供城市的忠誠度等級、目前忠誠度與上限、每回合忠誠度變化，以及城市目前是上升中、下降中、有危險還是絕對忠誠。作用中濾鏡掃描器會依這些忠誠度狀態將城市分組。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_POWER_TITLE" Language="zh_Hant_HK">
+      <Text>電力濾鏡</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_POWER" Language="zh_Hant_HK">
+      <Text>電力濾鏡在《風雲際會》中可用。游標資訊會指出電力來源單元格，以及擁有該單元格的城市是電力充足還是電力不足。作用中濾鏡掃描器提供「電力來源」、「供電範圍」、「電力充足的城市單元格」與「電力不足的城市單元格」。供電範圍會依提供區域電力的城市進行分組。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_PLAGUE_TITLE" Language="zh_Hant_HK">
+      <Text>瘟疫濾鏡</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_PLAGUE" Language="zh_Hant_HK">
+      <Text>瘟疫濾鏡僅會出現在《黑死病》劇本中。它會標示目前受到瘟疫影響的單元格以及剩餘的瘟疫回合數。作用中濾鏡掃描器會依剩餘持續時間將受影響的單元格分組。一般遊戲中不會出現此濾鏡。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_SCANNER_TITLE" Language="zh_Hant_HK">
+      <Text>作用中濾鏡掃描器類別</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_SCANNER" Language="zh_Hant_HK">
+      <Text>此情境掃描器類別中只會顯示目前作用中的濾鏡。空結果會自動跳過。預設情況下，開啟濾鏡不會移動掃描器焦點；您可以在「世界掃描器」設定中啟用「作用中濾鏡」的自動聚焦功能。掃描器結果只會包含您的玩家被允許得知的資訊。</Text>
+    </Replace>
+
+    <!-- Gameplay: map tacs -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_TITLE" Language="zh_Hant_HK">
+      <Text>地圖針</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_OVERVIEW_TITLE" Language="zh_Hant_HK">
+      <Text>概覽</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_OVERVIEW" Language="zh_Hant_HK">
+      <Text>地圖針是《文明帝國VI》原生的可標籤化地圖標記。可見的地圖針會包含在導覽游標的單元格資訊中，也會出現在世界掃描器的「地圖針」類別中。當其他玩家的地圖針對您可見時，系統會標明其擁有者。在導覽游標處按 M 可建立地圖針，或編輯您已放置在該單元格上的地圖針。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_LIST" Language="zh_Hant_HK">
+      <Text>按 Ctrl 加 M 可開啟或關閉無障礙地圖針清單。啟動任一列可將導覽游標跳轉至該即時地圖針。您自己的地圖針列在確認後可按 Delete鍵 刪除；刪除操作會透過遊戲正常的玩家設定更新流程執行，並清除任何參照該地圖針的書籤槽位。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_BOOKMARKS_TITLE" Language="zh_Hant_HK">
+      <Text>書籤</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_BOOKMARKS" Language="zh_Hant_HK">
+      <Text>十個書籤槽位會將您地圖針的 ID 儲存在目前玩家的存檔設定中。在已有您地圖針的單元格上指派書籤，會重新命名並重複使用該地圖針；在沒有地圖針的單元格上指派，則會建立一個新的地圖針。若地圖針被手動刪除或因故消失，下次解析該書籤槽位時該槽位就會變為空。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_BOOKMARK_RULES" Language="zh_Hant_HK">
+      <Text>重新指派一個已有內容的槽位會刪除其先前的地圖針。將同一個地圖針指派至另一個槽位時會清除原本的槽位，因此同一個地圖針無法同時代表兩個書籤。由於槽位與地圖針擁有權皆屬於個別玩家，同一存檔中的本地玩家不會共用書籤對應，除非他們透過正常的多人遊戲能見度共用底層的地圖針。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_KEYS_TITLE" Language="zh_Hant_HK">
+      <Text>書籤指令</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_KEYS" Language="zh_Hant_HK">
+      <Text>按 Ctrl 加 Shift 加 1 到 0 可在游標位置指派書籤 1 到 10。按 Ctrl 加 1 到 0 可跳至對應書籤，按 Alt 加 1 到 0 可從游標位置朗讀前往該書籤的即時方向。數字 0 代表槽位 10。這些指令每次使用前都會重新解析地圖針，而不會快取其顯示名稱或座標。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_SHARING_TITLE" Language="zh_Hant_HK">
+      <Text>多人遊戲能見度</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_SHARING" Language="zh_Hant_HK">
+      <Text>在多人遊戲中，無障礙地圖針編輯器會對應遊戲的「可見對象」選項並立即更新即時地圖針。網路多人遊戲對於目前聊天對象可見的非私人地圖針，還可能顯示「傳送至聊天室」選項。熱座模式支援地圖針的可見對象設定，但不提供即時的傳送至聊天室控制項。</Text>
+    </Replace>
+
+    <!-- Gameplay: empire information -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_TITLE" Language="zh_Hant_HK">
+      <Text>帝國資訊</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_OVERVIEW_TITLE" Language="zh_Hant_HK">
+      <Text>概覽</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_OVERVIEW" Language="zh_Hant_HK">
+      <Text>帝國資訊指令可讓您不必開啟完整畫面，便能朗讀常用的總計與進度資訊。數值會在您按下按鍵的當下讀取，因此反映的是即時遊戲狀態。若規則集不使用該系統或您尚未解鎖，該數值會被省略或播報為不可用。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_PROGRESS_TITLE" Language="zh_Hant_HK">
+      <Text>時間、研究與文化</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_PROGRESS" Language="zh_Hant_HK">
+      <Text>按 T 可朗讀目前回合、時鐘時間、遊戲日期以及作用中的回合倒數計時器。按 R 朗讀每回合科技值與目前科技進度。按 P 朗讀每回合文化值與目前市政進度；在無政府狀態期間會改為回報無政府狀態及剩餘回合數，而非政體解鎖訊息。在具有時代系統的遊戲中，按 Y 可朗讀時代分數、時代階段、臨界值與作用中的紀念或致力方針。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_YIELDS_TITLE" Language="zh_Hant_HK">
+      <Text>國庫、產出與資源</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_YIELDS" Language="zh_Hant_HK">
+      <Text>按 G 可朗讀金幣總額、每回合金幣與貿易路線上限。按 F 朗讀信仰值總額與每回合信仰值。按 I 朗讀每回合旅遊業績。這些朗讀內容會保留現行規則集的官方格式，且不會開啟「報告」或其他彈出視窗。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_DIPLOMACY_TITLE" Language="zh_Hant_HK">
+      <Text>外交與政體</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_DIPLOMACY" Language="zh_Hant_HK">
+      <Text>按 V 可朗讀可用使者、目前影響力以及距離下一位使者的進度。按 K 朗讀外交支持收入以及世界議會的時間或會議資訊。按 O 朗讀可用與已使用的行政長官職稱。按 N 朗讀擁有的核裝置與熱核裝置數量。若目前劇本不使用該帝國系統，對應指令會播報為不可用。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_RULESETS_TITLE" Language="zh_Hant_HK">
+      <Text>規則集專屬朗讀</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_RULESETS" Language="zh_Hant_HK">
+      <Text>劇本專屬的朗讀內容會取代不適用於該劇本的資訊。在《紅死潮》中，按 T 還會朗讀安全區倒數、輻射傷害、武器、面臨危險的開拓者以及陣營能力狀態。在《海賊大時代》中，按 T 還會朗讀船員士氣。在移除科技、文化、政體或外交系統的劇本中，對應的一般資訊會維持不可用。</Text>
+    </Replace>
+
+    <!-- Gameplay: ending the turn -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_TITLE" Language="zh_Hant_HK">
+      <Text>結束回合</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_OVERVIEW_TITLE" Language="zh_Hant_HK">
+      <Text>結束回合前須完成的事項</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_OVERVIEW" Language="zh_Hant_HK">
+      <Text>遊戲會追蹤在您的回合結束前下一個必須執行的行動。它可能會要求您對單位下達指令、選擇生產項目、選擇研究或市政、回應通知、處理其他待辦行動，或在沒有剩餘事項時結束回合。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_AUTOMATIC" Language="zh_Hant_HK">
+      <Text>預設情況下，當下一個必要行動改變時系統會自動朗讀，且回合之間也會自動播報等待訊息。「事件」類別中有獨立的設定可分別控制這兩項播報。您隨時可按 Shift 加空白鍵 重複朗讀目前的待辦回合行動或等待訊息。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_ACTIONS_TITLE" Language="zh_Hant_HK">
+      <Text>執行下一個行動</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_ACTIONS" Language="zh_Hant_HK">
+      <Text>按 Ctrl 加空白鍵 可執行目前的下一個必要行動。當回合已準備就緒時，這會結束回合。當仍有事項阻擋結束回合時，它會選取、切換至或開啟您需要處理的項目。該指令在按下時會重新檢查狀態，因此即使上次播報後遊戲狀態有所變化，它仍會執行當下實際的需求。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_LIST_TITLE" Language="zh_Hant_HK">
+      <Text>待辦回合行動清單</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_LIST" Language="zh_Hant_HK">
+      <Text>按 Ctrl 加 Shift 加空白鍵 可開啟一個清單，依序列出目前的下一個必要行動以及其他不同的進行中待辦事項。請使用一般清單導覽方式移動，並啟動任一列以前往或處理該事項。隨著需求完成，清單會即時更新。按 Escape鍵 可關閉清單。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_TUTORIAL" Language="zh_Hant_HK">
+      <Text>在《文明帝國VI》內建教學中，這些快速鍵會遵守目前的教學步驟；若尚未允許結束回合，則無法提前跳過。劇本專屬的要求也會自動納入其中。</Text>
+    </Replace>
+
+    <!-- Gameplay: notifications and history -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_TITLE" Language="zh_Hant_HK">
+      <Text>通知與訊息紀錄</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_OVERVIEW_TITLE" Language="zh_Hant_HK">
+      <Text>概覽</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_OVERVIEW" Language="zh_Hant_HK">
+      <Text>通知中心與訊息緩衝區解決不同的需求。通知中心會顯示目前進行中的遊戲通知及其對應行動。訊息緩衝區則為每位玩家保存一定數量的已播報事件紀錄，包含通知、探索發現、戰鬥、傳聞、移動與聊天。請使用通知中心執行行動，並使用訊息緩衝區回顧或重訪事件。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_CENTER_TITLE" Language="zh_Hant_HK">
+      <Text>通知中心</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_CENTER" Language="zh_Hant_HK">
+      <Text>新的可見通知會被朗讀並附加至歷史紀錄中。按 Ctrl 加 N 可開啟通知中心並將焦點放在最新一則通知上。同一類型的多則通知會組成可展開的樹狀群組。通知中心會朗讀每則即時通知的摘要與說明，若有有效位置也會一併播報，且不會自動移動游標。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_CENTER_ACTIONS" Language="zh_Hant_HK">
+      <Text>按 Enter鍵 或空白鍵 可執行通知的正常行動。在遊戲允許忽略通知時，按 Delete鍵 可將其忽略；在群組上按 Delete鍵 則會忽略該群組中所有可忽略的通知。在適當情況下，帶有位置的行動也會移動導覽游標。按 Escape鍵 可關閉通知中心。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_REVEALS_TITLE" Language="zh_Hant_HK">
+      <Text>探索發現播報</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_REVEALS" Language="zh_Hant_HK">
+      <Text>探索發現播報會彙總您的文明視野所發生的變化。這些變化可在單位移動後、您的回合開始時，以及在其他玩家進行回合期間播報。按 F12 並開啟「事件」設定，即可分別控制這三個時機。系統會統計新探索的單元格數量，並在遊戲揭露時報出新發現的外國城市、可見資源、區域、改良設施、敵方單位與其他外國單位的名稱；重複的名稱會合併為數量計算。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_REVEALS_LINES" Language="zh_Hant_HK">
+      <Text>「已探索」項目包含新探索的單元格與新看見的物件。「已隱藏」項目會列出仍然存在但已離開您視線的外國單位。「已消失」項目則回報先前已知但目前已明顯不存在的蠻族哨站或部落村莊。自然奇觀、新發現的哨站與新發現的部落村莊會使用各自獨立的遊戲播報，不會在一般的「已探索」項目中重複播報。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_REVEALS_SETTINGS" Language="zh_Hant_HK">
+      <Text>在 F12 的「事件」設定中，「回合開始時播報能見度變化」與「移動時播報能見度變化」預設為啟用；「在非己方回合期間播報能見度變化」預設為停用，且在熱座模式中一律會延後。產生的播報內容會儲存於訊息緩衝區的「探索發現」類別中。在 F12 的「訊息緩衝區」設定中，「朗讀探索發現訊息」控制是否自動朗讀這些新紀錄；停用該項後，相關紀錄仍會保留供您查閱。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_BUFFER_TITLE" Language="zh_Hant_HK">
+      <Text>訊息緩衝區</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_BUFFER" Language="zh_Hant_HK">
+      <Text>訊息緩衝區屬於目前的本地玩家，並會依設定中所選的上限保留最新項目。它支援「全部」以及非空的通知、探索發現、戰鬥、傳聞、移動與聊天篩選條件。切換類別時會跳過空白篩選器並朗讀最新一則符合的訊息。即使產生訊息的畫面已經關閉，該訊息仍可能保留地圖座標。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_BUFFER_KEYS" Language="zh_Hant_HK">
+      <Text>按分號鍵或引號鍵可切換至上一則或下一則訊息，按 Ctrl 加分號鍵跳至最舊訊息，按 Ctrl 加引號鍵跳至最新訊息。按 Shift 加分號鍵或 Shift 加引號鍵可切換至上一個或下一個非空類別。若目前訊息帶有位置資訊，按 Shift 加反斜線鍵可將導覽游標移動至該位置。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_MOVEMENT_TITLE" Language="zh_Hant_HK">
+      <Text>移動紀錄與語音播報</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_MOVEMENT" Language="zh_Hant_HK">
+      <Text>可見單位的移動會記錄觀察到的方向路徑與最後已知單元格。因此跳轉指令會返回最後觀察到的位置，而不會追蹤已不再可見的單位。在熱座模式中為其他本地觀察者記錄的移動資訊，只會於該觀察者的下一個回合開始時播報。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_SETTINGS" Language="zh_Hant_HK">
+      <Text>設定可分別決定己方、隊友、敵對文明、中立文明、城邦與蠻族要播報軍事單位、平民單位、兩者皆播報或不播報。預設僅啟用蠻族移動播報。訊息緩衝區設定則另行控制哪些類別會自動朗讀以及保留的最大項目數；停用朗讀不會移除歷史紀錄項目。</Text>
+    </Replace>
+
+    <!-- Gameplay: world actions -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_TITLE" Language="zh_Hant_HK">
+      <Text>世界行動</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_OVERVIEW_TITLE" Language="zh_Hant_HK">
+      <Text>概覽</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_OVERVIEW" Language="zh_Hant_HK">
+      <Text>世界行動是在主地圖上即可使用的指令。無須開啟獨立的無障礙選單即可執行，且可在「選項」的「快速鍵」中變更。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_SAVES_TITLE" Language="zh_Hant_HK">
+      <Text>快速儲存與快速載入</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_SAVES" Language="zh_Hant_HK">
+      <Text>按 F5 可進行快速儲存。按 F6 可請求快速載入；在取代目前遊戲階段前，無障礙模組會詢問確認。可用性仍會遵守遊戲的多人遊戲、教學與劇本存檔限制。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_MAP_TITLE" Language="zh_Hant_HK">
+      <Text>地圖行動</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_MAP" Language="zh_Hant_HK">
+      <Text>按 M 可在導覽游標位置建立地圖針，或編輯您已放置在該處的地圖針。一般編輯器可讓您選擇圖示、標籤與多人遊戲可見對象。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_TURN_TITLE" Language="zh_Hant_HK">
+      <Text>回合行動</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_TURN" Language="zh_Hant_HK">
+      <Text>按 Ctrl 加空白鍵 可執行目前的下一個必要行動，按 Shift 加空白鍵 可朗讀目前的待辦回合行動或等待狀態，按 Ctrl 加 Shift 加空白鍵 則可開啟待辦回合行動清單。「結束回合」一節詳細說明了這些指令。</Text>
+    </Replace>
+
+    <!-- Gameplay: selection -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_TITLE" Language="zh_Hant_HK">
+      <Text>選定項目</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_OVERVIEW_TITLE" Language="zh_Hant_HK">
+      <Text>概覽</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_OVERVIEW" Language="zh_Hant_HK">
+      <Text>《文明帝國VI》一次可以有一個選定的單位或一個選定的城市。選取其中一項會取代另一項，並變更可用的行動、資訊與目標。選定項目與導覽游標彼此獨立，因此您可以檢視遠方的單元格而不會失去目前選定的物件。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_ACTION_LIST" Language="zh_Hant_HK">
+      <Text>在選定城市或單位時按 Tab鍵 可開啟其無障礙行動清單。清單列會根據目前原版的城市行動、單位操作與單位指令建立，並包含即時的停用原因說明與已綁定的按鍵。啟動任一列即可執行該既有行動。在地圖區域按 Ctrl 加 H 可檢視目前可用的指令，或前往「選項」的「快速鍵」查看與重新設定。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_MOVING_TITLE" Language="zh_Hant_HK">
+      <Text>選取行動</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_MOVING" Language="zh_Hant_HK">
+      <Text>按逗號鍵或句號鍵可選取上一個或下一個就緒等待指令的單位。搭配 Shift 可包含已無剩餘行動的單位。按左方括號鍵或右方括號鍵可選取上一個或下一個城市，按反斜線鍵可選取您的首都。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_SUMMARY_TITLE" Language="zh_Hant_HK">
+      <Text>選定項目資訊</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_SUMMARY" Language="zh_Hant_HK">
+      <Text>按通常位於 1 左側的波浪號鍵（重音符鍵），可朗讀簡短的選定項目摘要及其相對於導覽游標的方向。按 Shift 加 1 到 Shift 加 0 可朗讀個別資訊分類。每個分類都會重新讀取選定物件，因此生命值、移動力、生產、成長、使用次數等變動數值皆為最新狀態。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_CITY_TITLE" Language="zh_Hant_HK">
+      <Text>選定城市朗讀項目</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_CITY" Language="zh_Hant_HK">
+      <Text>對於城市，Shift 加 1 朗讀身分與生命值；2 朗讀生產；3 朗讀成長；4 朗讀邊界擴張；5 朗讀宗教；6 朗讀人口、住房以及建築或忠誠度；7 朗讀產出；8 朗讀一般產出焦點項目；9 朗讀優先產出焦點項目；0 朗讀忽略產出焦點項目。摘要則會合併朗讀城市名稱、人口、生命值、生產與成長。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_UNIT_TITLE" Language="zh_Hant_HK">
+      <Text>選定單位朗讀項目</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_UNIT" Language="zh_Hant_HK">
+      <Text>對於單位，Shift 加 1 朗讀身分與生命值；2 朗讀移動力；3 朗讀活動；4 朗讀使用次數；5 朗讀強化；6 朗讀統計資料；7 朗讀能力；8 朗讀特殊資訊；9 朗讀已排入佇列的路徑；0 朗讀相鄰單元格中的可見敵方單位數量。當單位有佇列目的地時，活動會回報為「移動中」。單位摘要若該單位有統計資料則會包含統計資料，省略能力，並以相鄰敵人數量結尾。這些朗讀皆包含單位目前的編隊、擁有者、能見度、戰鬥預覽以及目前活動的專屬詳情。</Text>
+    </Replace>
+
+    <!-- Gameplay: user interfaces -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_TITLE" Language="zh_Hant_HK">
+      <Text>使用者介面</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_OVERVIEW_TITLE" Language="zh_Hant_HK">
+      <Text>畫面結構</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_OVERVIEW" Language="zh_Hant_HK">
+      <Text>多數無障礙遊戲畫面都是主體為樹狀檢視、清單或表格的面板。請使用該容器的一般導覽指令操作。Tab鍵 與 Shift 加 Tab鍵 可在主體與外部的行動控制項之間移動。焦點語音會播報巢狀路徑、控制項類型、狀態、位置以及各畫面提供的實用工具提示資訊。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_TABS" Language="zh_Hant_HK">
+      <Text>世界排名、生產、報告與世界氣候等多頁面畫面會使用分頁控制項。在控制項內的任何位置按 Ctrl 加 Tab鍵 或 Ctrl 加 Shift 加 Tab鍵 即可切換至下一頁或上一頁。在分頁列上，左方向鍵與右方向鍵也可切換頁面。只有目前啟用的頁面會參與聚焦與搜尋。「畫面教學」群組中包含各畫面專屬的版面配置與指令。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_RESEARCH_TITLE" Language="zh_Hant_HK">
+      <Text>研究、市政與政體</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_RESEARCH" Language="zh_Hant_HK">
+      <Text>預設的開啟指令為：Ctrl 加 R 開啟研究選擇器、Ctrl 加 C 開啟市政選擇器、Ctrl 加 Shift 加 R 開啟科技樹、Ctrl 加 Shift 加 C 開啟市政樹、Ctrl 加 P 開啟政體、Ctrl 加 O 開啟行政長官，以及 Ctrl 加 L 開啟宗教。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_EMPIRE_TITLE" Language="zh_Hant_HK">
+      <Text>城市與帝國管理</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_EMPIRE" Language="zh_Hant_HK">
+      <Text>按 F2 開啟帝國報告、Ctrl 加 V 開啟城邦、Ctrl 加 T 開啟貿易路線、Ctrl 加 E 開啟間諜活動、Ctrl 加 U 開啟單位清單，以及 Ctrl 加 Q 開啟顯示所有已知文明資源的全球資源畫面。單位清單預設為可排序表格，包含目前生命值、目前與最大移動力、分別列出的近戰、遠程、轟炸、宗教與防空戰鬥力、射程、使用次數、強化與相鄰敵人。數值為零的儲存格會朗讀為零。其類別篩選器同時套用於兩種檢視。按 Alt 加 2 可切換至帶有排序下拉式選單的平面清單，按 Alt 加 1 可返回表格。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_WORLD_TITLE" Language="zh_Hant_HK">
+      <Text>世界資訊</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_WORLD" Language="zh_Hant_HK">
+      <Text>按 F1 開啟文明百科、F3 開啟偉人、F7 開啟巨作、F8 開啟世界排名、F9 開啟世界氣候、F10 開啟時代進度，以及 F11 開啟歷史性時刻。按 F4 開啟外交資訊列、Ctrl 加 K 開啟世界議會、Ctrl 加 W 開啟進行中的緊急事件與競賽，以及 Ctrl 加 Shift 加 T 開啟目前的教學目標。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_MAP_TITLE" Language="zh_Hant_HK">
+      <Text>地圖與通訊</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_MAP" Language="zh_Hant_HK">
+      <Text>按 Ctrl 加 J 開啟濾鏡清單、Ctrl 加 M 開啟地圖針、Ctrl 加 Shift 加 F 開啟地圖搜尋、Ctrl 加斜線鍵開啟遊戲內聊天，以及 Ctrl 加 N 開啟通知中心。地圖搜尋與掃描器搜尋彼此獨立：地圖搜尋會搜尋已知的地圖概念與位置，而掃描器搜尋則會搜尋目前的即時掃描器來源。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_AVAILABILITY_TITLE" Language="zh_Hant_HK">
+      <Text>可用性與重新設定按鍵</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_AVAILABILITY" Language="zh_Hant_HK">
+      <Text>以上皆為預設快速鍵，可在「選項」的「快速鍵」中變更。部分劇本可能會移除科技、文化、政體、外交、宗教、氣候、世界議會或文明百科。當某個畫面在目前遊戲中不存在時，其對應指令會播報為不可用。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_FAMILY_LEAF_TITLE" Language="zh_Hant_HK">
+      <Text>葉節點元件</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_FAMILY_VALUE_TITLE" Language="zh_Hant_HK">
+      <Text>數值元件</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_FAMILY_CONTAINER_TITLE" Language="zh_Hant_HK">
+      <Text>容器元件</Text>
+    </Replace>
+
+    <!-- General reference -->
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_TITLE" Language="zh_Hant_HK">
+      <Text>快速鍵參考</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_USING_TITLE" Language="zh_Hant_HK">
+      <Text>使用指令</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_COMMON" Language="zh_Hant_HK">
+      <Text>以下指令在任何聚焦的無障礙元件上皆可使用。按 F12 開啟無障礙模組設定。按 Ctrl 加 I 可在文明百科中查詢聚焦的項目。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_HELP" Language="zh_Hant_HK">
+      <Text>按 Ctrl 加 H 可開啟依情境顯示的「輸入說明」。它會彙集目前聚焦元件及其上層容器控制項可用的指令；在輸入說明中啟動任一指令即可執行該指令。按 Shift 加 F1 可直接朗讀這些可用指令而不開啟說明檢視。按 Shift 加 F2 可朗讀從畫面到目前聚焦控制項的完整焦點路徑。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_FOCUSED_WIDGET_READER" Language="zh_Hant_HK">
+      <Text>「聚焦控制項朗讀器」可讓您逐段聆聽目前焦點所在控制項的詳細資訊。按 Alt 加 上方向鍵 或 Alt 加 下方向鍵 可移至並朗讀上一個或下一個區段。按 Alt 加 Home鍵 或 Alt 加 End鍵 可跳至並朗讀第一個或最後一個區段。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_NAVIGATION" Language="zh_Hant_HK">
+      <Text>Tab鍵 與 Shift 加 Tab鍵 通常用於在群組或控制項之間移動。清單使用上方向鍵與下方向鍵；表格使用全部四個方向鍵；樹狀檢視使用上方向鍵與下方向鍵在可見項目間移動，並使用左方向鍵與右方向鍵操作階層。若聚焦元件支援，Home鍵、End鍵、Page Up鍵 與 Page Down鍵 可進行較大幅度的移動。分頁控制項也支援 Ctrl 加 Tab鍵 與 Ctrl 加 Shift 加 Tab鍵。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_ACTIVATION" Language="zh_Hant_HK">
+      <Text>按鈕與核取方塊可使用 Enter鍵 或空白鍵 啟動。帶有行動的樹狀項目可使用 Enter鍵 啟動；沒有行動的樹狀分支則可用 Enter鍵 切換展開或摺疊。當畫面提供實用資訊時，停用的控制項仍可朗讀，但其行動不會執行。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CONTEXT" Language="zh_Hant_HK">
+      <Text>各畫面可為自身行動新增指令，而可遊玩的世界地圖則使用《文明帝國VI》正常綁定的遊戲操作。在相關控制項上按 Ctrl 加 H 或 Shift 加 F1 即可查看即時指令集。「畫面教學」群組記錄了每個受支援畫面的版面配置與情境指令。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_REMAPPING_TITLE" Language="zh_Hant_HK">
+      <Text>重新設定快速鍵</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_REMAPPING_OPEN" Language="zh_Hant_HK">
+      <Text>按 Escape鍵 開啟遊戲選單，選擇「選項」，然後選擇「快速鍵」分頁。您也可以從主選單進入「選項」。指令皆依下方各章節使用的相同類別名稱排列。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_REMAPPING_CHANGE" Language="zh_Hant_HK">
+      <Text>每個指令都有一個主要快速鍵與一個備用快速鍵。選擇任一快速鍵後，按下您想使用的按鍵或按鍵組合即可設定。在遊戲等待輸入按鍵期間，選擇「清除快速鍵」可將該槽位設為未綁定，或按 Escape鍵 取消且不變更。完成後請選擇「確認」以儲存新的快速鍵設定。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_REMAPPING_CONFLICTS" Language="zh_Hant_HK">
+      <Text>在重複使用某個按鍵前，請先檢查它是否已出現在其他指令旁。若指令於不同情境下才可用，共用按鍵會很方便；但若兩個指令同時可用，則可能會產生衝突。如果觸發了錯誤的指令，請清除或變更其中一個快速鍵。在其他「選項」分頁上使用「恢復預設值」不會取代「快速鍵」分頁中顯示的綁定設定。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_MESSAGE_BUFFER_TITLE" Language="zh_Hant_HK">
+      <Text>訊息緩衝區</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_MESSAGE_BUFFER" Language="zh_Hant_HK">
+      <Text>按分號鍵或引號鍵可切換至上一則或下一則訊息。搭配 Ctrl 可跳至最舊或最新訊息，搭配 Shift 可移至上一個或下一個訊息類別。按 Shift 加反斜線鍵可將導覽游標移動至目前訊息所附帶的位置。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_NAVIGATION_CURSOR_TITLE" Language="zh_Hant_HK">
+      <Text>導覽游標</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_NAVIGATION_CURSOR_MOVEMENT" Language="zh_Hant_HK">
+      <Text>使用 Q 或數字鍵盤 7 往西北移動、E 或數字鍵盤 9 往東北移動、A 或數字鍵盤 4 往西移動、D 或數字鍵盤 6 往東移動、Z 或數字鍵盤 1 往西南移動，以及 C 或數字鍵盤 3 往東南移動。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_NAVIGATION_CURSOR_ACTIONS" Language="zh_Hant_HK">
+      <Text>按 Enter鍵 在游標單元格上執行主要行動，按 Ctrl 加 Enter鍵 執行次要行動。按斜線鍵（/）跳至目前選定項目，按 Ctrl 加 S 跳至您的首都，按 Delete鍵 移除游標處您自己的地圖針。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_NAVIGATION_CURSOR_BOOKMARKS" Language="zh_Hant_HK">
+      <Text>按 Ctrl 加 Shift 加 1 到 0 的任一數字可指派該書籤。按 Ctrl 加該數字可返回該書籤。按 Alt 加該數字則可在不移動游標的情況下朗讀該書籤的方向與距離。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_WORLD_SCANNER_TITLE" Language="zh_Hant_HK">
+      <Text>世界掃描器</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_WORLD_SCANNER" Language="zh_Hant_HK">
+      <Text>按 Ctrl 加 Page Up鍵 或 Page Down鍵 切換類別、Shift 加 Page Up鍵 或 Page Down鍵 切換子類別、Page Up鍵 或 Page Down鍵 切換群組，以及 Alt 加 Page Up鍵 或 Page Down鍵 切換個別結果。按 Home鍵 跳至目前結果、Backspace鍵 返回先前的游標位置、End鍵 朗讀方向與距離，以及 Ctrl 加 F 搜尋掃描器結果。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_SURVEYOR_TITLE" Language="zh_Hant_HK">
+      <Text>測繪儀</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_SURVEYOR_BASIC" Language="zh_Hant_HK">
+      <Text>按 Shift 加 W 或 Shift 加 X 可擴大或縮小測繪儀半徑。按 Shift 加 Q 朗讀產出、Shift 加 A 朗讀資源、Shift 加 Z 朗讀地形、Shift 加 E 朗讀己方單位、Shift 加 D 朗讀敵方單位，以及 Shift 加 C 朗讀城市。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_SURVEYOR_ADDITIONAL" Language="zh_Hant_HK">
+      <Text>按 Ctrl 加 Shift 加 A 或數字鍵盤 4 朗讀改良設施、Ctrl 加 Shift 加 D 或數字鍵盤 6 朗讀中立單位、Ctrl 加 Shift 加 Z 或數字鍵盤 1 朗讀擁有權、Ctrl 加 Shift 加 Q 或數字鍵盤 7 朗讀區域，以及 Ctrl 加 Shift 加 X 或數字鍵盤 2 朗讀魅力。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_INFORMATION_TITLE" Language="zh_Hant_HK">
+      <Text>資訊</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_INFORMATION_SELECTION" Language="zh_Hant_HK">
+      <Text>按重音符鍵（又稱波浪號鍵）可朗讀選定單位或城市的摘要。按 Shift 加 1 到 0 的任一數字可朗讀選定項目的特定區段。按空白鍵可朗讀目前世界互動的相關資訊。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_INFORMATION_EMPIRE" Language="zh_Hant_HK">
+      <Text>按 Y 朗讀時代與階段、O 朗讀行政長官職稱、T 朗讀時間與回合、R 朗讀科技值、P 朗讀文化值、G 朗讀金幣、F 朗讀信仰值、I 朗讀旅遊業績、V 朗讀影響力、N 朗讀核武器、Ctrl 加 Y 開啟收益資訊清單，以及 K 朗讀世界議會或外交支持。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_INFORMATION_PLOT" Language="zh_Hant_HK">
+      <Text>在導覽游標位置，按 S 或數字鍵盤 5 朗讀單位；W 或數字鍵盤 8 朗讀產出、公民工作狀態、淡水與擁有權；X 或數字鍵盤 2 朗讀單元格統計資料；Shift 加 S 或 Shift 加數字鍵盤 5 朗讀相對於原始首都的座標；以及按 B 朗讀地理資訊。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_INFORMATION_BANNERS" Language="zh_Hant_HK">
+      <Text>數字鍵 1 到 7 可朗讀游標處可用的對應城市、區域、軍營、空軍基地、飛彈發射井、改良設施或村莊與哨站橫幅資訊。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_CITY_TITLE" Language="zh_Hant_HK">
+      <Text>城市</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_CITY" Language="zh_Hant_HK">
+      <Text>按 Alt 加右方括號鍵開啟城市概覽、Alt 加左方括號鍵管理公民，以及 Alt 加反斜線鍵開啟生產。「使用金幣購買」、「使用信仰值購買」與「變更公民產出焦點」沒有預設快速鍵；若您需要直接操作這些功能的指令，可在「快速鍵」分頁自行設定。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UI_TITLE" Language="zh_Hant_HK">
+      <Text>使用者介面</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UI_CORE" Language="zh_Hant_HK">
+      <Text>按 F1 開啟文明百科、F2 開啟報告、F3 開啟偉人、F4 開啟外交、F7 開啟巨作、F8 開啟世界排名、F9 開啟氣候、F10 開啟時代進度，以及 F11 開啟歷史性時刻時間軸。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UI_RESEARCH" Language="zh_Hant_HK">
+      <Text>按 Ctrl 加 R 開啟選擇研究、Ctrl 加 C 開啟選擇市政、Ctrl 加 Shift 加 R 開啟科技樹、Ctrl 加 Shift 加 C 開啟市政樹、Ctrl 加 P 開啟政體、Ctrl 加 L 開啟宗教，以及 Ctrl 加 O 開啟行政長官。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UI_WORLD" Language="zh_Hant_HK">
+      <Text>按 Ctrl 加 V 開啟城邦、Ctrl 加 E 開啟間諜活動、Ctrl 加 T 開啟貿易路線、Ctrl 加 U 開啟單位清單、Ctrl 加 K 開啟世界議會、Ctrl 加 W 開啟緊急事件與競賽，以及 Ctrl 加 Q 開啟全球資源。在單位清單中，按 Alt 加 1 切換至表格，按 Alt 加 2 切換至平面清單。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UI_MAP" Language="zh_Hant_HK">
+      <Text>按 Ctrl 加 N 開啟通知中心、Ctrl 加 Shift 加 T 開啟教學目標、Ctrl 加 J 開啟無障礙濾鏡清單、Ctrl 加 M 開啟地圖針，以及 Ctrl 加 Shift 加 F 開啟地圖搜尋。「資源」、「城市現狀」與「傳聞」報告沒有預設快速鍵。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UNIT_TITLE" Language="zh_Hant_HK">
+      <Text>單位</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UNIT_MOVEMENT" Language="zh_Hant_HK">
+      <Text>按住 Alt 並按下 Q、E、A、D、Z 或 C，可將選定的單位往該方向移動一個單元格。對應的數字鍵盤 7、9、4、6、1 與 3 也同樣有效。按 Alt 加 M 可執行「移至」。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UNIT_ACTIONS" Language="zh_Hant_HK">
+      <Text>按 Alt 加 B 建立城市、F 駐紮、H 駐紮直到治癒、R 遠程攻擊、X 自動探索、空白鍵跳過回合、S 休眠、V 警戒、U 升級、P 強化、W 喚醒、Delete鍵 刪除單位，以及 Backspace鍵 取消目前的指令。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UNIT_OTHER" Language="zh_Hant_HK">
+      <Text>其他預設快速鍵包括：Alt 加 Y 部署、J 收穫資源、I 創建貿易路線、L 掠奪、K 刪除地貌、O 刪除改良設施、N 修理、G 傳播宗教、T 間諜前往新城市或轉移，以及斜線鍵（/）列出單位能力。許多特殊的單位行動沒有預設快速鍵；按 Tab鍵 即可瀏覽選定單位目前可用的行動。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_GLOBAL_TITLE" Language="zh_Hant_HK">
+      <Text>全域</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_GLOBAL_SELECTION" Language="zh_Hant_HK">
+      <Text>按 Tab鍵 瀏覽選定項目行動。按逗號鍵或句號鍵可選取上一個或下一個就緒的單位，搭配 Shift 則包含所有單位。按左方括號鍵或右方括號鍵可選取上一個或下一個城市，按反斜線鍵可選取您的首都。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_GLOBAL_WORLD" Language="zh_Hant_HK">
+      <Text>按 Ctrl 加空白鍵 執行下一個必要行動或結束回合。按 Shift 加空白鍵 聆聽目前的待辦回合行動或等待狀態，按 Ctrl 加 Shift 加空白鍵 開啟完整的待辦行動清單。按 M 放置或編輯地圖針、F5 快速儲存、F6 快速載入。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_ONLINE_TITLE" Language="zh_Hant_HK">
+      <Text>線上</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_ONLINE" Language="zh_Hant_HK">
+      <Text>按 Ctrl 加斜線鍵（/）可開啟或關閉遊戲內聊天。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_LENSES_TITLE" Language="zh_Hant_HK">
+      <Text>濾鏡</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_LENSES" Language="zh_Hant_HK">
+      <Text>「濾鏡」類別中目前沒有設定預設快速鍵的指令。無障礙濾鏡清單位於「使用者介面」類別下的 Ctrl 加 J。各濾鏡的詳細說明請參閱「遊戲玩法」群組中的「濾鏡」文章。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_TITLE" Language="zh_Hant_HK">
+      <Text>搜尋與輸入搜尋</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_TYPEAHEAD" Language="zh_Hant_HK">
+      <Text>清單、樹狀檢視、表格與網格皆支援輸入搜尋。當焦點位於任一項目上時直接輸入文字，即可搜尋其所屬容器。符合項目會依標籤排序：完整字詞開頭、開頭前綴、完整字詞、詞首、子字串，最後是詞首縮寫。清單與樹狀檢視的搜尋包含巢狀列資訊。表格僅搜尋主要列標籤，而網格會搜尋每個儲存格。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_CYCLING" Language="zh_Hant_HK">
+      <Text>若目前的搜尋僅包含單一字母，再次按下相同字母會循環跳至下一個以該字母開頭的項目，而不會組成重複字母的查詢字串。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_RESULTS" Language="zh_Hant_HK">
+      <Text>預設情況下，啟用中的輸入搜尋查詢會保留一份已排名的結果清單。按上方向鍵與下方向鍵可在這些結果間移動，並在兩端循環。當「在輸入搜尋中包含工具提示」設定啟用時，僅在工具提示中符合的結果會排在標籤符合的結果之後。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_CLEARING" Language="zh_Hant_HK">
+      <Text>按 Backspace鍵 可刪除最後輸入的字元。按 Escape鍵 可清除非空的輸入搜尋查詢並播報已清除。移出所屬容器，或成功啟動或變更控制項時，查詢會自動清除且不另外播報。若停用「瀏覽輸入搜尋結果」，查詢會在設定的搜尋逾時時間後自動清除。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_PANEL" Language="zh_Hant_HK">
+      <Text>在支援搜尋的容器上按 Ctrl 加 F 可開啟其搜尋面板。清單與樹狀檢視預設支援搜尋；部分畫面也會在其他容器上啟用搜尋或提供專屬的搜尋索引。預設搜尋會索引子孫項目的標籤、數值與工具提示，並可將焦點跳轉至選定的結果。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_QUERY" Language="zh_Hant_HK">
+      <Text>在標準搜尋模式中，以空格分隔的多個詞彙為必要條件：每個輸入的詞彙都必須符合。在詞彙前加上兩個連字號可排除符合的項目，例如「騎兵 --輕」。使用全文搜尋提供者的畫面則可能改為直接傳遞完整查詢字串，以保留該提供者的片語排名與預覽功能。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_PANEL_KEYS" Language="zh_Hant_HK">
+      <Text>在搜尋面板中，於編輯框輸入文字即可即時更新結果。按 Tab鍵 與 Shift 加 Tab鍵 可在編輯框與結果清單之間切換。在編輯框中按 Enter鍵 會啟動第一筆結果；在結果上按 Enter鍵 則啟動該筆結果。在編輯框中按 Page Up鍵 與 Page Down鍵 可瀏覽該搜尋情境最多十筆最近的搜尋紀錄。按 Escape鍵 可關閉面板，而檢視結果時輸入文字或按 Backspace鍵 會自動轉送至編輯框。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_SETTINGS" Language="zh_Hant_HK">
+      <Text>無障礙模組設定可控制輸入搜尋是否包含工具提示、上方向鍵與下方向鍵是否瀏覽持續性的搜尋結果、非持續性搜尋的逾時時間，以及 Ctrl 加 F 搜尋時第一筆結果是否自動取得焦點。</Text>
+    </Replace>
+
+    <!-- UI widgets -->
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_BUTTON_TITLE" Language="zh_Hant_HK">
+      <Text>按鈕</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_BUTTON_FUNCTION" Language="zh_Hant_HK">
+      <Text>按鈕代表一個行動。焦點語音可能包含其標籤、按鈕類型、停用狀態、位置與工具提示。按 Enter鍵 或空白鍵 即可執行該行動。停用的按鈕仍可朗讀，但無法啟動。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_BUTTON_KEYS" Language="zh_Hant_HK">
+      <Text>按 Enter鍵 或空白鍵 啟動。停用的按鈕會攔截啟動按鍵而不執行其行動。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_CHECKBOX_TITLE" Language="zh_Hant_HK">
+      <Text>核取方塊</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_CHECKBOX_FUNCTION" Language="zh_Hant_HK">
+      <Text>核取方塊代表一個布林開關設定或選項，並會播報「已勾選」或「未勾選」作為其數值。變更它會更新底層畫面的數值並播報新的狀態。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_CHECKBOX_KEYS" Language="zh_Hant_HK">
+      <Text>按 Enter鍵 或空白鍵 切換核取方塊狀態。停用的核取方塊仍可朗讀，但無法變更。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DIALOG_TITLE" Language="zh_Hant_HK">
+      <Text>對話方塊</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DIALOG_FUNCTION" Language="zh_Hant_HK">
+      <Text>對話方塊是一個強制回應群組，包含多個內容列及隨後的行動按鈕列。按鈕列僅作為導覽輔助之用，不會被播報為額外的容器。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DIALOG_NAVIGATION" Language="zh_Hant_HK">
+      <Text>按 Tab鍵 或下方向鍵移至下一個對話方塊列，按 Shift 加 Tab鍵 或上方向鍵移至上一列。按 Home鍵 跳至第一個控制項，按 End鍵 跳至最後一個控制項。對話方塊的按鈕列會將可用行動集中放在內容末尾。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DIALOG_ACTIONS" Language="zh_Hant_HK">
+      <Text>在對話方塊內容中按 Enter鍵，可在預設按鈕可見且啟用時直接執行該按鈕。在聚焦的按鈕上按 Enter鍵 或空白鍵 則會執行該按鈕。按 Escape鍵 可關閉大多數對話方塊，但個別對話方塊在不允許關閉時可能會保留或封鎖此按鍵。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DROPDOWN_TITLE" Language="zh_Hant_HK">
+      <Text>下拉式選單</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DROPDOWN_FUNCTION" Language="zh_Hant_HK">
+      <Text>關閉的下拉式選單會播報其標籤與目前已選定的選項。開啟後會以清單形式顯示各選項，並預設聚焦於已選定的選項；若無已選定項目，則聚焦於第一個選項。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DROPDOWN_KEYS" Language="zh_Hant_HK">
+      <Text>在關閉的下拉式選單上按 Enter鍵 將其開啟。在展開的清單中，可使用上方向鍵、下方向鍵、Home鍵、End鍵、Page Up鍵、Page Down鍵 或輸入搜尋尋找選項。按 Escape鍵 可關閉選單而不變更目前已選定的數值。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DROPDOWN_COMMIT" Language="zh_Hant_HK">
+      <Text>在選項上按 Enter鍵 即可選定該項、更新底層數值、關閉清單並將焦點返回下拉式選單。隱藏的選項會自動跳過。停用的選項仍可朗讀，但無法選定。離開下拉式選單時會關閉已展開的清單而不會改變焦點。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_TITLE" Language="zh_Hant_HK">
+      <Text>編輯框</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_FUNCTION" Language="zh_Hant_HK">
+      <Text>編輯框用於容納文字，並追蹤編輯緩衝區、游標位置與選取範圍。焦點語音會朗讀目前的選取內容或游標所在的那一行，而非重複朗讀整個多行內容。密碼欄位會朗讀遮罩字元。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_ENTRY" Language="zh_Hant_HK">
+      <Text>編輯框有兩種互動方式。「即時編輯框」在取得焦點時便會立即進入並保持編輯狀態，因此您可以直接輸入文字。「須啟動編輯框」在您按下 Enter鍵 前僅供朗讀而不會進入編輯；按 Enter鍵 確認內容，或按 Escape鍵 取消編輯。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_HINT" Language="zh_Hant_HK">
+      <Text>工具提示會標示互動方式。即時編輯框的工具提示會以「請輸入文字。」開頭；未啟動的須啟動編輯框則會以「按 Enter鍵 開始編輯。」開頭。一旦該編輯框進入編輯狀態，便不再包含此啟動提示。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_MOVEMENT" Language="zh_Hant_HK">
+      <Text>左方向鍵與右方向鍵以字元為單位移動；Ctrl 加左方向鍵或右方向鍵以字詞為單位移動。上方向鍵與下方向鍵在行與行之間移動。Home鍵 與 End鍵 移至目前行的行首或行尾；Ctrl 加 Home鍵 或 End鍵 移至整段文字的開頭或結尾。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_SELECTION" Language="zh_Hant_HK">
+      <Text>在左方向鍵、右方向鍵、上方向鍵、下方向鍵、Home鍵 或 End鍵 上搭配 Shift，可依該移動幅度延伸選取範圍。Ctrl 加 Shift 加左方向鍵或右方向鍵以字詞為單位選取，Ctrl 加 Shift 加 Home鍵 或 End鍵 選取至文字開頭或結尾。Ctrl 加 A 可全選文字。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_EDITING" Language="zh_Hant_HK">
+      <Text>Backspace鍵 與 Delete鍵 可刪除一個字元或選取範圍。Ctrl 加 Backspace鍵 與 Ctrl 加 Delete鍵 以字詞為單位刪除。Ctrl 加 C 會複製選取內容，若未選取任何內容則複製游標所在字元。當欄位可寫入時，Ctrl 加 V 可貼上內容。唯讀編輯框允許移動游標、選取與複製，但不接受修改。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GAMEVIEW_TITLE" Language="zh_Hant_HK">
+      <Text>遊戲檢視</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GAMEVIEW_FUNCTION" Language="zh_Hant_HK">
+      <Text>遊戲檢視是可遊玩世界地圖的無障礙焦點停駐點。進入此元件會將輸入從選單控制項切換至《文明帝國VI》的世界輸入情境；離開時則會將輸入返回無障礙外殼情境。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GAMEVIEW_KEYS" Language="zh_Hant_HK">
+      <Text>遊戲檢視本身不額外新增導覽按鍵。當焦點位於此處時，請使用正常綁定的遊戲操作以及世界檢視內提供的情境控制項。按 Ctrl 加 H 或 Shift 加 F1 可查看該焦點位置目前可用的指令。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_INTERFACEMODE_TITLE" Language="zh_Hant_HK">
+      <Text>介面模式</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_INTERFACEMODE_FUNCTION" Language="zh_Hant_HK">
+      <Text>介面模式代表世界地圖上的暫時性工作，例如選擇目標、目的地或放置位置。當焦點位於此模式時，請使用一般世界控制項來完成或取消該項工作。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_INTERFACEMODE_KEYS" Language="zh_Hant_HK">
+      <Text>此元件本身不新增通用行動按鍵，而是由其子項目與目前啟用的遊戲模式定義確認、取消、瞄準或放置指令。按 Ctrl 加 H 或 Shift 加 F1 可查看即時指令集。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_LIST_TITLE" Language="zh_Hant_HK">
+      <Text>清單</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_LIST_FUNCTION" Language="zh_Hant_HK">
+      <Text>清單以垂直序列呈現可見項目。隱藏的項目會自動跳過。停用的項目仍可保留在序列中，以便朗讀其資訊與停用狀態。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_LIST_KEYS" Language="zh_Hant_HK">
+      <Text>使用上方向鍵與下方向鍵逐項移動，Home鍵 與 End鍵 移至第一項或最後一項，Page Up鍵 或 Page Down鍵 依清單設定的頁面大小移動。清單預設會在兩端循環，不過個別畫面可能會關閉循環。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_LIST_SEARCH" Language="zh_Hant_HK">
+      <Text>清單預設啟用輸入搜尋與 Ctrl 加 F 搜尋。輸入搜尋會檢查每一列及其巢狀列資訊。當持續性查詢啟用時，上方向鍵與下方向鍵會在已排名的符合項目間移動，而非一般的相鄰項目。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_PANEL_TITLE" Language="zh_Hant_HK">
+      <Text>面板</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_PANEL_FUNCTION" Language="zh_Hant_HK">
+      <Text>面板會將相關的子控制項群組在一起，通常是畫面的主要容器。面板也可以巢狀嵌套，將畫面劃分為更小的群組。使用 Tab鍵 進入面板時會從第一個可見子控制項開始；使用 Shift 加 Tab鍵 反向進入時則從最後一個開始。由程式重新進入時可恢復先前記憶的子控制項。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_PANEL_KEYS" Language="zh_Hant_HK">
+      <Text>使用 Tab鍵 與 Shift 加 Tab鍵 在面板的可見子控制項間移動；這是無障礙畫面最常見的頂層導覽方式。面板預設會在兩端循環，除非畫面將其關閉。僅用於排版配置的透明面板不會產生額外語音。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SEARCHPANEL_TITLE" Language="zh_Hant_HK">
+      <Text>搜尋面板</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SEARCHPANEL_FUNCTION" Language="zh_Hant_HK">
+      <Text>搜尋面板是在可搜尋容器上按 Ctrl 加 F 開啟的覆疊介面，內含一個即時編輯的搜尋欄位與一個結果清單。標準搜尋會索引子孫項目的標籤、數值與工具提示；部分畫面也可能提供專屬的搜尋提供者。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SEARCHPANEL_QUERY" Language="zh_Hant_HK">
+      <Text>標準搜尋要求符合以空格分隔的每個詞彙，並排除前方帶有兩個連字號的詞彙。結果會隨著編輯緩衝區內容變更而即時更新。啟動任一結果會關閉面板，並將焦點移至符合的元件或執行該結果在畫面中定義的行動。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SEARCHPANEL_KEYS" Language="zh_Hant_HK">
+      <Text>使用 Tab鍵 與 Shift 加 Tab鍵 在編輯框與結果之間切換。在編輯框中按 Enter鍵 啟動第一筆結果；在結果上按 Enter鍵 啟動該筆結果。在編輯框中按 Page Up鍵 與 Page Down鍵 可瀏覽較舊與較新的搜尋紀錄。按 Escape鍵 關閉面板。在結果清單中輸入可列印字元或按 Backspace鍵 時，輸入會自動轉送至編輯框。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SLIDER_TITLE" Language="zh_Hant_HK">
+      <Text>滑桿</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SLIDER_FUNCTION" Language="zh_Hant_HK">
+      <Text>滑桿代表具有最小值、最大值、一般步進值與大步進值的數值控制項。每次調整都會限制在允許範圍內、寫入底層畫面數值並立即播報。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SLIDER_KEYS" Language="zh_Hant_HK">
+      <Text>使用左方向鍵與右方向鍵減少或增加一個步進值。Page Down鍵 與 Page Up鍵 減少或增加一個大步進值。Home鍵 設為最小值，End鍵 設為最大值。即使數值已達邊界，這些按鍵仍會被滑桿攔截處理。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_STATICTEXT_TITLE" Language="zh_Hant_HK">
+      <Text>靜態文字</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_STATICTEXT_FUNCTION" Language="zh_Hant_HK">
+      <Text>靜態文字是用於標題、說明、狀態列與其他資訊的唯讀焦點停駐點。其類型刻意不予朗讀。若畫面同時提供文字與工具提示，工具提示會作為新的一行附加在文字之後，而不會成為獨立的工具提示朗讀管道。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_STATICTEXT_KEYS" Language="zh_Hant_HK">
+      <Text>靜態文字沒有元件專屬的啟動或導覽按鍵。請使用其所屬的面板、清單、樹狀檢視、表格、分頁頁面或對話方塊移至下一個項目。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SUBMENU_TITLE" Language="zh_Hant_HK">
+      <Text>子選單</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SUBMENU_FUNCTION" Language="zh_Hant_HK">
+      <Text>子選單是一個可摺疊的選單群組。摺疊時它是一個單一焦點停駐點，不會進入其子項目；展開時會顯示其子控制項，並在重新進入時恢復先前聚焦的子項目。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SUBMENU_KEYS" Language="zh_Hant_HK">
+      <Text>按 Enter鍵 或右方向鍵可展開並進入第一個子項目。在已展開的子選單中任何位置按左方向鍵，會摺疊整個子階層並將焦點返回子選單本身。展開時，使用上方向鍵、下方向鍵、Home鍵、End鍵、Page Up鍵 與 Page Down鍵 瀏覽其子項目。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TAB_TITLE" Language="zh_Hant_HK">
+      <Text>分頁</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TAB_FUNCTION" Language="zh_Hant_HK">
+      <Text>分頁是與分頁控制項中某個頁面配對的可聚焦標題。聚焦某個分頁時會立即將其頁面設為啟用中，無須額外執行啟動指令。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TAB_KEYS" Language="zh_Hant_HK">
+      <Text>在分頁列中，使用左方向鍵與右方向鍵聚焦上一個或下一個分頁並切換頁面。Home鍵 與 End鍵 移至第一個或最後一個分頁，Page Up鍵 或 Page Down鍵 依分頁列的頁面大小移動。按 Tab鍵 進入目前啟用的頁面；按 Shift 加 Tab鍵 向後離開分頁控制項。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABCONTROL_TITLE" Language="zh_Hant_HK">
+      <Text>分頁控制項</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABCONTROL_FUNCTION" Language="zh_Hant_HK">
+      <Text>分頁控制項包含一個分頁列與數個配對的分頁頁面。只有目前啟用的頁面會掛載在無障礙樹狀結構中，因此導覽與搜尋不會進入隱藏的頁面。將焦點移至分頁時會立即切換啟用的頁面。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABCONTROL_KEYS" Language="zh_Hant_HK">
+      <Text>在控制項內的任何位置按 Ctrl 加 Tab鍵 可選取下一頁，按 Ctrl 加 Shift 加 Tab鍵 可選取上一頁。頁面切換會在最後一頁與第一頁之間循環。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABCONTROL_TRAVERSAL" Language="zh_Hant_HK">
+      <Text>正向按 Tab鍵 進入時會停在分頁列。從分頁列按 Tab鍵 會進入啟用頁面的第一個控制項。從頁面按 Shift 加 Tab鍵 會返回其啟用中的分頁。從頁面的最後一個控制項按 Tab鍵 會向前離開分頁控制項，而從分頁列按 Shift 加 Tab鍵 則會向後離開。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABPAGE_TITLE" Language="zh_Hant_HK">
+      <Text>分頁頁面</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABPAGE_FUNCTION" Language="zh_Hant_HK">
+      <Text>分頁頁面是容納單一分頁所屬控制項的容器，僅在配對的分頁啟用時可用。由於未啟用的頁面不在目前的無障礙樹狀結構內，頁面不會播報在同層頁面中的位置。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABPAGE_KEYS" Language="zh_Hant_HK">
+      <Text>使用 Tab鍵 與 Shift 加 Tab鍵 在頁面的可見子控制項之間移動。正向進入從第一個子控制項開始，反向進入從最後一個開始。頁面本身不會循環：到達邊界時的移動會交由分頁控制項處理，讓焦點返回分頁列或離開整個控制項。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_TITLE" Language="zh_Hant_HK">
+      <Text>表格與網格</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GRAPH_TITLE" Language="zh_Hant_HK">
+      <Text>圖表</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GRAPH_FUNCTION" Language="zh_Hant_HK">
+      <Text>圖表代表項目之間的有向關係。在科技與市政的圖表檢視中，每條連線都從前置項目連向它所解鎖的項目。時代群組屬於焦點路徑的一部分，因此進入另一個時代時會自動播報時代名稱。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GRAPH_KEYS" Language="zh_Hant_HK">
+      <Text>按右方向鍵沿第一條連出線移動，按左方向鍵沿第一條連入線移動。完成任一移動後，按上方向鍵與下方向鍵可在同一條連線的其他分支選項間循環。當左方向鍵停在沒有連入線的根節點時，可選分支會變為所有可見的根節點。Home鍵 與 End鍵 移至目前分支選項的第一項與最後一項。Ctrl 加 Home鍵 與 Ctrl 加 End鍵 則移至第一個與最後一個可見根節點。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GRAPH_SEARCH" Language="zh_Hant_HK">
+      <Text>直接輸入文字即可搜尋可見的圖表節點；若啟用相關設定，也會包含工具提示文字。當查詢啟用時，上方向鍵與下方向鍵會優先瀏覽已排名的搜尋結果，再輪到一般圖表分支。搜尋、焦點恢復與直接跳轉皆會移動正常的介面管理器焦點；下一次圖表指令將從實際聚焦的項目繼續執行。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_FUNCTION" Language="zh_Hant_HK">
+      <Text>表格與網格皆將資訊組織成儲存格，支援方向鍵移動、跳過隱藏儲存格、一般導覽時不循環，且支援帶有上方向鍵與下方向鍵排名結果瀏覽的輸入搜尋。兩者的差異在於所代表的結構不同。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_TABLES" Language="zh_Hant_HK">
+      <Text>表格包含排列為列與具名欄的統一格式資料記錄。上方向鍵與下方向鍵在目前欄位中切換記錄；左方向鍵與右方向鍵切換欄位。Home鍵 與 End鍵 移至目前欄的第一筆或最後一筆記錄。Shift 加 Home鍵 與 Shift 加 End鍵 移至目前列的第一欄或最後一欄，而 Ctrl 加 Home鍵 或 Ctrl 加 End鍵 移至整個表格的第一個或最後一個儲存格。表格可提供可排序的欄標題：在欄標題上按 Enter鍵 或空白鍵 可循環切換可用的排序方式。已排序的標題會說明實際順序，例如由 A 到 Z、最近優先或由高到低。輸入搜尋只會搜尋主要列標籤，並保持在目前欄位。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_GRIDS" Language="zh_Hant_HK">
+      <Text>網格代表一種視覺或進度配置，每個欄位內可包含數個並排的層級，且儲存格可能具有不同角色。上方向鍵與下方向鍵在單一層級內移動；左方向鍵與右方向鍵跨越層級並維持最接近的列位置。Home鍵 與 End鍵 移至層級邊界。Ctrl 加左方向鍵或右方向鍵在欄位間跳轉，而 Ctrl 加 Home鍵 或 Ctrl 加 End鍵 移至網格的第一個或最後一個儲存格。跨越欄位時會播報該欄標題。網格不提供排序功能。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_TYPEAHEAD" Language="zh_Hant_HK">
+      <Text>直接輸入文字即可搜尋內容。表格只會搜尋列標籤，不會搜尋個別數值、狀態、標題或工具提示。網格則會搜尋每個儲存格，並在相關設定啟用時包含僅在工具提示中符合的項目。當查詢啟用時，上方向鍵與下方向鍵會在已排名的符合項目間移動並在兩端循環。重複輸入同一個首字母可循環切換符合項目，按 Backspace鍵 可編輯查詢，按 Escape鍵 可清除查詢。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_TITLE" Language="zh_Hant_HK">
+      <Text>樹狀檢視</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_FUNCTION" Language="zh_Hant_HK">
+      <Text>樹狀檢視將階層式資料列以單一可見的前序序列呈現，已摺疊的子項目會被排除。分支列會播報「已摺疊」，或「已展開」加上可見子項目數量；葉節點列則沒有展開狀態。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_KEYS" Language="zh_Hant_HK">
+      <Text>使用上方向鍵與下方向鍵在可見列之間移動，Page Up鍵 或 Page Down鍵 每次移動一頁。右方向鍵可展開已摺疊的分支或進入已展開分支的子項目；左方向鍵可摺疊已展開的分支或移至其父項目。樹狀檢視導覽不會循環。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_EDGES" Language="zh_Hant_HK">
+      <Text>當「讓樹狀檢視的 Home鍵 與 End鍵 保持在目前層級」設定啟用時，Home鍵 與 End鍵 會移至目前層級的第一列或最後一列；否則會移至整個樹狀檢視的第一列或最後一列。Ctrl 加 Home鍵 與 Ctrl 加 End鍵 一律移至整個樹狀檢視的開頭與結尾。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_SEARCH" Language="zh_Hant_HK">
+      <Text>樹狀檢視預設啟用輸入搜尋與 Ctrl 加 F 搜尋，並會檢查巢狀資訊。當持續性查詢啟用時，上方向鍵與下方向鍵會在已排名的符合項目間移動。Enter鍵 由目前聚焦的樹狀項目決定行為：若為可執行行動的項目則啟動它，若為無行動的分支則切換展開或摺疊。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_TITLE" Language="zh_Hant_HK">
+      <Text>樹狀項目</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_FUNCTION" Language="zh_Hant_HK">
+      <Text>樹狀項目是樹狀檢視中的單一列，可能是分支或葉節點。分支會播報是否已展開；已展開的分支還會播報可見子項目數量。摺疊分支時會遞迴摺疊其所有子孫項目，以便下次展開時從乾淨的單一層級開始。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_KEYS" Language="zh_Hant_HK">
+      <Text>階層移動由所屬的樹狀檢視負責：右方向鍵展開或進入、左方向鍵摺疊或返回上層、上方向鍵與下方向鍵在可見列間移動。即使分支同時帶有行動，這些指令依然可用。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_ACTION" Language="zh_Hant_HK">
+      <Text>在具有畫面定義行動的樹狀項目上按 Enter鍵 可執行該行動；否則 Enter鍵 會向上傳遞給樹狀檢視以切換分支的展開或摺疊。這代表帶有行動的分支可用 Enter鍵 啟動，並用右方向鍵與左方向鍵展開或摺疊。停用的可執行項目不會運作。</Text>
+    </Replace>
+  </LocalizedText>
+</GameData>

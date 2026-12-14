@@ -1,0 +1,12 @@
+UPDATE LocalizedText SET Text = '底線' WHERE Tag = 'LOC_OPTIONS_KEY_UNDERSCORE' AND Language = 'zh_Hant_HK';
+UPDATE LocalizedText SET Text = '分號' WHERE Tag = 'LOC_OPTIONS_KEY_SEMICOLON' AND Language = 'zh_Hant_HK';
+UPDATE LocalizedText SET Text = '等號' WHERE Tag = 'LOC_OPTIONS_KEY_PLUS' AND Language = 'zh_Hant_HK';
+UPDATE LocalizedText SET Text = '逗號' WHERE Tag = 'LOC_OPTIONS_KEY_COMMA' AND Language = 'zh_Hant_HK';
+UPDATE LocalizedText SET Text = '減號' WHERE Tag = 'LOC_OPTIONS_KEY_MINUS' AND Language = 'zh_Hant_HK';
+UPDATE LocalizedText SET Text = '句號' WHERE Tag = 'LOC_OPTIONS_KEY_PERIOD' AND Language = 'zh_Hant_HK';
+UPDATE LocalizedText SET Text = '斜線' WHERE Tag = 'LOC_OPTIONS_KEY_SLASH' AND Language = 'zh_Hant_HK';
+UPDATE LocalizedText SET Text = '波浪號' WHERE Tag = 'LOC_OPTIONS_KEY_TILDE' AND Language = 'zh_Hant_HK';
+UPDATE LocalizedText SET Text = '左方括號' WHERE Tag = 'LOC_OPTIONS_KEY_LBRACKET' AND Language = 'zh_Hant_HK';
+UPDATE LocalizedText SET Text = '反斜線' WHERE Tag = 'LOC_OPTIONS_KEY_BACKSLASH' AND Language = 'zh_Hant_HK';
+UPDATE LocalizedText SET Text = '右方括號' WHERE Tag = 'LOC_OPTIONS_KEY_RBRACKET' AND Language = 'zh_Hant_HK';
+UPDATE LocalizedText SET Text = '引號' WHERE Tag = 'LOC_OPTIONS_KEY_QUOTE' AND Language = 'zh_Hant_HK';
