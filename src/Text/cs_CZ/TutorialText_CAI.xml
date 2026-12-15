@@ -1,0 +1,964 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <!-- Shared tutorial interface -->
+    <Replace Tag="LOC_CAI_TUTORIAL_SHOW_TUTORIALS" Language="cs_CZ">
+      <Text>Zobrazovat výuku modu</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_SHOW_TUTORIALS_TOOLTIP" Language="cs_CZ">
+      <Text>Zobrazí dosud neviděné výuky modu zpřístupnění, když nastanou související události.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESET" Language="cs_CZ">
+      <Text>Obnovit výuku modu</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESET_TOOLTIP" Language="cs_CZ">
+      <Text>Zpřístupní všechny výuky modu zpřístupnění tak, aby se mohly zobrazit znovu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIALS_RESET" Language="cs_CZ">
+      <Text>Výuky obnoveny</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_SAVE_FAILED" Language="cs_CZ">
+      <Text>Nastavení výuky se nepodařilo uložit.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESCAPE_BLOCKED" Language="cs_CZ">
+      <Text>K zavření výuky použijte Pokračovat</Text>
+    </Replace>
+
+    <!-- Main Menu -->
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_TITLE" Language="cs_CZ">
+      <Text>Rozhraní modu zpřístupnění</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_INTERFACE" Language="cs_CZ">
+      <Text>Vítejte ve hře Civilization VI. Tyto krátké výuky vysvětlují, jak používat každou přístupnou obrazovku, když se s ní poprvé setkáte. Chcete-li je vypnout, zrušte zaškrtnutí volby Zobrazovat výuku modu v některém z dialogů výuky, nebo je později vypněte v Nastavení modu v sekci Rozhraní.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_NESTING" Language="cs_CZ">
+      <Text>Rozhraní je sestaveno z vnořených ovládacích prvků. Většina obrazovek jsou panely obsahující prvky a další kontejnery, jako jsou seznamy, stromy, tabulky, mřížky, grafy, karty a dialogy. Vstup do kontejneru jej přidá do cesty zaměření a opuštění vás vrátí k jeho rodiči.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_FOCUS_SPEECH" Language="cs_CZ">
+      <Text>Při přesunu zaměření mod přečte popisek prvku, roli, hodnotu, pozici, stav a vysvětlivku podle vašeho nastavení.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_NAVIGATION" Language="cs_CZ">
+      <Text>Používejte Tab a Shift plus Tab pro přesun mezi skupinami prvků. V seznamech, stromech, tabulkách, mřížkách a grafech se mezi položkami pohybujte šipkami a na okraje přeskakujte klávesami Home a End. V dialozích přeskočí Home a End na první a poslední prvek. Seznamy a stromy podporují také Page Up a Page Down.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_ACTIVATION" Language="cs_CZ">
+      <Text>Stisknutím Enter nebo Mezerníku aktivujete zaměřený prvek.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_SEARCH" Language="cs_CZ">
+      <Text>V seznamech, stromech, tabulkách, mřížkách a grafech začněte psát pro vyhledání položky. Tabulky prohledávají popisky řádků, zatímco mřížky prohledávají každou buňku a grafy každý viditelný uzel. Backspace smaže poslední napsaný znak a Escape vyhledávání vymaže. Kde je to dostupné, stiskněte Ctrl plus F pro otevření panelu podrobnějšího vyhledávání.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_FOCUSED_WIDGET_READER" Language="cs_CZ">
+      <Text>Čtečka zaměřeného prvku vám umožní poslouchat podrobné informace o prvku, který má právě zaměření, po jednotlivých oddílech. Pomocí Alt plus Nahoru a Alt plus Dolů přejdete na předchozí nebo další oddíl a vyslechnete si jej. Pomocí Alt plus Home a Alt plus End skočíte na první nebo poslední oddíl a vyslechnete si jej.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_HELP" Language="cs_CZ">
+      <Text>Stiskněte Ctrl plus H pro kontextovou Nápovědu ovládání. Stiskněte Shift plus F1 pro přečtení dostupných příkazů zaměřeného prvku.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_SETTINGS" Language="cs_CZ">
+      <Text>Stisknutím F12 otevřete nastavení modu zpřístupnění. Můžete tam změnit předvolby řeči a navigace, vypnout výuky modu nebo je obnovit.</Text>
+    </Replace>
+
+    <!-- Shared screen guidance -->
+    <Replace Tag="LOC_CAI_TUTORIAL_SCREEN_TITLE" Language="cs_CZ">
+      <Text>Výuka: {1_Name}</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_SCREEN_FALLBACK" Language="cs_CZ">
+      <Text>Obrazovka</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARIES_TITLE" Language="cs_CZ">
+      <Text>Výuka: Síň slávy</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARY_DETAILS_TITLE" Language="cs_CZ">
+      <Text>Výuka: Podrobnosti hry v Síni slávy</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_SCREEN_TITLE" Language="cs_CZ">
+      <Text>Výuka: Dodatečný obsah</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_TITLE" Language="cs_CZ">
+      <Text>Výuka: Správa města</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CITY_MANAGEMENT" Language="cs_CZ">
+      <Text>Správa města</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SCANNER" Language="cs_CZ">
+      <Text>Kategorie Správa města ve Skeneru světa seskupuje políčka podle jejich aktuálního stavu. Například zamčená čtvrť se zobrazí pod Zamčená políčka. Kategorie Výnosy uvádí políčko pod každým výnosem, který produkuje, od nejvyšší hodnoty. Chcete-li najít nejlepší políčko pro jídlo, podívejte se na první položku pod Jídlo.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_CITIZENS" Language="cs_CZ">
+      <Text>Pohybujte mapovým kurzorem jako obvykle a vyslechnete si stav každého políčka. Na obdělatelném políčku stiskněte Enter pro uzamčení obyvatele. Pokud políčko není obdělávané, město na něj obyvatele přiřadí. Opětovným stisknutím Enter políčko odemknete a necháte město obyvatele přeřadit.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SPECIALISTS" Language="cs_CZ">
+      <Text>Na čtvrti se sloty specialistů uslyšíte počet přiřazených specialistů a celkový počet slotů. Stisknutím Enter přiřazení změníte a vyslechnete si aktualizovaný počet.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_PURCHASE" Language="cs_CZ">
+      <Text>Na políčku na prodej uslyšíte cenu ve zlatě a zda si jej můžete dovolit. Stisknutím Enter jej okamžitě koupíte.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SWAP" Language="cs_CZ">
+      <Text>Na vyměnitelném políčku stiskněte Ctrl plus Enter pro jeho převedení z jiného vašeho města do tohoto. Klávesou Escape správu města opustíte.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_TITLE" Language="cs_CZ">
+      <Text>Výuka: Přehled města</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_TITLE" Language="cs_CZ">
+      <Text>Výuka: Městské státy</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_CHOOSER_TITLE" Language="cs_CZ">
+      <Text>Výuka: Výběr občanské nauky</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_TITLE" Language="cs_CZ">
+      <Text>Výuka: Strom občanských nauk</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA_TITLE" Language="cs_CZ">
+      <Text>Výuka: Civilopedie</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE_SCREEN_TITLE" Language="cs_CZ">
+      <Text>Výuka: Klima</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_VIEW_TITLE" Language="cs_CZ">
+      <Text>Výuka: Diplomacie</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_DEAL_VIEW_TITLE" Language="cs_CZ">
+      <Text>Výuka: Vyjednávání dohody</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME_TITLE" Language="cs_CZ">
+      <Text>Výuka: Výsledky hry</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ERA_PROGRESS_TITLE" Language="cs_CZ">
+      <Text>Výuka: Pokrok éry</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_TITLE" Language="cs_CZ">
+      <Text>Výuka: Výběr špionážní mise</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_OVERVIEW_TITLE" Language="cs_CZ">
+      <Text>Výuka: Přehled špionáže</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES_TITLE" Language="cs_CZ">
+      <Text>Výuka: Globální suroviny</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_SCREEN_TITLE" Language="cs_CZ">
+      <Text>Výuka: Vláda</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNOR_PANEL_TITLE" Language="cs_CZ">
+      <Text>Výuka: Guvernéři</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNOR_ASSIGNMENT_TITLE" Language="cs_CZ">
+      <Text>Výuka: Přiřazení guvernéra</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_TITLE" Language="cs_CZ">
+      <Text>Výuka: Výjimeční lidé</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS_OVERVIEW_TITLE" Language="cs_CZ">
+      <Text>Výuka: Mistrovská díla</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORK_SHOWCASE_TITLE" Language="cs_CZ">
+      <Text>Výuka: Prezentace mistrovského díla</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_HISTORIC_MOMENTS_TITLE" Language="cs_CZ">
+      <Text>Výuka: Historické okamžiky</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_LIST_TITLE" Language="cs_CZ">
+      <Text>Výuka: Seznam mapových značek</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_EDITOR_TITLE" Language="cs_CZ">
+      <Text>Výuka: Editor mapových značek</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NOTIFICATION_CENTER_TITLE" Language="cs_CZ">
+      <Text>Výuka: Oznámení</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_PANEL_TITLE" Language="cs_CZ">
+      <Text>Výuka: Výroba</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SCREEN_TITLE" Language="cs_CZ">
+      <Text>Výuka: Náboženství</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_SCREEN_TITLE" Language="cs_CZ">
+      <Text>Výuka: Hlášení</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESEARCH_CHOOSER_TITLE" Language="cs_CZ">
+      <Text>Výuka: Výběr výzkumu</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_TITLE" Language="cs_CZ">
+      <Text>Výuka: Strom technologií</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW_TITLE" Language="cs_CZ">
+      <Text>Výuka: Přehled obchodu</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ROUTE_CHOOSER_TITLE" Language="cs_CZ">
+      <Text>Výuka: Výběr obchodní cesty</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ORIGIN_CHOOSER_TITLE" Language="cs_CZ">
+      <Text>Výuka: Výchozí město obchodní cesty</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS_TITLE" Language="cs_CZ">
+      <Text>Výuka: Povýšení jednotky</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_RANKINGS_TITLE" Language="cs_CZ">
+      <Text>Výuka: Světové hodnocení</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAV_LIST" Language="cs_CZ">
+      <Text>V seznamu použijte Nahoru a Dolů pro pohyb o jednu položku, Home a End pro první a poslední položku a Page Up a Page Down pro pohyb po stránkách. Enter nebo Mezerník aktivují tlačítka a položky nabídky. Začněte psát pro vyhledání položky, nebo použijte Ctrl plus F pro panel vyhledávání, pokud jej seznam podporuje.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAV_TREE" Language="cs_CZ">
+      <Text>Ve stromu se Nahoru a Dolů pohybují po viditelných řádcích. Doprava rozbalí nebo vstoupí do potomků; Doleva sbalí nebo se vrátí k rodiči. Home a End se pohybují v aktuální hloubce; Ctrl plus Home a Ctrl plus End přejdou na začátek nebo konec celého stromu. Enter aktivuje koncovou položku nebo přepne rozbalení větve. Page Up a Page Down se pohybují po stránkách. Začněte psát pro vyhledání položky, nebo stiskněte Ctrl plus F pro vyhledávání.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAV_TABS" Language="cs_CZ">
+      <Text>Používejte Tab a Shift plus Tab pro procházení stránek karet. Doleva a Doprava přepínají karty, když je zaměřená lišta karet. Ctrl plus Tab a Ctrl plus Shift plus Tab přepínají karty odkudkoli uvnitř ovládacího prvku karet.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GRID_NAVIGATION" Language="cs_CZ">
+      <Text>V mřížce se Nahoru a Dolů pohybují v rámci aktuální úrovně. Doleva a Doprava přecházejí do sousední úrovně při zachování podobného řádku. Home a End přejdou na první a poslední položku v úrovni. Ctrl plus Home a Ctrl plus End přejdou na první a poslední položku v mřížce. Ctrl plus Doleva a Ctrl plus Doprava přeskakují na předchozí nebo další éru či sloupec. Začněte psát pro prohledání každé buňky.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GRAPH_NAVIGATION" Language="cs_CZ">
+      <Text>V grafovém pohledu následuje Doprava první občanskou nauku nebo technologii odemčenou zaměřenou položkou a Doleva následuje její první předpoklad. Po kterémkoli z těchto přesunů přepínají Nahoru a Dolů další možnosti ze stejného spojení. Když Doleva přistane na položce bez předpokladu, Nahoru a Dolů místo toho přepínají všechny takové kořenové položky. Home a End přejdou na první a poslední aktuální možnost. Ctrl plus Home a Ctrl plus End přejdou na první a poslední kořenovou položku. Začněte psát pro prohledání každého uzlu grafu.</Text>
+    </Replace>
+
+    <!-- Front-end screens -->
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GAME_SUMMARIES" Language="cs_CZ">
+      <Text>Síň slávy</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GAME_SUMMARY_DETAILS" Language="cs_CZ">
+      <Text>Podrobnosti hry v Síni slávy</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_MODS" Language="cs_CZ">
+      <Text>Dodatečný obsah</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARIES_LAYOUT" Language="cs_CZ">
+      <Text>Prvním prvkem je rozbalovací seznam Sada pravidel. Filtruje všechny zobrazené záznamy. Za ním následuje dvoustránkový ovládací prvek karet s kartami Přehled a Historie.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARIES_OVERVIEW" Language="cs_CZ">
+      <Text>Přehled je strom. Pokrok vítězství se rozbaluje na typy vítězství a počty dosažených výher. Pokrok vůdců se rozbaluje na vůdce s počty výher a odehraných her. Další kategorie statistik následují jako rozbalitelné skupiny.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARIES_HISTORY" Language="cs_CZ">
+      <Text>Historie obsahuje seznam dokončených her následovaný rozbalovacím seznamem Seřadit podle. Každá hra uvádí skóre, vůdce, civilizaci, výsledek a počet tahů. Enter otevře obrazovku podrobností dané hry.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARY_DETAILS_OVERVIEW" Language="cs_CZ">
+      <Text>Karta Přehled začíná větví Celkem s celoherními statistikami a herními režimy. Dále obsahuje po jedné větvi pro každého hráče s vůdcem, civilizací, skóre, výsledkem a kategoriemi statistik daného hráče.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARY_DETAILS_REPORTS" Language="cs_CZ">
+      <Text>Karta Hlášení je strom. Pokud existuje více kontextů hlášení, větve kontextů obsahují typy hlášení. Typy hlášení obsahují řádky; krátké řádky se čtou pohromadě, zatímco řádky s více než třemi sloupci se rozbalují na jednotlivé buňky.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARY_DETAILS_GRAPHS" Language="cs_CZ">
+      <Text>Karta Grafy převádí vizuální data grafů na strom změn. Rozbalte hráče a uvidíte pouze tahy, ve kterých se změnila alespoň jedna zaznamenaná hodnota, poté rozbalte tah a přečtěte si hodnoty, které se v něm změnily. Opakující se hodnoty se vynechávají až do své další změny. Hodnoty měst a náboženství uvádějí ve zprávě název příslušného města nebo náboženství.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_OVERVIEW" Language="cs_CZ">
+      <Text>Tato obrazovka má kartu Nainstalované a, pokud je dostupný Steam, kartu Odběry. Klávesa Escape obrazovku zavře a použije stav povolených modů aktuálně vybrané skupiny modů do konfigurace hry.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_INSTALLED" Language="cs_CZ">
+      <Text>Stránka Nainstalované obsahuje v tomto pořadí: strom nainstalovaných modů, rozbalovací seznam Seřadit podle, zaškrtávací políčko Oficiální obsah, zaškrtávací políčko Komunitní obsah, podmíněné zaškrtávací políčko Ignorovat varování o kompatibilitě, rozbalovací seznam Skupina modů, Vytvořit skupinu, Smazat skupinu, Povolit vše a Zakázat vše.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_ROWS" Language="cs_CZ">
+      <Text>Každý mod je jeden řádek stromu. Jeho popisek uvádí název, stav povoleno nebo zakázáno, typ obsahu a případné varování o vlastnictví nebo kompatibilitě. Enter mod povolí nebo zakáže. Doprava rozbalí podrobnosti jen pro čtení, jako je popis, autor, podpora uložených her a hry více hráčů a skutečné závislosti; Doleva je sbalí.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_GROUPS" Language="cs_CZ">
+      <Text>Skupiny modů jsou samostatně uložené konfigurace povolených modů. Přepnutím Skupiny modů v rozbalovacím seznamu změníte, kterou konfiguraci upravujete. Vytvořit skupinu se zeptá na název a zkopíruje povolený stav aktuální skupiny. Smazat skupinu okamžitě smaže vybranou skupinu, pokud ji lze smazat; nevyžaduje potvrzení.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_BULK" Language="cs_CZ">
+      <Text>Seřadit podle nabízí Název a Povoleno. Zaškrtávací políčka Oficiální a Komunitní filtrují strom. Ctrl plus F vyhledává v lokalizovaných názvech a ukázkách modů. Povolit vše a Zakázat vše ovlivňují pouze aktuálně vyfiltrované výsledky včetně vyhledávání a filtrů obsahu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_SUBSCRIPTIONS" Language="cs_CZ">
+      <Text>Stránka Odběry je seznam samotných názvů následovaný tlačítkem Procházet Workshop. Popisek řádku obsahuje stav a informaci o poslední aktualizaci. Průběh stahování se aktualizuje automaticky, aniž by přebíral zaměření.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_BINDINGS" Language="cs_CZ">
+      <Text>Na odběru spustí Enter aktualizaci, pokud je k dispozici; jinak otevře Zobrazit ve Workshopu, pokud je k dispozici. Ctrl plus Enter se vždy pokusí otevřít Zobrazit. Delete zruší odběr a odstraní řádek. Escape zavře dialog Vytvořit skupinu nebo obrazovku Modů.</Text>
+    </Replace>
+
+    <!-- In-game screen names -->
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CITY_OVERVIEW" Language="cs_CZ">
+      <Text>Přehled města</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CITY_STATES" Language="cs_CZ">
+      <Text>Městské státy</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CIVICS_CHOOSER" Language="cs_CZ">
+      <Text>Výběr občanské nauky</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CIVICS_TREE" Language="cs_CZ">
+      <Text>Strom občanských nauk</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CIVILOPEDIA" Language="cs_CZ">
+      <Text>Civilopedie</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CLIMATE" Language="cs_CZ">
+      <Text>Klima</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_DIPLOMACY" Language="cs_CZ">
+      <Text>Diplomacie</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_DEAL" Language="cs_CZ">
+      <Text>Vyjednávání dohody</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_END_GAME" Language="cs_CZ">
+      <Text>Výsledky hry</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_ERA_PROGRESS" Language="cs_CZ">
+      <Text>Pokrok éry</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_ESPIONAGE_CHOOSER" Language="cs_CZ">
+      <Text>Výběr špionážní mise</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_ESPIONAGE_OVERVIEW" Language="cs_CZ">
+      <Text>Přehled špionáže</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GLOBAL_RESOURCES" Language="cs_CZ">
+      <Text>Globální suroviny</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GOVERNMENT" Language="cs_CZ">
+      <Text>Vláda</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GOVERNORS" Language="cs_CZ">
+      <Text>Guvernéři</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GOVERNOR_ASSIGNMENT" Language="cs_CZ">
+      <Text>Přiřazení guvernéra</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GREAT_PEOPLE" Language="cs_CZ">
+      <Text>Výjimeční lidé</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GREAT_WORKS" Language="cs_CZ">
+      <Text>Mistrovská díla</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GREAT_WORK_SHOWCASE" Language="cs_CZ">
+      <Text>Prezentace mistrovského díla</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_HISTORIC_MOMENTS" Language="cs_CZ">
+      <Text>Historické okamžiky</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_MAP_PINS" Language="cs_CZ">
+      <Text>Seznam mapových značek</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_MAP_PIN_EDITOR" Language="cs_CZ">
+      <Text>Editor mapových značek</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_NOTIFICATIONS" Language="cs_CZ">
+      <Text>Oznámení</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_PRODUCTION" Language="cs_CZ">
+      <Text>Výroba</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_RELIGION" Language="cs_CZ">
+      <Text>Náboženství</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_REPORTS" Language="cs_CZ">
+      <Text>Hlášení</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_RESEARCH" Language="cs_CZ">
+      <Text>Výběr výzkumu</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_TECH_TREE" Language="cs_CZ">
+      <Text>Strom technologií</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_TRADE_OVERVIEW" Language="cs_CZ">
+      <Text>Přehled obchodu</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_TRADE_ROUTE" Language="cs_CZ">
+      <Text>Výběr obchodní cesty</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_TRADE_ORIGIN" Language="cs_CZ">
+      <Text>Výchozí město obchodní cesty</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_UNIT_PROMOTIONS" Language="cs_CZ">
+      <Text>Povýšení jednotky</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WORLD_RANKINGS" Language="cs_CZ">
+      <Text>Světové hodnocení</Text>
+    </Replace>
+
+    <!-- In-game screen tutorials -->
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW" Language="cs_CZ">
+      <Text>Tato obrazovka je jeden strom podrobností města následovaný tlačítkem Přejmenovat město, pokud je přejmenování povoleno.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_LAYOUT" Language="cs_CZ">
+      <Text>Oddíly nejvyšší úrovně stromu jsou Obyvatelé, Budovy, Náboženství, Loajálnost (pokud je dostupná) a Energie (pokud je dostupná). Obyvatelé obsahují jídlo, růst, ubytování, vymoženosti, obdělávaná políčka a podrobnosti výnosů. Budovy obsahují čtvrtě, jejich budovy a divy. Zbývající oddíly obsahují své úplné živé rozpisy.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_ACTIONS" Language="cs_CZ">
+      <Text>Rozbalujte oddíly a řádky, abyste si přečetli jejich podrobnosti. Klávesou Tab přejdete za strom na Přejmenovat město. Editor přejmenování používá Enter pro potvrzení a Escape pro zrušení. Escape mimo editor zavře přehled.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES" Language="cs_CZ">
+      <Text>Výchozí tabulkový pohled má jeden řádek pro každý poznaný městský stát. Jeho sloupce porovnávají typ, váš vztah, vaše vyslance a bonusy, současného suzeréna, aktivní úkoly, cizí vztahy a cizí vliv. Zaměření libovolné buňky vybere daný městský stát a aktualizuje ovládací prvky následující za tabulkou.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_SECTIONS" Language="cs_CZ">
+      <Text>Pomocí záhlaví tabulky městské státy seřadíte. Buňka Vyslanci uvádí počet vašich vyslanců následovaný rozpisem bonusů za 1, 3, 6 vyslanců a bonus Suzeréna. Aktivní úkoly uvádějí počet a popis každého úkolu. Cizí vztahy spojují vztahy všech poznaných nehráčských civilizací a městských států, přičemž nejprve uvádějí ty ve válce s městským státem a každou skupinu řadí abecedně. Každá známá cizí civilizace s vyslanci má také vlastní sloupec vlivu, zatímco nepoznané civilizace zůstávají anonymní v jednom společném sloupci vlivu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_ENVOYS" Language="cs_CZ">
+      <Text>Na libovolné datové buňce tabulky odebere Shift plus Doleva jednoho čekajícího vyslance a Shift plus Doprava jednoho přidá. Ctrl plus Enter potvrdí všechny čekající změny vyslanců. Posuvník Vyslanci a tlačítko Potvrdit vyslance za tabulkou nabízejí tytéž operace.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_ACTIONS" Language="cs_CZ">
+      <Text>Za ovládacími prvky vyslanců jsou Zobrazit městský stát, Vyhlásit válku nebo Uzavřít mír, Půjčit vojsko (pokud je dostupné) a tlačítko pro přepnutí pohledu. Stromový pohled začíná rozbalovacím seznamem Seřadit městské státy podle a poté jedním rozbalitelným řádkem pro každý městský stát se stavem vztahu a oddíly bonusů, vlivu, úkolů a vztahů. Rozbalovací seznam nabízí přirozené pořadí a dvě jasně popsané volby pro každý aktuální sloupec tabulky, například od A do Z, nejprve ve válce nebo nejvíce první. Záhlaví tabulky používají stejné popisy a oba pohledy sdílejí zvolené řazení. Alt plus 1 vybere tabulkový pohled a Alt plus 2 vybere stromový pohled; zvolený pohled si hra pamatuje. Enter aktivuje zaměřené tlačítko. Escape obrazovku zavře.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_CHOOSER" Language="cs_CZ">
+      <Text>První strom obsahuje dostupné občanské nauky. Druhý strom obsahuje aktuální občanskou nauku a zařazené občanské nauky, pokud fronta není prázdná. Každá občanská nauka se rozbaluje na položky, které odemyká. Třetí ovládací prvek otevírá celý Strom občanských nauk.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_CHOOSER_ACTIONS" Language="cs_CZ">
+      <Text>Enter na dostupné občanské nauce ji nastaví jako aktuální. Aktuální a zařazené řádky jsou jen pro čtení a prohlížení; tento výběr záměrně nepřidává zkratku pro frontu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_CHOOSER_BINDINGS" Language="cs_CZ">
+      <Text>Shift plus Enter na odhalené občanské nauce otevře její článek v Civilopedii. Klávesou Tab přejdete z dostupných občanských nauk na strom fronty a poté na Otevřít Strom občanských nauk.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_LAYOUT" Language="cs_CZ">
+      <Text>Ovládací prvky se zobrazují v tomto pořadí: aktivní mřížkový, grafový nebo stromový pohled občanských nauk, seznam Odemčení v mřížkovém a grafovém pohledu, seznam filtrů, seznam aktuální a zařazených občanských nauk (pokud není prázdný), strom vlády a nasazených politik a rozbalovací seznam Pohled.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_VIEWS" Language="cs_CZ">
+      <Text>Rozbalovací seznam Pohled obsahuje v tomto pořadí Mřížku, Graf a Strom. Mřížka uspořádává éry jako sloupce, úrovně předpokladů zleva doprava a občanské nauky svisle v každé úrovni. Graf sleduje přímo vazby předpokladů. Strom nabízí hierarchii éra, úroveň, občanská nauka. Alt plus 1 vybere Mřížku, Alt plus 2 vybere Graf a Alt plus 3 vybere Strom. Přepnutí pohledu zachová zaměření na stejné občanské nauce, pokud je to možné, a zvolený pohled se zapamatuje pro příští otevření Stromu občanských nauk.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_TREE_VIEW" Language="cs_CZ">
+      <Text>Ve stromovém pohledu rozbalením éry odkryjete její již rozbalené úrovně a poté občanské nauky. Potomci občanské nauky obsahují Odemčení, Předpoklady, Vede k a vypočítanou cestu k této občanské nauce. Aktivováním odkazu na něj přeskočíte. Klávesou Backspace se vrátíte zpět přes předchozí přeskoky na odkazy.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_ACTIONS" Language="cs_CZ">
+      <Text>Enter na vyzkoumatelné občanské nauce ji nastaví jako aktuální. Ctrl plus Enter ji připojí na konec fronty občanských nauk. Shift plus Enter otevře její článek v Civilopedii. Stejné tři zkratky fungují v mřížkovém i grafovém pohledu a ve výsledcích filtrů. Enter na řádku fronty přeskočí na danou občanskou nauku; Shift plus Enter otevře její článek.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_FILTERS" Language="cs_CZ">
+      <Text>Enter na filtru otevře dočasný seznam výsledků. Ve výsledcích Enter seznam zavře a přeskočí na občanskou nauku, Ctrl plus Enter ji zařadí do fronty, Shift plus Enter otevře Civilopedii a Escape výsledky zavře a vymaže filtr. Ctrl plus F prohledává občanské nauky pomocí herního indexu občanských nauk z jakéhokoli hlavního pohledu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_GOVERNMENT" Language="cs_CZ">
+      <Text>V mřížkovém nebo grafovém pohledu zaměření občanské nauky aktualizuje sousední seznam Odemčení pro danou občanskou nauku. Popisek stromu vlády shrnuje současnou vládu a počty slotů. Rozbalte jeho řádky Vojenské, Ekonomické, Diplomatické a Divoké karty, abyste si prohlédli každý slot a nasazenou politiku.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA" Language="cs_CZ">
+      <Text>Civilopedie má tři sourozenecké prvky: strom Oddíly, strom Článek a seznam Historie. Klávesou Tab se mezi nimi přepíná.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA_LAYOUT" Language="cs_CZ">
+      <Text>Strom Oddíly obsahuje kategorie a stránky. Zaměření stránky ji načte. Strom Článek obsahuje nadpisy, odstavce, skupiny statistik, citáty a odkazy na související stránky. Aktivování související stránky nebo záznamu v historii načte příslušný článek.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA_SEARCH" Language="cs_CZ">
+      <Text>Ctrl plus F na stromu Oddíly provádí fulltextové vyhledávání v Civilopedii podle celého dotazu včetně textu článků. Výsledky vyhledávání otevřou odpovídající stránku. Seznam Historie zaznamenává navštívené stránky.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA_BINDINGS" Language="cs_CZ">
+      <Text>Alt plus Doleva přechází zpět a Alt plus Doprava vpřed v historii článků. Klávesou Escape Civilopedii zavřete.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE" Language="cs_CZ">
+      <Text>Obrazovka Klima má karty Přehled, Úrovně CO2 a Historie událostí.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE_OVERVIEW" Language="cs_CZ">
+      <Text>Přehled je strom obsahující současnou klimatickou fázi a její účinky, přispívající CO2 a teplotu, nastavení intenzity katastrof, předpovědi pro každý typ katastrofy, polární led a stav hladiny moře.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE_CO2" Language="cs_CZ">
+      <Text>Úrovně CO2 jsou strom seskupený nejprve podle civilizace a poté podle suroviny. Zahrnují vaše příspěvky podle surovin i známé globální přispěvatele s aktuálními součty.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE_HISTORY" Language="cs_CZ">
+      <Text>Historie událostí je chronologický strom. Klávesou Doprava rozbalíte řádek katastrofy a vstoupíte do podrobností ukazujících, co přesně bylo přidáno, poškozeno, odstraněno, změněno nebo ztraceno. Stisknutím Enter na řádku katastrofy přesunete Navigační kurzor na výchozí políčko události, i když má řádek rozbalitelné podrobnosti. Stisknutím Enter na zasažené položce přesunete kurzor na políčko této položky. Tyto přeskoky obrazovku nezavírají. Lokalizované a odhalené události uvádějí svůj směr od kurzoru. Doleva řádek sbalí a Escape obrazovku Klima zavře.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_OVERVIEW" Language="cs_CZ">
+      <Text>Běžný přehled obsahuje strom Vůdci následovaný seznamem Akce. Zaměření jiného vůdce vybere tohoto vůdce ve hře a aktualizuje následující akce.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_FLOW" Language="cs_CZ">
+      <Text>Rozbalte vůdce a prohlédněte si všechny známé zpravodajské oddíly včetně vztahů, přístupu, agend, dohod, drbů, spojenectví, mimořádných událostí, křivd, vlády a údajů o tajných společnostech, pokud jsou dostupné. Některé zpravodajské oddíly mají další rozbalitelné rozpisy a referenční řádky.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_CONVERSATION" Language="cs_CZ">
+      <Text>Když diplomacie přejde do režimu rozhovoru, přehled se skryje a nahradí jej seznam rozhovoru. Obsahuje prohlášení vůdce, důvod a vaše dostupné odpovědi. Enter nebo Mezerník odpověď aktivují. Během animace vůdce rozhraní tiše vyčká, dokud se nezpřístupní ovládací prvky rozhovoru.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_NAVIGATION" Language="cs_CZ">
+      <Text>Ve stromu Vůdci používejte plnou stromovou navigaci a poté klávesou Tab přejděte na Akce. Akce může být tlačítko nebo podnabídka; Doprava nebo Enter podnabídku otevřou, Doleva ji zavře a Nahoru nebo Dolů se v ní pohybují. Escape dodržuje běžné chování ukončení diplomacie nebo rozhovoru ve hře.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_LAYOUT" Language="cs_CZ">
+      <Text>Dohoda má karty Moje nabídka a Jejich nabídka. Každá stránka obsahuje v tomto pořadí strom Nabídky, strom Inventář a seznam Akce. Obě stránky zobrazují opačné strany téže živé dohody.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_EDITING" Language="cs_CZ">
+      <Text>Inventář je seskupen podle typu obchodované položky, jako je zlato, suroviny, dohody, města, Mistrovská díla nebo zajatci, pokud jsou k dispozici. Enter na položce inventáře ji přidá. Položky vyžadující množství, dobu trvání, město nebo jinou volbu otevřou editor nebo seznam voleb; Enter potvrdí a Escape tento dočasný editor zruší.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_BINDINGS" Language="cs_CZ">
+      <Text>V Nabídkách odstraní Delete zaměřenou nabízenou položku. Shift plus Delete přestane nabízet položku, kterou od vás druhý vůdce požadoval. Doprava rozbalí nabízené položky obsahující podrobnosti města nebo jiné podřízené údaje; Doleva je sbalí. Ctrl plus Tab přepíná mezi Moje nabídka a Jejich nabídka.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_ACTIONS" Language="cs_CZ">
+      <Text>Klávesou Tab přejdete za Inventář na Akce. První zakázaný řádek čte aktuální reakci vůdce. Následující živá tlačítka mohou zahrnovat Přijmout dohodu, Požadovat, Co spravedlivější nabídka?, Odmítnout dohodu a Pokračovat ve hře.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_NAVIGATION" Language="cs_CZ">
+      <Text>Používejte stromovou navigaci v Nabídkách a Inventáři, navigaci v seznamu v Akcích a Tab mezi těmito třemi skupinami. Enter nebo Mezerník aktivují dostupné prvky. Escape nejprve zavře dočasný editor; jinak použije běžnou cestu opuštění dohody ve hře.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME" Language="cs_CZ">
+      <Text>Panel konce hry obsahuje Výsledky, Hodnocení (pokud je podporováno), Grafy a herní Chat více hráčů (pokud je dostupný), následované živými akčními tlačítky konce hry.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME_RESULTS" Language="cs_CZ">
+      <Text>Výsledky jsou seznam obsahující hlášení vítězství nebo porážky, informace o vítězi a civilizaci, popis vítězství a další výsledkový text. Hodnocení je seznam obsahující hranice skóre, vaše skóre s citátem a odpovídající výrok historického vůdce.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME_REPLAY" Language="cs_CZ">
+      <Text>Grafy jsou tříúrovňový strom: hráč, tah a poté každá zaznamenaná datová řada a hodnota pro daný tah. Hráči a tahy bez dat se vynechávají. Použijte plnou stromovou navigaci k prohlédnutí celého záznamu hry.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME_CHAT_ACTIONS" Language="cs_CZ">
+      <Text>Chat obsahuje textové pole pro zprávu, rozbalovací seznam cíle a seznam historie; Enter v textovém poli zprávu odešle. Za kartami mohou dostupné akce zahrnovat Přehrát video, Historické okamžiky, Exportovat historii, Pozorovat, Hlavní nabídka, Další hráč a Ještě jeden tah.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ERA_PROGRESS" Language="cs_CZ">
+      <Text>Tato obrazovka je jeden strom. Klávesou Escape ji zavřete.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ERA_PROGRESS_LAYOUT" Language="cs_CZ">
+      <Text>Strom začíná souhrnem skóre éry a informacemi o předchozím zasvěcení nebo věku. Dále podle potřeby obsahuje oddíly hranic a zasvěcení pro Temný, Běžný a Zlatý věk, následované informacemi o stavu éry známých civilizací.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_MODES" Language="cs_CZ">
+      <Text>Výběr špionážní mise má dva oddělené režimy a pro navigaci je vždy dostupný pouze ten aktuální. Režim cílového města je strom pro přiřazení špiona do města. Režim mise je seznam pro volbu toho, co bude dělat špion již usazený ve městě. Panel oznámí aktuální režim a při změně režimu přesune zaměření na správný strom nebo seznam.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_DESTINATIONS" Language="cs_CZ">
+      <Text>V režimu cílového města označuje každý řádek stromu město a jeho civilizaci a vyznačuje hlavní města. Jeho popisek uvádí dobu cesty a usazení, počet možných misí a dokončené čtvrtě města bez divů. Dostupná města se řídí živými pravidly hry včetně viditelnosti, diplomatických omezení a pravidel rozšíření pro Svobodná města.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_PREVIEWS" Language="cs_CZ">
+      <Text>Stisknutím Doprava na řádku cílového města rozbalíte jeho potomky jen pro čtení s náhledy možných misí. Tyto náhledy uvádějí operaci a případně její cílovou čtvrť, trvání, pravděpodobnost úspěchu, podrobnosti účinku nebo důvody nedostupnosti. Slouží pouze k informaci; výběr cílového města se provádí na samotném řádku města.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_PLACEMENT" Language="cs_CZ">
+      <Text>Aktivováním řádku města vyberete tento cíl, přesunete tam herní kameru a otevřete Potvrzení umístění špiona. Zkontrolujte souhrn města a načasování a poté zvolte Potvrdit nebo Znovu vybrat cíl. Potvrdit vyšle špiona na cestu a k usazení v jiném městě. Pokud potvrdíte místní město, ve kterém už špion působí, výběr se přepne do režimu mise, abyste mohli místo toho vybrat čtvrť pro Kontrašpionáž. Znovu vybrat cíl nebo Escape vás vrátí do stromu cílových měst bez potvrzení.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_MISSIONS" Language="cs_CZ">
+      <Text>Režim mise obsahuje jeden seznam živých tlačítek misí pro aktuální město špiona; strom cílových měst je skrytý. Panel také oznamuje, zda je aktivní Získání inf. zdrojů, a pokud ano, kolik tahů zbývá. V cizím městě každá mise uvádí svou operaci, případnou cílovou čtvrť, trvání a pravděpodobnost úspěchu, s úplnými podrobnostmi mise v popisku. Zakázané mise zůstávají čitelné a jejich popisky vysvětlují, proč je nelze zahájit.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_MISSION_ACTIONS" Language="cs_CZ">
+      <Text>Aktivování povolené útočné mise otevře samostatné nativní potvrzovací okno mise; samotný výběr řádku v seznamu misi ještě nespustí. Projděte si zadání mise, trvání, možné výsledky a šance na úspěch a poté zvolte Přijmout misi nebo Zrušit. V jednom z vašich vlastních měst uvádí režim mise místo toho Kontrašpionáž jednou pro každou platnou čtvrť. Aktivování řádku Kontrašpionáž danou čtvrť okamžitě přiřadí a neotevírá potvrzovací okno.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_CLOSE" Language="cs_CZ">
+      <Text>Stisknutím Escape na hlavním stromu cílových měst nebo seznamu misí zavřete Výběr špionážní mise bez provedení další volby.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_OVERVIEW" Language="cs_CZ">
+      <Text>Karta Agenti i karta Historie misí obsahují každá strom. Karta Agenti má v Gathering Storm také tlačítko Zobrazit podrobnosti města.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_OVERVIEW_OPERATIVES" Language="cs_CZ">
+      <Text>Karta Agenti seskupuje špiony na cestě, zajaté vlastní špiony a města. Řádky měst obsahují přiřazené špiony a podrobnosti o jejich misi, povýšení a stavu. Historie misí seskupuje dokončenou činnost podle zajatých nepřátelských agentů a místa mise.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_OVERVIEW_BINDINGS" Language="cs_CZ">
+      <Text>Na podporovaných řádcích měst nebo špionů otevře Ctrl plus Enter podrobnosti daného města. Tlačítko Zobrazit podrobnosti města provádí tutéž akci pro vybranou polohu. Na řádku zajatého špiona spustí Enter obchodování za zajatého agenta. Escape obrazovku zavře.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES" Language="cs_CZ">
+      <Text>Tato obrazovka se ve výchozím nastavení otevírá jako tříditelná srovnávací tabulka. Stiskněte Alt plus 2 pro stromový pohled, nebo Alt plus 1 pro návrat k tabulce. Zvolený pohled si hra pamatuje.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES_LAYOUT" Language="cs_CZ">
+      <Text>Každý řádek tabulky je jedna surovina. První sloupce uvádějí její název, třídu a celkové množství, následované jedním sloupcem množství pro každou známou civilizaci. Strom seskupuje tytéž suroviny podle třídy a zachovává podrobnosti o vlastnících.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES_ACTIONS" Language="cs_CZ">
+      <Text>V tabulce stiskněte Enter nebo Mezerník ve sloupci civilizace pro zavření Globálních surovin a otevření Diplomacie s daným vůdcem. Ve stromu stiskněte Enter na řádku vůdce pro tutéž akci.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES_SORT" Language="cs_CZ">
+      <Text>Aktivováním tříditelného záhlaví tabulky přepnete jeho řazení. Stromový pohled má jeden rozbalovací seznam Seřadit suroviny podle s přirozeným pořadím, oběma směry názvu, oběma směry celkového množství a oběma směry množství pro každou známou civilizaci. Escape obrazovku zavře.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT" Language="cs_CZ">
+      <Text>Mimo scénář Piráti má tato obrazovka karty Vlády a Politiky. Ve scénáři Piráti je rozvržení politik využito pro tři sloty relikvií.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_GOVERNMENTS" Language="cs_CZ">
+      <Text>Vlády jsou plochý seznam. Každý řádek uvádí úroveň, skladbu slotů politik, bonusy, informace o dědictví, požadavky k odemčení a aktuální stav. Enter přijme dostupnou vládu. Shift plus Enter otevře její článek v Civilopedii.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_POLICIES" Language="cs_CZ">
+      <Text>Politiky jsou strom řádků politik a slotů. Enter na slotu otevře dočasný strom výběru politiky seskupený podle kategorií Vojenské, Ekonomické, Diplomatické a Divoké karty podle situace. Enter na politice ji přiřadí a zavře výběr; Escape výběr zruší.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_POLICY_ACTIONS" Language="cs_CZ">
+      <Text>Na obsazeném slotu odstraní Delete politiku a Shift plus Enter otevře její článek v Civilopedii. Položky ve výběru politik rovněž podporují Shift plus Enter pro Civilopedii. Sloty zůstávají čitelné i tehdy, když jsou změny zamčené, ale aktivace vysvětlí nebo respektuje živý zámek.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_BOTTOM_ACTIONS" Language="cs_CZ">
+      <Text>Za stromem politik jsou Potvrdit politiky, Zobrazit všechny politiky a akce související s odemčením, pokud jsou dostupné. Zobrazit všechny politiky otevře další kategorizovaný strom; Escape jej zavře. Potvrdit použije celé uspořádání slotů a pokud je zakázáno, vysvětlí prázdné sloty nebo nezměněnou sadu politik.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS" Language="cs_CZ">
+      <Text>Tato obrazovka začíná tříditelnou tabulkou Guvernéři následovanou mřížkou Povýšení nebo seznamem Povýšení pro tajné guvernéry. Alt plus 2 vybere stromový pohled a Alt plus 1 vrátí tabulkový pohled. Viditelný je vždy jen pohled povýšení odpovídající zaměřenému guvernérovi.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS_TREE" Language="cs_CZ">
+      <Text>Tabulka porovnává Název, Stav, nativní statistiku rychlosti usazení, nativní statistiku tlaku identity a Získaná povýšení. Popisek buňky Název obsahuje titul guvernéra, popis a základní schopnost; ostatní sloupce je neopakují. Alternativní strom začíná rozbalovacím seznamem Seřadit guvernéry podle a umožňuje rozbalit jmenovaného guvernéra pro prohlédnutí získaných povýšení. Seřazená záhlaví tabulky i volby rozbalovacího seznamu popisují své skutečné pořadí, například nejprve aktivní, nejrychlejší první nebo nejvíce první. Oba pohledy sdílejí stejné řazení. Zaměření guvernéra v kterémkoli pohledu aktualizuje sousední pohled povýšení.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS_PROMOTION_GRID" Language="cs_CZ">
+      <Text>U běžných guvernérů používají povýšení mřížku. Prvním sloupcem je Základní schopnost a další sloupce jsou úrovně povýšení. Používejte navigaci mřížky pro sledování postupu napříč úrovněmi. Dostupné buňky otevřou potvrzovací dialog; získané, zamčené, základní a jen pro čtení určené buňky zůstávají čitelné, ale neaktivují se.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS_SECRET_VIEW" Language="cs_CZ">
+      <Text>Tajní guvernéři používají plochý seznam Povýšení, protože jejich tituly mohou být skryté místo uspořádání do viditelného stromu postupu. Skryté položky zůstávají čitelné jako neodhalené spolu s živým vysvětlením odemčení ze hry.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS_ACTIONS" Language="cs_CZ">
+      <Text>Enter na libovolné buňce tabulky guvernérů nebo na řádku stromu guvernérů provede jeho živou akci, například jmenovat, přiřadit nebo přeřadit. Totéž na dostupné tajné společnosti vás k ní připojí. Tab přesune zaměření ze seznamu guvernérů na aktuálně viditelnou mřížku nebo seznam povýšení. Enter na dostupném povýšení otevře potvrzovací dialog.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNOR_ASSIGNMENT" Language="cs_CZ">
+      <Text>Tento výběr je seznam měst pro guvernéra, který je právě přiřazován nebo přeřazován. Každý řádek uvádí město, aktuální stav guvernéra, informace o usazení a omezení přiřazení.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNOR_ASSIGNMENT_CONFIRM" Language="cs_CZ">
+      <Text>Enter vybere město a otevře souhrnný dialog s tlačítky Potvrdit a Vybrat znovu. Potvrdit uloží přiřazení; Vybrat znovu vrátí na seznam měst; Escape zruší dialog nebo výběr.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE" Language="cs_CZ">
+      <Text>Obrazovka má karty Výjimeční lidé, Dříve najatí a, pokud je aktivní režim Hrdinové a legendy, kartu Hrdinové.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_CURRENT" Language="cs_CZ">
+      <Text>Karta Výjimeční lidé se ve výchozím nastavení otevírá jako srovnávací tabulka. Řádky jsou civilizace a sloupce jsou aktuální Výjimeční lidé. Každý sloupec Výjimečné osobnosti uvádí osobu, třídu, éru, schopnosti, nabití, požadavky na aktivaci a případné omezení najmutí. Každá datová buňka uvádí aktuální body dané civilizace, cenu najmutí a body za tah. Alt plus 2 přepne na stromový pohled, kde Seřadit civilizace podle nabízí přirozené pořadí, název civilizace od A do Z nebo od Z do A a každou třídu Výjimečných lidí od nejnižšího nebo nejvyššího pokroku. Seřazená záhlaví tabulky používají stejné popisy. Alt plus 1 vrátí tabulku. Oba pohledy sdílejí zvolené řazení. Zaměření sloupce Výjimečné osobnosti aktualizuje životopis jen pro čtení a akční tlačítka za aktuálním pohledem.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_ACTIONS" Language="cs_CZ">
+      <Text>V obou pohledech Enter nebo Mezerník na najmutelné Výjimečné osobnosti tuto osobnost najme; jinak přečte váš pokrok. Delete osobnost přenechá, pokud je přenechání dostupné. V tabulce se tyto příkazy řídí zaměřeným sloupcem Výjimečné osobnosti bez ohledu na to, který řádek civilizace je zaměřen. Za aktuálním pohledem jsou kontextové akce Najmout, Přenechat, Mecenášství za zlato a Mecenášství za víru, následované polem životopisu a tlačítkem přepnutí pohledu. Nedostupné kontextové akce jsou skryté.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_PAST" Language="cs_CZ">
+      <Text>Karta Dříve najatí je plochý seznam získaných Výjimečných lidí, jejich třídy, najímající civilizace a příslušného stavu. Slouží pouze k prohlížení.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_HEROES" Language="cs_CZ">
+      <Text>Karta Hrdinové se ve výchozím nastavení otevírá jako tříditelná tabulka se sloupci Název, Stav, Životnost, Pohyb, Síla, Síla na dálku, Dosah útoku, Nabití, Pasivní schopnosti a Příkazy. Alt plus 2 přepne na podrobný seznam následovaný rozbalovacím seznamem Seřadit hrdiny; Alt plus 1 vrátí tabulku a zvolený pohled se pamatuje. Filtr hrdinů neexistuje. Oba pohledy sdílejí zvolené řazení. Enter nebo Mezerník provede živou akci hrdiny, Shift plus Enter otevře článek zaměřeného hrdiny v Civilopedii a Povolat zpět za víru následuje za aktuálním pohledem, pokud je dostupné.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS" Language="cs_CZ">
+      <Text>Přehled obsahuje strom Mistrovských děl následovaný tlačítky Zobrazit mistrovské dílo, Zobrazit galerii a zaškrtávacím políčkem Seskupit podle budov.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS_GROUPING" Language="cs_CZ">
+      <Text>S vypnutou volbou Seskupit podle budov je strom uspořádán jako Město, Budova a poté Sloty. Se zapnutou volbou je uspořádán jako Typ budovy, Výskyt ve městě a poté Sloty. Výskyty budov uvádějí výnosy, turismus, pokrok tematického bonusu a směr od Navigačního kurzoru.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS_SLOTS" Language="cs_CZ">
+      <Text>Každý slot uvádí svůj typ slotu a vložené Mistrovské dílo. Jeho popisek zahrnuje podrobnosti o díle, soulad s tématem a případný zámek přesunu. Enter otevře dočasný strom výběru kompatibilních děl seskupený podle opačné hierarchie měst nebo budov; Enter na díle jej přesune a Escape zruší.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS_ACTIONS" Language="cs_CZ">
+      <Text>Ctrl plus Enter na zaplněném slotu otevře prezentaci daného díla. Zobrazit mistrovské dílo otevře naposledy zaměřený zaplněný slot, Zobrazit galerii otevře herní galerii a zaškrtávací políčko přestaví hierarchii. Enter na výskytu budovy přesune mapový kurzor na ni bez zavření přehledu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORK_SHOWCASE" Language="cs_CZ">
+      <Text>Prezentace obsahuje jeden úplný řádek podrobností následovaný tlačítky Předchozí, Další a Zpět, pokud jsou tyto akce dostupné.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORK_SHOWCASE_BINDINGS" Language="cs_CZ">
+      <Text>Doleva nebo Nahoru vybere předchozí Mistrovské dílo. Doprava nebo Dolů vybere další. Tlačítka provádějí tytéž akce. Zpět vás vrátí do přehledu a zastaví zvuk prezentace stejně jako v běžné hře.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_HISTORIC_MOMENTS" Language="cs_CZ">
+      <Text>Tato obrazovka je jeden chronologický strom. Klávesou Escape ji zavřete.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_HISTORIC_MOMENTS_LAYOUT" Language="cs_CZ">
+      <Text>Řádky nejvyšší úrovně jsou éry. Každá éra obsahuje skupiny Významné okamžiky a Menší okamžiky, pokud existují. Jejich potomci jsou záznamy okamžiků jen pro čtení obsahující zaznamenaný název, popis, datum, skóre éry a další živé podrobnosti.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PINS" Language="cs_CZ">
+      <Text>Toto je seznam všech Mapových značek, které vidíte, včetně značek vlastněných jinými hráči, pokud to sdílená viditelnost dovoluje.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PINS_ACTIONS" Language="cs_CZ">
+      <Text>Enter přesune Navigační kurzor na zaměřenou značku. Na vaší vlastní značce otevře Ctrl plus Enter editor a Delete otevře potvrzení smazání Ano nebo Ne. Značky vlastněné jinými hráči nelze upravovat ani mazat.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PINS_BINDINGS" Language="cs_CZ">
+      <Text>Escape seznam značek zavře. V dialogu smazání Enter aktivuje zaměřenou odpověď a Escape vybere Ne.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_EDITOR" Language="cs_CZ">
+      <Text>Editor vytváří nebo upravuje jednu Mapovou značku. Která pole a tlačítka se zobrazí, závisí na tom, zda je značka nová, stávající, místní nebo sdílená.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_EDITOR_LAYOUT" Language="cs_CZ">
+      <Text>Ovládací prvky se zobrazují v tomto pořadí: textové pole Název (pokud je upravitelné), rozbalovací seznam Ikona, rozbalovací seznam Viditelnost pro hru více hráčů (pokud je dostupný), Potvrdit, Sdílet do chatu (pokud je dostupné) a Smazat u stávající místní značky.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_EDITOR_BINDINGS" Language="cs_CZ">
+      <Text>Enter potvrdí textové pole nebo aktivuje zaměřený prvek. Ctrl plus Enter potvrdí celou značku odkudkoli z editoru. Escape zruší změny a zavře. Rozbalovací seznamy používají Enter pro otevření, šipky pro výběr, Enter pro potvrzení a Escape pro zavření beze změny.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NOTIFICATIONS" Language="cs_CZ">
+      <Text>Karta Oznámení je strom. Jednotlivá oznámení se zobrazují přímo; více oznámení jednoho typu se zobrazuje uvnitř rozbalitelné skupiny.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NOTIFICATIONS_ACTIONS" Language="cs_CZ">
+      <Text>Enter nebo Mezerník aktivuje oznámení pomocí jeho běžné herní akce. Delete zavře zaměřené oznámení, pokud je to dovoleno. Delete na skupině zavře všechna zavíratelná oznámení v dané skupině. Popisky uvádějí typ, možnost zavření, tah vypršení a podrobnosti o poloze, pokud jsou známé.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MESSAGES" Language="cs_CZ">
+      <Text>Karta Zprávy je seznam historie následovaný rozbalovacím seznamem filtru typu a tlačítkem Kopírovat zásobník zpráv. Řádky zpráv mohou být text jen pro čtení nebo aktivovatelné odkazy na polohu na mapě; Enter na aktivovatelné zprávě přeskočí na její polohu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MESSAGES_ACTIONS" Language="cs_CZ">
+      <Text>Změnou filtru zobrazíte požadované typy zpráv. Kopírovat zásobník zpráv zkopíruje aktuálně vyfiltrovanou přístupnou historii do schránky. Escape zavře Centrum oznámení.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_OVERVIEW" Language="cs_CZ">
+      <Text>Tento panel ovládá výrobu a nákupy vybraného města. Jeho kartami jsou Výroba, Nákup za zlato, Nákup za víru (pokud je dostupný) a Fronta.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_LAYOUT" Language="cs_CZ">
+      <Text>Každá stránka je strom kategorií a položek. Rozbalení položky odkryje bonusy a odemčení, pokud jsou k dispozici. Za ovládacím prvkem karet jsou seznam měst a rozbalovací seznam Seřadit podle.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_BINDINGS" Language="cs_CZ">
+      <Text>Enter na položce ji vyrobí nebo koupí. U položek Výroby ji Ctrl plus Enter připojí na konec fronty. Shift plus Enter otevře její článek v Civilopedii. Alt plus Doleva a Alt plus Doprava vyberou předchozí nebo další město. Zaměření řádku města toto město vybere a aktualizuje panel.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION" Language="cs_CZ">
+      <Text>Tato obrazovka se přepíná mezi stromem přehledu náboženství a panelem založení nebo posílení náboženství. Viditelný je vždy jen pohled odpovídající aktuálnímu stavu náboženství.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_OVERVIEW" Language="cs_CZ">
+      <Text>Přehled začíná vaším náboženstvím, pokud bylo založeno, následovaným ostatními známými náboženstvími. Každý řádek náboženství obsahuje oddíly Přesvědčení, Města a Náboženské jednotky s živými podrobnostmi o stoupencích, tlaku, většině, jednotkách a přesvědčeních.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_CITY_FILTERS" Language="cs_CZ">
+      <Text>Uvnitř Měst jsou filtrační větve Následují toto náboženství a Náboženství přítomno obsahující města, která odpovídají danému filtru. Řádky měst lze rozbalit na úplný náboženský rozpis daného města.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_OPEN" Language="cs_CZ">
+      <Text>Nastavení náboženství se objeví poté, co získáte právo založit náboženství nebo přidat přesvědčení k již založenému náboženství. Dostanete se k němu výběrem Moje náboženství ve stromu přehledu. Božstva se vybírají v jejich samostatném výběru, nikoli na této obrazovce.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_IDENTITY" Language="cs_CZ">
+      <Text>Při zakládání je viditelný panel nastavení. Jeho prvním prvkem je seznam parametrů. Obsahuje rozbalovací seznam ikony náboženství. Otevřete jej, vyberte dostupný symbol náboženství a volbu potvrďte. </Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_BELIEFS" Language="cs_CZ">
+      <Text>Za ikonou následují řádky přesvědčení. Vaše stávající božstvo a všechna přesvědčení již přítomná v náboženství jsou řádky jen pro čtení. Každý prázdný povinný řádek musí být vyplněn. První nové přesvědčení při zakládání je konkrétně přesvědčení Stoupence; další řádky nabízejí pouze třídy přesvědčení, které náboženství dosud nevyužilo.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_PICKER" Language="cs_CZ">
+      <Text>Aktivováním prázdného nebo vyplněného řádku přesvědčení otevřete jeho strom kategorií přesvědčení. Rozbalte kategorii, přečtěte si účinek každého přesvědčení v jeho popisku a aktivujte přesvědčení, které chcete; výběr se zavře a řádek nastavení oznámí vaši volbu. Stisknutím Delete na čekajícím řádku přesvědčení jej vymažete, nebo klávesou Escape ve výběru se vrátíte beze změny tohoto řádku.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_ENHANCE" Language="cs_CZ">
+      <Text>Při posilování stávajícího náboženství zůstávají jeho ikona, název, božstvo a nasazená přesvědčení jen pro čtení. Pracujte pouze s novými prázdnými řádky přesvědčení. Třída přesvědčení již zastoupená nasazeným nebo čekajícím přesvědčením není v ostatních výběrech dostupná, takže každá nová volba musí použít způsobilou třídu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_CONFIRM" Language="cs_CZ">
+      <Text>Za seznamem parametrů je textové pole názvu. Pokud zvolená ikona náboženství dovoluje vlastní název, toto pole se stane upravitelným. Posledním prvkem je Založit náboženství nebo Potvrdit změny. Zůstává zakázáno, dokud nejsou kompletní povinná ikona, platný vlastní název a každé nové přesvědčení; jeho popisek vyjmenovává vše, co ještě chybí. Aktivováním otevřete souhrnný dialog, zkontrolujte ikonu, název a přesvědčení a poté zvolte Ano pro potvrzení, nebo Ne pro návrat bez založení či posílení.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS" Language="cs_CZ">
+      <Text>Obrazovka Hlášení má karty Výnosy, Suroviny, Status města a, pokud jsou podporovány, Drby. Výnosy a Suroviny jsou stromy, Status města má tabulkový a podrobný seznamový pohled a Drby jsou seznam.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_YIELDS" Language="cs_CZ">
+      <Text>Výnosy obsahují Příjem měst a Ekonomiku říše. Větve měst obsahují rozpisy výnosů ze čtvrtí, budov, Mistrovských děl, obchodních cest, divů a dalších zdrojů. Ekonomika říše obsahuje celkové výnosy a podrobné zdroje; pod Zlatem se příjmy a výdaje z dohod rozbalují na jednotlivé dohody o zlatě.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_RESOURCES" Language="cs_CZ">
+      <Text>Suroviny obsahují jeden rozbalitelný řádek pro každou surovinu. Zpřístupňují zásobu nebo celkový počet, zdroje hromadění a těžby, zdroje z městských států, spotřebu, dovozy a vývozy z diplomatických dohod a další podrobnosti specifické pro sadu pravidel.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_CITY_STATUS" Language="cs_CZ">
+      <Text>Status města se ve výchozím nastavení otevírá jako tříditelná tabulka obsahující název města, směr a vzdálenost od Navigačního kurzoru, obyvatelstvo, ubytování, růst, vymoženosti, spokojenost, únavu z boje, obranu, poškození, každý dostupný výnos a loajálnost z rozšíření. Popisek řádku města uvádí také nestandardní stav a stav guvernéra, pokud je dostupný. Aktivováním tříditelného záhlaví přepnete jeho řazení; zaměřené záhlaví říká, jak je seřazeno, například od A do Z, nejbližší první, nejsilnější první nebo nejvyšší první. Enter nebo Mezerník z libovolné datové buňky vybere město a zavře Hlášení. Alt plus 2 přepne na podrobný seznam tlačítek měst, jehož popisky v rozbalovacím seznamu rovněž uvádějí přesné pořadí pro vzdálenost, hodnoty města nebo výnosy; Alt plus 1 vrátí tabulku. Zvolený pohled si hra pamatuje.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_GOSSIP" Language="cs_CZ">
+      <Text>Drby obsahují plochý chronologický seznam všech odpovídajících viditelných záznamů drbů, následovaný rozbalovacími seznamy filtrů Hráč a Typ. Změnou kteréhokoli z nich se seznam znovu sestaví. Escape Hlášení zavře.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESEARCH" Language="cs_CZ">
+      <Text>První strom obsahuje dostupné technologie. Druhý strom obsahuje aktuální a zařazené technologie, pokud fronta není prázdná. Každá technologie se rozbaluje na položky, které odemyká. Třetí ovládací prvek otevírá celý Strom technologií.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESEARCH_ACTIONS" Language="cs_CZ">
+      <Text>Enter na dostupné technologii ji nastaví jako aktuální. Aktuální a zařazené řádky jsou jen pro čtení a prohlížení; tento výběr záměrně nepřidává zkratku pro frontu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESEARCH_BINDINGS" Language="cs_CZ">
+      <Text>Shift plus Enter na odhalené technologii otevře její článek v Civilopedii. Klávesou Tab přejdete z dostupných technologií na strom fronty a poté na Otevřít Strom technologií.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_LAYOUT" Language="cs_CZ">
+      <Text>Ovládací prvky se zobrazují v tomto pořadí: aktivní mřížkový, grafový nebo stromový pohled technologií, seznam Odemčení v mřížkovém a grafovém pohledu, seznam filtrů, seznam aktuální a zařazených technologií (pokud není prázdný) a rozbalovací seznam Pohled.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_VIEWS" Language="cs_CZ">
+      <Text>Rozbalovací seznam Pohled obsahuje v tomto pořadí Mřížku, Graf a Strom. Mřížka uspořádává éry jako sloupce, úrovně předpokladů zleva doprava a technologie svisle v každé úrovni. Graf sleduje přímo vazby předpokladů. Strom nabízí hierarchii éra, úroveň, technologie. Alt plus 1 vybere Mřížku, Alt plus 2 vybere Graf a Alt plus 3 vybere Strom. Přepnutí pohledu zachová zaměření na stejné technologii, pokud je to možné, a zvolený pohled se zapamatuje pro příští otevření Stromu technologií.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_TREE_VIEW" Language="cs_CZ">
+      <Text>Ve stromovém pohledu rozbalením éry odkryjete její již rozbalené úrovně a poté technologie. Potomci technologie obsahují Odemčení, Předpoklady, Vede k a vypočítanou cestu k této technologii. Aktivováním odkazu na něj přeskočíte. Klávesou Backspace se vrátíte zpět přes předchozí přeskoky na odkazy.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_ACTIONS" Language="cs_CZ">
+      <Text>Enter na vyzkoumatelné technologii ji nastaví jako aktuální. Ctrl plus Enter ji připojí na konec fronty výzkumu. Shift plus Enter otevře její článek v Civilopedii. Stejné tři zkratky fungují v mřížkovém i grafovém pohledu a ve výsledcích filtrů. Enter na řádku fronty přeskočí na danou technologii; Shift plus Enter otevře její článek.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_FILTERS" Language="cs_CZ">
+      <Text>Enter na filtru otevře dočasný seznam výsledků. Ve výsledcích Enter seznam zavře a přeskočí na technologii, Ctrl plus Enter ji zařadí do fronty, Shift plus Enter otevře Civilopedii a Escape výsledky zavře a vymaže filtr. Ctrl plus F prohledává herní index Technologií z jakéhokoli hlavního pohledu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_UNLOCKS" Language="cs_CZ">
+      <Text>V mřížkovém nebo grafovém pohledu zaměření technologie aktualizuje sousední seznam Odemčení pro danou technologii. Tab na něj přejde ihned po aktivním pohledu, následovaný filtry, neprázdnou frontou a rozbalovacím seznamem Pohled.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW" Language="cs_CZ">
+      <Text>Přehled obchodu má karty Moje cesty, Cesty do mých měst a Dostupné cesty. Každá stránka je strom seskupený podle civilizace, městského státu nebo jiné živé kategorie tras.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW_ACTIVE" Language="cs_CZ">
+      <Text>Moje cesty uvádějí využitou a dostupnou kapacitu tras. Řádky tras obsahují výchozí město, cíl, dobu trvání nebo tahy, informace o obchodních stanicích a výnosech. Rozbalením trasy zobrazíte oddělené rozpisy výnosů pro výchozí a cílové město.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW_AVAILABLE" Language="cs_CZ">
+      <Text>Cesty do mých měst zobrazují příchozí obchodníky z jiných civilizací. Dostupné cesty zobrazují obchodníky a cíle, které lze vybrat. Některé řádky jsou akce Vybrat cestu; řádky Vyrobit obchodníka jsou informační, pokud není k dispozici žádný obchodník.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW_ACTIONS" Language="cs_CZ">
+      <Text>Enter na aktivní cestě vybere jejího obchodníka a může na něj přesunout kurzor. Enter na Vybrat cestu vybere daného obchodníka a otevře výběr trasy. Escape přehled zavře.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ROUTE" Language="cs_CZ">
+      <Text>Tento výběr je strom cílů následovaný rozbalovacím seznamem filtru tras.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ROUTE_LAYOUT" Language="cs_CZ">
+      <Text>Cíle jsou seskupeny do Vaše města, Jiné civilizace a Městské státy. Každý řádek trasy uvádí cíl a souhrnné výnosy; jeho rozbalení odkryje oddělené podrobnosti výnosů výchozího a cílového města. Rozbalovací seznam filtru mění, které výnosy tras jsou zdůrazněny nebo zahrnuty.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ROUTE_ACTIONS" Language="cs_CZ">
+      <Text>Enter na trase otevře souhrnný dialog s tlačítky Potvrdit a Zrušit. Potvrdit trasu založí; Zrušit nebo Escape vás vrátí do výběru. Escape ve výběru použije běžnou cestu zavření ve hře.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ORIGIN" Language="cs_CZ">
+      <Text>Tato obrazovka je plochý seznam měst, která mohou sloužit jako výchozí město vybraného obchodníka.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ORIGIN_ACTIONS" Language="cs_CZ">
+      <Text>Každý řádek uvádí město a příslušné informace o kapacitě tras nebo obchodnících. Enter přesune výchozí město obchodníka do daného města pomocí běžné herní akce a zavře výběr.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS" Language="cs_CZ">
+      <Text>Tato obrazovka má alternativní pohledy Mřížka a Strom následované tlačítkem Přepnout pohled. Otevírá se v pohledu Mřížka.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS_VIEWS" Language="cs_CZ">
+      <Text>Pohled Mřížka používá jeden sloupec pro každou úroveň povýšení a umisťuje alternativní povýšení svisle v rámci dané úrovně. Přepnutí do pohledu Strom zachová zaměření na stejném povýšení, pokud je to možné.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS_TREE" Language="cs_CZ">
+      <Text>Pohled Strom seskupuje povýšení podle již rozbalených úrovní. Rozbalte povýšení pro prohlédnutí větví Předpoklady a Vede k; aktivování odkazu přeskočí na související povýšení.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS_ACTIONS" Language="cs_CZ">
+      <Text>Enter nebo Mezerník použije dostupné povýšení prostřednictvím běžného herního požadavku na povýšení. Zamčená povýšení zůstávají čitelná, ale neaktivují se. K přepnutí zobrazení použijte tlačítko Přepnout pohled.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_RANKINGS" Language="cs_CZ">
+      <Text>Světové hodnocení vytváří jednu kartu pro každou stránku hodnocení dostupnou v aktuální sadě pravidel. Ve výchozím nastavení používá tabulkový pohled a pamatuje si jednu společnou volbu pohledu pro celou obrazovku. Tlačítko Přepnout pohled, Alt plus 1 pro tabulky a Alt plus 2 pro stromy přepínají všechny podporované karty současně.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_RANKINGS_LAYOUT" Language="cs_CZ">
+      <Text>Celkové, Skóre, Vědecké, Kulturní, Nadvláda, Náboženské a Diplomatické vítězství používají tříditelné tabulky, pokud jsou jejich strukturovaná data dostupná. Příběhové stránky scénářů a vlastní vítězství zůstávají stromy; volba tabulkového pohledu na některé z těchto karet oznámí, že se místo toho zobrazuje její strom.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_RANKINGS_CONTENT" Language="cs_CZ">
+      <Text>Každá tabulka má jeden řádek pro každého soutěžícího: civilizaci, když soutěží sama, nebo tým, když několik civilizací soutěží společně. Popisek Soutěžícího vyjmenovává členy týmu. Buňky ukazatelů zobrazují týmový výsledek a jejich popisky uvádějí rozpis po jednotlivých civilizacích. Stromy zachovávají rozbalitelné podrobnosti týmu, civilizace, cílů a poradců. Escape obrazovku zavře.</Text>
+    </Replace>
+
+    <!-- Production queue -->
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_QUEUE_TITLE" Language="cs_CZ">
+      <Text>Výuka: Výrobní fronta</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_QUEUE_LAYOUT" Language="cs_CZ">
+      <Text>Fronta je seřazený seznam. Aktuální výroba je první, pokud město již něco staví, následovaná každou zařazenou položkou v pořadí, v jakém ji město začne vyrábět.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_QUEUE_ADD" Language="cs_CZ">
+      <Text>Chcete-li něco přidat, vraťte se na kartu Výroba a stiskněte Ctrl plus Enter na položce výroby. Samotné Enter nahradí nebo zahájí běžnou výrobu místo přidání do fronty.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_QUEUE_BINDINGS" Language="cs_CZ">
+      <Text>Ve frontě stiskněte Shift plus Nahoru nebo Shift plus Dolů pro přesun zaměřené položky, nebo Delete pro její odebrání. Odebrat lze i aktuální položku, čímž se další položka ve frontě stane aktuální.</Text>
+    </Replace>
+
+    <!-- World Congress action stages -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_TITLE" Language="cs_CZ">
+      <Text>Hlasování o rezolucích</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_LAYOUT" Language="cs_CZ">
+      <Text>Hlasovací lístek začíná vaší zbývající Diplomatickou přízní, následovanou jedním rozbalitelným řádkem pro každou rezoluci. Přečtěte si popis řádku a informace z minulého zasedání a poté jej rozbalte. Jeho potomky jsou rozbalovací seznam Výsledek, Přidat hlas, Odebrat hlas a rozbalovací seznam Cíl.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_OUTCOME" Language="cs_CZ">
+      <Text>Otevřete rozbalovací seznam Výsledek a po přečtení obou účinků vyberte možnost A nebo možnost B. Potvrzení jedné z možností automaticky udělí dané rezoluci její bezplatný první hlas. Pokud výsledek přepnete, hlas se přesune na nový výsledek místo účtování dalšího hlasu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_TARGET" Language="cs_CZ">
+      <Text>Otevřete rozbalovací seznam Cíl a vyberte civilizaci, vůdce, třídu jednotek, čtvrť, surovinu nebo jiný předmět, na který se má vybraný účinek vztahovat. Cíl můžete vybrat před výsledkem i po něm a zůstane vybraný, i když přepnete mezi možností A a možností B.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_FAVOR" Language="cs_CZ">
+      <Text>Po výběru výsledku aktivujte Přidat hlas pro jeho posílení nad rámec bezplatného hlasu. Každý další hlas spotřebovává Diplomatickou přízeň a postupně zdražuje. Odebrat hlas vrátí Diplomatickou přízeň za odebratelný hlas. Popisky tlačítek uvádějí aktuální počet hlasů a cenu, zatímco první položka na hlasovacím lístku uvádí zbývající přízeň.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_COMPLETE" Language="cs_CZ">
+      <Text>Zopakujte volbu výsledku a cíle pro každou rezoluci; dodatečné placené hlasy jsou dobrovolné. Tlačítko Další zůstává zakázáno, dokud kterékoli rezoluci chybí jedna z voleb. Zaměřte Další a uslyšíte seznam jmenující každou nedokončenou rezoluci a zda jí chybí výsledek nebo cíl.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SUBMIT" Language="cs_CZ">
+      <Text>Jakmile je hlasovací lístek kompletní, aktivujte Další. Potvrzovací dialog vypíše každý vybraný výsledek, cíl, počet hlasů a cenu. Zvolte Předchozí pro návrat k upravitelnému hlasovacímu lístku, nebo Odeslat pro potvrzení všech hlasů a ukončení vašeho tahu v Kongresu. Po odeslání čekací obrazovka hlásí, kteří členové již hlasovali; zpracované výsledky se později objeví v přehledu Světového kongresu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_TITLE" Language="cs_CZ">
+      <Text>Hlasování o návrhu mimořádného zasedání</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_LAYOUT" Language="cs_CZ">
+      <Text>Hlasovací lístek začíná zbývající Diplomatickou přízní a poté rozbalitelným řádkem pro každý návrh. Popisek řádku popisuje mimořádnou událost, cíl, účastníky, odměny a výsledek. Rozbalte jej pro přístup k tlačítkům Podpořit, Zamítnout a případným informacím o zbývajících tazích.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_DIRECTION" Language="cs_CZ">
+      <Text>Aktivujte Podpořit nebo Zamítnout pro odevzdání výslovného prvního hlasu v daném směru. Chcete-li směr obrátit, použijte opačný ovládací prvek: dokud zbývají hlasy, oznamuje se jako Odebrat hlas. Odeberte aktuální hlasy na nulu a poté aktivujte nyní dostupný prvek Podpořit nebo Zamítnout, abyste začali hlasovat opačně.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_FAVOR" Language="cs_CZ">
+      <Text>Opětovným aktivováním zvoleného směru přidáte další hlasy. Další hlasy spotřebovávají postupně více Diplomatické přízně; opačný prvek hlasy odebírá a vrací jejich odebratelnou cenu. Popisky uvádějí aktivní směr, aktuální počet hlasů a cenu a první položka lístku uvádí zbývající přízeň.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_COMPLETE" Language="cs_CZ">
+      <Text>Na rozdíl od běžné rezoluce vyžaduje každý aktivní návrh výslovné přidání hlasu. Zopakujte to u všech řádků návrhů. Další zůstává zakázáno, dokud každý požadovaný návrh nemá alespoň jeden hlas pro podporu nebo zamítnutí; zaměřte Další a uslyšíte, který návrh je nedokončený.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_TITLE" Language="cs_CZ">
+      <Text>Podání návrhu mimořádného zasedání</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_LAYOUT" Language="cs_CZ">
+      <Text>Dostupné návrhy jsou stránkou obrazovky přehledu Světového kongresu. Uvádějí mimořádné události, které můžete aktuálně navrhnout pro budoucí mimořádné zasedání. Tato stránka vybírá, co navrhnout; nejde o pozdější hlasování pro podporu nebo zamítnutí.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_DETAILS" Language="cs_CZ">
+      <Text>Procházejte seznam návrhů a čtěte popisek každého zaškrtávacího řádku. Zahrnuje popis návrhu, podrobnosti krize, odměny a případné živé omezení nebo cenu hlášenou hrou. Pokud stránka seskupuje několik typů mimořádných událostí, čtou se názvy kategorií před názvem návrhu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_SELECT" Language="cs_CZ">
+      <Text>Aktivováním zaškrtávacího políčka návrhu jej vyberete nebo zrušíte. Pokračujte seznamem a zkontrolujte zaškrtnutý stav návrhu, který zamýšlíte odeslat. Zakázané nebo nedostupné návrhy zůstávají čitelné, ale nelze je vybrat.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_SUBMIT" Language="cs_CZ">
+      <Text>Za seznamem návrhů jsou živá tlačítka pro odeslání a Přeskočit. Aktivováním tlačítka odeslání odešlete zaškrtnutý návrh. Přeskočit aktivujte pouze tehdy, když nechcete podat žádný návrh. Pokud mimořádné zasedání začne, jeho samostatný hlasovací lístek později vyžádá od každého člena hlas Podpořit nebo Zamítnout.</Text>
+    </Replace>
+
+    <!-- World Builder screen names -->
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WORLD_BUILDER" Language="cs_CZ">
+      <Text>World Builder</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WORLD_BUILDER_TOOLS" Language="cs_CZ">
+      <Text>Nástroje World Builderu</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WB_MAP_EDITOR" Language="cs_CZ">
+      <Text>Editor mapy</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WB_PLAYER_EDITOR" Language="cs_CZ">
+      <Text>Editor hráčů</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WB_PLOT_EDITOR" Language="cs_CZ">
+      <Text>Editor políčka</Text>
+    </Replace>
+
+    <!-- World Builder screen titles -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_TITLE" Language="cs_CZ">
+      <Text>Výuka: World Builder</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_TOOLS_TITLE" Language="cs_CZ">
+      <Text>Výuka: Nástroje World Builderu</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_MAP_EDITOR_TITLE" Language="cs_CZ">
+      <Text>Výuka: Editor mapy</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLAYER_EDITOR_TITLE" Language="cs_CZ">
+      <Text>Výuka: Editor hráčů</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLOT_EDITOR_TITLE" Language="cs_CZ">
+      <Text>Výuka: Editor políčka</Text>
+    </Replace>
+
+    <!-- World Builder main interface -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_OVERVIEW" Language="cs_CZ">
+      <Text>World Builder vám umožňuje upravovat mapu přímo. Nacházíte se přímo na mapě; pohybujte mapovým kurzorem jako obvykle a úpravy se použijí na políčko pod kurzorem.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLACE" Language="cs_CZ">
+      <Text>Stisknutím Enter umístíte položku připraveného nástroje na políčko pod kurzorem. Stisknutím Delete ji odstraníte.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_LOCK" Language="cs_CZ">
+      <Text>Stisknutím M uzamknete umisťování na aktuální políčko, takže kurzor může procházet a zkoumat jiná políčka, zatímco úpravy stále dopadají na zamčené políčko. Opětovným stisknutím M jej odemknete.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLOT_EDITOR" Language="cs_CZ">
+      <Text>Stisknutím F3 otevřete Editor políčka pro políčko pod kurzorem, nebo pro zamčené políčko (pokud je nastaveno), abyste na tomto jediném políčku mohli změnit cokoli.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_UNDO" Language="cs_CZ">
+      <Text>Stisknutím Ctrl plus Z vrátíte poslední úpravu zpět a klávesami Ctrl plus Y ji zopakujete.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_GOTO" Language="cs_CZ">
+      <Text>Stisknutím Ctrl plus G otevřete pole, které přesune kurzor na zadané souřadnice, buď absolutní, nebo vztažené ke kurzoru.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_EDITORS" Language="cs_CZ">
+      <Text>Stisknutím F1 otevřete Editor mapy a klávesou F2 otevřete Editor hráčů.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_TOOLS_PANEL" Language="cs_CZ">
+      <Text>Chcete-li přepínat nástroje, stiskněte Tab pro otevření panelu nástrojů, kde můžete procházet každý nástroj a jeho nastavení.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_TOOL_NUMBERS" Language="cs_CZ">
+      <Text>Nástroj můžete vybrat i přímo bez otevírání panelu. Číselné klávesy 1 až 0 vybírají prvních deset nástrojů a Shift plus 1 až Shift plus 6 vybírají zbývajících šest.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLACEMENT" Language="cs_CZ">
+      <Text>Umisťování funguje tak, že připravíte nástroj s typem položky a nastavením, například velikostí štětce, a poté stisknutím Enter jej použijete na políčko pod kurzorem. Větší štětec pokryje prstenec políček kolem kurzoru místo jediného políčka.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_QUICKNAV" Language="cs_CZ">
+      <Text>Připravený nástroj a jeho parametry můžete měnit přímo z mapy bez otevírání panelu. Doleva a Doprava přepínají mezi parametry; prvním parametrem je samotný nástroj a zbytek jsou nastavení připraveného nástroje. Nahoru a Dolů mění hodnotu zaměřeného parametru, takže na prvním parametru přepínají připravený nástroj. Podržení Shift s těmito klávesami skočí na první nebo poslední parametr, případně na první nebo poslední hodnotu.</Text>
+    </Replace>
+
+    <!-- World Builder tools panel -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_OVERVIEW" Language="cs_CZ">
+      <Text>Panel nástrojů je místo, kde vybíráte připravený nástroj a nastavujete jeho volby. Otevírá se se zaměřením na aktuálně připravený nástroj.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_LIST" Language="cs_CZ">
+      <Text>Prvním ovládacím prvkem je seznam šestnácti umisťovacích nástrojů, jako je terén, útvary, divy, řeky, útesy, suroviny, města, čtvrtě a vylepšení. Přesun na nástroj jej připraví. Stisknutím Enter na nástroji zavřete panel a vrátíte se na mapu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_SETTINGS" Language="cs_CZ">
+      <Text>Za seznamem nástrojů je oblast nastavení, která se mění podle připraveného nástroje. Vždy začíná volbou typu položky, následovanou dalšími volbami daného nástroje, které mohou zahrnovat velikost štětce, směr útvaru, množství suroviny, vlastníka, hráče, kontinent nebo zaškrtávací políčko vydrancováno.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_DROPDOWNS" Language="cs_CZ">
+      <Text>Každá volba je rozbalovací seznam nebo pole, takže procházení voleb nikdy nic omylem nezmění. Změna se použije až otevřením rozbalovacího seznamu a aktivováním volby nebo potvrzením pole.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_SCANNER" Language="cs_CZ">
+      <Text>Dokud je aktivní World Builder, Skener světa získá kategorii World Builder. Má oddíl Startovní pozice vypisující každou umístěnou startovní pozici seskupenou podle typu a oddíl Vlastnictví vypisující vlastněná políčka seskupená podle vlastníka.</Text>
+    </Replace>
+
+    <!-- World Builder Map Editor -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_MAP_EDITOR_OVERVIEW" Language="cs_CZ">
+      <Text>Editor mapy uchovává celomapová nastavení a texty ve dvoustránkovém ovládacím prvku karet: Obecné a Text.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_MAP_EDITOR_GENERAL" Language="cs_CZ">
+      <Text>Karta Obecné začíná seznamem metadat mapy. Jeho řádky jsou ID mapy, šířka a výška; řádek ID mapy je tlačítko, které po stisknutí vygeneruje nové ID, zatímco šířka a výška jsou jen pro čtení. Za seznamem následuje zaškrtávací políčko Je mod a textová pole pro Sadu pravidel, Skript mapy, Referenční mapu a Referenční alfa kanál.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_MAP_EDITOR_TEXT" Language="cs_CZ">
+      <Text>Karta Text je lokalizační editor mapy. Začíná rozbalovacím seznamem jazyka, dále následuje seznam textových záznamů a pod seznamem tlačítko Přidat.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_MAP_EDITOR_TEXT_ACTIONS" Language="cs_CZ">
+      <Text>V seznamu záznamů otevře Enter editor se značkou a řetězcem a jeho tlačítko OK změnu uloží. Delete odstraní zaměřený záznam, kromě prvních čtyř systémových záznamů, které odstranit nelze. Tlačítko Přidat otevře tentýž editor pro nový záznam.</Text>
+    </Replace>
+
+    <!-- World Builder Player Editor -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_OVERVIEW" Language="cs_CZ">
+      <Text>Editor hráčů spravuje hráče ve hře. Má seznam hráčů následovaný čtyřstránkovým ovládacím prvkem karet a karty vždy pracují s hráčem vybraným v seznamu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_LIST" Language="cs_CZ">
+      <Text>Seznam hráčů má jeden řádek pro každého hráče. Přesun na hráče jej vybere a aktualizuje karty. Na konci seznamu jsou řádky Přidat hráče a Přidat AI a klávesa Delete odstraní zaměřeného hráče. Tab přesune zaměření ze seznamu na karty.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_GENERAL" Language="cs_CZ">
+      <Text>Karta Obecné nastavuje u vybraného hráče rozbalovací seznamy Civilizace, Vůdce, Úroveň civilizace a Éra a číselná pole Zlato a Víra. Některá pole zůstávají zakázaná, dokud není hráč inicializován, nebo pokud se na něj nevztahují, například zlato a víra pro hráče Barbarů.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_TECHS" Language="cs_CZ">
+      <Text>Karta Technologie je seznam zaškrtávacích políček pro každou technologii. Zaškrtnutí políčka hráči technologii udělí a zrušení zaškrtnutí ji odebere.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_CIVICS" Language="cs_CZ">
+      <Text>Karta Občanské nauky je seznam zaškrtávacích políček pro každou občanskou nauku a funguje stejně jako karta Technologie.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_CITIES" Language="cs_CZ">
+      <Text>Karta Města je strom měst vybraného hráče. Každé město se rozbaluje na hodnotu Obyvatelstvo a podstromy Čtvrtě a Budovy.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_CITIES_DETAIL" Language="cs_CZ">
+      <Text>Enter na Obyvatelstvu otevře přímý editor velikosti města. Pod Čtvrtěmi a Budovami čte každá položka svůj živý stav jako přidáno, nepřidáno nebo vydrancováno. Enter na nepřidané položce ji přidá a Delete ji odebere.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_CITIES_PLACEMENT" Language="cs_CZ">
+      <Text>Přidání města nebo čtvrti, která potřebuje políčko, předá řízení mapě: editor se zavře a připraví odpovídající nástroj, abyste je mohli umístit na políčko. Budovy políčko nepotřebují a přidávají se přímo. Tlačítko Přidat město se nachází pod stromem měst.</Text>
+    </Replace>
+
+    <!-- World Builder Plot Editor -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLOT_EDITOR_OVERVIEW" Language="cs_CZ">
+      <Text>Editor políčka mění vše na jednom políčku, tedy na políčku pod kurzorem nebo na zamčeném políčku, na kterém jste jej otevřeli. Je to jediný seznam a Escape jej zavře a vrátí vás na mapu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLOT_EDITOR_ROWS" Language="cs_CZ">
+      <Text>Seznam obsahuje v tomto pořadí: Terén, Útvary, Suroviny, Vylepšení, Čtvrtě, Cesty, Startovní pozice, Vlastník a v Gathering Storm také Nížina.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLOT_EDITOR_SUBMENUS" Language="cs_CZ">
+      <Text>Terén a Vlastník jsou jednotlivé rozbalovací seznamy. Ostatní jsou rozbalitelné řádky, jejichž popisek shrnuje políčko: Útvary přidávají útvar a jeho směr; Suroviny přidávají surovinu a u strategických surovin i množství; Vylepšení, Čtvrtě a Cesty přidávají svůj typ se zaškrtávacím políčkem Vydrancováno; Startovní pozice nastavují typ startu a jeho hráče, vůdce nebo civilizaci.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLOT_EDITOR_COMMIT" Language="cs_CZ">
+      <Text>Výběr hodnoty ji zapíše přímo na políčko, takže se uplatní všechna pravidla hry, například změna terénu odstraní neplatný útvar nebo upraví pobřeží. Pokud změna vyvolá nežádoucí řetězový účinek, vraťte ji zpět pomocí Ctrl plus Z.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_BRUSH_LOCK" Language="cs_CZ">
+      <Text>Stisknutím L přepnete zámek štětce. Když je zapnutý, každý pohyb kurzoru okamžitě použije vybraný nástroj na nových souřadnicích s aktuálním nastavením a velikostí štětce, i když klávesa M uzamkla jiné políčko. Opětovným stisknutím L automatické umisťování zastavíte.</Text>
+    </Replace>
+  </LocalizedText>
+</GameData>

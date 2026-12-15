@@ -1,0 +1,920 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <!-- Civilopedia structure -->
+    <Replace Tag="LOC_CAI_PEDIA_ACCESSIBILITY_SECTION_NAME" Language="ko_KR">
+      <Text>접근성 모드</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SCREEN_TUTORIALS_GROUP_NAME" Language="ko_KR">
+      <Text>화면 튜토리얼</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_UI_WIDGETS_GROUP_NAME" Language="ko_KR">
+      <Text>UI 위젯</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_GROUP_NAME" Language="ko_KR">
+      <Text>게임플레이</Text>
+    </Replace>
+
+    <!-- Gameplay: navigation cursor -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_TITLE" Language="ko_KR">
+      <Text>탐색 커서</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_OVERVIEW_TITLE" Language="ko_KR">
+      <Text>개요</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_OVERVIEW" Language="ko_KR">
+      <Text>탐색 커서는 독립적인 지도 커서입니다. 선택한 도시나 유닛을 바꾸지 않고도 타일을 탐험하고 작업을 수행할 수 있습니다. 문명 VI은 육각형 지도에서 여섯 개의 인접 방향을 사용하므로, 커서에는 북서쪽, 북동쪽, 서쪽, 동쪽, 남서쪽, 남동쪽 이동 명령이 있습니다. 커서를 움직이면 카메라도 함께 이동하며 대상 타일에 대해 알려진 가장 중요한 정보를 안내합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_VISIBILITY" Language="ko_KR">
+      <Text>커서 정보는 로컬 플레이어의 시야 규칙을 따릅니다. 밝혀지지 않은 타일은 내용을 노출하는 대신 미탐험으로 안내되며, 밝혀진 타일은 알려진 지리를 유지하는 한편 숨겨진 유닛과 현재 보이지 않는 기타 정보는 계속 숨겨집니다. 커서 위치, 기억된 지리 구역 및 측량사 상태는 핫시트 게임에서 각 로컬 플레이어별로 분리됩니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_MOVING_TITLE" Language="ko_KR">
+      <Text>커서 이동</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_MOVING" Language="ko_KR">
+      <Text>기본 이동 키는 북서쪽 Q 또는 숫자패드 7, 북동쪽 E 또는 숫자패드 9, 서쪽 A 또는 숫자패드 4, 동쪽 D 또는 숫자패드 6, 남서쪽 Z 또는 숫자패드 1, 남동쪽 C 또는 숫자패드 3입니다. 이 명령은 단축키에서 변경할 수 있습니다. 이동은 현재 지도의 순환 및 경계 규칙을 따릅니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_JUMPS" Language="ko_KR">
+      <Text>슬래시를 누르면 선택한 유닛으로 이동하며, 선택한 유닛이 없을 때는 선택한 도시로 이동합니다. Ctrl 플러스 S를 누르면 수도로 이동합니다. 게임을 시작할 때 커서도 사용 가능한 선택 항목이나 수도에서 시작합니다. 스캐너 결과, 메시지, 알림, 지도 핀 또는 북마크에서 이동하면 커서와 카메라가 모두 이동합니다. 이후의 방향 읽기는 새 커서 위치를 기준으로 합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_READING_TITLE" Language="ko_KR">
+      <Text>현재 타일 읽기</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_READING_PRIMARY" Language="ko_KR">
+      <Text>유닛은 S 또는 숫자패드 5를 누르십시오. 산출량, 작업 중인 시민 상태, 담수 및 소유권은 W 또는 숫자패드 8을 누르십시오. 오염, 이동 비용, 방어 수정치 및 매력도는 X 또는 숫자패드 2를 누르십시오. 최초 수도 기준 상대 좌표는 Shift 플러스 S 또는 Shift 플러스 숫자패드 5를 누르십시오. 이러한 읽기는 타일과 문명의 현재 상태를 반영합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_READING_GEOGRAPHY" Language="ko_KR">
+      <Text>지리와 건설된 내용을 읽으려면 B를 누르십시오. 결과에는 경로, 해안 저지대, 화산 및 재해 상태, 대륙, 정치적 영토, 절벽, 강, 국립공원, 특수지구, 건물 및 걸작이 포함될 수 있습니다. 공개 규칙이 허용하는 경우 시나리오별 공개 지도 정보도 포함됩니다. 일반 이동 시 음성은 이러한 요청형 읽기보다 의도적으로 짧게 제공됩니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_INTERFACE" Language="ko_KR">
+      <Text>커서에 있는 활성 인터페이스 대상에 대한 정보를 들으려면 Space를 누르십시오. 이는 이동, 전투 미리 보기, 도시 관리, 타일 구매, 배치 및 기타 대상 지정 모드에서 특히 유용합니다. 해당 모드의 기본 작업을 실행하려면 Enter를 누르십시오. 도시 관리 타일 교환처럼 보조 작업이 있는 경우 Ctrl 플러스 Enter를 누르십시오. 대상의 유효 여부는 접근성 모드의 추측이 아니라 현재 활성화된 기본 게임 작업이나 명령을 따릅니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_BANNERS_TITLE" Language="ko_KR">
+      <Text>도시, 특수지구, 야만인 및 산업 배너 읽기</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_BANNERS" Language="ko_KR">
+      <Text>커서가 보이는 도시나 특수지구 배너 위에 있을 때 숫자 행 명령을 누르면 사용 가능한 항목을 읽습니다. 정체성 명령은 지원되는 야만인 부족, 산업 및 기업 배너도 포함합니다. 확장팩에 속한 정보는 해당 확장팩이 활성화되어 있지 않으면 생략됩니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_BANNER_KEYS" Language="ko_KR">
+      <Text>1은 정체성, 체력 및 상태, 2는 성장 및 생산, 3은 종교, 4는 소유권, 외교, 퀘스트 및 교역소 상태, 5는 충성심, 6은 총독, 7은 전력을 읽습니다. 충성심과 총독은 흥망성쇠 또는 몰려드는 폭풍 데이터가 필요하며, 전력은 몰려드는 폭풍이 필요합니다.</Text>
+    </Replace>
+
+    <!-- Gameplay: Surveyor -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_TITLE" Language="ko_KR">
+      <Text>측량사</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_OVERVIEW_TITLE" Language="ko_KR">
+      <Text>범위와 반경</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_OVERVIEW" Language="ko_KR">
+      <Text>측량사는 탐색 커서를 중심으로 한 원형 육각형 영역을 요약합니다. 반경은 1타일에서 5타일 사이로 제한되며 각 로컬 플레이어마다 별도로 기억됩니다. Shift 플러스 W로 반경을 넓히고 Shift 플러스 X로 줄이십시오. 음성 응답은 새 반경과 최솟값 또는 최댓값 도달 여부를 알립니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_PRIVACY" Language="ko_KR">
+      <Text>측량사는 플레이어의 문명이 알 수 있도록 허용된 정보만 보고합니다. 밝혀지지 않은 타일은 미탐험 수에만 합산됩니다. 발견되지 않은 전략 자원, 숨겨진 적 유닛, 만나지 못한 문명의 정체 및 기타 비공개 정보는 노출되지 않습니다. 대부분의 결과는 개수 합계로 요약되며, 개별 도시와 유닛은 커서에서의 거리와 방향순으로 정렬됩니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_BASIC_TITLE" Language="ko_KR">
+      <Text>핵심 읽기</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_BASIC" Language="ko_KR">
+      <Text>총 산출량은 Shift 플러스 Q, 플레이어에게 보이는 자원은 Shift 플러스 A, 지형, 특성, 고도, 담수 타일 및 미탐험 타일은 Shift 플러스 Z, 아군 유닛은 Shift 플러스 E, 현재 보이는 적 유닛은 Shift 플러스 D, 알려진 도시와 야만인 전초기지는 Shift 플러스 C를 누르십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_COUNTS_TITLE" Language="ko_KR">
+      <Text>추가 집계</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_COUNTS" Language="ko_KR">
+      <Text>시설은 Ctrl 플러스 Shift 플러스 A 또는 Ctrl 플러스 Shift 플러스 숫자패드 4를 누르십시오. 같은 보조 키와 함께 D 또는 숫자패드 6은 보이는 중립 유닛, Z 또는 숫자패드 1은 타일 소유권, Q 또는 숫자패드 7은 특수지구, X 또는 숫자패드 2는 매력도를 읽습니다. 시설에는 야만인 전초기지, 부족 마을 및 경로가 제외됩니다. 특수지구에는 도심부가 제외됩니다. 매력도는 밝혀진 비수역 타일을 게임의 놀라운 매력도부터 혐오스러운 매력도 단계별로 집계하며, 매력도 렌즈가 현재 게임에 없으면 사용할 수 없습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_DETAILS_TITLE" Language="ko_KR">
+      <Text>결과 분류 방식</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_DETAILS" Language="ko_KR">
+      <Text>소유권은 아직 만나지 못한 문명을 노출하지 않기 위해 타일을 플레이어 소유, 주인 없음, 알려진 문명 형용사 또는 소유자 불명으로 묶습니다. 중립 유닛은 만났고 야만인이 아니며 우호적이지도 전쟁 중이지도 않은 플레이어 소속이어야 하며, 외국 종교 유닛은 해당되는 경우 신학 관계로 분류됩니다. 자원은 플레이어의 문명이 발견한 후에만 포함됩니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SURVEYOR_TERRAIN" Language="ko_KR">
+      <Text>지형 결과는 같은 사실을 중복 계산하지 않으면서 유용한 정보를 구분합니다. 언덕은 바탕이 되는 평지 지형과 언덕을 모두 더합니다. 일반 산은 산만 집계하고, 자연경관은 해당 경관 이름만 집계합니다. 특정 지형 특성이 항상 특정 지형이나 고도를 의미하는 경우 측량사는 중복 레이블을 생략합니다. 담수는 다른 특성이 지형 설명을 대표하더라도 독립적으로 집계됩니다.</Text>
+    </Replace>
+
+    <!-- Gameplay: World Scanner -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_TITLE" Language="ko_KR">
+      <Text>월드 스캐너</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_OVERVIEW_TITLE" Language="ko_KR">
+      <Text>개요</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_OVERVIEW" Language="ko_KR">
+      <Text>월드 스캐너는 타일마다 이동하지 않고도 알려진 지도 개체를 찾습니다. 결과는 카테고리, 하위 카테고리, 그룹, 항목의 네 단계로 구성됩니다. 기본 출처는 도시, 유닛, 지형 및 지리 구역, 자원, 특수지구 및 불가사의, 시설, 지도 핀 및 기타 지도 개체를 다룹니다. 상황별 출처는 활성 렌즈, 유효한 대상, 추천, 도시 관리, 대기 중인 경로 및 지원되는 시나리오에서 나타납니다. 비어 있는 카테고리와 하위 카테고리는 건너뜁니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_LIVE_DATA" Language="ko_KR">
+      <Text>스캐너는 탐색하는 동안 결과를 새로 고칩니다. 더 이상 존재하지 않거나 보이지 않는 개체는 자동으로 사라지며, 새로 사용할 수 있는 개체는 해당 카테고리가 새로 고쳐질 때 나타납니다. 일반 탐험, 외교, 유닛 시야 및 자원 발견 규칙을 따르므로 문명이 알 수 없는 정보는 노출하지 않습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_NAVIGATION_TITLE" Language="ko_KR">
+      <Text>결과 탐색</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_NAVIGATION" Language="ko_KR">
+      <Text>이전 또는 다음 카테고리는 Ctrl 플러스 Page Up 또는 Page Down을 누르십시오. 하위 카테고리는 Shift 플러스 Page Up 또는 Page Down, 그룹은 Page Up 또는 Page Down, 항목은 Alt 플러스 Page Up 또는 Page Down을 누르십시오. 각 단계는 끝에서 순환하며 경계에서 클릭음을 재생합니다. 모든 일반 카테고리는 해당 카테고리의 모든 항목을 포함하는 전체 하위 카테고리로 시작합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_LOCATION" Language="ko_KR">
+      <Text>결과는 탐색을 시작했을 때의 순서를 유지하므로, 항목을 확인하거나 이동해도 아래에서 목록이 재정렬되지 않습니다. 방향과 거리는 항상 탐색 커서의 현재 위치를 기준으로 측정됩니다. Home을 누르면 현재 항목이나 구역 그룹에서 가장 가까운 타일로 커서를 이동하고, Backspace를 누르면 마지막 스캐너 이동 전 위치로 돌아가며, End를 누르면 현재 방향을 다시 읽습니다. 설정에서 좌표를 앞이나 뒤에 추가하거나, 안내 후 커서가 선택한 각 항목을 따라가도록 할 수 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_SEARCH_TITLE" Language="ko_KR">
+      <Text>검색</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_SEARCH" Language="ko_KR">
+      <Text>Ctrl 플러스 F를 눌러 스캐너 검색을 여십시오. 검색어를 입력하면 현재 월드를 확인하여 전체 단어, 접두사, 단어 접두사, 부분 문자열 및 약어 일치 순으로 이름 순위를 매깁니다. 동일한 이름은 가장 가까운 인스턴스부터 묶이며, 원래 스캐너 카테고리가 결과 하위 카테고리가 됩니다. 일치하는 이름을 제외하려면 단어 앞에 하이픈 두 개를 붙이십시오. 검색 상자에서 Page Up과 Page Down을 누르면 최근 스캐너 검색어를 불러옵니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_MANAGEMENT_TITLE" Language="ko_KR">
+      <Text>스캐너 카테고리 관리</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_MANAGEMENT" Language="ko_KR">
+      <Text>F12를 누르고 월드 스캐너 설정을 연 다음 스캐너 카테고리 관리를 활성화하십시오. 각 행은 이름, 유형 및 활성화 또는 비활성화 상태를 알립니다. 순서를 바꾸려면 Shift 플러스 위쪽 화살표 또는 Shift 플러스 아래쪽 화살표를 누르십시오. 행의 하위 메뉴를 열면 활성화 전환, 전체 기본 또는 상황별 카테고리에서 사용자 지정 카테고리 만들기, 또는 기본 위치로 되돌리기를 할 수 있습니다. 변경 사항은 자동으로 저장되며 여러 게임에 걸쳐 유지됩니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_TYPES" Language="ko_KR">
+      <Text>기본 카테고리는 일반적인 영구 출처입니다. 상황별 카테고리는 해당 게임 정보가 유효할 때만 존재하며 자동 초점 설정을 제공할 수 있습니다. 사용자 지정 카테고리는 선택한 출처와 이름 규칙을 결합합니다. 비활성화된 카테고리는 설정은 유지되지만 탐색 중에는 건너뜁니다. 재설정은 사용자 지정 카테고리를 삭제하지 않고 기본 순서와 활성화 상태를 복원합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_CUSTOM_TITLE" Language="ko_KR">
+      <Text>사용자 지정 카테고리</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_CUSTOM" Language="ko_KR">
+      <Text>사용자 지정 카테고리 추가를 활성화하면 활성화된 사용자 지정 N 행이 만들어집니다. 이름을 바꾸고, 출처의 전체 보기 또는 개별 하위 카테고리를 선택한 다음, 포함할 이름 또는 제외할 이름 검색어를 추가하십시오. 선택한 각 출처 또는 포함 검색어는 사용자 지정 결과의 하위 카테고리가 됩니다. 삭제를 선택하면 확인 후 사용자 지정 카테고리를 제거하며, 관리 행에서 Delete를 눌러도 같은 확인 창이 열립니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_SCANNER_MATCHING" Language="ko_KR">
+      <Text>이름 일치는 대소문자를 구분하지 않으며 전체 단어, 접두사, 부분 단어 및 약어를 인식합니다. 포함 검색어는 원래 출처를 선택하지 않았더라도 일치하는 항목을 추가할 수 있습니다. 제외 검색어는 결합된 결과에 적용됩니다. 같은 항목이 선택한 여러 하위 카테고리에 동시에 나타날 수 있습니다.</Text>
+    </Replace>
+
+    <!-- Gameplay: lenses -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_TITLE" Language="ko_KR">
+      <Text>렌즈</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_OVERVIEW_TITLE" Language="ko_KR">
+      <Text>개요</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_OVERVIEW" Language="ko_KR">
+      <Text>렌즈는 종교, 매력도, 정치적 국경 또는 전력처럼 한 번에 한 종류의 지도 정보를 보여줍니다. Ctrl 플러스 J를 눌러 렌즈 목록을 열고 원하는 렌즈로 이동한 뒤 Enter를 누르십시오. 끄려면 Escape를 누르거나 목록을 열어 활성 렌즈를 다시 활성화하십시오. 사용 가능한 렌즈는 룰셋과 확장팩에 따라 달라집니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_ACTIVATION" Language="ko_KR">
+      <Text>지원되는 렌즈 위에서 탐색 커서를 움직이면 현재 타일의 정보를 읽습니다. 가능한 경우 Space를 누르면 더 자세한 정보를 읽습니다. 월드 스캐너에 활성 렌즈 카테고리가 추가되어 알려진 세계 전체에서 일치하는 타일을 탐색할 수도 있습니다. 일부 게임 작업은 렌즈를 자동으로 켭니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_RELIGION_TITLE" Language="ko_KR">
+      <Text>종교 렌즈</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_RELIGION" Language="ko_KR">
+      <Text>종교 렌즈는 도시와 그 영향을 받는 영토의 종교적 영향력을 보여줍니다. 도시 타일이나 구매한 타일에서 커서 정보는 주류 종교와 신도 수를 말한 뒤 다른 종교의 신도를 나열합니다. 주류 종교가 없는 도시는 주류 종교 없음으로 안내됩니다. 활성 렌즈 스캐너는 주류 종교별로 도시를 그룹화합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_CONTINENT_TITLE" Language="ko_KR">
+      <Text>대륙 렌즈</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_CONTINENT" Language="ko_KR">
+      <Text>대륙 렌즈는 밝혀진 땅을 대륙별로 나눕니다. 탐색 커서의 일반 지리 읽기는 아래에 있는 대륙 이름을 알립니다. 활성 렌즈 스캐너는 밝혀진 타일을 대륙별로 묶고 연결된 타일을 구역으로 합쳐 각 대륙의 가장 가까운 부분으로 이동할 수 있게 합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_APPEAL_TITLE" Language="ko_KR">
+      <Text>매력도 렌즈</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_APPEAL" Language="ko_KR">
+      <Text>매력도 렌즈는 밝혀진 땅을 놀라운 매력도, 멋진 매력도, 평균 매력도, 모자란 매력도 또는 혐오스러운 매력도로 분류합니다. 커서 정보는 등급과 정확한 매력도 수치를 모두 제공합니다. 활성 렌즈 스캐너는 이 다섯 등급별로 타일을 그룹화합니다. 매력도는 주택가 주거공간, 해변 리조트, 국립공원 및 기타 여러 능력과 시설에 영향을 줍니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_SETTLER_TITLE" Language="ko_KR">
+      <Text>개척자 렌즈</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_SETTLER" Language="ko_KR">
+      <Text>개척자 렌즈는 도시를 건설할 땅을 평가합니다. 커서 정보는 담수, 해안가 해수, 물 없음 또는 정착 불가를 알립니다. 흥망성쇠 또는 몰려드는 폭풍에서는 새 도시의 예상 충성심 변화도 제공합니다. 몰려드는 폭풍에서는 홍수, 화산 및 해안 저지대 위험을 식별합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_SETTLER_SCANNER" Language="ko_KR">
+      <Text>활성 렌즈 스캐너는 수자원 이용 가능 여부, 충성심 및 재해 경고를 하위 카테고리로 나눕니다. 수자원 그룹은 담수, 해안가 해수, 물 없음 및 정착 불가입니다. 충성심 그룹은 정확한 예상 충성심 변화를 사용합니다. 재해 그룹은 범람원, 화산 및 세 단계의 해안 저지대를 구분합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_GOVERNMENT_TITLE" Language="ko_KR">
+      <Text>정부 렌즈</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_GOVERNMENT" Language="ko_KR">
+      <Text>정부 렌즈는 밝혀진 각 타일을 소유한 문명의 현재 정부를 식별합니다. 해당되는 경우 무정부 상태가 안내됩니다. 활성 렌즈 스캐너는 플레이어 영토, 우호적 영토, 중립 영토 및 적대적 영토를 구분한 다음 정부별로 결과를 그룹화합니다. 서로 다른 문명이나 도시에 속한 연결된 영토는 분리된 상태로 유지됩니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_POLITICAL_TITLE" Language="ko_KR">
+      <Text>정치 렌즈</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_POLITICAL" Language="ko_KR">
+      <Text>정치 렌즈는 밝혀진 영토의 소유자를 보여줍니다. 커서 타일 정보는 알려진 소유자를 말합니다. 활성 렌즈 스캐너는 플레이어 영토, 우호적 영토, 중립 영토 및 적대적 영토를 구분해 문명별로 묶고, 연결된 타일을 구역으로 합칩니다. 만나지 못한 문명은 식별되지 않습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_TOURISM_TITLE" Language="ko_KR">
+      <Text>관광 렌즈</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_TOURISM" Language="ko_KR">
+      <Text>관광 렌즈는 도시에서 관광을 생산하는 타일을 표시합니다. 커서 정보는 관광 수치, 높음, 중간 또는 낮음 등급 및 해외 관광객 수를 알립니다. 높음은 관광 16 이상, 중간은 8 이상을 의미하며 그보다 낮은 양수 값은 낮음입니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_TOURISM_DETAILS" Language="ko_KR">
+      <Text>관광 배너에서 Space를 누르면 게임이 표시하는 출처와 수정치를 포함한 전체 세부 내역을 듣습니다. 활성 렌즈 스캐너는 관광 배너마다 항목 하나를 포함하며 높음, 중간 또는 낮음 강도별로 배너를 그룹화합니다. 관광 배너가 없는 타일에서 세부 정보를 요청하면 배너가 없다고 안내됩니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_EMPIRE_TITLE" Language="ko_KR">
+      <Text>제국 렌즈</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_EMPIRE" Language="ko_KR">
+      <Text>제국 렌즈는 Ctrl 플러스 J 접근성 렌즈 목록에서 의도적으로 제외되었습니다. 도시, 특수지구, 불가사의 및 작업 중인 영토에 관한 유용한 정보는 이미 탐색 커서 정보와 도시 또는 특수지구 배너 읽기에 포함되어 있습니다. 일반 월드 스캐너 카테고리에서도 이러한 개체로 바로 이동할 수 있으므로 제국 렌즈를 별도로 제공하면 같은 정보만 반복하게 됩니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_LOYALTY_TITLE" Language="ko_KR">
+      <Text>충성심 렌즈</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_LOYALTY" Language="ko_KR">
+      <Text>충성심 렌즈는 흥망성쇠 또는 몰려드는 폭풍에서 사용할 수 있습니다. 도시 타일이나 구매한 타일에서 커서 정보는 도시의 충성심 수준, 최대치 대비 현재 충성심, 턴당 충성심 변화, 그리고 도시가 상승 중인지, 하락 중인지, 위험 상태인지 또는 항상 충성 상태인지를 알립니다. 활성 렌즈 스캐너는 이러한 충성심 상태별로 도시를 그룹화합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_POWER_TITLE" Language="ko_KR">
+      <Text>전력 렌즈</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_POWER" Language="ko_KR">
+      <Text>전력 렌즈는 몰려드는 폭풍에서 사용할 수 있습니다. 커서 정보는 전력원 타일과 소유 도시의 전력 공급 여부를 식별합니다. 활성 렌즈 스캐너는 전력원, 전력 범위, 전력 공급 도시 타일 및 전력 부족 도시 타일을 제공합니다. 전력 범위는 광역 전력을 공급하는 도시별로 그룹화되어 유지됩니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_PLAGUE_TITLE" Language="ko_KR">
+      <Text>흑사병 렌즈</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_PLAGUE" Language="ko_KR">
+      <Text>흑사병 렌즈는 흑사병 시나리오에서만 나타납니다. 현재 흑사병의 영향을 받는 타일과 남은 흑사병 턴 수를 식별합니다. 활성 렌즈 스캐너는 영향받은 타일을 남은 지속 기간별로 그룹화합니다. 이 렌즈는 일반 게임에는 없습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_SCANNER_TITLE" Language="ko_KR">
+      <Text>활성 렌즈 스캐너 카테고리</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_LENSES_SCANNER" Language="ko_KR">
+      <Text>이 상황별 스캐너 카테고리에는 현재 활성화된 렌즈만 나타납니다. 빈 결과는 건너뜁니다. 기본적으로 렌즈를 켜도 스캐너 초점은 이동하지 않으며, 월드 스캐너 설정에서 활성 렌즈 자동 초점을 켤 수 있습니다. 스캐너 결과에는 플레이어가 알 수 있도록 허용된 정보만 포함됩니다.</Text>
+    </Replace>
+
+    <!-- Gameplay: map tacs -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_TITLE" Language="ko_KR">
+      <Text>지도 핀</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_OVERVIEW_TITLE" Language="ko_KR">
+      <Text>개요</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_OVERVIEW" Language="ko_KR">
+      <Text>지도 핀은 문명 VI의 기본 레이블형 지도 표식입니다. 보이는 핀은 탐색 커서 타일 정보와 월드 스캐너의 지도 핀 카테고리에 포함됩니다. 다른 플레이어의 핀이 시야에 보이면 소유자별로 식별됩니다. 탐색 커서에서 M을 눌러 해당 타일에 새 핀을 만들거나 기존 핀을 편집하십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_LIST" Language="ko_KR">
+      <Text>Ctrl 플러스 M을 눌러 접근성 지도 핀 목록을 열거나 닫으십시오. 행을 활성화하면 탐색 커서가 해당 실시간 핀으로 이동합니다. 자신의 행은 확인 후 Delete로 삭제할 수 있으며, 삭제 시 게임의 일반 플레이어 구성 업데이트를 사용하고 해당 핀을 참조하던 북마크 슬롯을 지웁니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_BOOKMARKS_TITLE" Language="ko_KR">
+      <Text>북마크</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_BOOKMARKS" Language="ko_KR">
+      <Text>열 개의 북마크 슬롯에 현재 플레이어의 저장된 구성에 있는 지도 핀 ID가 저장됩니다. 자신의 핀이 있는 타일에 지정하면 핀 이름을 바꾸고 재사용합니다. 핀이 없는 타일에 지정하면 새 핀을 만듭니다. 수동으로 삭제되었거나 없어진 핀은 다음에 해당 슬롯을 조회할 때 빈 슬롯으로 처리됩니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_BOOKMARK_RULES" Language="ko_KR">
+      <Text>이미 채워진 슬롯에 다시 지정하면 이전 핀이 삭제됩니다. 같은 핀을 다른 슬롯에 지정하면 이전 슬롯이 비워지므로, 하나의 핀이 두 북마크를 동시에 나타낼 수 없습니다. 슬롯과 핀 소유권은 플레이어별이므로, 같은 저장 파일의 로컬 플레이어들은 일반 멀티플레이어 시야로 기본 핀을 공유하지 않는 한 북마크 매핑을 공유하지 않습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_KEYS_TITLE" Language="ko_KR">
+      <Text>북마크 명령</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_KEYS" Language="ko_KR">
+      <Text>커서 위치에서 북마크 1~10을 지정하려면 Ctrl 플러스 Shift 플러스 숫자 1~0을 누르십시오. 북마크로 이동하려면 Ctrl 플러스 1~0을, 커서에서의 실시간 방향을 들으려면 Alt 플러스 1~0을 누르십시오. 숫자 0은 슬롯 10을 나타냅니다. 이 명령들은 표시된 이름이나 좌표를 캐시하지 않고 사용 시마다 핀을 다시 확인합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_SHARING_TITLE" Language="ko_KR">
+      <Text>멀티플레이어 공개 범위</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_MAP_TACS_SHARING" Language="ko_KR">
+      <Text>멀티플레이어에서 접근성 지도 핀 편집기는 게임의 공개 대상 선택지를 그대로 반영하며 실시간 핀을 즉시 업데이트합니다. 네트워크 멀티플레이어에서는 현재 채팅 대상에게 보이는 비공개가 아닌 핀에 대해 채팅에 보내기 기능도 제공할 수 있습니다. 핫시트는 핀 공개 대상은 지원하지만 실시간 채팅에 보내기 컨트롤은 지원하지 않습니다.</Text>
+    </Replace>
+
+    <!-- Gameplay: empire information -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_TITLE" Language="ko_KR">
+      <Text>제국 정보</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_OVERVIEW_TITLE" Language="ko_KR">
+      <Text>개요</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_OVERVIEW" Language="ko_KR">
+      <Text>제국 정보 명령은 전체 화면을 열지 않고도 자주 필요한 합계와 진행 상황을 읽습니다. 값은 키를 누를 때 읽히므로 현재 게임 상태를 반영합니다. 룰셋에서 해당 시스템을 사용하지 않거나 아직 잠금 해제하지 않은 경우 값이 생략되거나 사용할 수 없다고 안내됩니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_PROGRESS_TITLE" Language="ko_KR">
+      <Text>시간, 연구 및 문화</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_PROGRESS" Language="ko_KR">
+      <Text>T는 현재 턴, 시계 시간, 게임 날짜 및 활성 턴 타이머를 읽습니다. R은 턴당 과학과 현재 기술 진행 상황을 읽습니다. P는 턴당 문화와 현재 사회 제도 진행 상황을 읽으며, 무정부 상태 중에는 정부 잠금 해제 메시지 대신 무정부 상태와 남은 턴을 알립니다. Y는 시대 시스템이 있는 경우 시대 점수, 시대 구분, 기준 점수 및 활성 집중 전략을 읽습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_YIELDS_TITLE" Language="ko_KR">
+      <Text>국고, 산출량 및 자원</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_YIELDS" Language="ko_KR">
+      <Text>G는 금 보유량, 턴당 금 및 교역로 수용 한도를 읽습니다. F는 신앙 보유량과 턴당 신앙을 읽습니다. I는 턴당 관광을 읽습니다. 이러한 읽기는 활성 룰셋의 공식 서식을 유지하며 보고서나 다른 팝업을 열지 않습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_DIPLOMACY_TITLE" Language="ko_KR">
+      <Text>외교 및 정부</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_DIPLOMACY" Language="ko_KR">
+      <Text>V는 보유 사절, 현재 영향력 및 다음 사절까지의 진행 상황을 읽습니다. K는 외교적 환심 수입과 세계 의회 일정 또는 회의 정보를 읽습니다. O는 사용 가능한 총독 타이틀과 사용한 타이틀을 읽습니다. N은 보유한 핵무기 및 수소 폭탄 수를 읽습니다. 현재 시나리오에서 해당 제국 시스템을 사용하지 않으면 사용할 수 없다고 알립니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_RULESETS_TITLE" Language="ko_KR">
+      <Text>룰셋별 읽기</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_EMPIRE_INFORMATION_RULESETS" Language="ko_KR">
+      <Text>시나리오 읽기는 해당 시나리오에 적용되지 않는 정보를 대체합니다. 붉은 죽음에서는 T가 안전지대 일정, 방사능 낙진 피해, 무기, 위험에 처한 개척자 및 세력 능력 상태도 읽습니다. 해적 시나리오에서는 T가 선원 사기도 읽습니다. 과학, 문화, 정부 또는 외교 시스템을 제거하는 시나리오에서는 일반 정보가 계속 사용할 수 없음으로 표시됩니다.</Text>
+    </Replace>
+
+    <!-- Gameplay: ending the turn -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_TITLE" Language="ko_KR">
+      <Text>턴 종료</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_OVERVIEW_TITLE" Language="ko_KR">
+      <Text>턴을 끝내기 전에 해야 할 일</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_OVERVIEW" Language="ko_KR">
+      <Text>게임은 턴을 종료하기 전에 필요한 다음 작업을 추적합니다. 유닛에 명령을 내리거나, 생산을 선택하거나, 연구나 사회 제도를 고르거나, 알림에 응답하거나, 다른 턴 진행 방해 요소를 해결하거나, 남은 작업이 없을 때 턴을 종료하라고 안내할 수 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_AUTOMATIC" Language="ko_KR">
+      <Text>기본적으로 변경된 다음 작업은 자동으로 읽히며, 턴 사이에는 대기 메시지가 읽힙니다. 이벤트 설정의 별도 옵션으로 이 두 알림을 제어할 수 있습니다. 언제든 Shift 플러스 Space를 누르면 현재 방해 요소나 대기 메시지를 다시 읽습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_ACTIONS_TITLE" Language="ko_KR">
+      <Text>다음 작업 수행</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_ACTIONS" Language="ko_KR">
+      <Text>Ctrl 플러스 Space를 누르면 현재 다음 작업을 수행합니다. 턴이 준비되었으면 턴을 종료합니다. 턴을 막는 요소가 있으면 처리해야 할 대상을 선택하거나, 순환 이동하거나, 엽니다. 이 명령은 누를 때마다 다시 확인하므로 마지막 안내 이후 게임 상태가 바뀌었더라도 현재 요구 사항을 사용합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_LIST_TITLE" Language="ko_KR">
+      <Text>턴 차단 작업 목록</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_LIST" Language="ko_KR">
+      <Text>Ctrl 플러스 Shift 플러스 Space를 누르면 현재 다음 작업과 그 뒤를 잇는 다른 활성 방해 요소 목록이 열립니다. 일반 목록 탐색을 사용하고 행을 활성화해 해당 위치로 이동하거나 해결하십시오. 요구 사항이 완료되면 목록이 업데이트됩니다. Escape를 누르면 닫힙니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_ENDING_TURN_TUTORIAL" Language="ko_KR">
+      <Text>기본 문명 VI 튜토리얼 중에는 이 단축키가 현재 튜토리얼 단계를 따르며 아직 턴 종료가 허용되지 않을 때 앞서 건너뛸 수 없습니다. 시나리오별 요구 사항도 자동으로 포함됩니다.</Text>
+    </Replace>
+
+    <!-- Gameplay: notifications and history -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_TITLE" Language="ko_KR">
+      <Text>알림 및 메시지 기록</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_OVERVIEW_TITLE" Language="ko_KR">
+      <Text>개요</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_OVERVIEW" Language="ko_KR">
+      <Text>알림 센터와 메시지 버퍼는 서로 다른 문제를 해결합니다. 알림 센터는 현재 활성화된 게임 알림과 그 작업을 표시합니다. 메시지 버퍼는 알림, 발견, 전투, 동향, 이동 및 채팅을 포함하여 음성으로 안내된 이벤트의 제한된 플레이어별 기록을 보관합니다. 작업을 수행하려면 센터를 사용하고, 다시 확인하거나 이동하려면 기록을 사용하십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_CENTER_TITLE" Language="ko_KR">
+      <Text>알림 센터</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_CENTER" Language="ko_KR">
+      <Text>새로 보이는 알림은 음성으로 안내되고 기록에 추가됩니다. Ctrl 플러스 N을 누르면 가장 최신 알림에 초점이 맞춰진 상태로 센터가 열립니다. 같은 유형의 알림이 여러 개 있으면 펼칠 수 있는 트리 그룹을 이룹니다. 센터는 커서를 자동으로 움직이지 않고도 각 실시간 알림의 요약과 설명을 읽으며 유효한 위치를 포함할 수 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_CENTER_ACTIONS" Language="ko_KR">
+      <Text>Enter 또는 Space를 누르면 알림의 일반 작업을 수행합니다. 게임이 허용하는 경우 Delete를 눌러 알림을 닫을 수 있으며, 그룹에서 Delete를 누르면 해당 그룹의 닫을 수 있는 모든 알림을 닫습니다. 위치 작업은 적절한 경우 탐색 커서도 함께 이동합니다. Escape를 누르면 센터가 닫힙니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_REVEALS_TITLE" Language="ko_KR">
+      <Text>공개 알림</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_REVEALS" Language="ko_KR">
+      <Text>공개 알림은 문명이 볼 수 있는 범위의 변화를 요약합니다. 유닛 이동 후, 턴 시작 시, 그리고 다른 플레이어가 턴을 진행하는 동안 안내할 수 있습니다. F12를 누르고 이벤트 설정을 열어 이 세 시점을 각각 따로 제어하십시오. 새로 탐험한 타일은 개수가 집계됩니다. 새로 발견한 외국 도시, 보이는 자원, 특수지구, 시설, 적 유닛 및 기타 외국 유닛은 게임이 이를 알릴 때 이름이 안내됩니다. 반복되는 이름은 개수로 합쳐집니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_REVEALS_LINES" Language="ko_KR">
+      <Text>공개됨 줄에는 새로 탐험한 타일과 새로 보인 개체가 포함됩니다. 숨겨짐 줄에는 여전히 존재하지만 시야에서 벗어난 외국 유닛의 이름이 나옵니다. 사라짐 줄은 이전에 알려졌으나 이제 눈에 띄게 사라진 야만인 전초기지나 부족 마을을 보고합니다. 자연경관, 새로 찾은 전초기지 및 새로 찾은 부족 마을은 자체 게임 알림을 사용하므로 일반 공개됨 줄에 중복되지 않습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_REVEALS_SETTINGS" Language="ko_KR">
+      <Text>F12의 이벤트 설정에서 턴 시작 시 시야 변경 알림과 이동 중 시야 변경 알림은 기본적으로 활성화되어 있습니다. 턴 외 시야 변경 알림은 기본적으로 비활성화되어 있으며 핫시트에서는 항상 지연됩니다. 생성된 알림은 메시지 버퍼의 공개 카테고리에 저장됩니다. F12의 메시지 버퍼 설정에서 공개 메시지 읽기는 새 기록 항목을 자동으로 읽을지 제어하며, 꺼도 기록 항목은 검토할 수 있도록 유지됩니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_BUFFER_TITLE" Language="ko_KR">
+      <Text>메시지 버퍼</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_BUFFER" Language="ko_KR">
+      <Text>메시지 버퍼는 현재 로컬 플레이어에 속하며 설정에서 선택한 기록 제한까지 새 항목을 보관합니다. 전체와 비어 있지 않은 알림, 발견, 전투, 동향, 이동 및 채팅 필터를 지원합니다. 카테고리를 바꾸면 빈 필터는 건너뛰고 가장 최신 일치 메시지를 읽습니다. 메시지를 생성한 화면이 닫힌 뒤에도 메시지는 지도 좌표를 유지할 수 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_BUFFER_KEYS" Language="ko_KR">
+      <Text>이전 또는 다음 메시지는 세미콜론 또는 따옴표, 가장 오래된 메시지는 Ctrl 플러스 세미콜론, 가장 최신 메시지는 Ctrl 플러스 따옴표를 누르십시오. 비어 있지 않은 이전 또는 다음 카테고리는 Shift 플러스 세미콜론 또는 Shift 플러스 따옴표를 누르십시오. 위치가 있는 경우 현재 메시지의 위치로 탐색 커서를 이동하려면 Shift 플러스 백슬래시를 누르십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_MOVEMENT_TITLE" Language="ko_KR">
+      <Text>이동 기록 및 음성</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_MOVEMENT" Language="ko_KR">
+      <Text>보이는 유닛 이동은 관찰된 방향 경로와 마지막으로 알려진 타일을 기록합니다. 따라서 이동 명령은 더 이상 보이지 않는 유닛을 따라가는 대신 마지막으로 관찰된 위치로 돌아갑니다. 다른 로컬 관찰자를 위해 수집된 핫시트 이동은 해당 관찰자의 다음 턴이 시작될 때만 안내됩니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_NOTIFICATIONS_HISTORY_SETTINGS" Language="ko_KR">
+      <Text>탐색 설정에서는 내 유닛, 아군 팀, 적대 문명, 중립 문명, 도시 국가 및 야만인에 대해 군사 유닛, 민간인 유닛, 둘 다 또는 안 함을 독립적으로 선택합니다. 기본적으로 야만인 이동만 활성화되어 있습니다. 메시지 버퍼 설정은 자동으로 읽을 카테고리와 최대 보관 항목 수를 별도로 선택하며, 음성을 꺼도 기록 항목은 삭제되지 않습니다.</Text>
+    </Replace>
+
+    <!-- Gameplay: world actions -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_TITLE" Language="ko_KR">
+      <Text>월드 작업</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_OVERVIEW_TITLE" Language="ko_KR">
+      <Text>개요</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_OVERVIEW" Language="ko_KR">
+      <Text>월드 작업은 주 지도에서 사용할 수 있는 명령입니다. 별도의 접근성 메뉴를 열지 않고도 작동하며 옵션, 단축키에서 변경할 수 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_SAVES_TITLE" Language="ko_KR">
+      <Text>빠른 저장 및 빠른 불러오기</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_SAVES" Language="ko_KR">
+      <Text>빠른 저장은 F5를 누르십시오. 빠른 불러오기를 요청하려면 F6을 누르십시오. 접근성 모드는 현재 세션을 덮어쓰기 전에 확인을 요청합니다. 사용 가능 여부는 게임의 멀티플레이어, 튜토리얼 및 시나리오 저장 제한을 따릅니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_MAP_TITLE" Language="ko_KR">
+      <Text>지도 작업</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_MAP" Language="ko_KR">
+      <Text>M을 눌러 탐색 커서에 지도 핀을 만들거나 그곳에 있는 기존 핀을 편집하십시오. 일반 편집기에서는 아이콘, 레이블 및 멀티플레이어 공개 범위를 선택할 수 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_TURN_TITLE" Language="ko_KR">
+      <Text>턴 작업</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_WORLD_ACTIONS_TURN" Language="ko_KR">
+      <Text>Ctrl 플러스 Space를 눌러 현재 다음 작업을 수행하고, Shift 플러스 Space로 현재 방해 요소나 대기 상태를 읽으며, Ctrl 플러스 Shift 플러스 Space로 턴 차단 작업 목록을 여십시오. 턴 종료 문서에서 이 명령들을 자세히 설명합니다.</Text>
+    </Replace>
+
+    <!-- Gameplay: selection -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_TITLE" Language="ko_KR">
+      <Text>선택</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_OVERVIEW_TITLE" Language="ko_KR">
+      <Text>개요</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_OVERVIEW" Language="ko_KR">
+      <Text>문명 VI에서는 하나의 유닛 또는 하나의 도시를 선택할 수 있습니다. 하나를 선택하면 다른 쪽이 대체되며 사용 가능한 작업, 정보 및 대상이 바뀝니다. 선택은 탐색 커서와 분리되어 있으므로 선택한 개체를 잃지 않고 먼 타일을 살펴볼 수 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_ACTION_LIST" Language="ko_KR">
+      <Text>도시나 유닛을 선택한 상태에서 Tab을 누르면 접근성 작업 목록이 열립니다. 각 행은 현재 기본 게임 도시 작업, 유닛 작전 및 유닛 명령으로 구성되며, 실시간 비활성화 이유와 할당된 단축키도 포함됩니다. 기존 작업을 사용하려면 행을 활성화하십시오. 지도 영역에서 현재 사용 가능한 명령을 보려면 Ctrl 플러스 H를 누르거나 옵션, 단축키에서 확인하고 다시 지정하십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_MOVING_TITLE" Language="ko_KR">
+      <Text>선택 작업</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_MOVING" Language="ko_KR">
+      <Text>명령을 기다리는 이전 또는 다음 유닛을 선택하려면 쉼표 또는 마침표를 누르십시오. 남은 명령이 없는 유닛까지 포함하려면 Shift를 함께 누르십시오. 이전 또는 다음 도시는 왼쪽 대괄호 또는 오른쪽 대괄호를, 수도는 백슬래시를 누르십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_SUMMARY_TITLE" Language="ko_KR">
+      <Text>선택 정보</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_SUMMARY" Language="ko_KR">
+      <Text>보통 1 왼쪽에 있는 물결표 키를 누르면 선택한 개체의 짧은 요약과 탐색 커서에서의 방향을 읽습니다. 개별 정보 항목은 Shift 플러스 1부터 Shift 플러스 0까지를 누르십시오. 각 항목은 선택한 개체를 다시 읽으므로 체력, 이동력, 생산, 성장, 사용 횟수 등 변하는 값이 최신 상태로 반영됩니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_CITY_TITLE" Language="ko_KR">
+      <Text>선택한 도시 읽기</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_CITY" Language="ko_KR">
+      <Text>도시의 경우 Shift 플러스 1은 정체성과 체력, 2는 생산, 3은 성장, 4는 국경 확장, 5는 종교, 6은 인구, 주거공간 및 건물 또는 충성심, 7은 산출량, 8은 일반 산출량 우선순위 항목, 9는 선호 산출량 우선순위 항목, 0은 무시된 산출량 우선순위 항목을 읽습니다. 요약은 도시 이름, 인구, 체력, 생산 및 성장을 합쳐서 읽습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_UNIT_TITLE" Language="ko_KR">
+      <Text>선택한 유닛 읽기</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_SELECTION_UNIT" Language="ko_KR">
+      <Text>유닛의 경우 Shift 플러스 1은 정체성과 체력, 2는 이동력, 3은 활동, 4는 사용 횟수, 5는 진급, 6은 능력치, 7은 능력, 8은 특수 정보, 9는 대기 중인 경로, 0은 인접 타일의 보이는 적 유닛 수를 읽습니다. 유닛에 대기 중인 목적지가 있으면 활동이 이동 중으로 보고됩니다. 유닛 요약에는 능력치가 있으면 포함되고, 능력은 생략되며, 인접한 적 수로 끝납니다. 이러한 읽기에는 유닛의 현재 대형, 소유자, 시야, 전투 미리 보기 및 현재 활동에 특유한 세부 사항이 포함됩니다.</Text>
+    </Replace>
+
+    <!-- Gameplay: user interfaces -->
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_TITLE" Language="ko_KR">
+      <Text>사용자 인터페이스</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_OVERVIEW_TITLE" Language="ko_KR">
+      <Text>화면 구조</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_OVERVIEW" Language="ko_KR">
+      <Text>대부분의 접근성 게임 화면은 주 본문이 트리, 목록 또는 표로 된 패널입니다. 해당 컨테이너의 일반 탐색 명령을 사용하십시오. Tab과 Shift 플러스 Tab은 주 본문과 그 바깥의 작업 컨트롤 사이를 이동합니다. 초점 음성은 각 화면이 제공하는 중첩 경로, 역할, 상태, 위치 및 유용한 툴팁 정보를 보고합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_TABS" Language="ko_KR">
+      <Text>세계 랭킹, 생산, 보고서 및 세계 기후 같은 다중 페이지 화면은 탭 컨트롤을 사용합니다. 컨트롤 내부 어디서나 Ctrl 플러스 Tab 또는 Ctrl 플러스 Shift 플러스 Tab을 누르면 다음 또는 이전 페이지로 이동합니다. 탭 목록에서는 왼쪽 화살표와 오른쪽 화살표로도 페이지를 전환합니다. 활성 페이지만 초점과 검색에 참여합니다. 화면 튜토리얼 그룹에는 화면별 배치와 명령이 수록되어 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_RESEARCH_TITLE" Language="ko_KR">
+      <Text>연구, 사회 제도 및 정부</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_RESEARCH" Language="ko_KR">
+      <Text>기본 열기 명령은 연구 선택 Ctrl 플러스 R, 사회 제도 선택 Ctrl 플러스 C, 기술 발전표 Ctrl 플러스 Shift 플러스 R, 사회 제도표 Ctrl 플러스 Shift 플러스 C, 정부 Ctrl 플러스 P, 총독 Ctrl 플러스 O, 종교 Ctrl 플러스 L입니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_EMPIRE_TITLE" Language="ko_KR">
+      <Text>도시 및 제국 관리</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_EMPIRE" Language="ko_KR">
+      <Text>제국 보고서는 F2, 도시 국가는 Ctrl 플러스 V, 교역로는 Ctrl 플러스 T, 첩보는 Ctrl 플러스 E, 내 유닛 목록은 Ctrl 플러스 U, 알려진 문명 전반의 세계 자원은 Ctrl 플러스 Q를 누르십시오. 유닛 목록은 기본적으로 정렬 가능한 표로 열리며 현재 체력, 현재 및 최대 이동력, 근접, 원거리, 포격, 종교 및 대공 전투력, 사거리, 사용 횟수, 진급 및 인접한 적을 별도로 보여줍니다. 0인 숫자 셀은 0으로 읽힙니다. 카테고리 필터는 두 보기에 모두 적용됩니다. Alt 플러스 2는 정렬 드롭다운이 있는 단순 목록으로 전환하고, Alt 플러스 1은 표로 돌아갑니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_WORLD_TITLE" Language="ko_KR">
+      <Text>세계 정보</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_WORLD" Language="ko_KR">
+      <Text>문명 백과사전은 F1, 위인은 F3, 걸작은 F7, 세계 랭킹은 F8, 세계 기후는 F9, 시대 진행 상황은 F10, 역사적 순간은 F11을 누르십시오. 외교 리본은 F4, 세계 의회는 Ctrl 플러스 K, 활성화된 비상 및 경쟁은 Ctrl 플러스 W, 현재 튜토리얼 목표는 Ctrl 플러스 Shift 플러스 T를 누르십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_MAP_TITLE" Language="ko_KR">
+      <Text>지도 및 의사소통</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_MAP" Language="ko_KR">
+      <Text>렌즈 목록은 Ctrl 플러스 J, 지도 핀은 Ctrl 플러스 M, 지도 검색은 Ctrl 플러스 Shift 플러스 F, 게임 내 채팅은 Ctrl 플러스 슬래시, 알림 센터는 Ctrl 플러스 N을 누르십시오. 지도 검색과 스캐너 검색은 서로 다릅니다. 지도 검색은 알려진 지도 개념과 위치를 검색하고, 스캐너 검색은 현재 실시간 스캐너 출처를 검색합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_AVAILABILITY_TITLE" Language="ko_KR">
+      <Text>사용 가능 여부 및 키 재지정</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_GAMEPLAY_USER_INTERFACES_AVAILABILITY" Language="ko_KR">
+      <Text>이는 기본 단축키이며 옵션, 단축키에서 변경할 수 있습니다. 시나리오에 따라 과학, 문화, 정부, 외교, 종교, 기후, 세계 의회 또는 문명 백과사전이 제외될 수 있습니다. 현재 게임에 해당 화면이 없으면 명령 시 사용할 수 없다고 안내됩니다.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_FAMILY_LEAF_TITLE" Language="ko_KR">
+      <Text>단일 위젯</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_FAMILY_VALUE_TITLE" Language="ko_KR">
+      <Text>값 위젯</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_FAMILY_CONTAINER_TITLE" Language="ko_KR">
+      <Text>컨테이너 위젯</Text>
+    </Replace>
+
+    <!-- General reference -->
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_TITLE" Language="ko_KR">
+      <Text>단축키 참조</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_USING_TITLE" Language="ko_KR">
+      <Text>명령 사용</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_COMMON" Language="ko_KR">
+      <Text>다음 명령은 초점이 있는 모든 접근성 위젯에서 사용할 수 있습니다. F12를 누르면 접근성 모드 설정이 열립니다. Ctrl 플러스 I를 누르면 초점이 있는 항목을 문명 백과사전에서 찾습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_HELP" Language="ko_KR">
+      <Text>Ctrl 플러스 H를 누르면 상황에 맞는 입력 도움말이 열립니다. 입력 도움말은 초점이 있는 위젯과 상위 컨트롤에서 현재 사용할 수 있는 명령을 모아 보여주며, 도움말에서 명령을 활성화하면 해당 명령이 실행됩니다. Shift 플러스 F1을 누르면 도움말 화면을 열지 않고 사용 가능한 동일한 명령을 음성으로 읽습니다. Shift 플러스 F2를 누르면 화면부터 초점이 있는 컨트롤까지의 전체 초점 경로를 읽습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_FOCUSED_WIDGET_READER" Language="ko_KR">
+      <Text>상세 읽기를 사용하면 현재 초점이 있는 컨트롤의 자세한 정보를 한 섹션씩 들을 수 있습니다. Alt 플러스 위쪽 화살표 또는 Alt 플러스 아래쪽 화살표를 눌러 이전 또는 다음 섹션으로 이동해 읽으십시오. Alt 플러스 Home 또는 Alt 플러스 End를 눌러 첫 번째 또는 마지막 섹션으로 이동해 읽으십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_NAVIGATION" Language="ko_KR">
+      <Text>Tab과 Shift 플러스 Tab은 일반적으로 그룹이나 컨트롤 사이를 이동합니다. 목록은 위쪽 화살표와 아래쪽 화살표를, 표는 네 방향 화살표 키를 모두, 트리는 표시된 항목 간 이동에 위쪽 화살표와 아래쪽 화살표를, 계층 이동에 왼쪽 화살표와 오른쪽 화살표를 사용합니다. 초점이 있는 위젯이 지원하는 경우 Home, End, Page Up, Page Down으로 더 크게 이동할 수 있습니다. 탭 컨트롤은 Ctrl 플러스 Tab과 Ctrl 플러스 Shift 플러스 Tab도 지원합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_ACTIVATION" Language="ko_KR">
+      <Text>버튼과 체크박스는 Enter 또는 Space를 받습니다. 작업이 있는 트리 항목은 Enter를 받으며, 작업이 없는 트리 분기는 Enter로 펼침 상태를 전환할 수 있습니다. 비활성화된 컨트롤도 화면이 유용한 정보를 제공하는 경우 읽을 수 있지만 작업은 실행되지 않습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CONTEXT" Language="ko_KR">
+      <Text>각 화면은 고유 명령을 추가할 수 있으며, 플레이 가능한 월드는 문명 VI의 일반 게임플레이 단축키를 사용합니다. 해당 컨트롤에서 실시간 명령 목록을 보려면 Ctrl 플러스 H 또는 Shift 플러스 F1을 사용하십시오. 화면 튜토리얼 그룹에서는 지원되는 각 화면의 배치와 상황별 명령을 설명합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_REMAPPING_TITLE" Language="ko_KR">
+      <Text>단축키 재지정</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_REMAPPING_OPEN" Language="ko_KR">
+      <Text>Escape로 게임 메뉴를 열고 옵션을 선택한 다음 단축키 탭을 선택하십시오. 주 메뉴에서도 옵션에 들어갈 수 있습니다. 명령은 아래 장에서 사용하는 것과 동일한 카테고리 이름으로 정리되어 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_REMAPPING_CHANGE" Language="ko_KR">
+      <Text>각 명령에는 기본 단축키와 보조 단축키가 있습니다. 둘 중 하나를 선택한 다음 사용하려는 키나 키 조합을 누르십시오. 게임이 키 입력을 기다리는 동안 단축키 지우기를 선택하면 해당 슬롯을 비워 두고, Escape를 누르면 변경하지 않고 취소합니다. 완료되면 확정을 선택해 새 단축키를 저장하십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_REMAPPING_CONFLICTS" Language="ko_KR">
+      <Text>키를 다시 사용하기 전에 다른 명령 옆에 이미 표시되어 있는지 확인하십시오. 서로 다른 상황에서 사용되는 명령이라면 키를 공유하는 것이 유용할 수 있지만, 두 명령이 동시에 사용 가능할 때는 모호해질 수 있습니다. 잘못된 명령이 실행되면 단축키 중 하나를 지우거나 변경하십시오. 다른 옵션 탭의 기본 설정은 단축키 탭에 표시된 단축키를 바꾸지 않습니다.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_MESSAGE_BUFFER_TITLE" Language="ko_KR">
+      <Text>메시지 버퍼</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_MESSAGE_BUFFER" Language="ko_KR">
+      <Text>이전 또는 다음 메시지는 세미콜론 또는 따옴표를 누르십시오. Ctrl을 함께 누르면 가장 오래된 메시지 또는 가장 최신 메시지로 이동하고, Shift를 함께 누르면 이전 또는 다음 메시지 카테고리로 이동합니다. Shift 플러스 백슬래시를 누르면 현재 메시지에 연결된 위치로 탐색 커서를 이동합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_NAVIGATION_CURSOR_TITLE" Language="ko_KR">
+      <Text>탐색 커서</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_NAVIGATION_CURSOR_MOVEMENT" Language="ko_KR">
+      <Text>북서쪽은 Q 또는 숫자패드 7, 북동쪽은 E 또는 숫자패드 9, 서쪽은 A 또는 숫자패드 4, 동쪽은 D 또는 숫자패드 6, 남서쪽은 Z 또는 숫자패드 1, 남동쪽은 C 또는 숫자패드 3으로 이동합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_NAVIGATION_CURSOR_ACTIONS" Language="ko_KR">
+      <Text>커서 타일의 기본 작업은 Enter, 보조 작업은 Ctrl 플러스 Enter를 누르십시오. 현재 선택 항목으로 이동하려면 슬래시, 수도로 이동하려면 Ctrl 플러스 S, 커서에 있는 자신의 지도 핀을 제거하려면 Delete를 누르십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_NAVIGATION_CURSOR_BOOKMARKS" Language="ko_KR">
+      <Text>Ctrl 플러스 Shift 플러스 숫자 1~0을 눌러 커서 위치에 해당 북마크를 지정하십시오. Ctrl 플러스 숫자를 누르면 해당 북마크로 돌아갑니다. Alt 플러스 숫자를 누르면 이동하지 않고 북마크의 방향과 거리를 듣습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_WORLD_SCANNER_TITLE" Language="ko_KR">
+      <Text>월드 스캐너</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_WORLD_SCANNER" Language="ko_KR">
+      <Text>카테고리는 Ctrl 플러스 Page Up 또는 Page Down, 하위 카테고리는 Shift 플러스 Page Up 또는 Page Down, 그룹은 Page Up 또는 Page Down, 개별 결과는 Alt 플러스 Page Up 또는 Page Down을 누르십시오. 현재 결과로 이동하려면 Home, 이전 커서 위치로 돌아가려면 Backspace, 방향과 거리를 들으려면 End, 스캐너 결과를 검색하려면 Ctrl 플러스 F를 누르십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_SURVEYOR_TITLE" Language="ko_KR">
+      <Text>측량사</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_SURVEYOR_BASIC" Language="ko_KR">
+      <Text>조사 반경을 늘리거나 줄이려면 Shift 플러스 W 또는 Shift 플러스 X를 누르십시오. 산출량은 Shift 플러스 Q, 자원은 Shift 플러스 A, 지형은 Shift 플러스 Z, 내 유닛은 Shift 플러스 E, 적 유닛은 Shift 플러스 D, 도시는 Shift 플러스 C를 누르십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_SURVEYOR_ADDITIONAL" Language="ko_KR">
+      <Text>시설은 Ctrl 플러스 Shift 플러스 A 또는 숫자패드 4, 중립 유닛은 Ctrl 플러스 Shift 플러스 D 또는 숫자패드 6, 소유권은 Ctrl 플러스 Shift 플러스 Z 또는 숫자패드 1, 특수지구는 Ctrl 플러스 Shift 플러스 Q 또는 숫자패드 7, 매력도는 Ctrl 플러스 Shift 플러스 X 또는 숫자패드 2를 누르십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_INFORMATION_TITLE" Language="ko_KR">
+      <Text>정보</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_INFORMATION_SELECTION" Language="ko_KR">
+      <Text>물결표 키를 누르면 선택한 유닛이나 도시의 요약을 읽습니다. Shift 플러스 숫자 1~0을 누르면 선택 항목의 특정 섹션을 읽습니다. Space를 누르면 현재 월드 상호작용에 대한 정보를 읽습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_INFORMATION_EMPIRE" Language="ko_KR">
+      <Text>시대와 시대 구분은 Y, 총독 타이틀은 O, 시간과 턴은 T, 과학은 R, 문화는 P, 금은 G, 신앙은 F, 관광은 I, 영향력은 V, 핵무기는 N, 산출량 정보 목록은 Ctrl 플러스 Y, 세계 의회 또는 외교적 환심은 K를 누르십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_INFORMATION_PLOT" Language="ko_KR">
+      <Text>탐색 커서에서 S 또는 숫자패드 5는 유닛, W 또는 숫자패드 8은 산출량, 작업자, 담수 및 소유권, X 또는 숫자패드 2는 타일 통계, Shift 플러스 S 또는 Shift 플러스 숫자패드 5는 최초 수도 기준 상대 좌표, B는 지리를 읽습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_INFORMATION_BANNERS" Language="ko_KR">
+      <Text>숫자 키 1~7은 커서에서 사용할 수 있는 해당 도시, 특수지구, 주둔지, 공군 기지, 미사일 격납고, 시설 또는 부족 마을과 전초기지 배너 정보를 읽습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_CITY_TITLE" Language="ko_KR">
+      <Text>도시</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_CITY" Language="ko_KR">
+      <Text>도시 개요는 Alt 플러스 오른쪽 대괄호, 시민 관리는 Alt 플러스 왼쪽 대괄호, 생산은 Alt 플러스 백슬래시를 누르십시오. 금으로 구매, 신앙으로 구매 및 산출량 우선순위 변경에는 기본 단축키가 없으며, 직접 실행하는 명령을 원하면 단축키 탭에서 지정하십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UI_TITLE" Language="ko_KR">
+      <Text>사용자 인터페이스</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UI_CORE" Language="ko_KR">
+      <Text>문명 백과사전은 F1, 보고서는 F2, 위인은 F3, 외교는 F4, 걸작은 F7, 세계 랭킹은 F8, 기후는 F9, 시대 진행 상황은 F10, 역사적 순간 연대표는 F11을 누르십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UI_RESEARCH" Language="ko_KR">
+      <Text>연구 선택은 Ctrl 플러스 R, 사회 제도 선택은 Ctrl 플러스 C, 기술 발전표는 Ctrl 플러스 Shift 플러스 R, 사회 제도표는 Ctrl 플러스 Shift 플러스 C, 정부는 Ctrl 플러스 P, 종교는 Ctrl 플러스 L, 총독은 Ctrl 플러스 O를 누르십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UI_WORLD" Language="ko_KR">
+      <Text>도시 국가는 Ctrl 플러스 V, 첩보는 Ctrl 플러스 E, 교역로는 Ctrl 플러스 T, 유닛은 Ctrl 플러스 U, 세계 의회는 Ctrl 플러스 K, 비상 및 경쟁은 Ctrl 플러스 W, 세계 자원은 Ctrl 플러스 Q를 누르십시오. 유닛 화면에서는 Alt 플러스 1이 표를, Alt 플러스 2가 단순 목록을 선택합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UI_MAP" Language="ko_KR">
+      <Text>알림 센터는 Ctrl 플러스 N, 튜토리얼 목표는 Ctrl 플러스 Shift 플러스 T, 접근성 렌즈 목록은 Ctrl 플러스 J, 지도 핀은 Ctrl 플러스 M, 지도 검색은 Ctrl 플러스 Shift 플러스 F를 누르십시오. 자원, 도시 상태 및 동향 보고서에는 기본 단축키가 없습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UNIT_TITLE" Language="ko_KR">
+      <Text>유닛</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UNIT_MOVEMENT" Language="ko_KR">
+      <Text>Alt를 누른 채 Q, E, A, D, Z 또는 C를 누르면 선택한 유닛을 해당 방향으로 한 타일 이동합니다. 이에 대응하는 숫자패드 키 7, 9, 4, 6, 1, 3도 작동합니다. 이동 지정은 Alt 플러스 M을 누르십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UNIT_ACTIONS" Language="ko_KR">
+      <Text>도시 건설은 Alt 플러스 B, 요새화는 F, 완치될 때까지 요새화는 H, 원거리 공격은 R, 자동 탐험은 X, 턴 넘기기는 Space, 휴식은 S, 경계는 V, 업그레이드는 U, 진급은 P, 깨우기는 W, 유닛 삭제는 Delete, 현재 명령 취소는 Backspace를 누르십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_UNIT_OTHER" Language="ko_KR">
+      <Text>기타 기본 단축키는 배치 Alt 플러스 Y, 수확 J, 교역로 시작 I, 약탈 L, 특성 제거 K, 시설 제거 O, 수리 N, 종교 전파 G, 스파이 이동 또는 순간이동 T, 유닛 능력 목록 슬래시입니다. 많은 특수 유닛 작업에는 기본 단축키가 없으며, Tab을 눌러 선택한 유닛이 현재 사용할 수 있는 작업을 탐색할 수 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_GLOBAL_TITLE" Language="ko_KR">
+      <Text>전역</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_GLOBAL_SELECTION" Language="ko_KR">
+      <Text>Tab을 눌러 선택 항목 작업을 탐색하십시오. 명령을 기다리는 이전 또는 다음 유닛은 쉼표 또는 마침표를 누르고, 모든 유닛을 포함하려면 Shift를 함께 누르십시오. 이전 또는 다음 도시는 왼쪽 대괄호 또는 오른쪽 대괄호, 수도는 백슬래시를 누르십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_GLOBAL_WORLD" Language="ko_KR">
+      <Text>Ctrl 플러스 Space를 눌러 필요한 다음 작업을 수행하거나 턴을 종료하십시오. Shift 플러스 Space를 누르면 현재 방해 요소나 대기 상태를 읽고, Ctrl 플러스 Shift 플러스 Space를 누르면 전체 방해 요소 목록을 엽니다. 지도 핀은 M, 빠른 저장은 F5, 빠른 불러오기는 F6을 누르십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_ONLINE_TITLE" Language="ko_KR">
+      <Text>온라인</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_ONLINE" Language="ko_KR">
+      <Text>Ctrl 플러스 슬래시를 눌러 게임 내 채팅을 열거나 닫으십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_LENSES_TITLE" Language="ko_KR">
+      <Text>렌즈</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_LENSES" Language="ko_KR">
+      <Text>현재 렌즈 카테고리에는 기본 단축키가 지정된 명령이 없습니다. 접근성 렌즈 목록은 사용자 인터페이스 아래의 Ctrl 플러스 J입니다. 렌즈별 세부 정보는 게임플레이 그룹의 렌즈 문서에 있습니다.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_TITLE" Language="ko_KR">
+      <Text>검색 및 입력 찾기</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_TYPEAHEAD" Language="ko_KR">
+      <Text>목록, 트리, 표 및 격자는 입력 찾기를 지원합니다. 항목에 초점이 있을 때 글자를 입력하면 해당 컨테이너를 검색합니다. 일치 항목은 레이블을 기준으로 전체 단어 시작, 앞부분 접두사, 완전한 단어, 단어 접두사, 부분 문자열, 단어 접두사 약어 순으로 순위가 매겨집니다. 목록과 트리는 중첩된 행 정보를 포함합니다. 표는 기본 행 레이블을 검색하고, 격자는 모든 셀을 검색합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_CYCLING" Language="ko_KR">
+      <Text>활성 검색어에 글자가 하나만 있을 때 같은 글자를 다시 누르면 두 글자 검색어를 만드는 대신 그 글자로 시작하는 다음 항목으로 순환합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_RESULTS" Language="ko_KR">
+      <Text>기본적으로 활성 입력 찾기 검색어는 순위가 매겨진 결과 목록을 유지합니다. 위쪽 화살표와 아래쪽 화살표로 결과를 이동하며 끝에서 순환합니다. 입력 검색에 툴팁 포함 설정이 활성화되어 있으면 툴팁에서만 일치한 결과가 레이블 일치 결과 뒤에 나옵니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_CLEARING" Language="ko_KR">
+      <Text>Backspace는 마지막으로 입력한 글자를 지웁니다. Escape는 비어 있지 않은 입력 찾기 검색어를 지우고 지워졌음을 알립니다. 소유 컨테이너 밖으로 이동하거나 컨트롤을 성공적으로 활성화 또는 변경하면 조용히 지워집니다. 지속적 결과 탐색이 비활성화된 경우 검색어는 설정된 검색 시간 제한이 지나면 만료됩니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_PANEL" Language="ko_KR">
+      <Text>검색 가능한 컨테이너에서 Ctrl 플러스 F를 누르면 검색 패널이 열립니다. 목록과 트리는 기본적으로 검색 가능하며, 일부 화면에서는 다른 컨테이너에서도 검색을 활성화하거나 자체 검색 색인을 제공합니다. 기본 검색은 하위 컨트롤의 레이블, 값 및 툴팁을 색인화하며 선택한 결과로 초점을 이동할 수 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_QUERY" Language="ko_KR">
+      <Text>표준 검색 모드에서 공백으로 구분된 단어는 필수 검색어이므로 입력한 모든 검색어가 일치해야 합니다. 단어 앞에 하이픈 두 개를 붙이면 일치 항목을 제외합니다(예: 기병 --경기병). 전문 검색 공급자를 사용하는 화면은 전체 검색어를 그대로 전달하여 해당 공급자의 구문 순위와 미리 보기를 유지할 수 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_PANEL_KEYS" Language="ko_KR">
+      <Text>검색 패널에서는 편집 상자에 입력해 결과를 업데이트하십시오. Tab과 Shift 플러스 Tab으로 편집 상자와 결과 사이를 이동합니다. 편집 상자에서 Enter를 누르면 첫 번째 결과가 활성화되고, 결과에서 Enter를 누르면 해당 결과가 활성화됩니다. 편집 상자에서 Page Up과 Page Down은 해당 검색 컨텍스트의 최근 검색어 최대 열 개를 이동합니다. Escape는 패널을 닫으며, 결과를 확인하는 동안 글자를 입력하거나 Backspace를 누르면 편집 상자로 전달됩니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_SEARCH_SETTINGS" Language="ko_KR">
+      <Text>접근성 모드 설정에서 입력 찾기에 툴팁을 포함할지, 위쪽 화살표와 아래쪽 화살표로 지속적 결과를 탐색할지, 비지속적 검색 시간 제한을 몇 초로 할지, 그리고 Ctrl 플러스 F의 첫 번째 결과에 자동으로 초점을 맞출지를 제어합니다.</Text>
+    </Replace>
+
+    <!-- UI widgets -->
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_BUTTON_TITLE" Language="ko_KR">
+      <Text>버튼</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_BUTTON_FUNCTION" Language="ko_KR">
+      <Text>버튼은 작업을 나타냅니다. 초점 음성에는 레이블, 버튼 역할, 비활성화 상태, 위치 및 툴팁이 포함될 수 있습니다. 작업을 실행하려면 Enter 또는 Space를 누르십시오. 비활성화된 버튼도 읽을 수는 있지만 활성화할 수 없습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_BUTTON_KEYS" Language="ko_KR">
+      <Text>활성화하려면 Enter 또는 Space를 누르십시오. 비활성화된 버튼은 작업을 실행하지 않고 활성화 입력만 소비합니다.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_CHECKBOX_TITLE" Language="ko_KR">
+      <Text>체크박스</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_CHECKBOX_FUNCTION" Language="ko_KR">
+      <Text>체크박스는 불리언 설정이나 옵션을 나타내며 값으로 선택됨 또는 선택 안 됨을 알립니다. 값을 바꾸면 기본 화면 값이 업데이트되고 새 값을 알립니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_CHECKBOX_KEYS" Language="ko_KR">
+      <Text>체크박스를 전환하려면 Enter 또는 Space를 누르십시오. 비활성화된 체크박스는 읽을 수는 있지만 변경되지 않습니다.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DIALOG_TITLE" Language="ko_KR">
+      <Text>대화 상자</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DIALOG_FUNCTION" Language="ko_KR">
+      <Text>대화 상자는 내용 행들과 그 뒤를 잇는 작업 버튼 행으로 구성된 모달 그룹입니다. 버튼 행은 탐색 보조 요소이며 별도의 컨테이너로 읽히지 않습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DIALOG_NAVIGATION" Language="ko_KR">
+      <Text>Tab 또는 아래쪽 화살표로 다음 대화 상자 행으로 이동하고 Shift 플러스 Tab 또는 위쪽 화살표로 이전 행으로 이동하십시오. Home을 누르면 첫 번째 컨트롤로, End를 누르면 마지막 컨트롤로 이동합니다. 대화 상자의 버튼 행은 내용 끝에 사용 가능한 작업을 모아 둡니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DIALOG_ACTIONS" Language="ko_KR">
+      <Text>대화 상자 내용에서 Enter를 누르면 지정된 기본 버튼이 보이고 활성화된 경우 이를 실행합니다. 초점이 있는 버튼에서 Enter 또는 Space를 누르면 해당 버튼을 실행합니다. 대부분의 대화 상자는 Escape로 닫히지만, 개별 대화 상자에서 닫기가 허용되지 않을 때는 이를 예약하거나 차단할 수 있습니다.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DROPDOWN_TITLE" Language="ko_KR">
+      <Text>드롭다운</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DROPDOWN_FUNCTION" Language="ko_KR">
+      <Text>닫힌 드롭다운은 레이블과 확정된 옵션을 알립니다. 열면 옵션들이 목록으로 표시되며 처음에는 확정된 옵션에, 확정된 항목이 없으면 첫 번째 옵션에 초점을 맞춥니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DROPDOWN_KEYS" Language="ko_KR">
+      <Text>닫힌 드롭다운에서 Enter를 눌러 여십시오. 열린 목록에서는 위쪽 화살표, 아래쪽 화살표, Home, End, Page Up, Page Down 또는 입력 찾기를 사용해 옵션을 찾으십시오. 확정된 값을 바꾸지 않고 닫으려면 Escape를 누르십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_DROPDOWN_COMMIT" Language="ko_KR">
+      <Text>옵션에서 Enter를 누르면 해당 옵션을 확정하고, 기본 값을 업데이트하며, 목록을 닫고, 드롭다운으로 초점을 되돌립니다. 숨겨진 옵션은 건너뜁니다. 비활성화된 옵션은 읽을 수는 있지만 확정할 수 없습니다. 드롭다운을 벗어나면 초점을 바꾸지 않고 열린 목록을 닫습니다.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_TITLE" Language="ko_KR">
+      <Text>편집 상자</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_FUNCTION" Language="ko_KR">
+      <Text>편집 상자는 텍스트를 보관하며 편집 버퍼, 커서 및 선택 영역을 추적합니다. 초점 음성은 여러 줄 전체를 반복하는 대신 현재 선택 영역이나 커서가 있는 줄을 읽습니다. 비밀번호 필드는 마스킹 문자를 읽습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_ENTRY" Language="ko_KR">
+      <Text>편집 상자에는 두 가지 상호작용 방식이 있습니다. 상시 활성 편집 상자는 초점을 받자마자 편집 상태로 들어가 활성 상태를 유지하므로 즉시 입력할 수 있습니다. 활성화 필요 편집 상자는 Enter를 누르기 전까지는 편집 없이 읽기만 되며, 다시 Enter를 눌러 확정하거나 Escape로 취소합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_HINT" Language="ko_KR">
+      <Text>툴팁이 상호작용 방식을 알려줍니다. 상시 활성 편집 상자는 툴팁이 텍스트를 입력하십시오로 시작합니다. 비활성 상태의 활성화 필요 편집 상자는 툴팁이 편집하려면 Enter를 누르십시오로 시작합니다. 해당 상자를 편집 중일 때는 활성화 안내가 더 이상 포함되지 않습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_MOVEMENT" Language="ko_KR">
+      <Text>왼쪽 화살표와 오른쪽 화살표는 글자 단위로, Ctrl 플러스 왼쪽 화살표 또는 오른쪽 화살표는 단어 단위로 이동합니다. 위쪽 화살표와 아래쪽 화살표는 줄 사이를 이동합니다. Home과 End는 현재 줄의 처음이나 끝으로 이동하며, Ctrl 플러스 Home 또는 End는 전체 텍스트의 처음이나 끝으로 이동합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_SELECTION" Language="ko_KR">
+      <Text>왼쪽 화살표, 오른쪽 화살표, 위쪽 화살표, 아래쪽 화살표, Home 또는 End에 Shift를 함께 누르면 해당 이동만큼 선택 영역을 확장합니다. Ctrl 플러스 Shift 플러스 왼쪽 화살표 또는 오른쪽 화살표는 단어 단위로 선택하고, Ctrl 플러스 Shift 플러스 Home 또는 End는 텍스트의 처음이나 끝까지 선택합니다. Ctrl 플러스 A는 모든 텍스트를 선택합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_EDITBOX_EDITING" Language="ko_KR">
+      <Text>Backspace와 Delete는 한 글자 또는 선택 영역을 지웁니다. Ctrl 플러스 Backspace와 Ctrl 플러스 Delete는 단어 단위로 지웁니다. Ctrl 플러스 C는 선택 영역이나, 선택된 내용이 없을 때 커서 위치의 문자를 복사합니다. 필드가 쓰기 가능하면 Ctrl 플러스 V로 붙여넣습니다. 읽기 전용 편집 상자는 이동, 선택 및 복사를 허용하지만 변경은 허용하지 않습니다.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GAMEVIEW_TITLE" Language="ko_KR">
+      <Text>게임 화면</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GAMEVIEW_FUNCTION" Language="ko_KR">
+      <Text>게임 화면은 플레이 가능한 세계 지도의 접근성 초점 지점입니다. 이곳에 진입하면 입력이 메뉴 컨트롤에서 문명 VI의 World 입력 컨텍스트로 전환되며, 벗어나면 입력이 접근성 Shell 컨텍스트로 돌아갑니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GAMEVIEW_KEYS" Language="ko_KR">
+      <Text>게임 화면 자체에는 고유한 탐색 키가 없습니다. 여기에 초점이 있는 동안에는 일반 게임플레이 단축키와 월드 뷰 내부에 노출된 상황별 컨트롤을 사용하십시오. 해당 초점 위치에서 현재 사용할 수 있는 명령을 보려면 Ctrl 플러스 H 또는 Shift 플러스 F1을 사용하십시오.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_INTERFACEMODE_TITLE" Language="ko_KR">
+      <Text>인터페이스 모드</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_INTERFACEMODE_FUNCTION" Language="ko_KR">
+      <Text>인터페이스 모드는 대상, 목적지 또는 배치를 선택하는 등 세계 지도 위의 임시 작업을 나타냅니다. 초점이 있는 동안 일반 월드 컨트롤을 사용하여 해당 작업을 완료하거나 취소하십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_INTERFACEMODE_KEYS" Language="ko_KR">
+      <Text>이 위젯 자체에는 공통 작업 키가 없습니다. 하위 컨트롤과 활성 게임 모드가 확정, 취소, 대상 지정 또는 배치 명령을 정의합니다. 실시간 명령 목록을 보려면 Ctrl 플러스 H 또는 Shift 플러스 F1을 사용하십시오.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_LIST_TITLE" Language="ko_KR">
+      <Text>목록</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_LIST_FUNCTION" Language="ko_KR">
+      <Text>목록은 표시되는 항목들을 세로 순서로 보여줍니다. 숨겨진 항목은 건너뜁니다. 비활성화된 항목도 정보와 비활성화 상태를 읽을 수 있도록 순서에 남을 수 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_LIST_KEYS" Language="ko_KR">
+      <Text>위쪽 화살표와 아래쪽 화살표로 한 항목씩 이동하고, Home과 End로 첫 번째 또는 마지막 항목으로 이동하며, Page Up 또는 Page Down으로 목록에 설정된 페이지 크기만큼 이동하십시오. 목록은 기본적으로 끝에서 순환하지만 화면에 따라 순환을 끌 수 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_LIST_SEARCH" Language="ko_KR">
+      <Text>목록은 기본적으로 입력 찾기와 Ctrl 플러스 F 검색을 지원합니다. 입력 찾기는 각 행과 중첩된 행 정보를 검사합니다. 지속적 검색어가 활성화된 동안에는 위쪽 화살표와 아래쪽 화살표가 일반 인접 항목 대신 순위가 매겨진 일치 항목을 이동합니다.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_PANEL_TITLE" Language="ko_KR">
+      <Text>패널</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_PANEL_FUNCTION" Language="ko_KR">
+      <Text>패널은 관련된 하위 컨트롤을 묶으며 보통 화면의 주 컨테이너입니다. 화면을 더 작은 그룹으로 나누기 위해 패널을 중첩할 수도 있습니다. Tab으로 진입하면 첫 번째 표시 하위 컨트롤에서 시작하고, Shift 플러스 Tab으로 뒤에서 진입하면 마지막 하위 컨트롤에서 시작합니다. 프로그램에 의한 재진입 시에는 기억된 하위 컨트롤을 복원할 수 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_PANEL_KEYS" Language="ko_KR">
+      <Text>Tab과 Shift 플러스 Tab을 사용하여 패널의 표시된 하위 컨트롤 사이를 이동하십시오. 이것이 접근성 화면의 일반적인 최상위 탐색 방식입니다. 패널은 화면이 순환을 끄지 않는 한 기본적으로 끝에서 순환합니다. 배치 전용 투명 패널은 추가 음성을 출력하지 않습니다.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SEARCHPANEL_TITLE" Language="ko_KR">
+      <Text>검색 패널</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SEARCHPANEL_FUNCTION" Language="ko_KR">
+      <Text>검색 패널은 검색 가능한 컨테이너에서 Ctrl 플러스 F를 눌렀을 때 열리는 오버레이입니다. 상시 편집 검색 필드와 결과 목록을 포함합니다. 표준 검색은 하위 컨트롤의 레이블, 값 및 툴팁을 색인화하며, 화면에 따라 전용 검색 공급자를 제공할 수 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SEARCHPANEL_QUERY" Language="ko_KR">
+      <Text>표준 검색은 공백으로 구분된 모든 단어를 요구하며, 하이픈 두 개가 앞에 붙은 단어는 제외합니다. 편집 버퍼가 바뀔 때마다 결과가 업데이트됩니다. 결과를 활성화하면 패널이 닫히고 일치한 위젯으로 초점을 이동하거나 화면이 정의한 결과 작업을 실행합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SEARCHPANEL_KEYS" Language="ko_KR">
+      <Text>편집 상자와 결과 사이는 Tab과 Shift 플러스 Tab을 사용하십시오. 편집 상자에서 Enter를 누르면 첫 번째 결과가 활성화되고, 결과에서 Enter를 누르면 해당 결과가 활성화됩니다. 편집 상자에서 Page Up과 Page Down으로 이전 및 최신 검색어를 탐색합니다. Escape는 패널을 닫습니다. 결과 목록에서 인쇄 가능한 문자나 Backspace를 입력하면 편집 상자로 전달됩니다.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SLIDER_TITLE" Language="ko_KR">
+      <Text>슬라이더</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SLIDER_FUNCTION" Language="ko_KR">
+      <Text>슬라이더는 최솟값, 최댓값, 일반 단계 및 페이지 단계를 가진 숫자 값을 나타냅니다. 각 변경 사항은 허용 범위 내로 제한되어 기본 화면 값에 기록되고 음성으로 안내됩니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SLIDER_KEYS" Language="ko_KR">
+      <Text>왼쪽 화살표와 오른쪽 화살표를 사용하여 한 단계씩 줄이거나 늘리십시오. Page Down과 Page Up은 페이지 단계만큼 줄이거나 늘립니다. Home은 최솟값으로, End는 최댓값으로 설정합니다. 값이 이미 경계에 도달했더라도 이 키들은 소비됩니다.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_STATICTEXT_TITLE" Language="ko_KR">
+      <Text>정적 텍스트</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_STATICTEXT_FUNCTION" Language="ko_KR">
+      <Text>정적 텍스트는 제목, 설명, 상태 줄 및 기타 정보를 위한 읽기 전용 초점 지점입니다. 역할은 의도적으로 읽지 않습니다. 화면이 텍스트와 툴팁을 모두 제공하는 경우, 툴팁은 별도의 툴팁 읽기 채널이 되지 않고 텍스트 뒤에 또 다른 줄로 추가됩니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_STATICTEXT_KEYS" Language="ko_KR">
+      <Text>정적 텍스트에는 위젯 전용 활성화 키나 탐색 키가 없습니다. 다음 항목으로 이동하려면 포함하는 패널, 목록, 트리, 표, 탭 페이지 또는 대화 상자를 사용하십시오.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SUBMENU_TITLE" Language="ko_KR">
+      <Text>하위 메뉴</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SUBMENU_FUNCTION" Language="ko_KR">
+      <Text>하위 메뉴는 접을 수 있는 메뉴 그룹입니다. 접혀 있을 때는 하나의 초점 지점이며 하위 항목으로 들어가지 않습니다. 펼쳐지면 하위 컨트롤을 노출하며 재진입 시 이전에 초점이 있던 하위 항목을 복원할 수 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_SUBMENU_KEYS" Language="ko_KR">
+      <Text>Enter 또는 오른쪽 화살표를 눌러 펼치고 첫 번째 하위 항목으로 들어가십시오. 펼쳐진 하위 메뉴 내 어디서나 왼쪽 화살표를 누르면 전체 하위 트리를 접고 하위 메뉴로 초점을 되돌립니다. 펼쳐져 있는 동안 위쪽 화살표, 아래쪽 화살표, Home, End, Page Up, Page Down을 사용해 하위 항목을 탐색하십시오.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TAB_TITLE" Language="ko_KR">
+      <Text>탭</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TAB_FUNCTION" Language="ko_KR">
+      <Text>탭은 탭 컨트롤의 한 페이지와 짝을 이루는 초점 가능한 제목입니다. 탭에 초점을 맞추면 즉시 해당 페이지가 활성화되므로 별도의 활성화 명령이 필요하지 않습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TAB_KEYS" Language="ko_KR">
+      <Text>탭 목록에서 왼쪽 화살표와 오른쪽 화살표를 사용하여 이전 또는 다음 탭에 초점을 맞추고 페이지를 전환하십시오. Home과 End는 첫 번째 또는 마지막 탭으로 이동하고, Page Up 또는 Page Down은 탭 목록의 페이지 크기만큼 이동합니다. Tab은 활성 페이지로 들어가고, Shift 플러스 Tab은 탭 컨트롤을 뒤로 벗어납니다.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABCONTROL_TITLE" Language="ko_KR">
+      <Text>탭 컨트롤</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABCONTROL_FUNCTION" Language="ko_KR">
+      <Text>탭 컨트롤은 하나의 탭 목록과 여러 개의 짝지어진 페이지를 소유합니다. 활성 페이지만 접근성 트리에 마운트되므로 탐색과 검색이 숨겨진 페이지에 들어가지 않습니다. 탭으로 초점을 옮기면 활성 페이지가 즉시 바뀝니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABCONTROL_KEYS" Language="ko_KR">
+      <Text>컨트롤 내부 어디서나 Ctrl 플러스 Tab을 눌러 다음 페이지를 선택하고 Ctrl 플러스 Shift 플러스 Tab을 눌러 이전 페이지를 선택하십시오. 페이지 순환은 마지막 페이지에서 첫 페이지로, 첫 페이지에서 마지막 페이지로 이어집니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABCONTROL_TRAVERSAL" Language="ko_KR">
+      <Text>앞쪽 Tab 진입은 탭 목록에 닿습니다. 목록에서 Tab을 누르면 활성 페이지의 첫 번째 컨트롤로 들어갑니다. 페이지에서 Shift 플러스 Tab을 누르면 활성 탭으로 돌아옵니다. 페이지의 마지막 컨트롤에서 Tab을 누르면 탭 컨트롤을 앞으로 벗어나고, 목록에서 Shift 플러스 Tab을 누르면 뒤로 벗어납니다.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABPAGE_TITLE" Language="ko_KR">
+      <Text>탭 페이지</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABPAGE_FUNCTION" Language="ko_KR">
+      <Text>탭 페이지는 한 탭의 컨트롤을 담는 컨테이너입니다. 짝지어진 탭이 활성화된 동안에만 사용할 수 있습니다. 비활성 페이지는 현재 접근성 트리 밖에 있으므로 페이지는 형제 페이지 중 자신의 위치를 알리지 않습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABPAGE_KEYS" Language="ko_KR">
+      <Text>페이지의 표시된 하위 컨트롤 사이에서 Tab과 Shift 플러스 Tab을 사용하십시오. 앞쪽 진입은 첫 번째 하위 컨트롤에서 시작하고 뒤쪽 진입은 마지막 하위 컨트롤에서 시작합니다. 페이지는 순환하지 않으며, 경계 이동은 초점이 탭 목록으로 돌아가거나 컨트롤을 벗어날 수 있도록 탭 컨트롤로 전달됩니다.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_TITLE" Language="ko_KR">
+      <Text>표 및 격자</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GRAPH_TITLE" Language="ko_KR">
+      <Text>그래프</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GRAPH_FUNCTION" Language="ko_KR">
+      <Text>그래프는 항목 간의 방향성 있는 관계를 나타냅니다. 기술 및 사회 제도 그래프 보기에서 각 연결은 선행 조건에서 잠금 해제되는 항목으로 이어집니다. 시대 그룹은 초점 경로의 일부이므로 다른 시대에 진입하면 자동으로 안내됩니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GRAPH_KEYS" Language="ko_KR">
+      <Text>오른쪽 화살표를 눌러 첫 번째 나가는 연결을 따라가고 왼쪽 화살표를 눌러 첫 번째 들어오는 연결을 따라가십시오. 어느 쪽으로든 이동한 뒤에는 위쪽 화살표와 아래쪽 화살표로 같은 연결에서 다른 대안들을 순환하며 끝에서 순환합니다. 왼쪽 화살표로 들어오는 연결이 없는 루트에 도달하면 대안은 표시되는 모든 루트가 됩니다. Home과 End는 현재 대안의 처음과 마지막으로 이동합니다. Ctrl 플러스 Home과 Ctrl 플러스 End는 표시되는 첫 번째와 마지막 루트로 이동합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_GRAPH_SEARCH" Language="ko_KR">
+      <Text>글자를 입력하면 해당 설정이 켜진 경우 툴팁 텍스트를 포함하여 표시되는 그래프 노드를 검색합니다. 검색어가 활성화된 동안 위쪽 화살표와 아래쪽 화살표는 일반 그래프 대안보다 순위가 매겨진 검색 일치 항목을 먼저 탐색합니다. 검색, 초점 복원 및 직접 이동은 모두 일반 UI 관리자 초점을 움직이므로 다음 그래프 명령은 실제로 초점이 있는 항목에서 이어집니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_FUNCTION" Language="ko_KR">
+      <Text>표와 격자는 모두 정보를 셀로 정리하고, 방향 이동을 지원하며, 숨겨진 셀을 건너뛰고, 일반 탐색 중에는 순환하지 않으며, 순위가 매겨진 위쪽 화살표 및 아래쪽 화살표 결과와 함께 입력 찾기를 지원합니다. 차이점은 두 위젯이 나타내는 구조입니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_TABLES" Language="ko_KR">
+      <Text>표에는 행과 레이블이 붙은 열로 배열된 균일한 레코드가 담겨 있습니다. 위쪽 화살표와 아래쪽 화살표는 현재 열의 레코드 사이를 이동하고, 왼쪽 화살표와 오른쪽 화살표는 열을 바꿉니다. Home과 End는 열의 첫 번째 또는 마지막 레코드로 이동합니다. Shift 플러스 Home과 Shift 플러스 End는 현재 행의 첫 번째 또는 마지막 열로 이동하며, Ctrl 플러스 Home 또는 Ctrl 플러스 End는 첫 번째 또는 마지막 셀로 이동합니다. 표는 정렬 가능한 열 머리글을 제공할 수 있으며, 머리글에서 Enter 또는 Space를 누르면 사용 가능한 정렬 순서를 순환합니다. 정렬된 머리글은 가나다순, 가까운 순 또는 높은 순 같은 실제 순서를 말합니다. 입력 찾기는 기본 행 레이블만 검색하며 현재 열을 유지합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_GRIDS" Language="ko_KR">
+      <Text>격자는 열 안에 여러 개의 나란한 단계가 들어갈 수 있고 셀마다 역할이 다를 수 있는 시각적 또는 진행형 배치를 나타냅니다. 위쪽 화살표와 아래쪽 화살표는 한 단계 안에서 이동하고, 왼쪽 화살표와 오른쪽 화살표는 가장 가까운 행 위치를 유지하면서 단계를 건너뜁니다. Home과 End는 단계 경계로 이동합니다. Ctrl 플러스 왼쪽 화살표 또는 Ctrl 플러스 오른쪽 화살표는 열 사이를 건너뛰며, Ctrl 플러스 Home 또는 Ctrl 플러스 End는 격자의 첫 번째 또는 마지막 셀로 이동합니다. 열을 건너가면 해당 열의 머리글을 알립니다. 격자는 정렬을 제공하지 않습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TABLE_TYPEAHEAD" Language="ko_KR">
+      <Text>글자를 입력하여 내용을 찾으십시오. 표는 개별 값, 상태, 머리글 또는 툴팁을 검색하지 않고 행 레이블만 검색합니다. 격자는 모든 셀을 검색하며 해당 설정이 활성화된 경우 툴팁 전용 일치 항목도 포함합니다. 검색어가 활성화된 동안 위쪽 화살표와 아래쪽 화살표는 순위가 매겨진 일치 항목을 이동하며 끝에서 순환합니다. 첫 글자 하나를 반복 입력하면 일치 항목을 순환하고, Backspace는 검색어를 편집하며, Escape는 검색어를 지웁니다.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_TITLE" Language="ko_KR">
+      <Text>트리</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_FUNCTION" Language="ko_KR">
+      <Text>트리는 계층적 행을 하나의 표시된 전위 순회 순서로 제시합니다. 접힌 하위 항목은 제외됩니다. 분기 행은 접힘 또는 펼쳐짐과 표시된 하위 항목 수를 알리며, 잎 행에는 펼침 상태가 없습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_KEYS" Language="ko_KR">
+      <Text>위쪽 화살표와 아래쪽 화살표로 표시된 행 사이를 이동하고 Page Up 또는 Page Down으로 페이지 단위로 이동하십시오. 오른쪽 화살표는 접힌 분기를 펼치거나 펼쳐진 분기 안으로 들어갑니다. 왼쪽 화살표는 펼쳐진 분기를 접거나 상위 항목으로 이동합니다. 트리 탐색은 순환하지 않습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_EDGES" Language="ko_KR">
+      <Text>현재 깊이 Home 및 End 설정이 활성화되어 있으면 Home과 End가 현재 깊이의 첫 번째 또는 마지막 행으로 이동하며, 그렇지 않으면 전체 트리의 첫 번째 또는 마지막 행으로 이동합니다. Ctrl 플러스 Home과 Ctrl 플러스 End는 항상 전체 트리 경계로 이동합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREE_SEARCH" Language="ko_KR">
+      <Text>트리는 기본적으로 입력 찾기와 Ctrl 플러스 F 검색을 지원하며 중첩된 정보를 검사합니다. 지속적 검색어가 활성화된 동안 위쪽 화살표와 아래쪽 화살표는 순위가 매겨진 일치 항목 사이를 이동합니다. Enter는 초점이 있는 트리 항목에 의해 처리되며, 작업 가능한 항목을 활성화하거나 비작업 분기를 전환합니다.</Text>
+    </Replace>
+
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_TITLE" Language="ko_KR">
+      <Text>트리 항목</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_FUNCTION" Language="ko_KR">
+      <Text>트리 항목은 트리의 한 행이며 분기이거나 잎일 수 있습니다. 분기는 펼쳐져 있는지 여부를 알리며, 펼쳐진 분기는 표시된 하위 항목 수도 함께 알립니다. 분기를 접으면 나중에 펼칠 때 깔끔한 한 단계부터 시작하도록 하위 항목을 재귀적으로 접습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_KEYS" Language="ko_KR">
+      <Text>계층 이동은 포함하는 트리에 속합니다. 오른쪽 화살표는 펼치거나 들어가고, 왼쪽 화살표는 접거나 올라가며, 위쪽 화살표 또는 아래쪽 화살표는 표시된 행을 이동합니다. 이 명령들은 분기에 작업이 있을 때도 계속 사용할 수 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_ACTION" Language="ko_KR">
+      <Text>화면이 정의한 작업이 있는 트리 항목에서 Enter를 누르면 해당 작업을 실행합니다. 그렇지 않으면 Enter가 트리로 전달되어 분기를 전환합니다. 즉, 작업 가능한 분기는 Enter로 활성화하고 오른쪽 화살표와 왼쪽 화살표로 펼치거나 접습니다. 비활성화된 작업 가능 항목은 실행되지 않습니다.</Text>
+    </Replace>
+  </LocalizedText>
+</GameData>

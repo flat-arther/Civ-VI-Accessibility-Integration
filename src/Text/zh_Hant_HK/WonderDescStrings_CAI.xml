@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <!-- TRADITIONAL CHINESE -->
+    <!-- Wonder movie accessibility descriptions (CAI). Spoken on F2 from the wonder built and
+         natural wonder discovered popups. Keys: LOC_CAI_WONDERDESC_<BuildingType> for world
+         wonders and LOC_CAI_WONDERDESC_<FeatureType> for natural wonders.
+         Authoring source and rules: docs/wonder-descriptions.md. Edit there first, then run
+         scripts/Build-WonderDescriptions.py to regenerate this file. -->
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_GREAT_BATH" Language="zh_Hant_HK">
+      <Text>在河流氾濫平原的草地上，一座長方形紅磚地基逐漸成形。木製起重機吊起建材，鷹架包圍著不斷拔高的牆體，工地揚起滾滾濃塵。整個建築群隨著鷹架拆除而旋轉展現出大浴池的全貌。完工的磚造建築群設有下沉式中央水池、藍色彩繪飾邊，以及四座覆以小巧金色圓頂的角樓。隨著天色漸暗入夜，主水池的池水散發亮藍光芒，周圍小型附屬建築的門口則透出溫暖的黃色燈光。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_HANGING_GARDENS" Language="zh_Hant_HK">
+      <Text>城市裡的河畔綠地上出現了一座平坦的方形地基。藉助木製鷹架與踏車起重機，灰色的石牆與石柱從泥土中拔地而起。建築逐漸成長為一座擁有多層露臺的大型階梯形金字形神塔。當石造結構達到頂峰時，牆面染上溫潤的黃色調，上方幾層並綴以鮮豔的藍磚與金色裝飾。茂密的綠樹與灌木在每層露臺上萌發，將這座石造紀念建築覆蓋在濃綠枝葉之中。暮色降臨大地時，底座周圍的高柱與陽臺上的火盆點燃明亮火焰，為花園灑上一層溫暖光暈。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_STONEHENGE" Language="zh_Hant_HK">
+      <Text>採石場旁的平坦草地上出現了木橇與原木滾輪。巨大的灰色石塊被拖曳就位，並利用木製鷹架與坡道豎立起來。由高大三石牌坊組成的內圈馬蹄形結構率先豎起，橫樑石架設在直立石柱頂端。接著在馬蹄形外圍建造由立石與橫樑組成的外環石圈。木製鷹架隨即消失，留下完整的巨石陣孤立於草地上。太陽從頭頂劃過，陰影掃過地面，視角環繞著這座古老紀念建築。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_TEMPLE_ARTEMIS" Language="zh_Hant_HK">
+      <Text>露營地旁的泥地上豎起木樁劃出範圍。木製起重機與鷹架包圍著工地，石塊堆砌出長方形地基。白色大理石階梯式台基升起，承托起環繞四周的高大石柱與鋪著紅瓦的斜屋頂。中央建築周圍出現數座同樣有著紅瓦屋頂與白色立柱的小型建築。太陽西沉，在大地投下長長的影子。溫暖的金色光芒在漸暗的傍晚天色中照亮完工的阿耳忒彌斯神廟。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_ETEMENANKI" Language="zh_Hant_HK">
+      <Text>在泥濘的河流氾濫平原上，一座龐大的方形地基在黎明微光中逐漸成形。木製鷹架與起重機環繞著工地，高聳的金字形神塔逐層拔高。工地塵土飛揚，晨曦為建築披上溫暖的光輝。視角環繞著建築，工人們修築出宏偉的中央大階梯，並將寬闊的外牆漆成鮮豔的藍色。一座小神殿矗立於塔頂平台之上。鷹架散去後展現出完工的埃特曼南基，底座旁環繞著小型附屬建築與棕櫚樹。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_PYRAMIDS" Language="zh_Hant_HK">
+      <Text>河畔的沙質沙漠平原上，散落的石塊標誌著工程的開端。方形地基成形後，藉助木製鷹架與土坡道，龐大的建築逐層階梯式升起。粗糙的階梯表面覆上光滑的淺色石材外殼，直抵頂端的金色頂石。主建築旁，第二座大金字塔與三座較小的金字塔從沙地中浮現。左側矗立著兩座高大的方尖碑，金色雕像則守衛在飾有藍色鑲邊的入口兩側。視角環繞著完工的金字塔群，耀眼的陽光在沙漠上投下深邃的陰影。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_GREAT_LIGHTHOUSE" Language="zh_Hant_HK">
+      <Text>在城市港口旁的沿海單元格上，一座礁石小島出現了巨大的方形石基，周圍架設著木製鷹架與起重機。高聳的方形塔身從底座升起，上方依序接續八角形中段與圓柱形頂層。一尊金色雕像加冕於塔頂，鷹架拆除後展現出完工的大燈塔。這座淺色石造建築設有通往入口的斜坡，方形塔層的四角立有四尊特里同雕像。傍晚時分，視角環繞著塔身，長長的陰影延伸過水面，穹頂下的燈室燃起明亮火光。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_ORACLE" Language="zh_Hant_HK">
+      <Text>工程在城市丘陵上展開，木製起重機與鷹架在裸露的泥地上圍成寬廣的圓圈。塵土飛揚間，石造地基向外延伸成同心圓護牆與階梯。中央平台上豎起一圈白色石柱，其上又形成第二層柱列。多層圓錐形屋頂蓋住中央神殿後，木造施工架隨即消失。就在光影移轉之際，完工的神諭周圍長出高大的絲柏樹。金色陽光灑滿白石，並在草地上投下長長的陰影。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_APADANA" Language="zh_Hant_HK">
+      <Text>首都內的空地上築起一座石造露臺。在木製鷹架與漫天塵土中，厚實牆垣與四座方形角樓從平台上拔起。高大修長的石柱相繼立起，構成寬闊的中央大廳與三面朝外敞開的柱廊。深色平屋頂覆蓋整座建築，在午後斜陽下於列柱間投下深邃陰影。完工的波斯宮殿擁有寬闊階梯，通往高台底座上的宏偉入口。暮色逼近時，視角環繞著這座龐大的石造建築群。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_COLOSSEUM" Language="zh_Hant_HK">
+      <Text>娛樂中心旁的平地上，一個圓形木構架勾勒出羅馬圓形大劇場的輪廓。石造地基排成同心圓環，木製起重機吊起石塊砌出第一層拱門。鷹架包圍著不斷上升的牆壁，第二層與第三層拱廊隨之成形。當實心的第四層牆體升起時，視角繞著圓形競技場旋轉。木製鷹架拆除後，上緣伸出紅色帆布遮陽篷為場內座位遮蔭。完工的石造競技場在烈日下巍然聳立，於草地上投下長長的陰影。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_COLOSSUS" Language="zh_Hant_HK">
+      <Text>城市港口旁的岸邊礁石小島上出現了一座圓形石台。工程展開時，底座周圍搭起木製鷹架。架構內部逐漸塑出巨大的青銅雕像，先是雙足與雙腿，接著軀幹與頭顱依次成形。鷹架散去後展現出完工的巨像。這尊高大巍峨的雕像頭戴輻射狀尖刺王冠，右手握著長矛，左臂披掛著披風。耀眼的陽光在拋光青銅金屬上閃閃發亮，並在水面投下長長的倒影。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_GREAT_LIBRARY" Language="zh_Hant_HK">
+      <Text>學院旁的平地上出現了木製鷹架與高大起重機。由淺色石塊砌成的大型長方形地基逐漸成形。石牆不斷升起，形成中央帶有圓形建築的廣闊建築群。夕陽西下並投下長影之際，圓頂蓋住了中央圓廳，斜屋頂則覆蓋兩側長方形翼樓。鷹架消失，外牆周圍與宏偉入口處點燃火把與火盆。完工的大圖書館在暮色中被燈火照亮，在漸暗的深藍景致中散發溫暖光芒。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_JEBEL_BARKAL" Language="zh_Hant_HK">
+      <Text>一座龐大的平頂紅砂岩台地矗立在城市丘陵間。在黃昏漸暗的光線中，陡峭岩壁底部出現了木製鷹架與高大的起重機。視角環繞著台地，塵土揚起，一座長方形神殿緊貼著石崖建成，牆體形成兩側立有粗壯石柱的入口。神殿前方的沙地上浮現三座陡峭的金字塔。鷹架消失後，溫暖的光線在漸暗的夜空下照亮神殿立面與金字塔的金色頂石。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_MACHU_PICCHU" Language="zh_Hant_HK">
+      <Text>城市內矗立著一座陡峭山峰。高大的木製鷹架包圍著岩石山巔，厚實的石砌擋土牆環繞山坡而建。石牆構成階梯狀梯田，裡頭填滿深色泥土與鮮綠草皮。山峰更高處豎起石牆，形成彼此相連的建築群與開闊廣場。陡峭的人字形屋頂覆蓋建築上方，完成這座高海拔山城。夕陽西下時，石造建築的窗戶與門口透出溫暖的黃色燈光。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_MAHABODHI_TEMPLE" Language="zh_Hant_HK">
+      <Text>在聖地旁森林裡的單株綠樹周圍出現了方形石基。一道紅磚牆圈圍起這片區域，樹前成形了一座寬大的方形底座。木製鷹架圍繞著中央高塔，塔身以層層堆疊的方式向上拔高。底座四角出現四座造型與主建築相呼應的小塔。鷹架散去後展現出完工的摩訶菩提寺，這座高聳的金字塔形紀念建築佈滿水平帶狀雕刻。夕陽西沉，為石材灑上溫暖金光，點點微光則照亮聖樹周圍的庭院。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_HALICARNASSUS_MAUSOLEUM" Language="zh_Hant_HK">
+      <Text>夜幕中，城市港口旁的草地上鋪設了一座長方形地基。隨著太陽升起並投下長影，木製鷹架與起重機組裝起一座由淺色石材砌成的龐大方形台座。台座上方豎起高大石柱，構成環繞四周的愛奧尼柱廊。柱廊上方升起階梯狀金字塔形屋頂為建築封頂，頂端並安置著一尊大型的四馬戰車青銅雕像。暮色降臨時鷹架消失，完工的摩索拉斯王陵墓在四角燃燒的火盆與下層牆邊熊熊火把映照下屹立。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_PETRA" Language="zh_Hant_HK">
+      <Text>沙漠氾濫平原上的城市內矗立著一座崎嶇的紅砂岩山丘。木製鷹架包圍岩壁，山頂揚起陣陣塵雲。工人由上往下鑿去岩石，顯露出精緻立面的上層結構。斷裂山牆與中央圓柱形圓亭從岩壁中浮現，隨後雕刻繼續向下延伸，形成底部的排柱與宏偉入口。鷹架拆除後，直接鑿入懸崖的完工卡茲尼神殿呈現眼前。視角環繞建築時，燦爛的陽光照亮了玫瑰紅色的砂岩。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_STATUE_OF_ZEUS" Language="zh_Hant_HK">
+      <Text>營地旁的平地上晨霧散去，木製起重機吊起石材築成矩形石基。階梯式底座成形後，鷹架支撐起一圈白色列柱。柱廊內部豎起神殿內室的實心牆壁，圍繞著一尊龐大的宙斯坐像。鋪著紅瓦的斜屋頂蓋住神殿，僅在神像上方留出長方形天窗讓陽光灑入聖殿。隨著午後陰影拉長，視角轉向正面入口。寬闊前階兩側石柱頂端的兩個高大燈火盆熊熊燃燒，飾有雕刻的山牆則完善了古典主義立面。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_TERRACOTTA_ARMY" Language="zh_Hant_HK">
+      <Text>營地旁的平坦草地上，木製起重機與鷹架圍繞著一座新開挖的長方形土坑。土坑內浮現出一排排陶土士兵。一座帶有挑高中央平台與階梯的木造展館覆蓋在土坑上方。鷹架拆除時，手持長矛與紅旗的陶俑軍陣列隊集結於建築外圍。展館覆以深色屋頂並飾有紅色鑲邊。夕陽西下後，火把照亮靜默守衛在遺址四周的龐大軍陣。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_ALHAMBRA" Language="zh_Hant_HK">
+      <Text>黎明時分，營地旁的青草山丘上，一架木製起重機吊起建材展開施工。石造地基勾勒出大型長方形建築群的輪廓，木製鷹架豎起支撐石柱。紅褐色的厚實石牆分段升高，構築出一座一側設有龐大科馬雷斯塔、四角配有較小塔樓的要塞。城牆內側浮現獅子庭院，中央設有小噴泉並環繞著拱廊。鷹架消失後，紅瓦屋頂覆蓋了各座建築。完工的阿蘭布拉宮沐浴在明亮晨光中，在山坡上投下長長的陰影。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_ANGKOR_WAT" Language="zh_Hant_HK">
+      <Text>夜色中，城市水渠旁出現了一座長方形石造地基。灰色石塊堆疊出外圍迴廊與階梯狀內層金字塔。木製鷹架緊附著升高的牆壁，上層湧現出五座高塔，其中中央高塔比四座角塔更加高聳。朝陽升起，鷹架退去後露出加冕於每座高塔頂端的金色蓮苞尖頂。晨光將灰石染成溫潤的金褐色，金色雕像則守衛在吳哥窟的入口兩側。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_CHICHEN_ITZA" Language="zh_Hant_HK">
+      <Text>熱帶雨林中的一片空地上，一座方形石造地基逐漸成形。木製鷹架包圍工地，階梯式金字塔逐層向上升起。建築長成九層鮮明的階梯平台，四面中央各有一道陡峭階梯直通頂部。鷹架消失後，平坦山頂上落成一座帶有幽暗門洞的方形神廟。太陽西沉，在淺色石材上投下長長的影子。夜幕低垂時，明亮的火把照亮階梯底部與上方神廟入口。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_HAGIA_SOPHIA" Language="zh_Hant_HK">
+      <Text>城市聖地旁的平地上，木製鷹架勾勒出一座大型長方形地基。厚實磚牆升起，構成帶有拱窗的龐大方形基座。木製起重機吊起建材，大型中央穹頂與周圍較小的半圓穹頂逐漸成形。穹頂覆蓋板岩藍色外層，與牆體的粉棕褐色石材形成對比。四座修長的白色宣禮塔矗立於建築群四角，每座塔頂皆有藍色圓錐屋頂與新月塔尖。工程竣工之際夕陽西下，在地面投下長影並為建築染上溫暖暮光。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_HUEY_TEOCALLI" Language="zh_Hant_HK">
+      <Text>夜晚時分，近岸深色湖水中打入木樁圍成一圈寬大的圓環。一道木柵牆將圓環圍起，內部鋪設平坦木製平台並以短橋連接陸地。石造地基覆蓋平台後，階梯式金字塔在木製鷹架中逐層升起。金字塔正面並排修築了兩道寬闊階梯，通往平坦頂部上的兩座尖頂小神廟。太陽升起時鷹架消失，展現出沐浴在明亮晨光中的完工休伊神廟。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_KILWA_KISIWANI" Language="zh_Hant_HK">
+      <Text>在沿海地帶，為一座廣闊宮殿群鋪設了長方形地基。厚實的棕褐色石牆升起，構成一座飾有藍色鑲邊的多層主建築。木製起重機吊起建材，高大的中央塔樓隨之長高並覆上亮藍色圓頂。帶有垛口的外牆在宮殿底座周圍圈出庭院，並建起兩座帶有露天中庭、向海面延伸的設防長方形附屬建築。暮色降臨時，完工的石造建築拱門與窗戶透出溫暖燈光。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_KOTOKU_IN" Language="zh_Hant_HK">
+      <Text>城市聖地旁浮現出一座帶有寬闊階梯的高架石台。木製鷹架與起重機在圓形中央底座周圍立起方形柱架。一尊巨大的青銅坐佛像在底座上逐段組裝升起。傍晚來臨時，一座附有瓦頂的大型木造佛殿拔地而起，將佛像完全包覆在內。佛殿隨即驟然消失，留下露天端坐的大佛。夜空下，發光的燈籠照亮石台四角的四座小木亭，粉紅色的櫻花樹則在底座周圍盛開。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_MEENAKSHI_TEMPLE" Language="zh_Hant_HK">
+      <Text>在城市聖地旁，工人們鋪設了長方形石基。木製鷹架與起重機升起，支撐這座龐大多層高塔的建造。隨著建築攀升，各層向內收縮成陡峭的金字塔造型。夕陽西下時視角環繞工地，投下長長陰影並將神廟籠罩在溫暖光芒中。鷹架拆除後展現出完工的米納克希神廟，鮮豔的紅、金與白色立面覆滿繁複雕刻。帶有金色頂飾的筒形拱頂加冕於高聳的塔門上方，底座兩側則伴隨較小的祠廟。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_MONT_ST_MICHEL" Language="zh_Hant_HK">
+      <Text>一座岩石山丘從泥濘的氾濫平原拔起。木製鷹架圍繞著山丘底部，石砌城牆與高大建築相繼成形。施工沿著山坡向上攀升，形成密集的牆垣與拱形窗列。山頂處矗立起一座擁有陡峭屋頂與高聳中央尖塔的大型修道院。隨著最後的角塔與極頂端的金色雕像落成，木造架構隨之消失。夕陽西沉後，聖米歇爾山眾多窗戶透出溫暖黃光，在幽暗大地襯托下照亮高聳的剪影。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_UNIVERSITY_SANKORE" Language="zh_Hant_HK">
+      <Text>在城市學院旁的沙漠單元格上，桑卡雷大學從一圈長方形排列的柱列開始興建。厚實的泥磚牆升起並連接柱列，圍出一座中央庭院。夜盡天明之際，牆垣內形成階梯狀底座。建築一側攀升起高大的金字塔形宣禮塔，對側則升起一座較矮的塔樓。塔樓與牆壁平滑的棕褐色泥磚表面伸出根根木樑。視角環繞著這座在耀眼陽光下屹立的完工清真寺。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_CASA_DE_CONTRATACION" Language="zh_Hant_HK">
+      <Text>市政廣場旁的空地上出現了一座方形地基。厚實石牆砌起時，木製鷹架與高大的木製起重機隨之升起。紅磚牆向上生長，圍繞中央庭院形成回字形方形建築。平屋頂蓋住前兩層樓後，上方再增建第三層，飾有白色石材鑲邊、成排窗戶與小巧角樓尖頂。施工機具消失後，顯露出門前帶有小噴泉的完工建築。夕陽西沉、陰影覆蓋城市時，建築窗戶透出暖光，照亮水花飛濺的噴泉。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_FORBIDDEN_CITY" Language="zh_Hant_HK">
+      <Text>在城市中心旁的平地上，晨曦微光中出現了一座長方形石造地基。木製鷹架豎起，勾勒出大型中央殿閣與周圍數座較小宮殿的輪廓。起重機將建材吊運就位，堅實的紅牆圍起建築群並築出內部殿宇。飛簷翹角的金黃色琉璃屋頂覆蓋建築上方，完成紫禁城的建造。圍牆前方矗立著一座正門，通往開闊的宮廷庭院。太陽漸漸升高，在地面投下銳利陰影，照亮這座圍牆宮殿鮮豔的紅金建築。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_GREAT_ZIMBABWE" Language="zh_Hant_HK">
+      <Text>在吃草的牛群與商業中心旁，一片空草地上燃起一小堆火。木製鷹架圍成大型橢圓形，厚實石牆在架構內升起。鷹架拆除時，第一圈圍牆內側成形了第二環石牆。內庭中長起一座高大的乾砌石圓錐塔，身旁伴隨一棵枝葉繁茂的大樹。圍牆內與外側灰牆周圍聚集著戴著黃色茅草屋頂的圓形小屋。暮色中，完工的大辛巴威佇立著，中央庭院裡的熊熊大火明亮燃燒。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_ORSZAGHAZ" Language="zh_Hant_HK">
+      <Text>城市裡的河岸邊在地面鋪設了大型長方形地基。鋼結構從地基升起，勾勒出一座擁有中央穹頂與兩道長翼樓的對稱建築。旭日升起並投下長長晨影之際，石牆填滿鋼架結構。中央穹頂覆以帶肋紋的暗紅色屋頂，翼樓與主立面則加上較小的尖塔與角樓。完工的國會大廈呈現為一座石雕細膩、擁有高聳中央穹頂的寬闊哥德復興式建築。午後斜陽在完工建築上投下長影，照出河岸旁長方形倒影池與鋪面廣場兩側底座上的雕像。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_PANAMA_CANAL" Language="zh_Hant_HK">
+      <Text>橫跨兩片水域之間的狹長地帶，混凝土建造的加通與米拉弗洛雷斯船閘隔著覆雪的空隙遙遙相對。施工起重機進場開挖兩者之間的土石。塵土飛揚間，厚實的混凝土牆築起並連接起兩端。渠道掘通後，兩岸出現支援建築與儲槽。天色漸暗進入黃昏時，水流湧入新水道。最後，水道上方升起紅色鋼鐵塔架構成吊橋，並在暮色中亮起燈火。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_ST_BASILS_CATHEDRAL" Language="zh_Hant_HK">
+      <Text>城市中心旁的地面劃出方形地基。鋪設白色石材底座後，木製鷹架與起重機隨即出現。紅磚牆升起，構成一座高聳中央主塔與環繞四周的小禮拜堂群。下層覆以綠色屋頂，塔頂加冕著藍、白、紅、綠螺旋條紋的鮮豔洋蔥圓頂，中央主塔則頂著金色圓頂。夕陽西沉、影子拉長時鷹架散去。完工的聖瓦西里主教座堂燈火通明，繽紛圓頂在漆黑夜色中閃耀光彩。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_TAJ_MAHAL" Language="zh_Hant_HK">
+      <Text>城市河畔出現一塊方形裸露土地，一道低矮紅牆圍出架高平台的邊界。木製鷹架包圍著不斷上升的龐大白色大理石陵墓牆體。屋頂成形了一座大型中央圓頂與四座較小圓頂，平台四角則豎起四座高聳的宣禮塔。鷹架散去後展現出帶有拱形入口與繁複立面的完工建築。當白晝褪為深沉黑夜，強光從下方照亮白色大理石牆面，每座宣禮塔頂端也亮起紅色信標燈。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_TORRE_DE_BELEM" Language="zh_Hant_HK">
+      <Text>在離岸不遠的深色海水中，一道掃過的光束照亮了逐漸形成六角形稜堡與方形底座的石造地基。木製鷹架搭起，厚實的稜堡牆壁升起並留出一排砲口。稜堡後方的方形塔樓則在木構架內越爬越高。鷹架消失之際，旭日東升為完工的白色石造要塞灑上溫暖光芒。稜堡的平坦露臺與四層高塔的屋頂四角皆設有小巧的圓頂瞭望塔。視角環繞這座守衛在城市港口旁的完工建築。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_VENETIAN_ARSENAL" Language="zh_Hant_HK">
+      <Text>工業海岸旁的沿海淺水中浮現一座石造地基。厚牆升起，形成帶有長方形船池的大型封閉港區。木製鷹架圍繞著成長中的建築，同時以紅磚與白石砌出兩座大型乾船塢的拱門與石柱。鋪著紅陶瓦的人字形屋頂覆蓋主要造船廠與周圍工坊。夕陽西下、為磚石牆面染上溫暖橙輝時，視角環繞完工的威尼斯兵工廠。夜幕降臨後，溫暖黃光照亮建築群的拱門入口與內部水道。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_POTALA_PALACE" Language="zh_Hant_HK">
+      <Text>白雪覆頂群山旁的岩石山丘上，木製鷹架沿山坡層層架起。木架內砌出傾斜的石牆，構築出白宮寬闊的兩翼建築。隨著結構繼續攀升，中央紅宮的深紅牆體在白色外側宮殿之間顯現。太陽逐漸西沉，在大地投下長影，鷹架隨即退去。完工建築群的平屋頂上出現了金頂殿閣。宏偉的布達拉宮矗立眼前，亮白與深紅立面在午後夕陽的暖光中閃耀。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_BOLSHOI_THEATRE" Language="zh_Hant_HK">
+      <Text>城市劇院廣場旁的空地上立起木構架並填滿石塊，建成一座大型長方形廳堂。日出之際建築覆上斜屋頂，工人搭起鷹架包圍正面立面，修築擁有八根巨柱的宏偉門廊。外觀以白色與淡藍色裝飾，頂端設有三角形山牆與一尊男子駕馭四馬戰車的青銅雕塑。建築前方鋪設了帶有圓形噴泉與蜿蜒步道的廣場。夜幕低垂後，廣場周圍長出高大的絲柏樹，莫斯科大劇院的窗戶透出暖黃燈光，噴泉則閃耀藍光。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_OXFORD_UNIVERSITY" Language="zh_Hant_HK">
+      <Text>城市學院旁的平地上，暮光中出現了一座圓形地基。天色破曉時，木製鷹架升起，框出中央圓形建築與兩側的長方形翼樓。石牆填滿架構，構成廣闊的建築群。大型圓頂覆蓋中央的拉德克利夫圖書館圓廳，周圍建築則加上陡峭的藍色屋頂與華麗尖塔。鷹架消失後展現出完工建築群。傍晚降臨時，石造立面上眾多拱形窗戶散發出溫暖燈光。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_RUHR_VALLEY" Language="zh_Hant_HK">
+      <Text>在城市工業區旁的河邊草地上，工程於黃昏時分展開。先是出現長方形地基，隨後升起網格狀鋼鐵鷹架。架構內逐漸成形一座龐大的紅色鋼鐵井架，向上漸細的頂端裝設著巨大的捲揚輪，底座周圍則建起帶有高聳煙囪的紅磚廠房。晨光破曉時鷹架拆除，展現出完工的煤礦綜合設施。視角環繞高聳的紅色結構時，煙囪冒出滾滾濃煙，一條鐵路軌道直通廠區內部。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_STATUE_LIBERTY" Language="zh_Hant_HK">
+      <Text>離城市海岸不遠的海面小島上，坐落著一座星形地基。旭日從海面升起時，星形地基上築起高大的石造底座。底座上方架起鐵製骨架，外覆銅皮塑造成一位身穿長袍、手持書板並高舉火炬的女性雕像。夜幕籠罩港口，紅色煙火在紀念像周圍的夜空綻放。煙霧散去後，雕像沐浴在明亮聚光燈的照射下。銅皮已泛出淡綠色銅鏽，火炬則在幽暗海面上散發黃色光芒。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_BIG_BEN" Language="zh_Hant_HK">
+      <Text>城市裡河岸與商業中心旁的積雪地面上出現了木樁。大型木構架升起，其中一角向上延伸出高聳的鐘塔結構。鷹架圍繞架構，淺色石牆填滿下層，鐘塔則裝上四面大鐘面與尖頂屋頂。鷹架拆除後展現出一座擁有成排拱窗的廣闊哥德式宮殿。白晝褪為黑夜時，四面鐘面亮起明亮白光，深色石造立面上的眾多窗戶透出溫暖黃光。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_HERMITAGE" Language="zh_Hant_HK">
+      <Text>城市河畔的裸露泥地上矗立著一架塔式起重機。木樁標出輪廓後，石造地基形成帶有內庭院的大型長方形。鷹架包圍升起的鋼架，隨後堅實的石牆將建築圍合起來。立面染上淡藍色並飾以白色立柱與窗框，綠色屋頂覆蓋整座建築。鷹架拆除時，紅花崗岩製成的亞歷山大凱旋柱在前方廣場升起。夕陽西下、暮色降臨，視角環繞這座龐大宮殿時，完工的埃爾米塔日博物館窗戶亮起燈光。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_AMUNDSEN_SCOTT_RESEARCH_STATION" Language="zh_Hant_HK">
+      <Text>在城市學院旁的積雪地塊上，木樁打入冰凍地面。樁柱上方升起鋼架結構，高大的起重機吊起建材構築架高的主體建築。深色牆板與成排窗戶封閉了鋼架。平屋頂上安置了一座大型雷達穹頂，下方雪地上則出現一座較小的穹頂與兩個圓柱形儲槽。隨著黃昏轉為黑夜，明亮的燈光照亮研究站的窗戶，為幽暗的大地灑上一層暖光。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_BROADWAY" Language="zh_Hant_HK">
+      <Text>城市劇院廣場旁的平地上，鋼鐵骨架升起構成數棟高樓的骨幹。鷹架環繞結構，棕色與灰色的立面填滿骨架。建築達到完整高度，化為密集的石材與磚造摩天大樓群。工程結束之際夕陽西下、暮色籠罩城市。驟然間，鮮豔的霓虹招牌以紅、藍、白與黃光照亮建築立面。街道上的探照燈朝上方投射並掃過漆黑夜空，將百老匯化為一座閃耀奪目的娛樂樞紐。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_CRISTO_REDENTOR" Language="zh_Hant_HK">
+      <Text>黎明微光中，城市內的岩石山丘展開施工，蜿蜒小徑與階梯沿著陡峭山坡攀升。紅色起重機將建材吊上山頂，高大的方形金屬鷹架隨之豎起。鷹架內部逐漸灌注出堅實的混凝土核心。龐大的耶穌基督像圍繞著核心成形，雙臂張開佇立於底座上。鷹架散去後，完工的雕像在明亮晨光中展現。視角環繞著這尊矗立在崎嶇山巔的高聳淺色石像。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_EIFFEL_TOWER" Language="zh_Hant_HK">
+      <Text>城市中心旁的平地上鋪設了一座方形石造地基。在木製鷹架與高大起重機的支撐下，四座傾斜的鐵製塔腳從四角升起。深色鐵格構架向上攀升，匯聚於寬闊的第一層平台後再向第二層收束。當結構漸細延伸至頂部觀景台與尖頂時，夕陽西下並在大地投下長影。夜幕降臨後，完工的艾菲爾鐵塔驟然亮起璀璨金燈，光芒穿透鏤空的金屬網格結構向外綻放。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_GOLDEN_GATE_BRIDGE" Language="zh_Hant_HK">
+      <Text>岸邊幽暗的水域中出現了兩座混凝土基座。鋼架從地基升起，雙塔拔高時四處迸濺明亮火花。天色破曉，堅實的橋塔染上鮮豔的國際橘色。粗壯的懸索纜繩在兩座塔頂之間伸展，並向下延伸至陸地上沉重的混凝土錨碇。平坦的橋面從雙塔延伸並在中央銜接，連通兩岸。夜幕低垂時，明亮白光照亮懸索與橋面，視角環繞著這座散發光芒的大橋。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_BIOSPHERE" Language="zh_Hant_HK">
+      <Text>夜晚時分，城市河畔的一塊圓形地面被整平，木樁以同心圓環打入泥土中。天色破曉時，混凝土基座覆蓋工地，形成帶有寬闊階梯的高架圓形廣場。廣場地面升起中央鋼架並建成多層內部建築。外部則建造了一座由三角形板片組成的網格球頂，將內部結構包覆其中。夕陽西下時，完工的生物圈從內部亮起柔和藍光，透過透明外殼映出內部建築。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_ESTADIO_DO_MARACANA" Language="zh_Hant_HK">
+      <Text>城市娛樂中心旁的平坦草地上劃出圓形建築範圍。澆築混凝土基礎後，高大起重機豎起圓形體育場的鋼骨結構。架構內安裝階梯式看台，看台上方並建起環狀屋頂。外牆、立柱與進出坡道將建築圍合起來，中央則鋪設出鮮綠的球場草皮。體育場竣工時夕陽西下、夜幕降臨。明亮的照明燈開啟，照亮場內綠茵，馬拉卡納體育場的外觀也同時綻放溫暖光彩。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_BUILDING_SYDNEY_OPERA_HOUSE" Language="zh_Hant_HK">
+      <Text>沿海城市離岸不遠的淺水中，厚實的石砌擋土牆圍成一座長方形基座。晨曦照亮天空時，圍框內填滿土方並由混凝土柱支撐起寬闊平台。起重機將建材吊運就位，高大的拱形鷹架肋骨從平坦平台上分成兩大群組升起。光滑的白色殼體滑過弧形骨架，構成流暢飛揚的拱頂屋面。夜幕降臨港口時，溫暖的金色燈光照亮完工的雪梨歌劇院，並倒映在幽暗水面上。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_BARRIER_REEF" Language="zh_Hant_HK">
+      <Text>這片礁脈橫跨離岸淺海的兩個單元格。清澈的綠松石色水面下，成片呈現綠、藍與粉紅色調的鮮豔珊瑚簇擁生長。濃密的珊瑚礁群間露出一塊塊小型沙洲。有些珊瑚長成圓潤巨石狀，另一些則像水下灌木般伸展分枝。礁脈外緣的海水漸深為濃藍色。視角緩緩環繞這片海洋生態網，展現出珊瑚床千變萬化的形態。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_BERMUDA_TRIANGLE" Language="zh_Hant_HK">
+      <Text>外海中有三個單元格的深色水域，在海面上形成鮮明的三角形輪廓。這道界線內的海水呈現近乎漆黑的深海軍藍，與周圍較淺的海水形成強烈對比。深色區域內，一個巨大的漩渦持續順時針旋轉。發光的亮藍色線條勾勒出洋流的圓周運動，繞行中心時隱時現。漩渦正中央是一個深不見底的黑洞，翻騰的海水彷彿在其中消失於深淵。整片奇異海域在遼闊大洋中孤立且穩定地翻湧著。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_CHOCOLATEHILLS" Language="zh_Hant_HK">
+      <Text>這處自然奇觀覆蓋四個內陸單元格，地面上密集隆起成群圓潤的圓錐形丘陵。許多平滑山丘覆蓋著迎接溫暖陽光的鮮綠草地，另一些山頂則完全光禿，表面呈現濃郁深沉的棕色。陡坡之間的狹窄谷地長滿茂密綠樹與濃稠熱帶植被，在地形底部形成深色樹冠。視角緩緩環繞這片區域，展現高低錯落的山丘以及翠綠枝葉與棕色泥土之間的鮮明對比。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_CLIFFS_DOVER" Language="zh_Hant_HK">
+      <Text>一道純白的白堊峭壁垂直墜入深藍色大海。這道橫跨兩個海岸地圖單元格的長形岩壁沿著海面微彎。平坦的崖頂鋪著厚實的鮮綠草皮，一路生長至陡斷的懸崖邊緣。垂直裂縫與灰色陰影為蒼白的崖面增添肌理，凸顯裸露岩石的粗糙質感。海浪不斷拍打崖壁底部，在基部聚集起白色浪沫。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_CRATER_LAKE" Language="zh_Hant_HK">
+      <Text>一汪圓形的深藍色湖水注滿了陡峭的火山口。火山口內側岩壁陡直落向水面，露出層層裸露的棕色岩石。較為平緩的外緣坡地覆滿綠色針葉林，並聚集生長於頂端邊緣。靠近湖面一側，水中升起一座小型火山錐。這座名為巫師島的火山錐頂端也有一個小火山口，點綴著更多綠樹。視角在明亮陽光下緩緩環繞這個佔據單一單元格的湖泊。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_DEAD_SEA" Language="zh_Hant_HK">
+      <Text>佔據兩個單元格的深藍色湖水填滿了一處陡峭的岩石窪地。厚實的白色鹽殼沿著不規則海岸線延伸，在深色湖水周圍形成堅實而凹凸不平的環帶。岸邊淺水中升起參差的小鹽柱與圓潤的鹽丘。光禿的灰棕色岩石湖岸向下傾斜，與耀眼的白色礦物沉積相接。視角緩緩環繞這片狹長水域，深藍湖面與蒼白鹽殼邊緣之間銳利的界線從每個角度皆清晰可見。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_DELICATE_ARCH" Language="zh_Hant_HK">
+      <Text>平坦沙漠中平滑傾斜的岩石基座上，矗立著一座獨立的紅砂岩拱門。右側岩柱粗壯，左側岩柱則纖細許多。兩根岩柱向內彎曲並在頂端相會，構成寬闊的馬蹄造型。右側照來的明亮陽光凸顯出紅岩的質感紋理。拱門的深色影子向左延伸，橫過色澤較淺的砂岩底座。視角緩緩環繞這座孤立岩體，從各個角度展現其凹凸風化的輪廓。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_DEVILSTOWER" Language="zh_Hant_HK">
+      <Text>一塊龐大的灰色岩石岩栓從單一內陸單元格中央拔地而起。魔鬼塔（馬托蒂皮拉）陡峭的側面由數百根筆直延伸至平坦崎嶇山頂的垂直岩柱構成。崩落巨石形成的陡坡在整座岩體周圍構成寬闊基座。下坡處長著鮮綠草皮與零星的深色松樹，與上方光禿岩石形成對比。晴空下，視角緩緩環繞這座高聳的巨石柱，凸顯石柱之間深邃的垂直陰影。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_EVEREST" Language="zh_Hant_HK">
+      <Text>這座高聳入雲的山脈橫跨三個單元格，從覆滿綠色植被的寬闊山腳拔升至嚴酷的岩石地帶。深灰色岩石的陡峭山脊斜向上延伸，被深邃裂隙與陰暗山谷切割。厚實的白雪與冰河覆蓋高處山坡，附著在陡壁上並填滿高海拔山溝。珠穆朗瑪峰鋸齒狀的山巔刺入天際，在最高峰捕捉明亮陽光。縷縷白雲不斷從極頂處吹散，自山脊拖曳出穩定的雲煙。龐大的雪頂山脊在下坡投下深邃陰影，凸顯出險峻落差與崎嶇地勢。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_EYE_OF_THE_SAHARA" Language="zh_Hant_HK">
+      <Text>岩石與沙地組成的同心圓環在平坦沙漠中形成巨大的靶心圖案。地貌中心是一座寬闊的深色岩石穹丘。環繞著這處中心樞紐，平滑的棕褐色沙谷與陡峭的深灰色岩脊交替排列。在烈日照射下，粗糙岩脊橫跨沙槽投下銳利陰影。最外層圓環碎裂成零星的岩丘與沙丘，融入周圍荒漠之中。古老地質岩層均勻的間距，在乾燥大地上刻畫出龐大的圓形紋理。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_EYJAFJALLAJOKULL" Language="zh_Hant_HK">
+      <Text>一座龐大的深色火山從平坦寒冷的凍原拔地而起。厚實白雪與寬廣冰帽覆蓋著高處山坡並填滿岩石崎嶇的裂縫。中央火山口持續噴湧出濃密的深灰色火山灰與煙柱。高聳的灰雲直衝天際並隨風微偏。冰河沿著火山陡峭的岩壁傾瀉而下，流向下方平原。視角掃過山巔時，深色玄武岩與亮白冰層在鋸齒山峰間形成強烈的視覺對比。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_FOUNTAIN_OF_YOUTH" Language="zh_Hant_HK">
+      <Text>內陸單一單元格上坐落著一汪圓形的深綠松石色水池。茂密的翠綠林木完全包圍著這處明亮的泉水。水邊密佈著高大的棕櫚樹與枝葉繁茂的灌木。池面散發出淡藍色光芒，泉水從淺池底湧出冒泡之處則蕩開細小漣漪。濃密樹冠的深色陰影落在岸邊鮮綠草地上，周圍樹幹則倒映在池邊靜止的水面上。厚實的枝葉綠牆在發光水池四周形成連續的環圈。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_GALAPAGOS" Language="zh_Hant_HK">
+      <Text>一座火山群島坐落在離岸不遠的淺海中。呈海馬形狀的伊莎貝拉島從海中升起，表面覆滿鮮綠植被。島嶼脊線點綴著數座深邃的火山口，凹陷處在陽光下投出幽暗陰影。陡峭岩壁構成崎嶇海岸線，直直墜入藍色大海。較小而圓潤的費爾南迪納島依偎在伊莎貝拉島寬闊大灣的弧線之中。陽光照亮綠色地景上高低起伏的火山峰群。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_GIANTS_CAUSEWAY" Language="zh_Hant_HK">
+      <Text>一群密集的深灰色玄武岩柱從水中階梯式登上岸邊，佔據海陸交界的兩個單元格。緊密排列的六角形石柱形成朝海洋傾斜的高低參差階梯台地。最高的石柱在內陸側聚集如同一道崎嶇崖壁，較矮的石柱則階梯式降至淺水拍打裸岩的海岸線。石柱平坦的頂端在整個露頭寬度上構成充滿肌理的表面。在玄武岩與泥土相接的岩石邊緣，依附著零星的綠色植被。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_GOBUSTAN" Language="zh_Hant_HK">
+      <Text>這座橫跨三個內陸單元格的崎嶇高原由深灰與棕色岩石構成，高踞於大地之上。深邃的裂隙與陡峭岩脊貫穿這片乾燥地貌的中央。較低處崎嶇的地面上散落著數座小型圓錐丘，這些正是泥火山，每座頂端都有一個盛著濃稠灰泥的小型圓形噴火口。陽光在揚塵的泥土與鋸齒崖面上投下銳利陰影。視角緩緩環繞這片荒涼地形，展現聚集的火山口與龜裂貧瘠的高原表面。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_HA_LONG_BAY" Language="zh_Hant_HK">
+      <Text>一群陡峭的石灰岩柱從離岸不遠的淺海深藍水域中拔起。濃密的綠色植被覆蓋著凹凸不平的岩頂，並攀附在喀斯特地形的峭壁側面。深灰與棕色的石體刻有深邃的垂直裂縫與鋸齒邊緣。視角緩緩掃過高聳的岩峰群，展現風化岩石的粗糙質感。陽光照亮峰頂鮮綠的樹冠與從崖壁長出的零星灌木，平靜的海水環繞著巨大石灰岩體的幽暗底座。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_IKKIL" Language="zh_Hant_HK">
+      <Text>單一內陸單元格的地面張開了一個寬闊的圓形滲穴。濃密的綠色叢林植被在這座深邃石灰岩天坑的邊緣圍成厚實圓環，高大的闊葉樹緊挨著陡壁邊緣生長。無數細長藤蔓從懸垂的植物筆直垂向坑底。地表深處的水池注滿深藍色池水。這座天然井陡峭的內壁垂直落入靜止的池水中，周圍森林的陰影則灑落在岩石側壁上。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_KILIMANJARO" Language="zh_Hant_HK">
+      <Text>這座火山作為山脈從單一單元格隆起。寬闊山峰側面的深灰色岩石上刻劃著深邃溝壑。白雪與厚實冰原附著在高處並覆蓋寬廣山頂。基博火山口結冰的邊緣環繞著深邃的內坑。火山口中央的灰坑不斷噴湧出濃厚的灰煙柱並飄向天空。視角掃過山頂，呈現出深色火山岩與潔白積雪之間的鮮明對比。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_LAKE_RETBA" Language="zh_Hant_HK">
+      <Text>一座狹長湖泊填滿了兩個地圖單元格，中段微收呈沙漏狀。湖水呈現深邃的紫粉色調，越靠近岸邊色澤越淺。厚實而不規則的亮白色鹽殼環繞整條湖岸並向外溢散至周圍陸地。視角緩緩繞著這座細長湖泊旋轉一圈，展現出寬廣鹽灘的全貌。鹽層內緣沿著粉紅湖水形成鋸齒狀邊界。平滑的湖面保持完全靜止平坦，與包圍湖泊的粗糙蒼白礦物沉積形成強烈對比。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_LYSEFJORDEN" Language="zh_Hant_HK">
+      <Text>一條深邃的深藍色海灣切入海岸邊的高聳岩石高原。陡峭的灰色懸崖從水面筆直拔起，形成狹窄水道。崎嶇的高原表面覆著綠草與片片白雪。水道一側，一塊龐大的方形岩體從崖壁向外突出。這座名為聖壇岩的平頂岬角垂直墜落至下方的峽灣。陡直的岩壁在水面投下深邃陰影，狹窄海灣則直接通往大海。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_MATTERHORN" Language="zh_Hant_HK">
+      <Text>一座陡峭的金字塔形山峰從單一地圖單元格拔起。四個鮮明山面的高處山坡上附著厚實的白雪與冰層。雪線之下，裸露的深灰與棕色岩石形成鋸齒狀山脊直瀉山腳。岩石與地面交接的下方邊緣點綴著小巧的綠色松樹。縷縷白雲沿著尖銳的山巔不斷盤旋飄動。視角環繞山體，展現其險峻的絕壁。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_PAITITI" Language="zh_Hant_HK">
+      <Text>一道岩石山脊彎成新月形，橫跨三個內陸單元格圍出一座隱密山谷。濃密的叢林植被與高大棕櫚樹覆蓋陡峭外坡，並越過山峰湧入谷內。在這處幽靜的盆地中，一座由殘破石造建築組成的古老聚落坐落於起伏的草地階梯台地上。部分淺灰色石屋仍保留棕色茅草屋頂殘跡，另一些則只剩光禿牆垣。一道小瀑布從岩石露頭傾瀉而下，注入廢墟中心的一汪淺池。崎嶇的外圍山脊將這座秘密古城完全隔絕於周圍地景之外。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_PAMUKKALE" Language="zh_Hant_HK">
+      <Text>這處自然奇觀橫跨兩個內陸單元格，隆起為一座覆滿亮白色階梯台地的寬闊岩丘。蒼白的石灰華岩石構成一系列層層疊疊、順著崎嶇山坡緩緩流洩的半圓形水池。這些天然池盆中盛滿閃耀鮮豔淺藍光芒的溫泉水。純白岩層與明亮池水在周圍山坡較為陰暗貧瘠的灰岩襯托下格外顯眼。隨著視角緩緩環繞這座地標，陽光照在眾多平靜池面上閃爍倒影。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_PANTANAL" Language="zh_Hant_HK">
+      <Text>一片廣闊的四單元格沼澤地坐落於內陸，表面覆蓋著濃密的綠色植被。蜿蜒的藍色水道與靜止的小水塘劃開厚實的喬木與灌木樹冠。清澈水面映出明亮天光，在濕地上交織出藍綠相間的拼圖。成群小白鳥從樹冠振翅飛起，在景觀上空盤旋後又落回樹林間。視角緩緩掃過沼澤，呈現出穿梭於小島與濃密枝葉之間錯綜複雜的水淹河道網絡。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_PIOPIOTAHI" Language="zh_Hant_HK">
+      <Text>這處奇觀覆蓋三個單元格，坐落於面向大海的海岸邊。一片濃密的深綠色松樹群緊密叢生，在地面上方形成幽暗而高低起伏的樹冠。視角緩緩掃過這座小森林，展現出高大針葉樹的尖頂。樹木在明亮陽光下投出短影，外側松樹略微向外傾斜，較高的中央樹木則筆直向上挺立。緩慢的環繞視角凸顯出深綠松針與林木密集排列的姿態。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_RORAIMA" Language="zh_Hant_HK">
+      <Text>一座龐大的平頂桌山從內陸地形驟然拔起，橫跨四個單元格。灰與棕色的垂直絕壁構成這座桌山陡峭的側面。寬闊的山頂完全平坦，並覆蓋著一層濃密的綠色植被。數道纖細瀑布越過高原鋸齒狀邊緣傾瀉而下，白色水柱沿著高大岩壁筆直墜落至下方地面。視角環繞山體不規則的外緣，凸顯岩石上刻劃出的銳利轉角、突出岬角與深邃裂縫。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_TORRES_DEL_PAINE" Language="zh_Hant_HK">
+      <Text>一片龐大的陡峭山塊橫跨兩個內陸單元格隆起。地形右側緊密矗立著百內三塔三座尖銳的花崗岩尖峰。左側相鄰的角峰山體較為厚實，在淺灰岩石上方呈現垂直崖壁與鮮明的深色峰頂。耀眼的白雪與冰層附著在鋸齒山巔之間的深邃裂縫與高處鞍部。岩石下坡陡直降至下方平地，坡面點綴著小巧的綠樹。視角掃過崎嶇山塊，展現裸露岩石從不同角度捕捉陽光的樣貌。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_TSINGY" Language="zh_Hant_HK">
+      <Text>一群密集而尖銳的灰色岩體從單一內陸單元格升起。高聳的石灰岩針林緊密並立，塑造出鋸齒狀地景。綠樹與灌木生長在岩石底部，並攀附於石柱間狹窄的縫隙中。陽光在尖塔凹凸不平的灰色表面投下深邃陰影。視角環繞這片岩群，展現垂直陡降的落差與最高峰的尖銳頂端。深綠枝葉與崎嶇喀斯特地形的淺灰岩石形成強烈對比。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_UBSUNUR_HOLLOW" Language="zh_Hant_HK">
+      <Text>一群受侵蝕的紅褐色石柱與岩脊從寒冷凍原拔起，圍出一座寬闊盆地。厚實白雪灑落在崎嶇山峰上，並積聚於岩石垂直裂縫深處。遮風的下方山坡依附著片片鮮綠植被，並鋪展至窪地高低不平的盆底。陡峭岩壁在盆地內部投下幽暗陰影。視角緩緩環繞這片地景，凸顯深紅岩石、耀眼白雪與翠綠青草之間的鮮明對比。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_ULURU" Language="zh_Hant_HK">
+      <Text>一塊龐大的鐵鏽紅色砂岩巨石佔據單一單元格，從沙漠中驟然拔起。深邃的垂直裂隙與溝槽刻入岩體陡峭的側面，投下幽暗陰影以強化其粗糙肌理。岩體寬闊的頂端凹凸不平，佈滿迎接明亮陽光的長條平行脊線與淺窪地。視角掃過巨岩，展現其長橢圓造型以及筆直落至揚塵地面的垂直崖壁。陡壁底部聚集著零星散落的巨石。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_VESUVIUS" Language="zh_Hant_HK">
+      <Text>一座幽暗多岩的火山從單一地圖單元格升起。山體擁有兩座被淺谷隔開的鮮明山峰。較高且活躍的維蘇威火山錐朝高空噴湧出濃厚翻滾的灰煙柱。一旁矗立著呈鋸齒半圓形的索馬山山脊，那是古老破火山口遺留的陡峭殘跡。下坡依附著片片綠色植被，與山頂附近的深灰火山灰及荒蕪岩石形成強烈對比。視角緩緩環繞冒煙的山峰，在明亮陽光下凸顯出火山群崎嶇起伏的地勢。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_WHITEDESERT" Language="zh_Hant_HK">
+      <Text>在一片覆蓋廣闊沙漠四個單元格的蒼白地面上，升起一群純白的白堊岩體。岩石呈現圓潤巨石、高聳尖柱以及柱身纖細、頂端碩大的蘑菇狀造型。大型岩柱基座周圍散落著幾塊較小的白石。熾熱陽光讓白色石柱在白堊地面上投下銳利陰影，受風雕琢的石塊與周圍黃色沙丘形成鮮明對比。視角緩緩環繞這座白色石林，展現遭受侵蝕的白堊岩塊千姿百態的形狀。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_YOSEMITE" Language="zh_Hant_HK">
+      <Text>一座深邃的灰色石谷覆蓋兩個內陸地圖單元格。鋪滿谷底的深綠色針葉林兩側拔起陡峭的花崗岩懸崖。右側，半圓頂岩垂直峭壁高聳於樹林上方；山谷對面的左側，酋長岩龐大的岩壁矗立在林木山坡之上。纖細的白色瀑布沿著垂直石壁飛瀉而下，落入下方樹冠之中。陽光照耀著平滑的灰色岩頂，高大的巨石山體則在濃密樹林上投下陰影。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_WONDERDESC_FEATURE_ZHANGYE_DANXIA" Language="zh_Hant_HK">
+      <Text>這道山脈橫跨三個單元格，山峰與山脊佈滿寬闊的彩色條紋帶。岩層展現出深紅、亮橙、淡黃與柔綠的層次色彩。尖銳鋸齒狀的山脊高踞於深邃裂隙與傾斜山谷之上。下坡點綴著小巧的綠色松樹，並聚集在繽紛山峰間的狹窄溝壑裡。平滑起伏的岩面捕捉著陽光，凸顯橫貫整片地貌的鮮明水平色帶。視角掃過彩色條紋山坡，展現層狀岩石錯綜複雜的褶皺。</Text>
+    </Replace>
+  </LocalizedText>
+</GameData>

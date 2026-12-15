@@ -1,0 +1,12 @@
+UPDATE LocalizedText SET Text = '밑줄' WHERE Tag = 'LOC_OPTIONS_KEY_UNDERSCORE' AND Language = 'ko_KR';
+UPDATE LocalizedText SET Text = '세미콜론' WHERE Tag = 'LOC_OPTIONS_KEY_SEMICOLON' AND Language = 'ko_KR';
+UPDATE LocalizedText SET Text = '등호' WHERE Tag = 'LOC_OPTIONS_KEY_PLUS' AND Language = 'ko_KR';
+UPDATE LocalizedText SET Text = '쉼표' WHERE Tag = 'LOC_OPTIONS_KEY_COMMA' AND Language = 'ko_KR';
+UPDATE LocalizedText SET Text = '빼기' WHERE Tag = 'LOC_OPTIONS_KEY_MINUS' AND Language = 'ko_KR';
+UPDATE LocalizedText SET Text = '마침표' WHERE Tag = 'LOC_OPTIONS_KEY_PERIOD' AND Language = 'ko_KR';
+UPDATE LocalizedText SET Text = '슬래시' WHERE Tag = 'LOC_OPTIONS_KEY_SLASH' AND Language = 'ko_KR';
+UPDATE LocalizedText SET Text = '물결표' WHERE Tag = 'LOC_OPTIONS_KEY_TILDE' AND Language = 'ko_KR';
+UPDATE LocalizedText SET Text = '왼쪽 대괄호' WHERE Tag = 'LOC_OPTIONS_KEY_LBRACKET' AND Language = 'ko_KR';
+UPDATE LocalizedText SET Text = '백슬래시' WHERE Tag = 'LOC_OPTIONS_KEY_BACKSLASH' AND Language = 'ko_KR';
+UPDATE LocalizedText SET Text = '오른쪽 대괄호' WHERE Tag = 'LOC_OPTIONS_KEY_RBRACKET' AND Language = 'ko_KR';
+UPDATE LocalizedText SET Text = '따옴표' WHERE Tag = 'LOC_OPTIONS_KEY_QUOTE' AND Language = 'ko_KR';

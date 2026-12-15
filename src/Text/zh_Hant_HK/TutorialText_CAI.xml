@@ -1,0 +1,964 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <!-- Shared tutorial interface -->
+    <Replace Tag="LOC_CAI_TUTORIAL_SHOW_TUTORIALS" Language="zh_Hant_HK">
+      <Text>顯示模組教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_SHOW_TUTORIALS_TOOLTIP" Language="zh_Hant_HK">
+      <Text>在相關事件發生時顯示尚未看過的無障礙教學。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESET" Language="zh_Hant_HK">
+      <Text>重設模組教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESET_TOOLTIP" Language="zh_Hant_HK">
+      <Text>讓所有無障礙教學可以再次出現。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIALS_RESET" Language="zh_Hant_HK">
+      <Text>教學已重設</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_SAVE_FAILED" Language="zh_Hant_HK">
+      <Text>無法儲存教學設定。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESCAPE_BLOCKED" Language="zh_Hant_HK">
+      <Text>請使用「繼續」關閉教學</Text>
+    </Replace>
+
+    <!-- Main Menu -->
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_TITLE" Language="zh_Hant_HK">
+      <Text>無障礙模組介面</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_INTERFACE" Language="zh_Hant_HK">
+      <Text>歡迎來到《文明帝國VI》。這些簡短的教學會在您首次遇到各個無障礙畫面時，說明該畫面的操作方式。若要關閉教學，可在任一教學對話方塊中取消勾選「顯示模組教學」，或稍後在「無障礙模組設定」的「介面」區段中停用。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_NESTING" Language="zh_Hant_HK">
+      <Text>本介面由巢狀元件構成。多數畫面都是面板，內含各種控制項與其他容器，例如清單、樹狀檢視、表格、網格、圖表、分頁與對話方塊。進入容器時會將其加入焦點路徑，離開時則會返回其父層。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_FOCUS_SPEECH" Language="zh_Hant_HK">
+      <Text>隨著焦點移動，模組會依據您的設定朗讀控制項的標籤、類型、數值、位置、狀態與工具提示。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_NAVIGATION" Language="zh_Hant_HK">
+      <Text>使用 Tab鍵 與 Shift 加 Tab鍵 在控制項群組之間移動。在清單、樹狀檢視、表格、網格與圖表中，使用方向鍵在項目間移動，並使用 Home鍵 與 End鍵 移至邊界。在對話方塊中，Home鍵 與 End鍵 會跳至第一個與最後一個控制項。清單與樹狀檢視也支援 Page Up鍵 與 Page Down鍵。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_ACTIVATION" Language="zh_Hant_HK">
+      <Text>使用 Enter鍵 或空白鍵 啟動目前聚焦的控制項。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_SEARCH" Language="zh_Hant_HK">
+      <Text>在清單、樹狀檢視、表格、網格與圖表中，直接輸入文字即可尋找項目。表格會搜尋列標籤，而網格會搜尋每個儲存格，圖表會搜尋每個可見節點。按 Backspace鍵 可刪除最後輸入的字元，按 Escape鍵 可清除搜尋。在支援的畫面中，按 Ctrl 加 F 可開啟搜尋面板進行更詳細的搜尋。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_FOCUSED_WIDGET_READER" Language="zh_Hant_HK">
+      <Text>「聚焦控制項朗讀器」可讓您逐段聆聽目前焦點所在控制項的詳細資訊。使用 Alt 加 上方向鍵 與 Alt 加 下方向鍵 移至並朗讀上一個或下一個區段。使用 Alt 加 Home鍵 與 Alt 加 End鍵 跳至並朗讀第一個或最後一個區段。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_HELP" Language="zh_Hant_HK">
+      <Text>按 Ctrl 加 H 可開啟依情境顯示的「輸入說明」。按 Shift 加 F1 可聆聽目前聚焦控制項可用的指令。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_SETTINGS" Language="zh_Hant_HK">
+      <Text>按 F12 可開啟無障礙模組設定。您可以在其中變更語音與導覽偏好設定、停用模組教學或重設教學。</Text>
+    </Replace>
+
+    <!-- Shared screen guidance -->
+    <Replace Tag="LOC_CAI_TUTORIAL_SCREEN_TITLE" Language="zh_Hant_HK">
+      <Text>{1_Name}教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_SCREEN_FALLBACK" Language="zh_Hant_HK">
+      <Text>畫面</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARIES_TITLE" Language="zh_Hant_HK">
+      <Text>名人堂教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARY_DETAILS_TITLE" Language="zh_Hant_HK">
+      <Text>名人堂遊戲詳情教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_SCREEN_TITLE" Language="zh_Hant_HK">
+      <Text>額外內容教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_TITLE" Language="zh_Hant_HK">
+      <Text>城市管理教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CITY_MANAGEMENT" Language="zh_Hant_HK">
+      <Text>城市管理</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SCANNER" Language="zh_Hant_HK">
+      <Text>世界掃描器的「城市管理」類別會依單元格目前狀態將其分組。例如，已鎖定的區域會出現在「鎖定單元格」底下。「產出」類別則會將單元格列在它所產生的每種產出項目下，並依數量由高到低排序。若要尋找食物產出最高的單元格，請查看「食物」下的第一個項目。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_CITIZENS" Language="zh_Hant_HK">
+      <Text>照常移動地圖游標即可聆聽每個單元格的狀態。在可工作的單元格上，按 Enter鍵 可將一名公民鎖定在該處；若該單元格目前無人工作，城市會為其指派一名公民。再次按 Enter鍵 可解鎖該單元格，讓城市重新分配該名公民。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SPECIALISTS" Language="zh_Hant_HK">
+      <Text>在具有專家槽位的區域上，您會聽到已指派的專家數量與總槽位數。按 Enter鍵 可變更指派，並聆聽更新後的數量。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_PURCHASE" Language="zh_Hant_HK">
+      <Text>在可購買的單元格上，您會聽到所需金幣以及是否能夠負擔。按 Enter鍵 即可立即購買。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SWAP" Language="zh_Hant_HK">
+      <Text>在可交換的單元格上，按 Ctrl 加 Enter鍵 可將其從您的另一座城市轉移至此城市。按 Escape鍵 可離開城市管理。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_TITLE" Language="zh_Hant_HK">
+      <Text>城市概覽教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_TITLE" Language="zh_Hant_HK">
+      <Text>城邦教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_CHOOSER_TITLE" Language="zh_Hant_HK">
+      <Text>選擇市政教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_TITLE" Language="zh_Hant_HK">
+      <Text>市政樹教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA_TITLE" Language="zh_Hant_HK">
+      <Text>文明百科教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE_SCREEN_TITLE" Language="zh_Hant_HK">
+      <Text>氣候教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_VIEW_TITLE" Language="zh_Hant_HK">
+      <Text>外交教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_DEAL_VIEW_TITLE" Language="zh_Hant_HK">
+      <Text>交易協商教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME_TITLE" Language="zh_Hant_HK">
+      <Text>遊戲結果教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ERA_PROGRESS_TITLE" Language="zh_Hant_HK">
+      <Text>時代進度教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_TITLE" Language="zh_Hant_HK">
+      <Text>選擇間諜任務教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_OVERVIEW_TITLE" Language="zh_Hant_HK">
+      <Text>間諜活動概覽教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES_TITLE" Language="zh_Hant_HK">
+      <Text>全球資源教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_SCREEN_TITLE" Language="zh_Hant_HK">
+      <Text>政體教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNOR_PANEL_TITLE" Language="zh_Hant_HK">
+      <Text>行政長官教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNOR_ASSIGNMENT_TITLE" Language="zh_Hant_HK">
+      <Text>行政長官指派教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_TITLE" Language="zh_Hant_HK">
+      <Text>偉人教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS_OVERVIEW_TITLE" Language="zh_Hant_HK">
+      <Text>巨作教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORK_SHOWCASE_TITLE" Language="zh_Hant_HK">
+      <Text>巨作展示教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_HISTORIC_MOMENTS_TITLE" Language="zh_Hant_HK">
+      <Text>歷史性時刻教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_LIST_TITLE" Language="zh_Hant_HK">
+      <Text>地圖針清單教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_EDITOR_TITLE" Language="zh_Hant_HK">
+      <Text>地圖針編輯器教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NOTIFICATION_CENTER_TITLE" Language="zh_Hant_HK">
+      <Text>通知教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_PANEL_TITLE" Language="zh_Hant_HK">
+      <Text>生產教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SCREEN_TITLE" Language="zh_Hant_HK">
+      <Text>宗教教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_SCREEN_TITLE" Language="zh_Hant_HK">
+      <Text>報告教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESEARCH_CHOOSER_TITLE" Language="zh_Hant_HK">
+      <Text>選擇研究教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_TITLE" Language="zh_Hant_HK">
+      <Text>科技樹教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW_TITLE" Language="zh_Hant_HK">
+      <Text>貿易概覽教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ROUTE_CHOOSER_TITLE" Language="zh_Hant_HK">
+      <Text>貿易路線選擇器教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ORIGIN_CHOOSER_TITLE" Language="zh_Hant_HK">
+      <Text>貿易路線起點教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS_TITLE" Language="zh_Hant_HK">
+      <Text>單位強化教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_RANKINGS_TITLE" Language="zh_Hant_HK">
+      <Text>世界排名教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAV_LIST" Language="zh_Hant_HK">
+      <Text>在清單中，使用上方向鍵與下方向鍵逐項移動，Home鍵 與 End鍵 移至第一項與最後一項，Page Up鍵 與 Page Down鍵 依頁移動。Enter鍵 或空白鍵 可啟動按鈕與選單項目。直接輸入文字即可尋找項目，或在清單支援搜尋時按 Ctrl 加 F 開啟搜尋面板。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAV_TREE" Language="zh_Hant_HK">
+      <Text>在樹狀檢視中，上方向鍵與下方向鍵在可見列之間移動。右方向鍵展開或進入子項目；左方向鍵摺疊或返回父項目。Home鍵 與 End鍵 在目前層級內移動；Ctrl 加 Home鍵 與 Ctrl 加 End鍵 移至整個樹狀檢視的開頭或結尾。Enter鍵 啟動葉節點或切換分支的展開與摺疊。Page Up鍵 與 Page Down鍵 依頁移動。直接輸入文字即可尋找項目，或按 Ctrl 加 F 進行搜尋。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAV_TABS" Language="zh_Hant_HK">
+      <Text>使用 Tab鍵 與 Shift 加 Tab鍵 在分頁頁面中導覽。當焦點位於分頁列上時，使用左方向鍵與右方向鍵切換分頁。在分頁控制項內的任何位置，皆可按 Ctrl 加 Tab鍵 與 Ctrl 加 Shift 加 Tab鍵 切換分頁。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GRID_NAVIGATION" Language="zh_Hant_HK">
+      <Text>在網格中，上方向鍵與下方向鍵在目前層級內移動。左方向鍵與右方向鍵移至相鄰層級並維持相近的列位置。Home鍵 與 End鍵 移至該層級的第一項與最後一項。Ctrl 加 Home鍵 與 Ctrl 加 End鍵 移至整個網格的第一項與最後一項。Ctrl 加左方向鍵與 Ctrl 加右方向鍵跳至上一個或下一個時代或欄位。直接輸入文字可搜尋每個儲存格。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GRAPH_NAVIGATION" Language="zh_Hant_HK">
+      <Text>在圖表檢視中，右方向鍵沿著聚焦項目解鎖的第一個市政或科技移動，左方向鍵則沿著其第一個前置項目移動。完成任一移動後，上方向鍵與下方向鍵可循環切換同一連線上的其他選項。當左方向鍵停在沒有前置項目的項目上時，上方向鍵與下方向鍵會改為循環切換所有此類根項目。Home鍵 與 End鍵 移至目前分支選項的第一項與最後一項。Ctrl 加 Home鍵 與 Ctrl 加 End鍵 移至第一個與最後一個根項目。直接輸入文字可搜尋每個圖表節點。</Text>
+    </Replace>
+
+    <!-- Front-end screens -->
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GAME_SUMMARIES" Language="zh_Hant_HK">
+      <Text>名人堂</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GAME_SUMMARY_DETAILS" Language="zh_Hant_HK">
+      <Text>名人堂遊戲詳情</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_MODS" Language="zh_Hant_HK">
+      <Text>額外內容</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARIES_LAYOUT" Language="zh_Hant_HK">
+      <Text>第一個控制項是「規則集」下拉式選單，可用來篩選所有顯示的記錄。其後是一個雙頁分頁控制項，包含「概述」與「紀錄」。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARIES_OVERVIEW" Language="zh_Hant_HK">
+      <Text>「概述」是一個樹狀檢視。「勝利進度」可展開查看勝利類型與達成次數；「領袖進展」可展開查看各領袖的獲勝與遊玩場數；其後還有其他可展開的統計類別群組。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARIES_HISTORY" Language="zh_Hant_HK">
+      <Text>「紀錄」包含已完成遊戲的清單，以及其後的「排序依據」下拉式選單。每場遊戲都會播報分數、領袖、文明、結果與回合數。按 Enter鍵 可開啟該場遊戲的詳情畫面。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARY_DETAILS_OVERVIEW" Language="zh_Hant_HK">
+      <Text>「概述」分頁以「總體」分支開頭，其中包含全場遊戲的統計資料與遊戲模式。接著每位玩家各自擁有一個分支，顯示領袖、文明、分數、結果以及該玩家的統計類別。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARY_DETAILS_REPORTS" Language="zh_Hant_HK">
+      <Text>「報告」分頁是一個樹狀檢視。當存在多個報告情境時，情境分支底下會包含報告類型。報告類型包含資料列；較短的列會一次朗讀，而超過三欄的列則可展開查看個別儲存格。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARY_DETAILS_GRAPHS" Language="zh_Hant_HK">
+      <Text>「圖表」分頁將視覺圖表資料轉換為變動樹狀檢視。展開任一玩家只會列出至少有一項記錄數值發生變動的回合，再展開該回合即可朗讀該回合變動的數值。重複的數值會省略直到下次變動為止。城市與宗教數值會在訊息中包含相關的城市或宗教名稱。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_OVERVIEW" Language="zh_Hant_HK">
+      <Text>此畫面設有「已安裝」分頁，以及在 Steam 可用時顯示的「訂閱」分頁。按 Escape鍵 可關閉畫面，並將目前選定模組群組的啟用狀態套用至遊戲設定。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_INSTALLED" Language="zh_Hant_HK">
+      <Text>「已安裝」頁面依序包含：已安裝的模組樹狀檢視、「排序依據」下拉式選單、「官方內容」核取方塊、「社群內容」核取方塊、依條件顯示的「忽略相容性警告」核取方塊、「模組群組」下拉式選單、「建立模組群組」、「刪除模組群組」、「全部啟用」與「全部停用」。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_ROWS" Language="zh_Hant_HK">
+      <Text>每個模組為一個樹狀列。其標籤會播報名稱、啟用或停用狀態、內容類型，以及任何擁有權或相容性警告。按 Enter鍵 可啟用或停用該模組。按右方向鍵可展開唯讀詳細資訊，例如說明、作者、存檔與多人遊戲支援以及實際依存性；按左方向鍵可將其摺疊。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_GROUPS" Language="zh_Hant_HK">
+      <Text>模組群組是各自獨立儲存的模組啟用設定檔。從下拉式選單切換「模組群組」可變更您目前正在編輯的設定。選擇「建立模組群組」會要求輸入名稱並複製目前群組的啟用狀態。當選定的群組允許刪除時，選擇「刪除模組群組」會立即將其刪除，不會再跳出確認。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_BULK" Language="zh_Hant_HK">
+      <Text>「排序依據」提供「名稱」與「已啟用」。「官方內容」與「社群內容」核取方塊可篩選樹狀檢視。按 Ctrl 加 F 可搜尋已在地化的模組名稱與預告文字。「全部啟用」與「全部停用」只會影響目前篩選後的結果集，包含搜尋與內容篩選條件。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_SUBSCRIPTIONS" Language="zh_Hant_HK">
+      <Text>「訂閱」頁面是一個僅顯示名稱的清單，其後為「流覽工作坊」按鈕。每一列的工具提示包含狀態與上次更新資訊。下載進度會自動更新而不會搶走焦點。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_BINDINGS" Language="zh_Hant_HK">
+      <Text>在訂閱項目上，若有可用更新，按 Enter鍵 會執行「更新」；否則若可用則開啟「在工作坊查看」。Ctrl 加 Enter鍵 一律嘗試執行「查看」。按 Delete鍵 可取消訂閱並移除該列。按 Escape鍵 可關閉建立群組對話方塊或額外內容畫面。</Text>
+    </Replace>
+
+    <!-- In-game screen names -->
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CITY_OVERVIEW" Language="zh_Hant_HK">
+      <Text>城市概覽</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CITY_STATES" Language="zh_Hant_HK">
+      <Text>城邦</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CIVICS_CHOOSER" Language="zh_Hant_HK">
+      <Text>選擇市政</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CIVICS_TREE" Language="zh_Hant_HK">
+      <Text>市政樹</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CIVILOPEDIA" Language="zh_Hant_HK">
+      <Text>文明百科</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CLIMATE" Language="zh_Hant_HK">
+      <Text>氣候</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_DIPLOMACY" Language="zh_Hant_HK">
+      <Text>外交</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_DEAL" Language="zh_Hant_HK">
+      <Text>交易協商</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_END_GAME" Language="zh_Hant_HK">
+      <Text>遊戲結果</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_ERA_PROGRESS" Language="zh_Hant_HK">
+      <Text>時代進度</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_ESPIONAGE_CHOOSER" Language="zh_Hant_HK">
+      <Text>選擇間諜任務</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_ESPIONAGE_OVERVIEW" Language="zh_Hant_HK">
+      <Text>間諜活動概覽</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GLOBAL_RESOURCES" Language="zh_Hant_HK">
+      <Text>全球資源</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GOVERNMENT" Language="zh_Hant_HK">
+      <Text>政體</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GOVERNORS" Language="zh_Hant_HK">
+      <Text>行政長官</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GOVERNOR_ASSIGNMENT" Language="zh_Hant_HK">
+      <Text>行政長官指派</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GREAT_PEOPLE" Language="zh_Hant_HK">
+      <Text>偉人</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GREAT_WORKS" Language="zh_Hant_HK">
+      <Text>巨作</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GREAT_WORK_SHOWCASE" Language="zh_Hant_HK">
+      <Text>巨作展示</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_HISTORIC_MOMENTS" Language="zh_Hant_HK">
+      <Text>歷史性時刻</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_MAP_PINS" Language="zh_Hant_HK">
+      <Text>地圖針清單</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_MAP_PIN_EDITOR" Language="zh_Hant_HK">
+      <Text>地圖針編輯器</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_NOTIFICATIONS" Language="zh_Hant_HK">
+      <Text>通知</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_PRODUCTION" Language="zh_Hant_HK">
+      <Text>生產</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_RELIGION" Language="zh_Hant_HK">
+      <Text>宗教</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_REPORTS" Language="zh_Hant_HK">
+      <Text>報告</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_RESEARCH" Language="zh_Hant_HK">
+      <Text>選擇研究</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_TECH_TREE" Language="zh_Hant_HK">
+      <Text>科技樹</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_TRADE_OVERVIEW" Language="zh_Hant_HK">
+      <Text>貿易概覽</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_TRADE_ROUTE" Language="zh_Hant_HK">
+      <Text>貿易路線選擇器</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_TRADE_ORIGIN" Language="zh_Hant_HK">
+      <Text>貿易路線起點</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_UNIT_PROMOTIONS" Language="zh_Hant_HK">
+      <Text>單位強化</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WORLD_RANKINGS" Language="zh_Hant_HK">
+      <Text>世界排名</Text>
+    </Replace>
+
+    <!-- In-game screen tutorials -->
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW" Language="zh_Hant_HK">
+      <Text>此畫面是一個城市詳情樹狀檢視，若允許重新命名，後方會有一個「重新命名城市」按鈕。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_LAYOUT" Language="zh_Hant_HK">
+      <Text>樹狀檢視的頂層區段包含「公民」、「建築」、「宗教」，以及在可用時顯示的「忠誠度」與「電力」。「公民」包含食物、成長、住房、滿意度、已工作單元格與產出詳情。「建築」包含區域、其中的建築與奇觀。其餘區段則包含各自的完整即時明細。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_ACTIONS" Language="zh_Hant_HK">
+      <Text>展開各區段與資料列即可朗讀詳細資訊。按 Tab鍵 移出樹狀檢視可到達「重新命名城市」。重新命名編輯框使用 Enter鍵 確認，Escape鍵 取消。在編輯框外部按 Escape鍵 可關閉城市概覽。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES" Language="zh_Hant_HK">
+      <Text>預設的表格檢視為每個已遇見的城邦提供一列。其欄位比較類型、我方關係、我方使者與加成、目前宗主國、進行中的任務、外國關係以及外國影響力。聚焦任一儲存格會選取該城邦，並更新表格後方的控制項。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_SECTIONS" Language="zh_Hant_HK">
+      <Text>使用表格欄標題可排序城邦。「使者」儲存格會提供您的使者數量，以及第 1、3、6 位使者與宗主國加成的完整明細。「進行中的任務」會提供任務數量與各任務說明。「外國關係」會彙總所有已遇見的非玩家文明與城邦關係，優先列出與該城邦交戰者，並依字母順序排列各群組。每個有派遣使者的已知外國文明也各自擁有影響力欄位，而尚未遇見的文明則以匿名方式合併在單一影響力欄位中。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_ENVOYS" Language="zh_Hant_HK">
+      <Text>在任何表格資料儲存格上，按 Shift 加左方向鍵可移除一位待確認的使者，按 Shift 加右方向鍵可增加一位。按 Ctrl 加 Enter鍵 可確認所有待確認的使者變更。表格後方的使者滑桿與「確認派遣使者」按鈕也提供相同操作。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_ACTIONS" Language="zh_Hant_HK">
+      <Text>使者控制項後方依序為「檢視城邦」、「宣戰」或「和解」、在可用時顯示的「徵兵」，以及檢視切換按鈕。樹狀檢視以「城邦排序依據」下拉式選單開頭，接著每個城邦各有一列可展開的資料列，內含關係狀態、加成、影響力、任務與外國關係區段。該下拉式選單提供預設順序，以及每個目前表格欄位的兩種明確排序選項，例如由 A 到 Z、交戰中優先或最多優先。表格欄標題使用相同說明，且兩種檢視共用選定的排序方式。按 Alt 加 1 切換至表格檢視，按 Alt 加 2 切換至樹狀檢視；系統會記住所選檢視。按 Enter鍵 啟動聚焦的按鈕，按 Escape鍵 關閉畫面。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_CHOOSER" Language="zh_Hant_HK">
+      <Text>第一個樹狀檢視包含可用的市政。當佇列非空時，第二個樹狀檢視會包含目前進行中的市政與排入佇列的市政。每個市政都可展開查看其解鎖內容。第三個控制項可開啟完整的市政樹。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_CHOOSER_ACTIONS" Language="zh_Hant_HK">
+      <Text>在可用市政上按 Enter鍵 會將其設為目前研究的市政。目前進行中與佇列中的列為唯讀且可檢視；此選擇器刻意不提供加入佇列的快速鍵。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_CHOOSER_BINDINGS" Language="zh_Hant_HK">
+      <Text>在已揭露的市政上按 Shift 加 Enter鍵 可開啟其文明百科文章。使用 Tab鍵 可從可用市政移至佇列樹狀檢視，再移至「開啟市政樹」。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_LAYOUT" Language="zh_Hant_HK">
+      <Text>控制項依下列順序出現：目前啟用的網格、圖表或樹狀市政檢視、網格與圖表檢視中的「解鎖」清單、篩選清單、非空時的目前與佇列市政清單、政體與已放入槽位之政策樹狀檢視，以及「檢視」下拉式選單。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_VIEWS" Language="zh_Hant_HK">
+      <Text>「檢視」下拉式選單依序包含「網格」、「圖表」與「樹狀」。網格將時代排列為欄位，前置層級由左到右，市政則垂直排列於各層級內。圖表直接沿著前置連線瀏覽。樹狀呈現時代、層級、市政的三層結構。按 Alt 加 1 選擇網格、Alt 加 2 選擇圖表、Alt 加 3 選擇樹狀。切換檢視時會盡可能保留同一個市政的焦點，且下次開啟市政樹時會記住所選檢視。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_TREE_VIEW" Language="zh_Hant_HK">
+      <Text>在樹狀檢視中，展開時代會顯示已預設展開的層級，接著是各市政。市政的子項目包含「解鎖」、「前置市政」、「後續市政」以及前往該市政的計算路徑。啟動任一參照項目即可跳轉至該處。按 Backspace鍵 可沿先前的參照跳轉紀錄返回。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_ACTIONS" Language="zh_Hant_HK">
+      <Text>在可研究的市政上按 Enter鍵 會將其設為目前項目；按 Ctrl 加 Enter鍵 會將其附加至市政佇列；按 Shift 加 Enter鍵 會開啟其文明百科文章。這三組快速鍵在網格檢視、圖表檢視與篩選結果中皆適用。在佇列列上按 Enter鍵 會跳至該市政，按 Shift 加 Enter鍵 會開啟其百科文章。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_FILTERS" Language="zh_Hant_HK">
+      <Text>在篩選條件上按 Enter鍵 會開啟暫時性的結果清單。在結果中，按 Enter鍵 會關閉清單並跳至該市政，按 Ctrl 加 Enter鍵 會將其加入佇列，按 Shift 加 Enter鍵 會開啟文明百科，按 Escape鍵 則會關閉結果並清除篩選。在任何主檢視中按 Ctrl 加 F 可透過遊戲的市政搜尋索引搜尋市政。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_GOVERNMENT" Language="zh_Hant_HK">
+      <Text>在網格或圖表檢視中，聚焦某個市政會為該市政重建相鄰的「解鎖」清單。政體樹狀檢視標籤會摘要目前政體與各槽位數量。展開其中的「軍事」、「經濟」、「外交」與「通用」列，即可檢視每個政策槽位與已放入的政策。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA" Language="zh_Hant_HK">
+      <Text>文明百科有三個並列的控制項：「章節」樹狀檢視、「文章」樹狀檢視與「瀏覽記錄」清單。使用 Tab鍵 可在三者之間移動。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA_LAYOUT" Language="zh_Hant_HK">
+      <Text>「章節」樹狀檢視包含類別與頁面，聚焦任一頁面即會載入該文章。「文章」樹狀檢視包含標題、段落、統計資料群組、引言與相關頁面連結。啟動相關頁面或瀏覽記錄項目即可載入對應文章。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA_SEARCH" Language="zh_Hant_HK">
+      <Text>在「章節」樹狀檢視上按 Ctrl 加 F，會使用完整查詢字串對文明百科執行包含文章內文的全文搜尋。搜尋結果可開啟符合的頁面。「瀏覽記錄」清單會記錄已瀏覽過的頁面。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA_BINDINGS" Language="zh_Hant_HK">
+      <Text>按 Alt 加左方向鍵在文章瀏覽記錄中向後返回，按 Alt 加右方向鍵向前瀏覽。按 Escape鍵 可關閉文明百科。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE" Language="zh_Hant_HK">
+      <Text>氣候畫面設有「概覽」、「二氧化碳等級」與「事件紀錄」分頁。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE_OVERVIEW" Language="zh_Hant_HK">
+      <Text>「概覽」是一個樹狀檢視，包含目前的氣候階段與效果、二氧化碳與氣溫貢獻量、災害強度設定、各災害類型預報、極地冰蓋以及海平面狀態。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE_CO2" Language="zh_Hant_HK">
+      <Text>「二氧化碳等級」是一個先依文明再依資源分組的樹狀檢視，包含您的資源排放量以及已知全球排放來源與即時總計。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE_HISTORY" Language="zh_Hant_HK">
+      <Text>「事件紀錄」是一個依時間順序排列的樹狀檢視。使用右方向鍵展開災害列並進入詳細資訊，查看確切新增、受損、移除、變動或損失的項目。在災害列上按 Enter鍵 可將導覽游標移至該事件的起始單元格，即使該列具有可展開的詳情亦同。在受影響項目上按 Enter鍵 可將游標移至該項目的單元格。這些跳轉不會關閉畫面。已定位且已探索的事件會包含相對於游標的方向。左方向鍵可摺疊資料列，Escape鍵 可關閉氣候畫面。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_OVERVIEW" Language="zh_Hant_HK">
+      <Text>一般概覽包含一個「領袖」樹狀檢視，其後為「行動」清單。聚焦另一位領袖會在遊戲中選取該領袖並更新後方的可用行動。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_FLOW" Language="zh_Hant_HK">
+      <Text>展開任一領袖即可檢視所有已知情報區段，包含關係、外交能見度、議程、協議、傳聞、同盟、緊急事件、怨氣、政體，以及在可用時顯示的祕密結社資料。部分情報區段還可進一步展開查看明細與參照列。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_CONVERSATION" Language="zh_Hant_HK">
+      <Text>當外交進入對話模式時，概覽會隱藏並改為顯示對話清單。清單包含領袖的發言、原因以及您可選擇的回覆。按 Enter鍵 或空白鍵 可啟動回覆。在領袖動畫播放期間，介面會靜默等待直到對話控制項變為可用。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_NAVIGATION" Language="zh_Hant_HK">
+      <Text>在「領袖」樹狀檢視中使用完整的樹狀導覽操作，然後按 Tab鍵 移至「行動」。行動可能是按鈕或子選單；按右方向鍵或 Enter鍵 可開啟子選單，按左方向鍵可將其關閉，按上方向鍵或下方向鍵則在子選單內移動。Escape鍵 會遵循遊戲正常的外交離開或對話行為。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_LAYOUT" Language="zh_Hant_HK">
+      <Text>交易畫面設有「我的提案」與「對方提案」兩個分頁。每個頁面依序包含「目前提案」樹狀檢視、「庫存」樹狀檢視與「行動」清單。這兩個分頁分別呈現同一筆即時交易的雙方內容。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_EDITING" Language="zh_Hant_HK">
+      <Text>庫存依交易物品類型分組，例如金幣、資源、協議、城市、巨作或在可用時顯示的俘虜。在庫存項目上按 Enter鍵 可將其加入交易。需要指定數量、持續時間、城市或其他選項的項目會開啟編輯框或選項清單；按 Enter鍵 確認，按 Escape鍵 取消該暫時編輯框。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_BINDINGS" Language="zh_Hant_HK">
+      <Text>在「目前提案」中，按 Delete鍵 可移除聚焦的提案項目；按 Shift 加 Delete鍵 可將對方領袖向您索取的項目移除並停止提供。按右方向鍵可展開包含城市或其他子詳情的提案項目；按左方向鍵可將其摺疊。按 Ctrl 加 Tab鍵 可在「我的提案」與「對方提案」之間切換。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_ACTIONS" Language="zh_Hant_HK">
+      <Text>按 Tab鍵 跳過「庫存」即可到達「行動」。第一列停用的項目會朗讀領袖目前的反應。其後的即時按鈕可能包含「成交」、「索求」、「讓這一交易更公平」、「拒絕交易」與「返回遊戲」。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_NAVIGATION" Language="zh_Hant_HK">
+      <Text>在「目前提案」與「庫存」中使用樹狀導覽，在「行動」中使用清單導覽，並使用 Tab鍵 在這三個群組之間移動。Enter鍵 或空白鍵 可啟動可用的控制項。Escape鍵 會優先關閉暫時編輯框；否則會遵循遊戲正常的交易離開流程。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME" Language="zh_Hant_HK">
+      <Text>遊戲結束面板包含「結果」、支援時顯示的「排名」、「數據圖表」，以及多人遊戲可用的「聊天」，其後為遊戲即時的結束行動按鈕。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME_RESULTS" Language="zh_Hant_HK">
+      <Text>「結果」是一個清單，包含勝利或落敗橫幅、獲勝者與文明資訊、勝利說明以及其他結果文字。「排名」是一個清單，包含分數門檻、您的分數與名言，以及對應的歷史領袖評語。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME_REPLAY" Language="zh_Hant_HK">
+      <Text>「數據圖表」是一個三層樹狀檢視：玩家、回合，接著是該回合所有記錄的資料集與數值。沒有資料的玩家與回合會自動省略。請使用完整的樹狀導覽檢視完整的重播記錄。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME_CHAT_ACTIONS" Language="zh_Hant_HK">
+      <Text>「聊天」包含訊息編輯框、對象下拉式選單與聊天記錄清單；在編輯框中按 Enter鍵 即可傳送。在分頁後方，可用的行動可能包含「重播影片」、「歷史性時刻」、「匯出記錄」、「觀察」、「主選單」、「下一位玩家」與「再戰一回合」。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ERA_PROGRESS" Language="zh_Hant_HK">
+      <Text>此畫面是一個單一樹狀檢視。按 Escape鍵 可關閉畫面。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ERA_PROGRESS_LAYOUT" Language="zh_Hant_HK">
+      <Text>此樹狀檢視以時代分數摘要及先前的致力方針或時代階段資訊開頭，接著在適用時列出黑暗、普通與黃金時代的臨界值與致力方針區段，最後為已知文明的時代狀態資訊。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_MODES" Language="zh_Hant_HK">
+      <Text>間諜任務選擇器有兩種獨立模式，且只有目前模式可供導覽。「目的地模式」是一個用於將間諜指派至城市的樹狀檢視；「任務模式」是一個用於選擇已駐紮在城市中的間諜將執行何種任務的清單。面板會播報目前模式，並在模式切換時將焦點移至正確的樹狀檢視或清單。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_DESTINATIONS" Language="zh_Hant_HK">
+      <Text>在目的地模式中，每個樹狀列會標明城市及其所屬文明，並標記首都。其工具提示會回報移動與建立情報網時間、可行任務數量，以及該城市已完成的非奇觀區域。可用城市遵守即時遊戲規則，包含能見度、外交限制以及資料片對自由城市的處理。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_PREVIEWS" Language="zh_Hant_HK">
+      <Text>在目的地列上按右方向鍵可展開唯讀的可行任務子項目。這些預覽會指出行動名稱，並在適用時顯示目標區域、持續時間、成功率、效果詳情或無法執行原因。這些項目僅供參考；選擇目的地須在城市列本身執行。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_PLACEMENT" Language="zh_Hant_HK">
+      <Text>啟動任一城市列會選取該目的地、將遊戲鏡頭移至該處，並開啟「確認間諜部署」。檢視城市與時間摘要後，選擇「確認」或「重選目的地」。選擇「確認」會派遣間諜前往另一座城市並建立情報網；若您確認的是間諜目前所在的己方城市，選擇器會切換至任務模式，讓您選擇反間諜區域。選擇「重選目的地」或按 Escape鍵 可返回目的地樹狀檢視而不送出變更。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_MISSIONS" Language="zh_Hant_HK">
+      <Text>任務模式包含一個針對間諜目前所在城市的即時任務按鈕清單，目的地樹狀檢視會隱藏。面板也會播報「獲取情報」是否生效，以及生效時還剩餘多少回合。在外國城市中，每個任務會說明行動、適用時的目標區域、持續時間與成功率，工具提示則提供完整任務詳情。停用的任務仍可朗讀，且工具提示會說明無法開始的原因。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_MISSION_ACTIONS" Language="zh_Hant_HK">
+      <Text>啟動任一可用的進攻任務會開啟獨立的原版任務確認彈出視窗；選取清單列本身並不會直接接下任務。請檢視其任務簡報、持續時間、可能結果與成功率，然後選擇「接受任務」或「取消」。在您自己的城市中，任務模式則會為每個有效區域各自列出一項「反間諜」。啟動任一反間諜列會立即指派該區域，而不會開啟確認彈出視窗。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_CLOSE" Language="zh_Hant_HK">
+      <Text>在主目的地樹狀檢視或任務清單上按 Escape鍵，可關閉間諜任務選擇器而不另行選擇。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_OVERVIEW" Language="zh_Hant_HK">
+      <Text>「間諜」分頁與「歷史任務」分頁各自包含一個樹狀檢視。在《風雲際會》中，「間諜」分頁還設有一個「檢視城市詳情」按鈕。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_OVERVIEW_OPERATIVES" Language="zh_Hant_HK">
+      <Text>「間諜」分頁將移動中的間諜、遭俘虜的己方間諜與城市分組顯示。城市列底下包含指派的間諜及其任務、強化與狀態詳情。「歷史任務」則依遭俘虜的敵方探員與任務地點將已完成活動分組。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_OVERVIEW_BINDINGS" Language="zh_Hant_HK">
+      <Text>在支援的城市或間諜列上，按 Ctrl 加 Enter鍵 可開啟該城市的詳情。「檢視城市詳情」按鈕對選定地點提供相同操作。在遭俘虜的間諜列上，按 Enter鍵 可發起贖回該探員的交易。按 Escape鍵 可關閉畫面。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES" Language="zh_Hant_HK">
+      <Text>此畫面預設為可排序的比較表格。按 Alt 加 2 可切換至樹狀檢視，按 Alt 加 1 可返回表格。系統會記住所選檢視。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES_LAYOUT" Language="zh_Hant_HK">
+      <Text>每個表格列代表一種資源。前幾欄提供資源名稱、類別與總數量，其後為每個已知文明各有一欄數量。樹狀檢視會將相同的資源依類別分組並保留擁有者詳情。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES_ACTIONS" Language="zh_Hant_HK">
+      <Text>在表格中，於任一文明欄位上按 Enter鍵 或空白鍵 可關閉全球資源並開啟與該領袖的外交畫面。在樹狀檢視中，在領袖列上按 Enter鍵 可執行相同行動。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES_SORT" Language="zh_Hant_HK">
+      <Text>啟動可排序的表格欄標題即可循環切換排序順序。樹狀檢視設有一個「資源排序依據」下拉式選單，提供預設順序、兩種名稱排序方向、兩種總數量排序方向，以及每個已知文明的兩種數量排序方向。按 Escape鍵 可關閉畫面。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT" Language="zh_Hant_HK">
+      <Text>在《海賊大時代》劇本以外的遊戲中，此畫面設有「政體」與「政策」分頁。在《海賊大時代》中，政策版面會改為用於三個遺物槽位。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_GOVERNMENTS" Language="zh_Hant_HK">
+      <Text>「政體」是一個平面清單。每一列都會說明等級、政策槽位組合、加成、傳承資訊、解鎖需求與目前狀態。按 Enter鍵 可採用可用的政體，按 Shift 加 Enter鍵 可開啟其文明百科文章。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_POLICIES" Language="zh_Hant_HK">
+      <Text>「政策」是一個由政策列與槽位組成的樹狀檢視。在槽位上按 Enter鍵 會開啟一個暫時性的政策挑選樹狀檢視，並在適用時依「軍事」、「經濟」、「外交」與「通用」類別分組。在政策上按 Enter鍵 會將其放入槽位並關閉挑選器；按 Escape鍵 可取消挑選器。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_POLICY_ACTIONS" Language="zh_Hant_HK">
+      <Text>在已填入政策的槽位上，按 Delete鍵 可移除該政策，按 Shift 加 Enter鍵 可開啟其文明百科文章。政策挑選器中的項目也支援按 Shift 加 Enter鍵 開啟文明百科。當政策變更被鎖定時，槽位仍可朗讀，但啟動時會說明或遵守即時的鎖定狀態。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_BOTTOM_ACTIONS" Language="zh_Hant_HK">
+      <Text>政策樹狀檢視後方依序為「確認政策」、「檢視所有政策」，以及在可用時顯示的解鎖相關行動。「檢視所有政策」會開啟另一個分類樹狀檢視，按 Escape鍵 可將其關閉。確認按鈕會套用完整的槽位配置，並在停用時說明尚有空槽位或政策配置未變更。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS" Language="zh_Hant_HK">
+      <Text>此畫面以可排序的「行政長官」表格開頭，後方接著「強化」網格或祕密行政長官的「強化」清單。按 Alt 加 2 切換至樹狀檢視，按 Alt 加 1 返回表格檢視。系統只會顯示符合目前聚焦行政長官的強化檢視。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS_TREE" Language="zh_Hant_HK">
+      <Text>表格比較「名稱」、「狀態」、原版的就職速度數值、原版的忠誠度壓力數值與「已獲得強化」。名稱儲存格的工具提示包含行政長官的稱號、說明與基礎能力；其他欄位不會重複這些內容。替代的樹狀檢視以「行政長官排序依據」下拉式選單開頭，並可讓您展開已委任的行政長官以檢視已獲得的強化。已排序的表格欄標題與下拉式選單選項會說明實際順序，例如啟用優先、最快優先或最多優先。兩種檢視共用同一排序方式。在任一檢視中聚焦行政長官時，會更新相鄰的強化檢視。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS_PROMOTION_GRID" Language="zh_Hant_HK">
+      <Text>一般行政長官的強化使用網格呈現。第一欄是「基礎能力」，之後的欄位則是各強化等級。使用網格導覽即可沿著等級查看進階路線。可用的儲存格會開啟確認對話方塊；已獲得、已鎖定、基礎與唯讀儲存格仍可朗讀，但無法啟動。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS_SECRET_VIEW" Language="zh_Hant_HK">
+      <Text>祕密行政長官使用平面的「強化」清單，因為他們的稱號可能會隱藏，而非排列成可見的進階樹。隱藏的項目仍可朗讀為未揭露，並附上遊戲的即時解鎖說明。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS_ACTIONS" Language="zh_Hant_HK">
+      <Text>在任何行政長官表格儲存格或行政長官樹狀列上按 Enter鍵，會執行該行政長官的即時行動，例如委任、指派或重新指派。在可用的祕密結社上執行相同操作則會加入該結社。按 Tab鍵 可從名冊檢視移至目前可見的強化網格或清單。在可用的強化上按 Enter鍵 會開啟確認對話方塊。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNOR_ASSIGNMENT" Language="zh_Hant_HK">
+      <Text>此選擇器是為目前正在指派或重新指派的行政長官所顯示的城市清單。每一列都會說明城市、目前行政長官狀態、就職資訊與指派限制。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNOR_ASSIGNMENT_CONFIRM" Language="zh_Hant_HK">
+      <Text>按 Enter鍵 會選取城市並開啟包含「確認」與「重選」的摘要對話方塊。選擇「確認」會送出指派；選擇「重選」會返回城市清單；按 Escape鍵 可取消對話方塊或選擇器。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE" Language="zh_Hant_HK">
+      <Text>此畫面設有「偉人」、「先前已招募」分頁，以及在「英雄與傳奇」模式啟用時顯示的「英雄」分頁。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_CURRENT" Language="zh_Hant_HK">
+      <Text>「偉人」分頁預設為比較表格，各文明為列，目前偉人為欄。每個偉人欄位會標明人物、類別、時代、能力、使用次數、啟動需求以及任何招募限制。每個資料儲存格會提供該文明目前的點數、招募花費與每回合點數。按 Alt 加 2 切換至樹狀檢視，其中的文明排序依據提供預設順序、文明名稱由 A 到 Z 或由 Z 到 A，以及各偉人類別的進度最低優先或進度最高優先。已排序的表格欄標題使用相同說明。按 Alt 加 1 可返回表格。兩種檢視共用選定的排序方式。聚焦某個偉人欄位會更新目前檢視後方的唯讀傳記與行動按鈕。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_ACTIONS" Language="zh_Hant_HK">
+      <Text>在任一檢視中，於可招募的偉人上按 Enter鍵 或空白鍵 即可招募他們；否則會朗讀您的進度。在可放棄時按 Delete鍵 會放棄該偉人。在表格中，無論焦點位於哪一文明列，這些指令都會套用於目前聚焦的偉人欄位。目前檢視後方依序為依情境顯示的「招募」、「放棄」、「使用金幣贊助」與「使用信仰值贊助」行動，接著是傳記欄位與檢視切換按鈕。不可用的情境行動會自動隱藏。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_PAST" Language="zh_Hant_HK">
+      <Text>「先前已招募」是一個平面清單，列出已被招募的偉人、類別、招募者與相關狀態，僅供檢視之用。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_HEROES" Language="zh_Hant_HK">
+      <Text>「英雄」分頁預設為可排序表格，包含「名稱」、「狀態」、「壽命」、「移動力」、「戰鬥力」、「遠程戰鬥力」、「攻擊射程」、「使用次數」、「被動能力」與「指令」欄位。按 Alt 加 2 切換至詳細清單及其後方的「排序英雄」下拉式選單；按 Alt 加 1 返回表格，系統會記住所選檢視。英雄分頁沒有篩選器，且兩種檢視共用選定的排序方式。按 Enter鍵 或空白鍵 執行即時英雄行動，按 Shift 加 Enter鍵 開啟聚焦英雄的文明百科文章，而「使用信仰值召回」會在可用時跟隨目前檢視顯示。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS" Language="zh_Hant_HK">
+      <Text>概覽包含一個巨作樹狀檢視，後方為「查看巨作」、「查看畫廊」與「依建築分組」核取方塊。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS_GROUPING" Language="zh_Hant_HK">
+      <Text>當「依建築分組」取消勾選時，樹狀階層為：城市、建築、槽位。勾選時，樹狀階層則為：建築類型、城市建築、槽位。各城市建築項目會說明產出、旅遊業績、主題化進度以及相對於導覽游標的方向。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS_SLOTS" Language="zh_Hant_HK">
+      <Text>每個槽位會說明其槽位類型與存放的巨作。其工具提示包含作品詳情、主題搭配情況與任何移動鎖定狀態。按 Enter鍵 會開啟暫時性的相容巨作挑選樹狀檢視，並以相反的城市或建築階層分組；在巨作上按 Enter鍵 會移動該巨作，按 Escape鍵 則取消。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS_ACTIONS" Language="zh_Hant_HK">
+      <Text>在已存放巨作的槽位上按 Ctrl 加 Enter鍵 可開啟該作品的展示畫面。「查看巨作」會開啟最後聚焦的非空槽位，「查看畫廊」會開啟遊戲畫廊，而核取方塊會重建階層結構。在建築項目上按 Enter鍵 會將地圖游標移至該建築而不關閉概覽。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORK_SHOWCASE" Language="zh_Hant_HK">
+      <Text>展示畫面包含一列完整詳情，並在相關行動可用時接著「上一個」、「下一個」與「返回」按鈕。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORK_SHOWCASE_BINDINGS" Language="zh_Hant_HK">
+      <Text>左方向鍵或上方向鍵選取上一件巨作，右方向鍵或下方向鍵選取下一件；按鈕也執行相同行動。返回按鈕會回到巨作概覽，並如遊戲一般正常運作停止展示音效。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_HISTORIC_MOMENTS" Language="zh_Hant_HK">
+      <Text>此畫面是一個依時間順序排列的單一樹狀檢視。按 Escape鍵 可關閉畫面。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_HISTORIC_MOMENTS_LAYOUT" Language="zh_Hant_HK">
+      <Text>頂層資料列為各時代。每個時代在存在相關記錄時會包含「重大時刻」與「微小時刻」群組。其子項目為唯讀的時刻記錄，包含記錄標題、說明、日期、時代分數及其他即時詳情。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PINS" Language="zh_Hant_HK">
+      <Text>這是所有對您可見的地圖針清單；若共用能見度允許，也包含其他玩家擁有的地圖針。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PINS_ACTIONS" Language="zh_Hant_HK">
+      <Text>按 Enter鍵 可將導覽游標移動至聚焦的地圖針。在您自己的地圖針上，按 Ctrl 加 Enter鍵 可開啟編輯器，按 Delete鍵 可開啟「是」或「否」的刪除確認對話方塊。其他玩家擁有的地圖針無法編輯或刪除。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PINS_BINDINGS" Language="zh_Hant_HK">
+      <Text>按 Escape鍵 可關閉地圖針清單。在刪除對話方塊中，按 Enter鍵 會啟動聚焦的選項，按 Escape鍵 會選擇「否」。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_EDITOR" Language="zh_Hant_HK">
+      <Text>編輯器用於建立或修改單一地圖針。畫面中出現哪些欄位與按鈕，取決於該地圖針是新建的、既有的、己方的還是共用的。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_EDITOR_LAYOUT" Language="zh_Hant_HK">
+      <Text>控制項依序出現：可編輯時顯示的名稱編輯框、「圖示」下拉式選單、可用時顯示的多人遊戲「可見對象」下拉式選單、「確認」、可用時顯示的「傳送至聊天室」，以及既有己方地圖針才有的「刪除」。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_EDITOR_BINDINGS" Language="zh_Hant_HK">
+      <Text>Enter鍵 可確認編輯欄位或啟動聚焦的控制項。在編輯器中的任何位置按 Ctrl 加 Enter鍵 可確認整張地圖針。按 Escape鍵 可取消並關閉。下拉式選單使用 Enter鍵 開啟、方向鍵選擇、Enter鍵 確認，以及 Escape鍵 關閉而不變更。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NOTIFICATIONS" Language="zh_Hant_HK">
+      <Text>「通知」分頁是一個樹狀檢視。單則通知會直接顯示；同一類型的多則通知會收錄在可展開的群組內。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NOTIFICATIONS_ACTIONS" Language="zh_Hant_HK">
+      <Text>按 Enter鍵 或空白鍵 會以正常遊戲行動啟動通知。在允許的情況下，按 Delete鍵 可忽略聚焦的通知；在群組上按 Delete鍵 會忽略該群組中所有可忽略的通知。工具提示會說明類型、是否可忽略、過期回合以及已知時的位置詳情。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MESSAGES" Language="zh_Hant_HK">
+      <Text>「訊息」分頁是一個歷史記錄清單，後方為「訊息類別」篩選下拉式選單與「複製緩衝區」。訊息列可能是唯讀文字或可跳轉的地圖位置連結；在可執行的訊息上按 Enter鍵 會跳至其位置。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MESSAGES_ACTIONS" Language="zh_Hant_HK">
+      <Text>變更篩選條件即可顯示所需的訊息類型。「複製緩衝區」會將目前篩選後的無障礙歷史記錄複製到剪貼簿。按 Escape鍵 可關閉通知中心。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_OVERVIEW" Language="zh_Hant_HK">
+      <Text>此面板控制選定城市的生產與購買。其分頁包含「生產」、「使用金幣購買」、可用時顯示的「使用信仰值購買」以及「佇列」。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_LAYOUT" Language="zh_Hant_HK">
+      <Text>每個頁面都是一個由類別與項目組成的樹狀檢視。展開項目會在可用時顯示加成與解鎖內容。分頁控制項後方為城市清單與「排序依據」下拉式選單。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_BINDINGS" Language="zh_Hant_HK">
+      <Text>在項目上按 Enter鍵 會生產或購買該項目。在「生產」項目上，按 Ctrl 加 Enter鍵 會將其附加至佇列。按 Shift 加 Enter鍵 可開啟其文明百科文章。按 Alt 加左方向鍵與 Alt 加右方向鍵可選取上一個或下一個城市。聚焦於城市列會選取該城市並更新面板。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION" Language="zh_Hant_HK">
+      <Text>此畫面會在「宗教概覽」樹狀檢視與創立或強化宗教的「宗教設定」面板之間切換。只會顯示符合目前宗教狀態的檢視。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_OVERVIEW" Language="zh_Hant_HK">
+      <Text>若已創立宗教，概覽會從您的宗教開始，接著列出其他已知宗教。每個宗教列包含「信仰」、「城市」與「宗教單位」區段，提供即時的信徒人數、宗教壓力、主流宗教、單位與信仰詳情。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_CITY_FILTERS" Language="zh_Hant_HK">
+      <Text>「城市」底下設有「信奉此宗教」與「存在此宗教」篩選分支，收錄符合各條件的城市。城市列可展開查看該城市的完整宗教明細。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_OPEN" Language="zh_Hant_HK">
+      <Text>當您取得創立宗教或為現有宗教新增信仰的資格後，即可進入「宗教設定」。在概覽樹狀檢視中選取「我的宗教」即可前往。萬神殿是在獨立的萬神殿選擇器中選擇，而非此畫面。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_IDENTITY" Language="zh_Hant_HK">
+      <Text>創立宗教時，設定面板會顯示出來。其第一個控制項是參數清單，內含一個宗教圖示下拉式選單。開啟該選單、選擇一個可用的宗教符號並確認選擇。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_BELIEFS" Language="zh_Hant_HK">
+      <Text>圖示後方為信仰列。您現有的萬神殿以及宗教中已擁有的信仰皆為唯讀的檢視列。每個空白的必填列都必須填入信仰。創立宗教時的第一個新信仰固定為信徒信仰；之後的列只會提供該宗教尚未使用的信仰類別。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_PICKER" Language="zh_Hant_HK">
+      <Text>啟動空的或已填選的信仰列會開啟其信仰類別樹狀檢視。展開類別、在工具提示中閱讀各項信仰的效果，然後啟動您想要的信仰；挑選器隨即關閉，設定列也會回報所選項目。在待選擇的信仰列上按 Delete鍵 可將其清除，或在挑選器中按 Escape鍵 返回而不變更該列。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_ENHANCE" Language="zh_Hant_HK">
+      <Text>強化現有宗教時，其圖示、名稱、萬神殿與已裝備的信仰會維持唯讀。請只針對新的空信仰列進行操作。已被現有或待選擇信仰佔用的信仰類別在其他挑選器中會設為不可用，因此每個新選擇都必須使用符合資格的類別。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_CONFIRM" Language="zh_Hant_HK">
+      <Text>參數清單後方有一個名稱編輯框。若所選宗教圖示允許自訂名稱，此欄位即可編輯。最後一個控制項是「創立宗教」或「確認變更」。在所需的圖示、有效的自訂名稱與所有新信仰都完成前，該按鈕會維持停用，其工具提示會列出尚未完成的項目。啟動該按鈕會開啟摘要對話方塊，讓您檢視圖示、名稱與信仰，然後選擇「是」送出，或選擇「否」返回而不創立或強化。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS" Language="zh_Hant_HK">
+      <Text>報告畫面設有「收益」、「資源」、「城市現狀」分頁，以及在支援時顯示的「傳聞」分頁。「收益」與「資源」為樹狀檢視，「城市現狀」具有表格與詳細清單檢視，「傳聞」則為清單。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_YIELDS" Language="zh_Hant_HK">
+      <Text>「收益」包含「城市收入」與「帝國經濟」。城市分支包含區域、建築、巨作、貿易路線、奇觀及其他收益明細。「帝國經濟」包含收益總計與詳細來源；在「金幣」底下，外交協議收入與支出可展開查看個別金幣協議。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_RESOURCES" Language="zh_Hant_HK">
+      <Text>「資源」為每種資源提供一列可展開的項目，顯示儲備或總量、累積與開採來源、城邦來源、消耗量、外交協議的進口與出口，以及其他規則集專屬詳情。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_CITY_STATUS" Language="zh_Hant_HK">
+      <Text>「城市現狀」預設為可排序表格，包含城市名稱、相對於導覽游標的方向與距離、人口、住房、成長、滿意度、幸福感、厭戰情緒、防禦力、傷害、每項可用產出，以及資料片專屬的忠誠度。城市列標籤也會在適用時標明非正常狀態與行政長官狀態。啟動可排序欄標題可循環切換排序方式；聚焦的標題會說明目前的排序依據，例如由 A 到 Z、最近優先、最強優先或由高到低。在任何資料儲存格上按 Enter鍵 或空白鍵 會選取該城市並關閉報告。按 Alt 加 2 切換至詳細城市按鈕清單，其下拉式選單標籤也會說明距離、城市數值或產出的確切排序順序；按 Alt 加 1 返回表格。系統會記住所選檢視。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_GOSSIP" Language="zh_Hant_HK">
+      <Text>「傳聞」包含依時間順序排列的平面清單，列出所有符合的可見傳聞項目，後方為「依玩家篩選」與「依類型篩選」下拉式選單。變更任一下拉式選單會重建清單。按 Escape鍵 可關閉報告。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESEARCH" Language="zh_Hant_HK">
+      <Text>第一個樹狀檢視包含可研究的科技。當佇列非空時，第二個樹狀檢視包含目前進行中與佇列中的科技。每個科技皆可展開查看其解鎖內容。第三個控制項可開啟完整的科技樹。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESEARCH_ACTIONS" Language="zh_Hant_HK">
+      <Text>在可研究的科技上按 Enter鍵 會將其設為目前研究項目。目前進行中與佇列中的列為唯讀且可檢視；此選擇器刻意不提供加入佇列的快速鍵。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESEARCH_BINDINGS" Language="zh_Hant_HK">
+      <Text>在已揭露的科技上按 Shift 加 Enter鍵 可開啟其文明百科文章。使用 Tab鍵 可從可研究科技移至佇列樹狀檢視，再移至「開啟科技樹」。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_LAYOUT" Language="zh_Hant_HK">
+      <Text>控制項依下列順序出現：目前啟用的網格、圖表或樹狀科技檢視、網格與圖表檢視中的「解鎖」清單、篩選清單、非空時的目前與佇列科技清單，以及「檢視」下拉式選單。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_VIEWS" Language="zh_Hant_HK">
+      <Text>「檢視」下拉式選單依序包含「網格」、「圖表」與「樹狀」。網格將時代排列為欄位，前置層級由左到右，科技則垂直排列於各層級內。圖表直接沿著前置連線瀏覽。樹狀呈現時代、層級、科技的三層結構。按 Alt 加 1 選擇網格、Alt 加 2 選擇圖表、Alt 加 3 選擇樹狀。切換檢視時會盡可能保留同一個科技的焦點，且下次開啟科技樹時會記住所選檢視。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_TREE_VIEW" Language="zh_Hant_HK">
+      <Text>在樹狀檢視中，展開時代會顯示已預設展開的層級，接著是各科技。科技的子項目包含「解鎖」、「前置科技」、「後續科技」以及前往該科技的計算路徑。啟動任一參照項目即可跳轉至該處。按 Backspace鍵 可沿先前的參照跳轉紀錄返回。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_ACTIONS" Language="zh_Hant_HK">
+      <Text>在可研究的科技上按 Enter鍵 會將其設為目前研究項目；按 Ctrl 加 Enter鍵 會將其附加至研究佇列；按 Shift 加 Enter鍵 會開啟其文明百科文章。這三組快速鍵在網格檢視、圖表檢視與篩選結果中皆適用。在佇列列上按 Enter鍵 會跳至該科技，按 Shift 加 Enter鍵 會開啟其百科文章。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_FILTERS" Language="zh_Hant_HK">
+      <Text>在篩選條件上按 Enter鍵 會開啟暫時性的結果清單。在結果中，按 Enter鍵 會關閉清單並跳至該科技，按 Ctrl 加 Enter鍵 會將其加入佇列，按 Shift 加 Enter鍵 會開啟文明百科，按 Escape鍵 則會關閉結果並清除篩選。在任何主檢視中按 Ctrl 加 F 可搜尋遊戲的科技索引。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_UNLOCKS" Language="zh_Hant_HK">
+      <Text>在網格或圖表檢視中，聚焦某項科技會為該科技重建相鄰的「解鎖」清單。在啟用檢視後按 Tab鍵 會直接到達該清單，其後依序為篩選條件、非空的佇列與「檢視」下拉式選單。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW" Language="zh_Hant_HK">
+      <Text>貿易概覽設有「我的路線」、「前往我的城市的路線」與「可用的路線」分頁。每個頁面都是一個依文明、城邦或其他即時路線類別分組的樹狀檢視。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW_ACTIVE" Language="zh_Hant_HK">
+      <Text>「我的路線」會說明已使用與可用的貿易路線上限。路線列包含出發地、目的地、持續時間或回合數、貿易站與產出資訊。展開路線可查看分開列出的出發地與目的地產出明細。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW_AVAILABLE" Language="zh_Hant_HK">
+      <Text>「前往我的城市的路線」顯示來自其他文明的進入商人。「可用的路線」顯示可選擇的商人與目的地。部分列為「為閒置商人選擇路線」行動；當沒有可用商人時，「生產貿易單位」列僅供參考。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW_ACTIONS" Language="zh_Hant_HK">
+      <Text>在進行中的路線上按 Enter鍵 會選取該商人並可能將游標移至其位置。在選擇路線行動上按 Enter鍵 會選取該商人並開啟路線選擇畫面。按 Escape鍵 可關閉貿易概覽。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ROUTE" Language="zh_Hant_HK">
+      <Text>此選擇器是一個目的地樹狀檢視，後方為路線篩選下拉式選單。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ROUTE_LAYOUT" Language="zh_Hant_HK">
+      <Text>目的地分為「我方城市」、「其他文明」與「城邦」。每個路線列會說明目的地與摘要產出；展開可查看分開列出的出發地與目的地產出詳情。篩選下拉式選單可切換要強調或包含哪些路線產出。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ROUTE_ACTIONS" Language="zh_Hant_HK">
+      <Text>在路線上按 Enter鍵 會開啟包含「確認」與「取消」的摘要對話方塊。選擇「確認」會建立該路線；選擇「取消」或按 Escape鍵 會返回選擇器。在選擇器上按 Escape鍵 會遵循遊戲正常的關閉流程。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ORIGIN" Language="zh_Hant_HK">
+      <Text>此畫面是一個平面清單，列出可作為選定商人出發地的城市。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ORIGIN_ACTIONS" Language="zh_Hant_HK">
+      <Text>每一列會說明城市及相關的路線上限或商人資訊。按 Enter鍵 會透過正常遊戲行動將商人的出發地移至該城市並關閉選擇器。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS" Language="zh_Hant_HK">
+      <Text>此畫面提供網格與樹狀兩種檢視，後方為檢視切換按鈕。開啟時預設為網格檢視。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS_VIEWS" Language="zh_Hant_HK">
+      <Text>網格檢視為每個強化層級使用一欄，並將同一層級的可選強化垂直排列於該欄中。切換至樹狀檢視時會盡可能保留同一個強化的焦點。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS_TREE" Language="zh_Hant_HK">
+      <Text>樹狀檢視會依已預設展開的層級將強化分組。展開任一強化可檢視「解鎖前置」與「可解鎖」分支；啟動參照項目可跳至相關強化。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS_ACTIONS" Language="zh_Hant_HK">
+      <Text>在可用的強化上按 Enter鍵 或空白鍵，會透過遊戲正常的強化請求套用該強化。已鎖定的強化仍可朗讀，但無法啟動。使用檢視切換按鈕可變更顯示方式。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_RANKINGS" Language="zh_Hant_HK">
+      <Text>世界排名會為目前規則集中每個可用的排名頁面建立一個分頁。畫面預設為表格檢視，並會為整個畫面記住單一共用的檢視選擇。透過檢視切換按鈕、按 Alt 加 1 切換至表格或按 Alt 加 2 切換至樹狀檢視，皆會同步變更所有支援的分頁。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_RANKINGS_LAYOUT" Language="zh_Hant_HK">
+      <Text>總覽、分數、科技、文化、統治、宗教與外交勝利在具備結構化資料時會使用可排序表格。敘事型劇本頁面與自訂勝利則維持為樹狀檢視；在那些分頁上選擇表格檢視時，系統會播報目前改為顯示樹狀檢視。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_RANKINGS_CONTENT" Language="zh_Hant_HK">
+      <Text>每個表格為每位競爭者提供一列：單獨參賽時為單一文明，多個文明共同參賽時則為一個團隊。「競爭者」工具提示會列出團隊成員。指標儲存格會顯示團隊結果，其工具提示則提供各文明的個別明細。樹狀檢視保留可展開的團隊、文明、目標與顧問詳情。按 Escape鍵 可關閉畫面。</Text>
+    </Replace>
+
+    <!-- Production queue -->
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_QUEUE_TITLE" Language="zh_Hant_HK">
+      <Text>生產佇列教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_QUEUE_LAYOUT" Language="zh_Hant_HK">
+      <Text>佇列是一個有序清單。當城市已有正在建造的項目時，目前生產項目會排在最前面，後方接著依城市將開始執行的順序排列各佇列項目。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_QUEUE_ADD" Language="zh_Hant_HK">
+      <Text>若要新增項目，請返回「生產」分頁並在生產選項上按 Ctrl 加 Enter鍵。單獨按 Enter鍵 會取代或開始一般生產，而非附加至佇列。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_QUEUE_BINDINGS" Language="zh_Hant_HK">
+      <Text>在佇列中，按 Shift 加 上方向鍵 或 Shift 加 下方向鍵 可移動聚焦項目，按 Delete鍵 可將其移除。目前生產項目也可以移除，這會讓佇列中的下一個項目成為目前項目。</Text>
+    </Replace>
+
+    <!-- World Congress action stages -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_TITLE" Language="zh_Hant_HK">
+      <Text>決議案投票</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_LAYOUT" Language="zh_Hant_HK">
+      <Text>選票最上方會顯示您剩餘的外交支持，接著每個決議案各有一列可展開的資料列。閱讀該列的說明與上次會議資訊後即可展開它。其子項目包含「要投票的結果」下拉式選單、「增加投票」、「移除投票」與「目標」下拉式選單。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_OUTCOME" Language="zh_Hant_HK">
+      <Text>開啟「要投票的結果」下拉式選單，閱讀兩項效果後選擇選項 A 或選項 B。選定任一選項時會自動為該決議案投下免費的第一票。若您切換結果選項，投票會移至新的結果，而不會額外扣除票數費用。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_TARGET" Language="zh_Hant_HK">
+      <Text>開啟「目標」下拉式選單，選擇所選效果要套用的文明、領袖、單位類型、區域、資源或其他對象。您可以在選擇結果之前或之後選擇目標；若您在選項 A 與選項 B 之間切換，目標仍會保留。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_FAVOR" Language="zh_Hant_HK">
+      <Text>選擇結果後，啟動「增加投票」即可在免費票數之外追加票數。每增加一票都會消耗外交支持，且花費會逐步提高。「移除投票」會退還可移除票數所消耗的外交支持。按鈕的工具提示會回報目前票數與花費，而選票上的第一個項目會顯示您剩餘的外交支持。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_COMPLETE" Language="zh_Hant_HK">
+      <Text>為每個決議案重複選擇結果與目標；額外付費投票為選填項目。只要有任何決議案缺少結果或目標，「下一步」按鈕就會保持停用。聚焦於「下一步」按鈕時，系統會朗讀清單，指出每個尚未完成的決議案以及缺少的是結果還是目標。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SUBMIT" Language="zh_Hant_HK">
+      <Text>選票填寫完成後即可啟動「下一步」。確認對話方塊會列出每個已選結果、目標、票數與花費。選擇「上一步」可返回可編輯的選票，選擇「送出」則會確認所有投票並結束您的議會回合。送出後，等待畫面會回報哪些成員已送出投票；處理完成的結果稍後會顯示在世界議會檢視畫面中。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_TITLE" Language="zh_Hant_HK">
+      <Text>特殊會議提案投票</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_LAYOUT" Language="zh_Hant_HK">
+      <Text>選票以剩餘外交支持開頭，接著每個提案各有一列可展開的資料列。該列的工具提示說明緊急事件、目標、參與者、獎勵與結果。展開即可操作「支持」、「反對」以及任何剩餘回合資訊。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_DIRECTION" Language="zh_Hant_HK">
+      <Text>啟動「支持」或「反對」即可明確投下該方向的第一票。若要改投相反方向，請使用另一側的控制項：當仍有票數時，該控制項會播報為「移除投票」。將目前票數減至零後，再啟動現已可用的「支持」或「反對」控制項，即可改為投向另一方。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_FAVOR" Language="zh_Hant_HK">
+      <Text>再次啟動已選方向即可增加票數。額外投票會消耗逐步提高的外交支持；相反側的控制項則會移除票數並退還可移除的花費。工具提示會回報目前投票方向、票數與花費，而選票的第一個項目會報告剩餘的外交支持。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_COMPLETE" Language="zh_Hant_HK">
+      <Text>與一般決議案不同，每個可投票的提案都要求您明確投下一票。請為所有提案列重複此操作。在每個必填提案都至少投下一票支持或反對之前，「下一步」按鈕會維持停用；聚焦「下一步」可聆聽哪個提案尚未完成。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_TITLE" Language="zh_Hant_HK">
+      <Text>提交特殊會議提案</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_LAYOUT" Language="zh_Hant_HK">
+      <Text>「可用的提案」是世界議會檢視畫面中的一個頁面，列出您目前有資格為未來特殊會議提出的緊急事件。此頁面用於選擇要提交的提案，而非之後的支持或反對投票。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_DETAILS" Language="zh_Hant_HK">
+      <Text>在提案清單中移動並閱讀每個核取方塊列的工具提示，其中包含提案說明、緊急事件詳情、獎勵以及遊戲回報的任何即時限制或花費。當頁面將多種緊急事件類型分組時，類別名稱會在提案標題之前朗讀。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_SELECT" Language="zh_Hant_HK">
+      <Text>啟動任一提案核取方塊即可選取或取消選取。繼續瀏覽清單，並確認您打算提交之提案的勾選狀態。停用或不可用的提案仍可朗讀，但無法選取。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_SUBMIT" Language="zh_Hant_HK">
+      <Text>提案清單後方為即時的提交按鈕與「跳過」按鈕。啟動提交按鈕會送出已勾選的提案。僅當您不打算提交任何提案時才啟動「跳過」。若特殊會議召開，之後獨立的選票將要求每位成員投下支持或反對票。</Text>
+    </Replace>
+
+    <!-- World Builder screen names -->
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WORLD_BUILDER" Language="zh_Hant_HK">
+      <Text>地圖創建器</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WORLD_BUILDER_TOOLS" Language="zh_Hant_HK">
+      <Text>地圖創建器工具</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WB_MAP_EDITOR" Language="zh_Hant_HK">
+      <Text>地圖編輯工具</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WB_PLAYER_EDITOR" Language="zh_Hant_HK">
+      <Text>玩家編輯工具</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WB_PLOT_EDITOR" Language="zh_Hant_HK">
+      <Text>單元格編輯工具</Text>
+    </Replace>
+
+    <!-- World Builder screen titles -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_TITLE" Language="zh_Hant_HK">
+      <Text>地圖創建器教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_TOOLS_TITLE" Language="zh_Hant_HK">
+      <Text>地圖創建器工具教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_MAP_EDITOR_TITLE" Language="zh_Hant_HK">
+      <Text>地圖編輯工具教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLAYER_EDITOR_TITLE" Language="zh_Hant_HK">
+      <Text>玩家編輯工具教學</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLOT_EDITOR_TITLE" Language="zh_Hant_HK">
+      <Text>單元格編輯工具教學</Text>
+    </Replace>
+
+    <!-- World Builder main interface -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_OVERVIEW" Language="zh_Hant_HK">
+      <Text>地圖創建器讓您直接編輯地圖。您就位於地圖本身之中；像平常一樣移動地圖游標，編輯便會套用至游標所在的單元格。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLACE" Language="zh_Hant_HK">
+      <Text>按 Enter鍵 可將目前啟用工具的項目放置於游標單元格。按 Delete鍵 可將其移除。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_LOCK" Language="zh_Hant_HK">
+      <Text>按 M 可將放置位置鎖定在目前單元格，讓游標能自由移動檢視其他單元格，同時編輯仍會套用至已鎖定的單元格。再次按 M 可解鎖。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLOT_EDITOR" Language="zh_Hant_HK">
+      <Text>按 F3 可為游標單元格（或已鎖定的單元格）開啟單元格編輯工具，修改該單一單元格上的所有項目。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_UNDO" Language="zh_Hant_HK">
+      <Text>按 Ctrl 加 Z 可復原上一次編輯，按 Ctrl 加 Y 可重做。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_GOTO" Language="zh_Hant_HK">
+      <Text>按 Ctrl 加 G 可開啟輸入框，將游標跳至輸入的絕對座標或相對於游標的座標。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_EDITORS" Language="zh_Hant_HK">
+      <Text>按 F1 開啟地圖編輯工具，按 F2 開啟玩家編輯工具。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_TOOLS_PANEL" Language="zh_Hant_HK">
+      <Text>若要切換工具，請按 Tab鍵 開啟工具面板，您可以在其中瀏覽每項工具及其設定。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_TOOL_NUMBERS" Language="zh_Hant_HK">
+      <Text>您也可以不開啟面板而直接選取工具。數字鍵 1 到 0 可選取前十項工具，Shift 加 1 到 Shift 加 6 可選取其餘六項。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLACEMENT" Language="zh_Hant_HK">
+      <Text>放置的操作方式是先為工具選定項目類型與筆刷大小等設定，再按 Enter鍵 將其套用至游標單元格。較大的筆刷會涵蓋游標周圍的一圈單元格，而非單一單元格。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_QUICKNAV" Language="zh_Hant_HK">
+      <Text>您可以不必開啟面板，直接在地圖上變更啟用的工具並調整其參數。左方向鍵與右方向鍵在參數之間切換；第一個參數是工具本身，其餘則是目前工具的設定。上方向鍵與下方向鍵會變更聚焦參數的值，因此在第一個參數上即可切換目前工具。搭配 Shift 使用這些按鍵可跳至第一個或最後一個參數，或跳至第一個或最後一個值。</Text>
+    </Replace>
+
+    <!-- World Builder tools panel -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_OVERVIEW" Language="zh_Hant_HK">
+      <Text>工具面板是您選擇要啟用的工具並調整其選項的地方。開啟時焦點會停在目前正在使用的工具上。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_LIST" Language="zh_Hant_HK">
+      <Text>第一個控制項是十六項放置工具的清單，包含地形、地貌、奇觀、河流、懸崖、資源、城市、區域與改良設施等。移至任一工具上即會將其啟用。在工具上按 Enter鍵 可關閉面板並返回地圖。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_SETTINGS" Language="zh_Hant_HK">
+      <Text>工具清單後方是一個會隨啟用工具改變的設定區域。它一律以項目類型選項開頭，後方接著該工具的額外選項，可能包含筆刷大小、地貌方向、資源數量、擁有者、玩家、大陸或「遭到掠奪」核取方塊。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_DROPDOWNS" Language="zh_Hant_HK">
+      <Text>每個選項都是下拉式選單或欄位，因此在選項之間移動時絕不會意外變更任何設定。只有開啟下拉式選單並啟動選項，或確認欄位內容後，才會套用變更。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_SCANNER" Language="zh_Hant_HK">
+      <Text>在地圖創建器啟用期間，世界掃描器會新增「地圖創建器」類別。其中包含「起始位置」區段（依類型分組列出所有已放置的起始位置），以及「擁有權」區段（依擁有者分組列出已擁有的單元格）。</Text>
+    </Replace>
+
+    <!-- World Builder Map Editor -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_MAP_EDITOR_OVERVIEW" Language="zh_Hant_HK">
+      <Text>地圖編輯工具在一個雙頁分頁控制項中保存全地圖設定與文字：「一般」與「文字」。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_MAP_EDITOR_GENERAL" Language="zh_Hant_HK">
+      <Text>「一般」分頁以「地圖中繼資料」清單開頭，其列項目包含地圖 ID、寬度與高度；地圖 ID 列是一個按鈕，按下即可產生新 ID，而寬度與高度為唯讀。清單後方接著「將地圖包裝為模組」核取方塊，以及「規則集」、「地圖指令碼」、「參考地圖」與「參考Alpha」的編輯框。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_MAP_EDITOR_TEXT" Language="zh_Hant_HK">
+      <Text>「文字」分頁是地圖的在地化編輯器，依序包含語言下拉式選單、文字項目清單，以及清單下方的「新增」按鈕。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_MAP_EDITOR_TEXT_ACTIONS" Language="zh_Hant_HK">
+      <Text>在項目清單中，按 Enter鍵 會開啟包含標籤與字串的編輯器，其「確定」按鈕可儲存變更。按 Delete鍵 可移除聚焦的項目，但前四個系統項目無法移除。「新增」按鈕則會為新項目開啟相同的編輯器。</Text>
+    </Replace>
+
+    <!-- World Builder Player Editor -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_OVERVIEW" Language="zh_Hant_HK">
+      <Text>玩家編輯工具用於管理遊戲中的玩家。它包含一個玩家清單與其後的四頁分頁控制項，分頁內容一律套用於清單中選定的玩家。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_LIST" Language="zh_Hant_HK">
+      <Text>玩家清單為每位玩家提供一列。移至某位玩家上會將其選取並更新分頁內容。清單底部為「增加玩家」與「增加AI玩家」列，按 Delete鍵 可移除聚焦的玩家。按 Tab鍵 可從清單移至分頁。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_GENERAL" Language="zh_Hant_HK">
+      <Text>「一般」分頁設定選定玩家的「文明」、「領袖」、「等級」與「時代」下拉式選單，以及「金幣」與「信仰值」數字欄位。在玩家初始化之前，或當欄位不適用時（例如蠻族玩家的金幣與信仰值），部分欄位會維持停用。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_TECHS" Language="zh_Hant_HK">
+      <Text>「科技」分頁是列出所有科技的核取方塊清單。勾選方塊會授予該玩家對應科技，取消勾選則會移除。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_CIVICS" Language="zh_Hant_HK">
+      <Text>「市政」分頁是列出所有市政的核取方塊清單，操作方式與「科技」分頁相同。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_CITIES" Language="zh_Hant_HK">
+      <Text>「城市」分頁是選定玩家旗下城市的樹狀檢視。每座城市可展開查看「人口」數值以及「區域」與「建築」子樹狀結構。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_CITIES_DETAIL" Language="zh_Hant_HK">
+      <Text>在「人口」上按 Enter鍵 會開啟城市規模的行內編輯框。在「區域」與「建築」底下，每個項目都會朗讀其即時狀態：「已新增」、「未新增」或「遭到掠奪」。在狀態為未新增的項目上按 Enter鍵 會將其新增，按 Delete鍵 則可移除。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_CITIES_PLACEMENT" Language="zh_Hant_HK">
+      <Text>新增城市或需要指定單元格的區域時，操作會交回地圖：編輯器會關閉並啟用對應工具，讓您將其放置到單元格上。建築不需要單元格，會直接新增。「增加城市」按鈕位於城市樹狀檢視下方。</Text>
+    </Replace>
+
+    <!-- World Builder Plot Editor -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLOT_EDITOR_OVERVIEW" Language="zh_Hant_HK">
+      <Text>單元格編輯工具可修改單一單元格上的所有內容，對象為游標所在單元格或您鎖定的單元格。它是一個單一清單，按 Escape鍵 可關閉並返回地圖。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLOT_EDITOR_ROWS" Language="zh_Hant_HK">
+      <Text>清單依序包含：地形、地貌、資源、改良設施、區域、路線、起始位置、擁有者，以及在《風雲際會》中的低地。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLOT_EDITOR_SUBMENUS" Language="zh_Hant_HK">
+      <Text>地形與擁有者為單一下拉式選單。其餘皆為可展開的資料列，其標籤會摘要該單元格的狀態：地貌可新增地貌及其方向；資源可新增資源，若為戰略資源還可設定數量；改良設施、區域與路線皆可新增各自類型並附帶「遭到掠奪」核取方塊；起始位置則設定起始點類型及其玩家、領袖或文明。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLOT_EDITOR_COMMIT" Language="zh_Hant_HK">
+      <Text>選擇數值會直接寫入單元格並觸發所有遊戲規則，例如變更地形時移除無效的地貌或進行海岸修正。若某項變更連鎖影響了您不想更動的內容，請按 Ctrl 加 Z 復原。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_BRUSH_LOCK" Language="zh_Hant_HK">
+      <Text>按 L 可切換筆刷鎖定。開啟時，每次移動游標都會立即使用目前的設定與筆刷大小，在新的座標位置套用所選工具，即使已使用 M 鎖定另一個單元格亦然。再次按 L 可停止自動放置。</Text>
+    </Replace>
+  </LocalizedText>
+</GameData>

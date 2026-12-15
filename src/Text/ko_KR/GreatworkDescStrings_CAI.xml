@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <!-- KOREAN -->
+    <!-- Great work image accessibility descriptions (CAI). Appended to the Great Work Showcase details.
+         Keys: LOC_CAI_GWDESC_GREATWORK_<TYPE> for paintings, sculptures and relics;
+         LOC_CAI_GWDESC_GREATWORKOBJECT_WRITING / _MUSIC for the shared backgrounds;
+         LOC_CAI_GWDESC_ARTIFACT_<1-25> for the artifact textures;
+         LOC_CAI_GWDESC_GREATWORK_HERO_EPIC for the shared hero epic image;
+         LOC_CAI_GWDESC_VOIDSINGER_RELIC_<1-3> for the three Secret Societies relic icons;
+         LOC_CAI_GWDESC_PRODUCT_<RESOURCE> for the Monopolies and Corporations product icons.
+         Authoring source and rules: docs/great-work-descriptions.md. Edit there first, then mirror here. -->
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_ANGUISSOLA_1" Language="ko_KR">
+      <Text>이 그림은 안귀솔라의 세 여동생이 야외의 카펫이 깔린 탁자 위 체스판 둘레에 모여 앉아 있고 뒤로 아지랑이 낀 언덕들이 보이는 이탈리아 르네상스 유화입니다. 첫째 루치아는 왼쪽에 앉아 막 말 하나를 잡았으며 차분하게 바깥을 바라보고 있습니다. 오른쪽의 미네르바는 항의하듯 손을 들어 올리고, 막내 에우로파는 가운데에서 언니의 반응을 보며 웃고 있습니다. 오른쪽에서는 나이 든 하녀가 몸을 기울여 지켜보고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_ANGUISSOLA_2" Language="ko_KR">
+      <Text>이 초상화는 평범한 회색 배경을 등지고 허리 위쪽이 묘사된 스페인 국왕 필립 2세의 유화입니다. 그는 높은 검은 모자, 검은 더블릿과 망토, 흰 레이스 러프 칼라를 착용했고 가슴에는 가는 사슬에 달린 황금 양모 훈장이 걸려 있습니다. 창백한 얼굴과 다듬은 금발 수염은 차분하고 경계하는 표정을 짓고 있습니다. 한 손은 붉은 의자 팔걸이에 얹혀 있고 다른 손은 묵주 알 줄을 쥐고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_ANGUISSOLA_3" Language="ko_KR">
+      <Text>이 초상화는 거의 검은색에 가까운 배경 앞에 서 있는 젊은 수도승을 그린 르네상스 유화입니다. 그는 어깨에 두꺼운 두건이 드리워지고 허리에 끈을 묶은 옅은 크림색 수도복을 입고 있습니다. 머리는 바짝 깎았고 얼굴은 차분하고 앳되며, 화가가 아니라 오른쪽을 바라보고 있습니다. 두 손은 앞에서 모으고 있고, 손 아래로 작은 십자가가 달린 긴 묵주가 늘어져 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_BEHZAD_1" Language="ko_KR">
+      <Text>이 세밀화는 위아래에 서예 칸이 배치된, 티무르의 정복 연대기에서 나온 페르시아 필사본 한 쪽입니다. 티무르의 군대와 이집트 술탄의 병력 사이에 벌어진 혼잡한 기병 전투가 화면을 가득 채우며, 빨강, 파랑, 금색 갑옷을 입은 기마병들이 바위와 작은 오렌지 나무들이 흩어진 푸른 땅을 가로질러 창과 활을 들고 돌격합니다. 위쪽에서는 파란 하늘 아래 나팔수와 북 치는 병사들이 말을 타고 달리고, 양쪽에는 깃발들이 솟아 있습니다. 아래쪽 모서리들에는 쓰러진 병사들과 말들이 누워 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_BEHZAD_2" Language="ko_KR">
+      <Text>이 세밀화는 사디의 부스탄에서 나온 페르시아 필사본 한 쪽으로, 요셉과 보디발의 아내 이야기를 페르시아식으로 전한 유수프와 줄라이카의 이야기를 묘사합니다. 궁전은 평면적인 방들과 계단들이 높이 쌓인 형태로 솟아 있으며, 모든 면이 파란 타일 장식과 서예 띠로 덮여 있습니다. 꼭대기 근처 방에서는 주황색 옷을 입은 줄라이카가 긴 의자에서 몸을 내밀어 초록색 옷을 입은 유수프의 망토를 붙잡고, 유수프는 머리 주위에 불꽃 후광을 두른 채 몸을 비틀어 피합니다. 화려한 건축물에 비해 인물들은 아주 작게 그려져 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_BEHZAD_3" Language="ko_KR">
+      <Text>이 세밀화는 꽃이 흩뿌려진 짙은 초록색 바닥 위 정원에서 열린 왕실 알현을 묘사한 페르시아 필사본 한 쪽입니다. 티무르는 파란색과 흰색의 돔형 천막 아래 낮은 왕좌에 옅은 초록색 예복과 왕관을 쓰고 책상다리로 앉아 있습니다. 색색의 예복을 입은 신하들이 그 주위에 서 있고 아래쪽에서는 시종들이 대기하고 있습니다. 왼쪽 위에서는 두 남자가 목줄을 맨 사냥용 치타 옆에 앉아 있고, 천막 뒤에서는 꽃이 핀 나무가 솟아 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_BOSCH_1" Language="ko_KR">
+      <Text>이 삼면화는 연결된 세 개의 나무 판에 그린 네덜란드 유화로, 수백 명의 작은 인물들로 가득합니다. 왼쪽 판은 분홍색 분수 옆에서 하느님이 아담에게 이브를 데려오는 푸른 낙원을 보여 줍니다. 가운데 판은 나체 인물 무리가 거대한 과일들과 기이한 분홍색 구조물들 사이에서 뛰노는 밝은 정원입니다. 어두운 오른쪽 판은 불타는 도시로 밝혀진 지옥으로, 속이 빈 나무 인간과 새 머리를 한 괴물이 형벌을 관장하고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_BOSCH_2" Language="ko_KR">
+      <Text>이 삼면화는 왼쪽에 에덴, 가운데에 심판, 오른쪽에 지옥이 배치된 네덜란드 유화입니다. 왼쪽에서는 이브가 창조되고 유혹당해 쫓겨나는 한편, 위쪽의 빛나는 하느님으로부터 반역 천사들이 떨어집니다. 가운데에서는 그리스도가 작은 파란 하늘 구역에 앉아 있고, 그 아래 어둡고 그을린 풍경에는 악마들이 우글거리며 저주받은 자들을 굽고 창으로 찌르며 고문합니다. 오른쪽 판은 악마들이 다스리는 불타는 지옥 풍경입니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_BOSCH_3" Language="ko_KR">
+      <Text>이 삼면화는 지옥을 향해 굴러가는 거대한 건초 수레라는 하나의 이미지를 중심으로 구성된 네덜란드 유화입니다. 가운데 판에서는 교황, 왕, 농민들의 무리가 건초를 차지하려고 다투는 동안 악마들이 수레를 앞으로 끌고, 구름 속 작은 그리스도 아래 수레 꼭대기에서는 연인들이 음악을 연주합니다. 왼쪽 판은 아담과 이브의 창조와 추방을 보여 주며, 오른쪽 판은 악마들이 탑을 쌓고 있는 불타는 지옥을 보여 줍니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_CASSATT_1" Language="ko_KR">
+      <Text>노란색과 초록색의 자유롭고 빛나는 필치로 그린 이 파스텔화는 극장 특별석에 앉아 있는 커셋의 언니 리디아를 그린 인상주의 습작입니다. 그녀는 두터운 붉은 난간 위에 팔짱 낀 팔을 얹고 앞으로 기대고 있으며, 옅은 색 이브닝 드레스 위로 드러난 어깨가 보입니다. 붉은빛 머리카락은 핀으로 올려 꽂았고, 희미한 미소를 띤 채 머리를 옆으로 돌리고 있습니다. 그녀 뒤 위쪽 구석에는 눈부신 샹들리에와 거울이 걸려 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_CASSATT_2" Language="ko_KR">
+      <Text>이 그림은 위에서 내려다본 어머니와 아이를 그린 인상주의 유화입니다. 여인은 초록, 분홍, 흰색 줄무늬 드레스를 입고 무릎 위에 벌거벗은 아기를 안고 있으며, 한 팔로 아기를 감싸고 다른 손으로 흰 세수대야 물속에서 아기의 발을 씻기고 있습니다. 흰 수건에 감싸인 아이는 그녀와 함께 아래의 물을 내려다보고 있습니다. 꽃무늬 물주전자와 무늬 있는 카펫이 주변 공간을 채우고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_CASSATT_3" Language="ko_KR">
+      <Text>빠른 붓질로 그린 이 그림은 밝은 방에서 차를 마시는 커셋의 언니 리디아를 그린 인상주의 유화입니다. 그녀는 옷깃에 흰 모피 장식이 달린 분홍색 드레스와 보닛을 착용하고 어두운 줄무늬 안락의자에 옆모습으로 앉아 있습니다. 장갑 낀 두 손으로 금테를 두른 찻잔과 받침을 입술 쪽으로 들어 올리고 있습니다. 그녀의 뒤에는 옅은 색 벽 앞에 놓인 초록색 화분에 흰 히아신스가 담겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_COLLOT_1" Language="ko_KR">
+      <Text>이 흉상은 콜로의 남편인 화가 피에르 에티엔 팔코네의 석고 초상 조각으로, 어깨 아래에서 잘려 둥근 검은 받침대 위에 놓여 있습니다. 머리카락은 귀까지 느슨하게 내려오고, 단순하게 주름 잡힌 코트 아래로 벌어진 셔츠 옷깃을 입고 있습니다. 머리는 한쪽으로 살짝 돌려져 똑바로 보면서도 약간 경계하는 시선을 띠며, 조형이 부드럽고 생생합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_COLLOT_2" Language="ko_KR">
+      <Text>이 흉상은 흰 대리석으로 조각되었으며 왼쪽을 바라보는 러시아의 예카테리나 대제를 옆모습으로 보여 줍니다. 머리카락은 이마에서 매끄럽게 뒤로 빗어 넘겼고, 긴 베일이 정수리에서 어깨 위로 느슨한 주름을 이루며 내려옵니다. 얼굴은 침착하고 살짝 미소 짓고 있으며, 단단한 턱과 곧은 코를 가지고 있습니다. 흉상은 어깨 아래에서 끝나고 작은 둥근 원형 대좌 위에 놓여 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_COLLOT_3" Language="ko_KR">
+      <Text>이 흉상은 흰 대리석으로 조각되었으며 주러시아 영국 대사의 딸인 메리 캐스카트가 머리를 한쪽으로 살짝 돌린 모습을 보여 줍니다. 머리카락은 어깨 뒤로 내려오는 가벼운 머리 덮개 아래로 넘겼고, 차분한 얼굴에는 작고 은은한 미소가 담겨 있습니다. 흉상은 둥근 원형 대좌 위에서 평범하고 둥근 가슴선으로 끝나며, 조각이 매끄럽고 섬세합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_DONATELLO_1" Language="ko_KR">
+      <Text>피렌체의 오르산미켈레 성당 벽감을 위해 조각된 이 조각상은 홀로 서 있는 복음사가 성 마가의 초기 이탈리아 르네상스 대리석 인물상입니다. 그는 깊은 주름을 이루며 떨어지는 긴 천 예복을 입고 한쪽 다리에 체중을 실은 채 엉덩이에 닫힌 책을 대고 들고 있습니다. 높은 이마 아래 얼굴은 엄숙하고 사색적이며, 조각상은 평범하고 낮은 받침대 위에 서 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_DONATELLO_2" Language="ko_KR">
+      <Text>여기에는 좌대 없이 나타난 이 조각상은 가타멜라타라는 별명을 가진 용병 대장 에라스모 다 나르니의 청동 기마상입니다. 갑옷을 입은 지휘관은 앞발 하나를 들고 앞으로 걸어가는 육중한 군마 위에 차분하게 올라타 있습니다. 오른손에는 지휘봉을 앞으로 내밀어 쥐고 있고 옆구리에는 긴 검을 차고 있습니다. 고대 로마 이후 주조된 최초의 대형 청동 기마 기념비입니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_DONATELLO_3" Language="ko_KR">
+      <Text>이 조각상은 어두운 정사각형 받침대 위에 서서 살해를 감행하는 순간의 유디트를 나타낸 청동 군상입니다. 두꺼운 옷을 입고 베일을 쓴 여주인공은 발밑의 쿠션 위에 힘없이 쓰러져 다리 하나가 축 늘어진, 술 취한 아시리아 장군 홀로페르네스 위에 서 있습니다. 그녀는 한 손으로 그의 머리카락을 움켜쥐고 다른 손으로는 굽은 칼을 높이 들어 내려칠 준비를 하고 있습니다. 세월이 묻어난 어두운 청동이 인물들을 엄숙하고 기념비적으로 보이게 합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_EOP_1" Language="ko_KR">
+      <Text>이 그림은 먹과 담채로 그린 길고 좁은 한국의 족자 그림으로, 각자 자신이 가장 나이가 많다고 자랑하는 세 노인의 중국 고사를 묘사합니다. 파란색과 주황색 도포를 입은 흰 수염의 세 노인이 소용돌이치는 구름 바다 위 바위 턱에서 작은 사슴 옆에 서서 이야기를 나누고 있습니다. 그들 뒤로는 푸른빛 감도는 험준한 봉우리들이 솟아 있고, 바위 턱 아래에는 소나무가 펼쳐지며, 왼쪽 아래 저 멀리에는 아주 작은 정자가 자리 잡고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_EOP_2" Language="ko_KR">
+      <Text>이 그림은 비단 위에 먹과 채색으로 그린 긴 한국 족자 그림의 일부입니다. 당당한 수탉이 밝은 붉은 볏과 고기수염, 황금 갈색 목 깃털, 윤기 나는 검은 깃털의 길게 휘어진 꼬리를 드러낸 채 옆모습으로 서 있습니다. 그 아래에는 옅은 색 암탉이 서 있고, 왼쪽 위 수묵 바위에서는 작은 거미가 거미줄에 매달려 내려옵니다. 아무것도 칠하지 않은 황갈색 비단을 배경으로 붓놀림이 빠르고 생동감 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_EOP_3" Language="ko_KR">
+      <Text>이 그림은 비단 위에 먹과 채색으로 그린 긴 한국 족자 그림의 아랫부분입니다. 턱수염과 검은 모자, 회청색 도포를 갖춘 건장하고 미소 짓는 마부가 두 마리 말 사이에 서서 한 마리의 고삐를 잡고 있습니다. 더 가까운 말은 흰 반점이 있는 다부진 황갈색 조랑말이고, 더 어둡고 털이 긴 말이 왼쪽 그 뒤에서 기다리고 있습니다. 평범한 황갈색 비단을 배경으로 말들의 몸집이 두껍고 탄탄하게 그려져 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GIL_1" Language="ko_KR">
+      <Text>이 그림은 맨 갈색 벽을 등지고 바짝 모여 앉은 세 젊은 여인을 그린 현대 인도 유화입니다. 왼쪽 소녀는 옅은 초록색 숄을, 뒤쪽 소녀는 주황빛 붉은색 숄을, 오른쪽 소녀는 짙은 진홍색 숄을 두르고 있으며, 검은 머리카락은 덮개 아래로 넘겼습니다. 세 명 모두 무릎 위에 손을 얹은 채 조용하고 체념한 표정으로 아래쪽 비스듬한 곳을 내려다보고 있습니다. 인물들은 강렬한 색채의 넓고 평면적인 면으로 단순화되어 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GIL_2" Language="ko_KR">
+      <Text>따뜻한 흙빛 갈색과 붉은색으로 그린 이 그림은 결혼식 날 단장하는 어린 신부를 묘사한 현대 인도 유화입니다. 창백하고 어깨를 드러낸 신부가 검은 머리를 푼 채 가운데 앉아 있고, 왼쪽 여인이 머리를 빗겨 주며 초록색 블라우스를 입은 오른쪽 다른 여인이 작은 그릇을 내밀고 있습니다. 두 아이가 지켜보고 있고, 바닥에는 두 개의 붉은 질그릇 항아리가 서 있습니다. 둥글고 단순화된 인물들은 인도의 벽화를 떠올리게 합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GIL_3" Language="ko_KR">
+      <Text>이 자화상은 열여덟 살 무렵의 암리타 쉐어 길을 왼쪽을 향한 엄격한 옆모습으로 허리 위까지 그린 현대 유화입니다. 그녀는 어두운 머리카락 위에 밝은 노란 베레모를 쓰고 링 귀걸이, 붉은 입술 화장을 했으며 목선이 깊게 파인 짙은 파란색 드레스를 입고 있습니다. 손 옆에 작은 황동 그릇을 둔 채 탁자에 기대고 있습니다. 배경은 회색, 파랑, 초록색 붓질이 얼룩덜룩하게 번진 바탕이며, 그녀의 표정은 차갑고 침착합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GOGH_1" Language="ko_KR">
+      <Text>이 그림은 반 고흐가 프랑스 남부 생레미의 요양원에 머무는 동안 그린 후기 인상주의 유화이자 현대 미술에서 가장 잘 알려진 이미지 중 하나입니다. 소용돌이치는 밤하늘이 캔버스 대부분을 채우며, 빛의 고리 안에서 별들이 타오르고 가운데를 가로질러 나선형 기류가 굽이치며 오른쪽 위에서는 노란 달이 빛납니다. 어두운 사이프러스 나무가 왼쪽 가장자리를 따라 불꽃처럼 치솟고, 언덕 아래에는 뾰족한 교회 첨탑이 있는 작은 마을이 잠들어 있습니다. 모든 형태가 파란색과 노란색의 두껍고 굽이치는 붓질로 이루어져 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GOGH_2" Language="ko_KR">
+      <Text>이 그림은 아를의 포룸 광장에 있는 카페 테라스의 밤 풍경을 그린 후기 인상주의 유화로, 안쪽에서 빛나는 노란 차양과 등불이 장면을 밝힙니다. 작은 인물들이 차양 아래 둥근 탁자들에 앉아 있고 흰 옷을 입은 웨이터가 그들 사이에 서 있으며, 그 너머 어두운 푸른 거리를 몇몇 사람이 거닐고 있습니다. 지붕 위 짙은 푸른 하늘에는 커다란 노란 별들이 흩어져 있습니다. 이 그림은 검은색을 전혀 쓰지 않고 차가운 파란색에 대비되는 따뜻한 노란색만을 사용합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GOGH_3" Language="ko_KR">
+      <Text>이 그림은 아를의 심야 카페인 카페 드 라 가르 내부를 강렬하게 충돌하는 색채로 그린 후기 인상주의 유화입니다. 핏빛 붉은 벽과 초록색 천장이 노란 나무 바닥을 내리누르고, 매달린 네 개의 등불이 소용돌이치는 노란 붓질의 후광을 두른 채 타오릅니다. 초록색 당구대가 중앙을 차지하고 그 옆에 옅은 색 양복을 입은 주인이 서 있으며, 벽을 따라 놓인 탁자에는 손님 몇 명이 늘어져 있습니다. 뒤쪽 벽 시계는 자정을 넘긴 시각을 가리키고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GRECO_1" Language="ko_KR">
+      <Text>엘 그레코가 아직 크레타에서 활동하던 시절 밝은 베네치아 화풍으로 그린 이 패널화는 템페라로 제작된 작은 초기작입니다. 성모 마리아가 높은 기둥들 사이에 아기 예수를 무릎에 앉힌 채 앉아 있고, 세 왕이 그 앞에 모여 한 명은 금빛 옷을 입고 무릎을 꿇어 아기의 손을 잡으며 한 명은 잔을 들고 몸을 기울이고 오른쪽에서는 붉은 망토를 두른 피부색이 어두운 왕이 절을 합니다. 그들 뒤에서는 구름 낀 하늘 아래 짐꾼이 탄 낙타와 말 한 마리가 기다리고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GRECO_2" Language="ko_KR">
+      <Text>톨레도의 산토 도밍고 엘 안티구오 성당을 위해 그린 이 제단화는 높이 4미터에 달하는 스페인 르네상스 유화로, 하늘로 들어 올려지는 성모 마리아를 보여 줍니다. 위쪽 절반에서는 붉은 드레스와 펄럭이는 파란 망토를 입은 성모가 천사들과 날개 달린 아기 천사 머리들 사이에서 양팔을 벌리고 옅은 초승달을 타고 올라갑니다. 아래쪽에서는 열두 사도가 텅 빈 돌무덤 주위에 모여 놀라움에 차서 위쪽을 향해 몸짓하고 있습니다. 인물들은 길쭉하게 늘려졌고 색채는 차갑고 빛납니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GRECO_3" Language="ko_KR">
+      <Text>이 그림은 서양 미술에서 가장 이른 시기의 순수 풍경화 중 하나이자 가장 어두운 작품 중 하나인 스페인 르네상스 유화입니다. 거친 폭풍 하늘 아래 오른쪽 회색 바위 언덕 위에 스페인 도시 톨레도가 솟아 있고, 대성당 첨탑과 알카사르 요새가 기묘한 흰빛을 받고 있습니다. 푸른 언덕들이 아치형 다리가 건너는 강까지 굽이쳐 내려가고 강둑을 따라 작은 건물들이 흩어져 있습니다. 장면 전체가 짙은 초록색, 청흑색, 차가운 흰색으로 칠해져 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HOKUSAI_1" Language="ko_KR">
+      <Text>이 판화는 후가쿠 36경 연작에 속하며 일본 미술에서 가장 유명한 그림입니다. 거대한 짙은 파란색 파도가 왼쪽에서 높이 솟구쳐 장면 전체 위로 말려 들어가며, 물마루가 흰 거품의 발톱 같은 손가락 모양으로 부서집니다. 노 젓는 사공들이 가득 탄 길고 트인 배 세 척이 그 아래 물골을 타고 넘습니다. 저 멀리 가운데에는 눈 덮인 후지산 원뿔 봉우리가 작게 자리 잡고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HOKUSAI_2" Language="ko_KR">
+      <Text>이 판화는 부드러운 파란색, 초록색, 분홍색으로 새벽의 스와 호수를 그린 일본 목판화입니다. 앞쪽의 바위 곶에서 어둡고 뒤틀린 가지를 가진 키 큰 소나무 두 그루가 솟아올라 짚 지붕의 작은 초가 사당을 감싸고 있습니다. 그 너머로 옅은 색 호수가 마을들과 푸른 언덕들이 있는 해안선까지 펼쳐집니다. 왼쪽 물 위를 아주 작은 돛단배 한 척이 건너가고, 먼 지평선 위에는 후지산의 흰 봉우리가 보입니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HOKUSAI_3" Language="ko_KR">
+      <Text>흔히 '붉은 후지'라 불리는 이 판화는 이른 가을빛 속에서 붉게 빛나는 후지산을 그린 일본 목판화입니다. 산은 그림 오른쪽 3분의 2를 가로질러 넓고 매끄러운 원뿔 모양으로 솟아 있으며, 비탈은 따뜻한 적갈색이고 정상에는 흰 눈 줄무늬가 붙어 있습니다. 기슭을 따라서는 짙은 초록색 숲 띠가 이어집니다. 짙은 파란 하늘을 가로질러 작은 흰 구름 줄들이 평평한 띠를 이루며 놓여 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KANDINSKY_1" Language="ko_KR">
+      <Text>칸딘스키가 바우하우스에서 가르치던 시절에 제작한 이 그림은 알아볼 수 있는 사물 없이 온전히 기하학적 도형으로만 구성된 추상 유화입니다. 원, 삼각형, 체스판 무늬, 긴 직선들이 옅은 크림색 바탕 위에서 떠다니며 교차합니다. 왼쪽 위 붉은 후광을 두른 큰 검은색과 보라색 원이 가장 무거운 형태이며, 그 옆의 붉은 원반과 아래쪽의 작은 파란색 및 노란색 원들이 균형을 맞춥니다. 색채가 맑고 밝으며 도형들은 공간 속에 무게 없이 매달려 있는 듯 보입니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KANDINSKY_2" Language="ko_KR">
+      <Text>이 그림은 칸딘스키가 추상화로 전환하기 전의 초기 유화로, 나중에 그가 뮌헨에서 창립한 청기사파에 그 이름을 주었습니다. 파란 망토를 입은 작은 기수가 흰 말을 타고 굽이치는 푸른 목초지를 질주하며 움직임에 맞춰 몸을 앞으로 기울이고 있습니다. 뒤쪽 언덕 꼭대기에는 녹슨 빛과 금빛의 가을 나무들이 두 개의 흰 구름이 떠 있는 파란 하늘 아래 서 있습니다. 물감을 두꺼운 점으로 찍어 발라 들판이 정지해 있지 않고 일렁이는 듯 보입니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KANDINSKY_3" Language="ko_KR">
+      <Text>'모스크바 I'이라는 제목도 붙은 이 그림은 칸딘스키의 고향 도시 모스크바를 그린 거의 추상적인 유화입니다. 어두운 창문을 가진 흰 궁전, 빨간색과 초록색 양파 돔, 무지개, 그리고 아주 작은 인물로 그려진 걷는 연인 등 도시의 색채 조각들이 빛나는 중심 주위를 빙글빙글 돕니다. 작은 검은 새 떼가 파랑, 분홍, 노랑의 하늘을 가로질러 흩어집니다. 장면 전체가 마치 꿈속에서 도시를 본 것처럼 기울고 회전합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KAUFFMAN_1" Language="ko_KR">
+      <Text>로마 외곽의 나무 우거진 시골을 배경으로 한 이 초상화는 안나 마리아 젠킨스와 로마의 미술상인 그녀의 삼촌 토마스 젠킨스를 그린 신고전주의 유화입니다. 그녀는 분홍색 띠를 두른 하늘거리는 흰 드레스와 넓은 흰 모자를 쓰고 왼쪽에 서서 흰 메꽃 가지를 들어 올리고 있습니다. 그는 어두운 코트와 옅은 반바지를 입고 나무에 기대어 그녀 옆에 앉아 한 손으로 모자를 들어 올리고 다른 손으로는 흑백 얼룩 개를 쓰다듬고 있습니다. 먼 언덕들과 콜로세움이 배경을 채우고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KAUFFMAN_2" Language="ko_KR">
+      <Text>이 초상화는 근대 미술사를 창시한 독일 학자 요한 요아힘 빙켈만을 그린 신고전주의 유화입니다. 그는 헐렁한 회색 코트와 겨자빛 노란 스카프를 두르고 탁자에 앉아, 펼쳐진 책 위에 손을 모으고 손가락 사이에 깃펜을 느슨하게 쥐고 있습니다. 마치 방금 떠오른 생각이 글쓰기를 멈추게 한 듯 머리를 옆으로 돌리고 있습니다. 평범한 어두운 배경 속에서 따뜻한 빛이 그의 얼굴과 손 위로 떨어집니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KAUFFMAN_3" Language="ko_KR">
+      <Text>이 초상화는 서정시의 뮤즈로 자세를 취한 영국 가수 사라 하로프를 그린 신고전주의 유화입니다. 그녀는 어깨에 초록색 스카프를 걸치고 분을 바른 머리에 작은 꽃 화관을 쓴 채 장밋빛 분홍 드레스를 입고 앉아 그림 바깥을 차분하게 바라보고 있습니다. 한 팔은 도금된 리라 위에 얹고 다른 손에는 말린 악보를 쥐고 있습니다. 폭풍우 치는 하늘과 폭포가 있는 어두운 숲 덮인 절벽이 배경을 채우고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KLIMT_1" Language="ko_KR">
+      <Text>클림트의 가장 유명한 작품인 이 그림은 금박을 덧입힌 빈 아르누보 유화입니다. 한 연인이 꽃 핀 목초지 위에 무릎을 꿇고 포옹하고 있으며, 여인이 눈을 감고 얼굴을 위로 들어 올리는 사이 남자가 여인의 뺨에 입 맞추려 몸을 숙이고 있습니다. 두 사람의 몸은 하나의 황금 망토로 합쳐져 있으며, 남자 쪽에는 흑백 직사각형 무늬가, 여자 쪽에는 밝은 색채의 원 무늬가 들어가 있습니다. 그들 뒤에는 금빛으로 아른거리는 평면 바탕이 놓여 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KLIMT_2" Language="ko_KR">
+      <Text>이 그림은 오스트리아 아터제 호숫가의 시골 저택 카머 성으로 이어지는 가로수길을 그린 정사각형 풍경 유화입니다. 뒤틀린 청회색 줄기를 가진 키 큰 나무들이 포장된 길 양쪽에 줄지어 서서 머리 위에서 만나므로 초록빛 나뭇잎의 빽빽한 수관이 그림 거의 전체를 채웁니다. 가로수길 끝에는 붉은 지붕을 얹은 노란 저택이 서 있습니다. 나뭇잎은 초록, 파랑, 노랑의 아주 작은 붓점 수천 개로 칠해져 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KLIMT_3" Language="ko_KR">
+      <Text>이 그림은 땅이 전혀 보이지 않을 정도로 꽃이 빽빽하게 들어찬 시골집 정원을 그린 정사각형 유화입니다. 넓은 회녹색 잎을 단 키 큰 해바라기들이 오른쪽에 솟아 꼭대기에서 노란 꽃송이를 숙이고 있습니다. 그 아래와 주위에는 빨간색, 분홍색, 파란색 꽃송이 무더기가 색종이 조각처럼 초록빛 위로 흩뿌려져 있습니다. 이 그림에는 하늘도 지평선도 없고, 가장자리에서 가장자리까지 오직 꽃만 가득합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KOBER_1" Language="ko_KR">
+      <Text>이 초상화는 붉은 휘장 앞에 꼿꼿하게 서 있는 세 살배기 폴란드 및 스웨덴 공주 안나 마리아 바사를 그린 르네상스 궁정 유화입니다. 그녀는 빨간색과 금색 자수가 놓인 은백색 드레스, 높은 흰 러프 칼라, 금발 머리 위의 보석 박힌 모자, 그리고 사슬에 달린 보석 박힌 무거운 황금 십자가를 착용하고 있습니다. 작은 한 손에는 접은 손수건을 쥐고 있습니다. 위쪽 모서리들의 라틴어 명문은 그녀의 이름, 칭호, 나이를 알려 줍니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KOBER_2" Language="ko_KR">
+      <Text>이 초상화는 폴란드와 스웨덴의 왕 지기스문트 3세 바사를 무릎 위까지 그린 르네상스 공식 초상 유화입니다. 그는 검은 더블릿과 높고 뾰족한 흰 러프 칼라, 보석 배지가 달린 검은 모자를 착용하고 어깨에는 반점이 있는 스라소니 모피 망토를 걸치고 있습니다. 한 손은 붉은 천을 덮은 탁자 위에 얹혀 있고 다른 손은 검의 칼자루를 쥐고 있습니다. 그의 뒤 왼쪽에는 어두운 배경을 등지고 붉은 휘장이 걸려 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KOBER_3" Language="ko_KR">
+      <Text>이 초상화는 과부복을 입은 폴란드의 나이 든 여왕 안나 야기엘론카를 그린 르네상스 유화입니다. 그녀는 머리에서 허리 아래까지 내려오는 긴 흰 베일 아래 소박한 검은 드레스를 입고 있으며, 턱과 목을 가로지르는 흰 띠를 두르고 있습니다. 가슴에는 긴 사슬에 황금 십자가가 매달려 있고, 한 손에는 작은 책을 쥐고 있습니다. 오른쪽 위에서는 초록과 금색 비단 휘장이 뒤로 걷혀 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_LEWIS_1" Language="ko_KR">
+      <Text>이 조각상은 죽음을 맞은 직후 순간의 클레오파트라를 나타낸 실물 크기의 흰 대리석 인물상입니다. 그녀는 팔걸이가 스핑크스 머리로 조각된 왕좌에 앉아 몸이 뒤로 축 처지고 머리는 눈을 감은 채 한쪽으로 떨어져 있습니다. 한쪽 가슴을 드러낸 주름 잡힌 드레스와 이마에 코브라가 달린 왕실 머리 장식을 착용하고 있습니다. 한 손은 무릎 위에 힘없이 놓여 있고 다른 손은 왕좌 팔걸이 너머로 늘어져 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_LEWIS_2" Language="ko_KR">
+      <Text>이 조각은 롱펠로우의 시에 등장하는 젊은 아메리카 원주민 연인 하이어워사와 미네하하가 나란히 서 있는 작은 흰 대리석 군상입니다. 남자는 깃털 머리 장식과 술이 달린 튜닉을 입고, 여자는 머리띠와 짧은 드레스 위에 걸친 숄을 입고 있습니다. 두 사람은 가운데에서 손을 맞잡고 조용한 미소를 띤 채 서로를 향해 얼굴을 돌리고 있습니다. 인물들은 둥근 받침대 위에 서 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_LEWIS_3" Language="ko_KR">
+      <Text>이 조각상은 추방당한 뒤 광야에 홀로 남겨진 성경 속 하녀 하갈을 나타낸 흰 대리석 인물상입니다. 그녀는 긴 머리를 어깨 위로 풀어 내린 채 가슴에 두 손을 꼭 맞잡고 기도를 올리며 얼굴을 위쪽으로 들고 서 있습니다. 드레스는 한쪽 어깨에서 흘러내려 맨발까지 묵직한 주름을 이루며 드리워집니다. 발 옆 받침대 위에는 엎어진 물주전자가 빈 채로 놓여 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_MICHELANGELO_1" Language="ko_KR">
+      <Text>이 프레스코화는 바티칸 시스티나 성당 천장화에서 가장 잘 알려진 그림인 '아담의 창조'입니다. 왼쪽에는 나체의 아담이 초록빛 언덕에 기대어 한쪽 팔을 오른쪽을 향해 힘없이 뻗고 있습니다. 옅은 색 옷을 입고 수염을 기른 노인 모습의 하느님은 천사들이 빼곡한 소용돌이치는 붉은 망토 안에서 오른쪽으로부터 날아들며 집게손가락을 내밉니다. 그림 한가운데에서 두 사람의 손가락 끝이 거의 닿을 듯 마주합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_MICHELANGELO_2" Language="ko_KR">
+      <Text>이 조각상은 높이 5미터가 넘는 거대한 흰 대리석 다비드 상으로, 골리앗과의 싸움을 앞두고 벌거벗은 채 경계하는 모습입니다. 그는 오른발에 체중을 싣고 서서 머리를 왼쪽으로 날카롭게 돌린 채 찌푸리며 주시하는 시선을 보내고 있습니다. 무릿매가 왼쪽 어깨 위에 걸려 있고 돌은 내린 오른손 안에 쥐어져 있습니다. 인물상은 낮고 평범한 받침대 위에 홀로 서 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_MICHELANGELO_3" Language="ko_KR">
+      <Text>이 조각은 무릎 위에 그리스도의 시신을 뉘인 채 앉아 있는 성모 마리아를 나타낸 흰 대리석 군상입니다. 그녀는 고개를 숙인 젊은 여인으로, 한 손은 그의 어깨를 받치고 다른 손은 수용하는 몸짓으로 바깥쪽을 향해 펼쳐 보이고 있습니다. 그녀의 옷은 깊은 주름을 이루며 흘러내려 거의 벌거벗고 힘없이 늘어진 그의 몸을 받치고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_MONET_1" Language="ko_KR">
+      <Text>이 그림은 지베르니에 있는 모네의 수련 연못을 강둑이나 하늘 없이 위에서 곧장 내려다본 대형 인상주의 유화입니다. 평평한 수련 잎 무리들이 청록색과 파란색 물 위를 떠다니고, 몇 송이의 분홍 꽃과 흰 꽃 한 송이가 그 사이에 피어 있습니다. 물 위에는 키 큰 풀들과 나무들이 초록과 금색의 느슨한 줄무늬로 비쳐 있습니다. 붓질이 부드럽고 흐릿하여 모든 것이 수면 위에 떠 있는 듯 보입니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_MONET_2" Language="ko_KR">
+      <Text>이 그림은 새벽녘 르아브르 항구의 풍경을 그린 유화로, 그 제목이 인상주의 미술 사조에 이름을 주었습니다. 작은 주황색 태양이 회청색 안개 속에 걸려 물 위로 끊어지는 주황빛 반사 줄기를 드리웁니다. 전경에서는 두 척의 작은 어두운 노 젓는 배가 떠가고, 항구의 돛대, 기중기, 연기 나는 굴뚝들은 뒤쪽 아지랑이 속으로 흐려집니다. 장면 전체가 파랑, 회색, 분홍의 빠르고 얇은 붓질로 그려져 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_MONET_3" Language="ko_KR">
+      <Text>이 그림은 지베르니의 모네 집 근처 여름 목초지에 홀로 서 있는 둥근 건초더미를 그린 인상주의 풍경 유화입니다. 붉은 양귀비의 넓은 들판이 그 뒤로 펼쳐져 붉은 지붕을 얹은 농가 줄과 짙은 초록색 나무들의 빽빽한 줄까지 이어집니다. 나무들 너머로는 낮은 언덕들이 아지랑이 낀 분홍과 연보라색 하늘 속으로 희미해집니다. 풀, 꽃, 나뭇잎이 서로 어우러지도록 물감을 부드러운 점으로 찍어 발랐습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_ORLOVSKY_1" Language="ko_KR">
+      <Text>여기에는 좌대 없이 나타난 이 조각상은 1812년 나폴레옹에 맞서 러시아를 이끈 야전원수 미하일 쿠투조프의 청동상입니다. 그는 견장이 달린 군복을 입고 한쪽 어깨에 긴 망토를 걸친 채 서서 오른손으로 지휘봉을 높이 들어 올리고 있습니다. 왼손에는 몸 옆에 내린 검을 쥐고 있습니다. 청동은 세월이 흐르며 짙은 초록색 녹청이 앉았습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_ORLOVSKY_2" Language="ko_KR">
+      <Text>여기에는 단독으로 나타난 이 조각은 상트페테르부르크 궁전 광장의 높은 화강암 기둥 꼭대기를 장식하는 청동 천사상입니다. 천사는 큰 깃털 날개를 등 뒤로 접은 채 서서 한 손에는 높은 십자가를 들고 다른 손은 하늘을 향해 위쪽을 가리키고 있습니다. 천사의 발밑 십자가 아래에는 뱀 한 마리가 짓눌려 있으며, 천사의 머리는 그쪽을 향해 숙여져 있습니다. 인물상 전체가 금색으로 칠해져 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_ORLOVSKY_3" Language="ko_KR">
+      <Text>이 흉상은 고대 로마 통치자의 양식으로 묘사한 러시아 차르 알렉산드르 1세의 흰 대리석 초상 조각입니다. 그는 짧은 곱슬머리 위에 월계관을 쓰고 있으며, 수염을 민 얼굴에는 차분하고 희미한 미소가 담겨 있습니다. 두꺼운 망토가 어깨의 갑옷 위로 걸쳐져 가슴을 가로질러 모여 있습니다. 흉상은 작은 둥근 대리석 원형 대좌 위에 놓여 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_REMBRANDT_1" Language="ko_KR">
+      <Text>이 초상화는 석조 출입구에 서 있는 부유한 암스테르담 행정관 안드리스 더흐라프의 네덜란드 황금시대 전신 유화입니다. 그는 넓고 평평한 흰 칼라와 챙 넓은 모자를 갖춘 검은 옷을 온몸에 입고 있으며, 긴 금발 머리가 어깨까지 느슨하게 내려옵니다. 한 손은 엉덩이에 얹고, 팔에는 망토가 걸려 있으며, 한쪽 장갑은 발밑 바닥에 떨어져 있습니다. 따뜻한 빛이 그 뒤의 옅은 돌 위로 떨어집니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_REMBRANDT_2" Language="ko_KR">
+      <Text>이 초상화는 그림 가장자리를 따라 그려진 나무 액자 틀 안에 서 있는 젊은 암스테르담 여인 아가타 바스를 그린 네덜란드 황금시대 유화입니다. 그녀는 금실로 수놓은 상의, 넓은 흰 레이스 칼라, 목의 진주 목걸이를 갖춘 검은 드레스를 입고 있습니다. 한 손에는 접힌 부채를 쥐고, 다른 손은 엄지손가락이 그림 밖으로 뻗어 나온 것처럼 보이도록 액자 틀 가장자리에 얹고 있습니다. 어두운 배경 속에서 창백한 얼굴이 정면을 똑바로 바라봅니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_REMBRANDT_3" Language="ko_KR">
+      <Text>이 그림은 천사가 아브라함이 아들을 제물로 바치는 것을 막는 순간을 그린 극적인 바로크 유화입니다. 늙고 수염 난 아버지가 소년의 얼굴을 손으로 누르는 동안, 그의 손에서 떨어져 나온 빛나는 칼이 공중에서 떨어지고 있습니다. 왼쪽 위에서 날아든 천사가 한 손으로 그의 손목을 붙잡고 다른 손을 들어 올립니다. 전경에서는 이삭이 결박된 알몸으로 제단 위에 누워 있으며, 어두운 바위 풍경을 배경으로 그의 몸에 빛이 비칩니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RUBLEV_1" Language="ko_KR">
+      <Text>블라디미르의 성모 승천 대성당을 위해 그린 이 성화는 나무 판에 계란 템페라로 그린 러시아 패널화입니다. 가브리엘 대천사가 청록색 옷과 황금 날개를 갖춘 채 왼쪽에서 큰 걸음으로 들어오며, 한 손에는 지팡이를 쥐고 다른 손은 마리아를 향해 들어 올리고 있습니다. 마리아는 오른쪽 의자에 짙은 체리빛 붉은 겉옷을 입고 앉아 붉은 실타래를 쥔 채 그를 향해 고개를 돌리고 있습니다. 그들 뒤에는 지붕들 사이에 걸쳐진 붉은 천 아래로 옅은 색 탑들이 서 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RUBLEV_2" Language="ko_KR">
+      <Text>블라디미르의 성모 승천 대성당을 위해 그린 이 성화는 높이 3미터가 넘는, 나무 판에 템페라로 그린 대형 러시아 패널화입니다. 그리스도가 황금 옷을 입고 가운데에 앉아 한 손을 축복하며 들고 무릎 위에는 펼쳐진 책을 올려놓고 있습니다. 그 뒤로는 희미한 천사적 존재들이 가득한 짙은 초록색 타원 위에 붉은 마름모꼴 빛이 놓여 있고, 빛바랜 네 모서리에는 네 복음사가의 상징이 담겨 있습니다. 물감이 대부분 얇게 닳아 인물들이 옅은 아지랑이 너머로 비쳐 보입니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RUBLEV_3" Language="ko_KR">
+      <Text>블라디미르의 성모 승천 대성당을 위해 그린 이 성화는 나무 판에 템페라로 그린 러시아 패널화입니다. 맨 위에서는 그리스도가 옅은 금빛 바탕 위에서 천사들이 위로 받들어 올리는 둥근 파란 빛의 원반 안에 앉아 있습니다. 마리아는 짙은 붉은 겉옷을 입고 가슴 앞에 두 손을 든 채 가운데 서 있고, 양옆에서는 흰 옷을 입은 두 천사가 위쪽을 가리키고 있습니다. 색색의 옷을 입은 사도 여섯 명씩이 양쪽에 모여 일부는 위를 올려다보고 일부는 서로를 향해 몸을 돌리고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_SAMOSTRZELNIK_1" Language="ko_KR">
+      <Text>이 초상화는 크라쿠프의 주교 피오트르 토미츠키를 전신으로 그린 폴란드 르네상스 패널화입니다. 그는 높은 흰 주교관과 빨강 및 금색 비단 제의를 입고 도금된 주교 지팡이와 펼쳐진 책을 들고 서 있습니다. 작은 천사들이 장식된 도금 아치가 초록색 무늬 휘장을 배경으로 그를 감싸고 있으며, 오른쪽 아래 탁자 위에는 두 번째 주교관과 붉은 모자가 놓여 있습니다. 뻣뻣한 신체에 비해 얼굴이 더 공들여 그려져 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_SAMOSTRZELNIK_2" Language="ko_KR">
+      <Text>꽃무늬 테두리 안에 밝은 색채와 금빛으로 그린 이 세밀화는 그니에즈노 대주교들의 채색 목록에서 나온 전면 삽화입니다. 폴란드의 수호성인 성 스타니슬라우스가 황금 제의와 보석 박힌 주교관을 쓰고 손에 주교 지팡이를 쥔 채, 양어깨에 두 천사를 두고 가운데에 서 있습니다. 피오트르 토미츠키 주교가 그의 왼쪽에 무릎 꿇고, 지기스문트 1세 국왕이 폴란드의 흰 독수리가 그려진 붉은 깃발 옆 그의 오른쪽에 무릎 꿇고 있습니다. 아래쪽 풀잎 사이에는 두 개의 문장이 걸려 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_SAMOSTRZELNIK_3" Language="ko_KR">
+      <Text>이 세밀화는 꽃무늬 테두리 안에 색채와 금빛으로 그린 왕실 기도서 한 쪽입니다. 마리아가 붉은 드레스와 파란 망토를 입고 발밑에 초승달을 둔 채 타오르는 황금빛 후광 안에 서 있으며, 두 천사가 그녀의 풀어진 금발 위로 왕관을 내려 씌우고 있습니다. 그녀는 팔에 벌거벗은 아기 예수를 안고 있습니다. 붉은 예복을 입은 지기스문트 1세 국왕이 오른쪽 아래에서 폴란드의 흰 독수리가 그려진 방패 위에 무릎 꿇고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_TITIAN_1" Language="ko_KR">
+      <Text>베네치아 프라리 성당의 중앙 제단을 위해 그린 이 제단화는 나무 판에 그린 유화로, 높이 약 7미터에 달하고 상단이 둥근 거대한 르네상스 패널화입니다. 성모 마리아가 붉은 드레스와 파란 망토를 입고 가운데 구름 더미 위에서 두 팔을 넓게 벌리고 얼굴을 하늘로 들어 올리며 올라가고 있습니다. 작은 천사들의 고리가 그녀를 위쪽의 성부가 떠 있는 황금빛 광채 속으로 받들어 올립니다. 아래쪽에서는 사도들이 빨간색과 초록색 옷을 입고 모여 놀라움 속에 손을 위로 뻗고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_TITIAN_2" Language="ko_KR">
+      <Text>이 그림은 인물들을 반신에 가깝게 배치한 베네치아 르네상스 유화입니다. 풍성한 붉은 드레스와 헐렁한 흰 소매를 입은 살로메가 엉덩이에 커다란 쟁반을 대고 들고 있으며, 그 위에는 세례자 요한의 잘린 머리가 놓여 있습니다. 그녀는 차분한 얼굴로 아래쪽 옆을 내려다보고 있습니다. 왼쪽에서는 하녀가 그녀를 올려다보고 있고, 오른쪽 위 담장 위에는 날개 달린 작은 아이가 걸터앉아 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_TITIAN_3" Language="ko_KR">
+      <Text>이 초상화는 뮐베르크 전투 승리 후 해 질 녘 어두운 숲에서 말을 타고 나오는 카를 5세 황제를 그린 대형 베네치아 르네상스 유화입니다. 그는 광택 나는 판금 갑옷을 입고 가슴에 붉은 띠를 두른 채 검은 말 위에 꼿꼿이 앉아 있으며, 오른손에는 긴 창을 앞으로 비스듬히 겨누고 있습니다. 말은 빨강과 금색 말갑옷을 걸치고 앞다리 하나를 들어 올리며 앞으로 내딛고 있습니다. 오른쪽에서는 낮은 강 풍경 너머 회색 구름 사이로 옅은 석양이 비칩니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_TOHAKU_1" Language="ko_KR">
+      <Text>이 병풍은 종이 위에 먹으로 그린 한 쌍의 6폭 일본 병풍 중 하나입니다. 짙은 안개 속에 소나무 무리들이 서 있으며, 일부는 강하고 어두운 필치로 그려졌고 다른 일부는 회색 그림자처럼 흐려집니다. 왼쪽 가까이에는 두 그루의 어두운 소나무 줄기가 솟아 있고, 가운데에는 넓은 무리가 자리 잡았으며, 오른쪽 위에는 희미한 산봉우리가 보입니다. 종이의 대부분을 여백으로 남겨 두어 나무들이 안개 속을 드나드는 듯 보입니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_TOHAKU_2" Language="ko_KR">
+      <Text>교토의 지샤쿠인 사찰을 위해 그린 이 패널화들은 금박 위에 채색한 네 폭의 일본 미닫이문 그림 한 벌입니다. 거대하고 어두운 나무줄기가 아래 중앙에서 올라가 네 폭 전체로 가지를 펼치며 빨강, 초록, 금색 단풍잎이 매달려 있습니다. 그 아래에는 흰 국화와 붉은 맨드라미를 비롯한 가을 풀들이 짙은 파란색으로 칠해진 개울 옆에서 피어 있습니다. 나뭇잎 사이의 빈틈마다 뒤쪽의 금박 바탕이 빛납니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_TOHAKU_3" Language="ko_KR">
+      <Text>이 병풍은 빛바랜 금박 종이 위에 먹과 담채로 그린 6폭 일본 병풍입니다. 왼쪽 바위에서 늙은 매화나무가 비틀리며 솟아올라 나무껍질에는 눈 줄무늬가 있고 가는 가지에는 흰 꽃들이 점점이 피어 있습니다. 줄기 위에는 오리 한 쌍이 앉아 있고, 그 뒤로 푸른 대나무가 솟아 있으며, 비어 있는 오른쪽 공간을 가로질러 작은 새 한 마리가 날아갑니다. 아래쪽 가장자리를 따라서는 갈대와 몇몇 수생 식물이 이어집니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_YING_1" Language="ko_KR">
+      <Text>이 두루마리는 비단 위에 먹과 채색으로 그린 긴 중국 두루마리 그림의 한 부분입니다. 흰색, 빨간색, 초록색의 흐르는 옷을 입은 궁녀들이 안뜰을 거닐고, 다른 궁녀들은 왼쪽 위 누각 마루에 악기를 가지고 앉아 있습니다. 가운데의 높은 붉은 격자 울타리 안에서는 나무가 자라고, 아래쪽 돌 테라스 위에는 정원 바위들이 서 있습니다. 초록색 기둥들과 종이 병풍들이 가늘고 고른 선으로 전각들을 구획하고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_YING_2" Language="ko_KR">
+      <Text>이 두루마리는 세월이 흐르며 따뜻한 금빛으로 바랜 비단 위에 먹과 채색으로 그린 긴 중국 족자 그림입니다. 위쪽 안개 사이로 청록색 산들이 부드러운 겹을 이루며 솟아 있고, 가운데에는 넓고 잔잔한 호수가 펼쳐집니다. 오른쪽 아래 어두운 나무들 사이에는 계단식 밭과 담장 둘러진 집이 자리 잡고 있으며, 거기 물가에 작은 인물 둘이 서 있고 고깃배 한 척이 정박해 있습니다. 왼쪽 가장자리를 따라서는 붉은 수장가의 인장이 찍혀 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_YING_3" Language="ko_KR">
+      <Text>이 두루마리는 비단 위에 먹과 채색으로 그린 중국 두루마리 그림입니다. 뱃사공이 이물에서 노를 젓고 서 있는 동안 작은 배가 시인 소식(소동파)과 두 벗, 그리고 시종을 태우고 잔잔한 물 위를 나아갑니다. 오른쪽에는 적벽이 초록빛과 황토색을 띠며 가파르게 솟아 어두운 소나무와 붉은 잎 나무들이 꼭대기에 자리 잡고 있으며, 왼쪽에서는 옅은 산들이 멀리 희미해집니다. 비어 있는 여백에는 붉은 수장가 인장과 세로로 적은 제발이 표시되어 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORKOBJECT_WRITING" Language="ko_KR">
+      <Text>어두운 갈색 표지를 가진 두꺼운 책이 펼쳐져 있습니다. 두 장의 크림색 쪽에는 문단으로 배열된 작고 빛바랜 손글씨 줄들이 적혀 있으며, 책등에서 부드럽게 휘어져 올라와 어두운 주변 배경을 등지고 옅게 빛납니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORKOBJECT_MUSIC" Language="ko_KR">
+      <Text>나무 악보대 위에 펼쳐진 악보가 놓여 있습니다. 악보대 받침턱에 놓인 두 장의 크림색 손글씨 악보에는 회색으로 바랜 오선과 음표들이 적혀 있고, 악보대 자체는 황금 갈색 나무에 화려한 덩굴 무늬가 조각되어 있으며 아래에 넓은 받침대와 단일 기둥을 갖추고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_1" Language="ko_KR">
+      <Text>미라화된 고양이가 똑바로 서 있습니다. 머리는 뾰족한 귀를 가진 도금 청동 고양이 얼굴이고, 몸통은 갈색 리넨 띠를 엇갈리게 감아 싸여 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_2" Language="ko_KR">
+      <Text>부서진 회색 돌 서판 조각이 아주 작은 쐐기 모양 설형문자 줄들로 덮여 있습니다. 표면을 가로질러 깊은 금이 가 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_3" Language="ko_KR">
+      <Text>길고 가는 창이 가느다란 나무 자루와 좁은 나뭇잎 모양의 철제 창촉을 갖추고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_4" Language="ko_KR">
+      <Text>황동 마감이 된 두 나무 막대 사이에 두루마리가 펼쳐져 있습니다. 옅은 양피지를 가로질러 빛바랜 손글씨 줄들이 이어져 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_5" Language="ko_KR">
+      <Text>어두운 갈색 나무로 된 타원형 가면이 가늘게 찢어진 눈, 긴 코, 치아를 드러낸 작은 입을 가지고 있습니다. 꼭대기에서 두 개의 짧은 뿔이 솟아 있고, 양쪽 가장자리를 따라 흰 삼각형 줄이 이어집니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_6" Language="ko_KR">
+      <Text>어두운 적갈색의 높고 가느다란 점토 암포라가 목에서 어깨로 휘어지는 작은 손잡이 두 개를 갖추고 있습니다. 아래로 갈수록 뾰족한 바닥으로 좁아집니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_7" Language="ko_KR">
+      <Text>부서진 회반죽 판 위에 바닥 모자이크 조각이 놓여 있습니다. 크림색, 갈색, 검은색 작은 타일들이 눈썹과 얼굴 일부를 갖춘 한쪽 눈을 이루고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_8" Language="ko_KR">
+      <Text>긴 장대 무기인 도금된 미늘창이 한쪽에 초승달 모양 도끼날을 달고 있습니다. 꼭대기에서는 창촉이 솟아 있고, 도끼날 뒤쪽에서는 굽은 갈고리가 돌출되어 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_9" Language="ko_KR">
+      <Text>둥근 청동 방패가 세월을 거치며 초록빛으로 변했습니다. 중앙 돌기에서 도드라진 꽃잎 무늬가 방사형으로 퍼져 나갑니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_10" Language="ko_KR">
+      <Text>황금 팔찌가 마주 보는 그리핀 머리 모양으로 양 끝이 만들어진 열린 고리 형태를 이룹니다. 말린 날개와 부리가 트인 틈에서 거의 맞닿아 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_11" Language="ko_KR">
+      <Text>높은 황동 성배가 빛이 바래고 찌그러져 있습니다. 위로 퍼진 잔 부분이 넓은 둥근 발 위에 놓인, 둥근 마디가 있는 기둥 위에 얹혀 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_12" Language="ko_KR">
+      <Text>작은 은화가 가장자리가 매끄럽게 닳아 있습니다. 앞면에는 옆모습의 두상이 희미하게 보입니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_13" Language="ko_KR">
+      <Text>길고 곧은 검이 가는 금속 진열대 위에 놓여 있습니다. 소박한 십자 코등이, 둥근 손잡이 끝, 패인 자국이 난 어두운 칼날을 갖추고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_14" Language="ko_KR">
+      <Text>강철 흉갑이 짝을 이루는 어깨 보호구와 함께 있습니다. 어두운 회색 금속판은 가슴 모양에 맞춰 성형되었고 희미한 새김 선이 표시되어 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_15" Language="ko_KR">
+      <Text>작은 황금 반지에 인장으로 쓰기 위해 평평하게 깎은 붉은 보석이 박혀 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_16" Language="ko_KR">
+      <Text>둥근 황동 아스트롤라베가 눈금과 원이 새겨진 원반 위에 투각된 회전 고리들과 곧은 지침을 갖추고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_17" Language="ko_KR">
+      <Text>작은 금화가 무광택 표면으로 닳아 있습니다. 앞면에는 십자가가 희미하게 찍혀 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_18" Language="ko_KR">
+      <Text>긴 파이크가 나무 자루 끝에 날 밑동에 작은 날개가 달린 넓고 삼각형인 철제 창촉을 갖추고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_19" Language="ko_KR">
+      <Text>거친 회반죽 위의 벽화 조각이 상단에 두루마리 모양을 이루고 있습니다. 붉은 옷을 입고 가시관을 쓴 수염 난 남자가 눈을 위로 치켜든 모습을 보여 줍니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_20" Language="ko_KR">
+      <Text>한 쌍의 황금 드롭 귀걸이가 가느다란 고리에 매달려 있습니다. 각각 면을 깎은 마름모 모양 펜던트로 끝납니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_21" Language="ko_KR">
+      <Text>키 큰 괘종시계가 어두운 갈색 나무로 조각된 함 안에 서 있습니다. 위쪽에는 둥근 문자판이 자리 잡고, 아래쪽 유리문 너머로는 시계추가 보입니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_22" Language="ko_KR">
+      <Text>접힌 오래된 신문이 세월을 거치며 누렇게 바랬습니다. 1면에는 작은 활자 단들과 사진 한 장이 보입니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_23" Language="ko_KR">
+      <Text>수발식 권총이 굽은 나무 개머리판과 닳은 황동 부속을 갖추고 있습니다. 총열과 격발 장치는 녹이 슬어 빛이 바랬습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_24" Language="ko_KR">
+      <Text>누렇게 바랜 양피지 위의 찢어진 고지도가 가장자리에서 말려 있습니다. 표면을 가로질러 희미한 해안선과 항로선들이 지나갑니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_25" Language="ko_KR">
+      <Text>황갈색 동물의 이빨이나 발톱으로 된 목걸이가 어두운 끈에 꿰어져 있습니다. 줄 가운데에는 작은 가죽 매듭이 자리 잡고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_1" Language="ko_KR">
+      <Text>황금 궤가 모서리의 고리를 통과하는 두 개의 긴 나무 채 위에 실려 있습니다. 날개 달린 두 형상이 날개를 들어 올린 채 서로 마주 보고 뚜껑 위에 무릎 꿇고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_2" Language="ko_KR">
+      <Text>둥근 황금 메달에 수염 난 남자의 얼굴이 부조로 새겨져 있습니다. 턱 부분의 타원형 창 안에 작은 어두운 털 다발이 들어 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_3" Language="ko_KR">
+      <Text>섬세하게 짠 가장자리를 가진 접힌 흰 리넨 천이 커다란 붉은 핏자국들로 흠뻑 젖어 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_4" Language="ko_KR">
+      <Text>갈색으로 바래고 가장자리가 해진 고대 파피루스 두루마리가 양쪽 말린 부분 사이로 반쯤 펼쳐져 놓여 있습니다. 펼쳐진 부분에는 희미한 글씨 줄들이 보입니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_5" Language="ko_KR">
+      <Text>옅은 회색 바위 윗면에 사람 발자국이 움푹 패여 있습니다. 주위에는 작은 돌들이 흩어져 놓여 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_6" Language="ko_KR">
+      <Text>일본도가 황금 장식이 달린 검은 옻칠 칼집에 들어 있습니다. 칼자루는 어두운 끈으로 감겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_7" Language="ko_KR">
+      <Text>두드려 만든 구리 소재의 소박하고 작은 잔이 짧은 기둥과 단순한 둥근 발 위에 얕은 그릇 부분을 갖추고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_8" Language="ko_KR">
+      <Text>경첩 달린 뚜껑이 있는 작은 도금 함이 세선 세공으로 덮여 있고 초록색 보석과 진주가 박혀 있습니다. 앞쪽에서는 붉은 보석이 걸쇠를 이루고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_9" Language="ko_KR">
+      <Text>소박한 흰 예복이 허리띠로 허리에 묶인 채 느슨하게 걸려 있습니다. 천은 낡았고 희미하게 얼룩져 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_10" Language="ko_KR">
+      <Text>갈색 사람 해골이 작은 보석들이 박힌 도금 받침대 위에 놓여 있습니다. 해골 정수리에는 둥근 구멍이 뚫려 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_11" Language="ko_KR">
+      <Text>가는 끈과 작은 황금 버클이 달린 낡은 갈색 가죽 샌들 한 켤레가 앞코를 앞으로 향한 채 나란히 놓여 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_12" Language="ko_KR">
+      <Text>긴 옅은 색 리넨 천 띠에 수염 난 남자의 얼굴과 몸의 희미한 갈색 자국이 남아 있습니다. 천에는 어두운 그을음 구멍들이 한 줄로 표시되어 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_13" Language="ko_KR">
+      <Text>갈색 비단으로 된 좁고 해진 조각들이 나란히 놓여 있습니다. 각 조각에는 어두운 글자 세로줄들이 이어져 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_14" Language="ko_KR">
+      <Text>어두운 나무로 된 작은 십자가가 황금 틀 안에 세공되어 있습니다. 똑바로 세울 수 있도록 발 아래쪽으로 뾰족한 황금 못이 뻗어 나와 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_15" Language="ko_KR">
+      <Text>붉은빛 사암으로 된 거친 직사각형 돌 블록의 가장자리가 이가 빠져 있습니다. 한쪽 끝에는 철제 고리가 고정되어 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_16" Language="ko_KR">
+      <Text>초록색 보석들이 박힌 아주 작은 황금 함이 뚜껑이 열린 채 서 있습니다. 안쪽 붉은 천 위에는 치아 하나가 놓여 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_17" Language="ko_KR">
+      <Text>커다란 황금 성물함이 뾰족한 지붕을 갖춘 교회 모양을 하고 있습니다. 측면을 따라 늘어선 아치들 안에 작은 입상 줄이 채워져 있고, 지붕에는 둥근 돌기와 보석들이 박혀 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_18" Language="ko_KR">
+      <Text>금과 유리로 된 높은 함 안의 붉은 쿠션 위에 쇠사슬이 감긴 채 놓여 있습니다. 함은 꼭대기에 작은 손잡이가 달린 등불 모양입니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_19" Language="ko_KR">
+      <Text>둥근 청동 거울이 뒷면에서 보이며, 표면은 세월을 거치며 청록색을 띱니다. 나뭇잎 모양 고리가 가운데의 도드라진 꼭지를 둘러싸고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_20" Language="ko_KR">
+      <Text>커다란 은제 솥이 무거운 손잡이 두 개를 갖추고 있습니다. 옆면을 두른 판들에는 정면을 응시하는 얼굴들과 작은 인물들이 양각되어 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_21" Language="ko_KR">
+      <Text>경사진 뚜껑을 가진 금과 파란 에나멜 소재의 작은 상자가 짧은 네 발 위에 서 있습니다. 옆면은 동물들과 날개 달린 형상 판으로 장식되어 있고, 꼭대기에는 파란 보석이 놓여 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_22" Language="ko_KR">
+      <Text>보석 박힌 황금 마감과 새겨진 테두리를 갖춘 길고 좁은 은제 함 안에 황금 끈이 감겨 들어 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_23" Language="ko_KR">
+      <Text>가운데를 함께 묶은 두 포도나무 가지가 십자가를 이룹니다. 어두운 머리카락이나 끈 가닥이 이음매를 묶고 있고, 가지 끝부분은 아래로 늘어져 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_24" Language="ko_KR">
+      <Text>철제 창촉의 끝부분이 부러져 있습니다. 철사로 감은 황금 덮개가 날의 가운데 부분을 감싸고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_ANANSI" Language="ko_KR">
+      <Text>두 개의 높은 아프리카 손북이 나란히 서 있습니다. 더 높은 북은 밧줄로 엮은 옅은 색 나무이고, 더 짧은 북은 흰 가죽 북면을 가진 적갈색이며, 둘 다 지그재그 띠 무늬가 칠해져 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_ARTHUR" Language="ko_KR">
+      <Text>높은 황금 성배가 넓은 잔 부분을 갖추고 있습니다. 빨강과 초록 보석들이 테두리와 기둥을 두르고 있으며, 화려하게 퍼지는 발 위에 서 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_BEOWULF" Language="ko_KR">
+      <Text>넓은 양날 검이 끝으로 갈수록 넓어지는 밝은 칼날을 가지고 있으며, 가죽으로 감싼 손잡이 위에 굽은 황금 십자 코등이가 자리 잡고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_HERCULES" Language="ko_KR">
+      <Text>무거운 나무 곤봉의 두꺼운 끝부분에 뼈 가시들이 빽빽하게 박혀 있고, 좁은 손잡이는 끈으로 감겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_HIMIKO" Language="ko_KR">
+      <Text>황금 머리띠가 앞쪽의 둥근 태양 원반에서 솟아오른 뾰족하고 높은 빛살 부채 장식을 받치고 있습니다. 띠와 빛살 전체에는 덩굴 선이 새겨져 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_HIPPOLYTA" Language="ko_KR">
+      <Text>어두운 갈색 가죽으로 된 넓은 벨트에 둥근 청동 원반들이 박혀 있습니다. 매듭진 가죽 끈으로 묶여 느슨하게 늘어져 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_HUNAHPU" Language="ko_KR">
+      <Text>옅은 색 천 망토가 나무 막대에 걸려 있습니다. 초록색 깃털 목걸이가 목 부분을 두르고, 천은 아래로 느슨한 주름을 이루며 떨어집니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_MAUI" Language="ko_KR">
+      <Text>나무 횃불의 묶인 머리 부분이 불꽃을 튀기며 밝은 노란 불길로 타오르고 있습니다. 손잡이에는 구슬이 달린 끈 술이 매달려 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_MULAN" Language="ko_KR">
+      <Text>갑옷 한 벌이 함께 놓여 있는데, 겹친 금속판으로 된 어두운 흉갑과 붉은 깃털 장식이 달린 둥근 투구입니다. 붉은 끈들이 갑옷 조각들을 묶고 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_OYA" Language="ko_KR">
+      <Text>단검 하나가 단일 손잡이에서 나란히 솟아오른 두 개의 강철 날을 갖추고 있습니다. 손잡이는 적갈색 끈으로 감겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_SINBAD" Language="ko_KR">
+      <Text>새겨진 초록색 판을 갖춘 4분원 모양의 황동 항해용 사분의의 모서리에서 작은 추가 달린 다림줄이 내려와 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_WUKONG" Language="ko_KR">
+      <Text>길고 어두운 봉의 양 끝이 황금 띠로 마감되어 있습니다. 한쪽 끝 근처에는 작은 고리들이 달린 붉은 끈이 묶여 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_EPIC" Language="ko_KR">
+      <Text>말려 있는 양피지 두루마리가 서 있고, 거기에 작은 류트가 기대어 있습니다. 두루마리와 현 사이에는 빛나는 음표들이 떠 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_VOIDSINGER_RELIC_1" Language="ko_KR">
+      <Text>빨판 같은 자국이 패인 굽은 회색 엄니가 보석 박힌 황금 띠로 마감되어 있습니다. 작은 고리 펜던트가 달린 무거운 철 사슬에 매달려 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_VOIDSINGER_RELIC_2" Language="ko_KR">
+      <Text>골이 진 테두리를 가진 어두운 그릇에서 두꺼운 촉수들이 돋아나 위로 솟으며 똬리를 틀고 있습니다. 같은 어두운 금속으로 된 둥근 받침대 위에 서 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_VOIDSINGER_RELIC_3" Language="ko_KR">
+      <Text>황동 모서리 장식과 유리창 뚜껑이 달린 열린 나무 상자 안에 말린 두루마리들과 낡은 책들이 들어 있습니다. 앞쪽에는 뼈 해골이 놓여 있고, 가장자리에는 따개비가 들러붙어 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_CITRUS" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 줄기에 초록색 잎이 달린 통째의 오렌지가 담겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_COCOA" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 사각형으로 금이 그어진 다크 초콜릿 바가 담겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_COFFEE" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 금속 주걱이 꽂힌 볶은 커피콩 마대 자루가 담겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_COTTON" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 흰 목화솜 세 송이가 달린 목화 가지가 담겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_DIAMONDS" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 흰빛과 푸른빛으로 반짝이는 커다란 연마 다이아몬드 한 개가 담겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_DYES" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 분홍색, 보라색, 파란색 염료가 담긴 유리병 세 개가 들어 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_FURS" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 꼬리를 치켜든 채 서 있는 주황색 여우가 들어 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_HONEY" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 벌 두 마리가 앉아 있는 황금빛 벌집 조각이 담겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_GYPSUM" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 옅은 분홍색과 흰색 결정 무더기가 담겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_INCENSE" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 작은 불꽃과 옅은 연기 가닥이 피어오르는 황동 향로가 담겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_IVORY" Language="ko_KR">
+      <Text>열린 골판지 배송 상자에서 회색 코끼리의 머리와 상아가 솟아 나와 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_JADE" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 조각된 초록색 옥 용이 담겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_MARBLE" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 곱슬머리를 한 남자의 흰 대리석 흉상이 담겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_MERCURY" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 반짝이는 액체 수은 둥근 방울 세 개가 담겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_PEARLS" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 흰 진주가 들어 있는 열린 굴 껍데기가 담겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_SALT" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 금속 뚜껑이 달린 유리 소금통이 담겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_SILK" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 보라색과 붉은색으로 풀려 나오는 비단 천 필이 담겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_SILVER" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 굽은 손잡이가 달린 매끈한 은 주전자가 담겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_SPICES" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 고추 두 개와 함께 초록색, 빨간색, 주황색 향신료 더미가 담겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_SUGAR" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 흰 각설탕이 수북이 담긴 파란 그릇이 들어 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_TEA" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 끈과 손잡이 표가 달린 종이 티백이 담겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_TOBACCO" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 갈색 담뱃잎 옆에 놓인 나무 곰방대가 담겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_TRUFFLES" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 흙 속 두 개의 어두운 송로버섯에 코를 대고 있는 분홍색 돼지 머리가 담겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_WINE" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 잎이 달린 보라색 포도 송이, 와인 병, 그리고 와인이 채워진 잔이 담겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_WHALES" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 위를 가로지르며 대왕고래 한 마리가 누워 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_AMBER" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 빛나는 주황색 호박석 덩어리들이 담겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_OLIVES" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 안에 검은 올리브 열매와 은빛 초록색 잎이 달린 올리브 가지가 담겨 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_TURTLES" Language="ko_KR">
+      <Text>열린 골판지 배송 상자 밖으로 초록색 바다거북이 기어 나오고 있습니다.</Text>
+    </Replace>
+  </LocalizedText>
+</GameData>

@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <!-- JAPANESE -->
+    <!-- Great work image accessibility descriptions (CAI). Appended to the Great Work Showcase details.
+         Keys: LOC_CAI_GWDESC_GREATWORK_<TYPE> for paintings, sculptures and relics;
+         LOC_CAI_GWDESC_GREATWORKOBJECT_WRITING / _MUSIC for the shared backgrounds;
+         LOC_CAI_GWDESC_ARTIFACT_<1-25> for the artifact textures;
+         LOC_CAI_GWDESC_GREATWORK_HERO_EPIC for the shared hero epic image;
+         LOC_CAI_GWDESC_VOIDSINGER_RELIC_<1-3> for the three Secret Societies relic icons;
+         LOC_CAI_GWDESC_PRODUCT_<RESOURCE> for the Monopolies and Corporations product icons.
+         Authoring source and rules: docs/great-work-descriptions.md. Edit there first, then mirror here. -->
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_ANGUISSOLA_1" Language="ja_JP">
+      <Text>この絵画は、イタリア・ルネサンス期の油彩画で、屋外の絨毯を掛けたテーブルの上のチェス盤を囲むアングイッソラの3人の妹たちを描いており、背後には霞んだ丘が見えます。最年長のルチアが左側に座り、ちょうど駒を取ったところで、落ち着いた様子で画面の外を見ています。右側のミネルヴァは抗議するように手を上げ、中央の末っ子エウロパはその反応を見て笑みを浮かべています。年配の侍女が右から身を乗り出して見守っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_ANGUISSOLA_2" Language="ja_JP">
+      <Text>この肖像画は、無地の灰色の背景を背に、スペイン王フェリペ2世の腰から上を描いた油彩画です。背の高い黒い帽子に黒いダブレットとマント、白いレースのひだ襟を身につけ、胸元には細い鎖で金羊毛勲章が下がっています。青白い顔と整えられた薄い色の髭は、冷静で警戒心のある表情をたたえています。片手は赤い椅子の肘掛けに置き、もう片方の手にはロザリオの珠を持っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_ANGUISSOLA_3" Language="ja_JP">
+      <Text>この肖像画は、ほぼ真っ黒な背景の前に立つ若い修道士を描いたルネサンス期の油彩画です。厚手の頭巾を肩に垂らした淡いクリーム色の修道衣をまとい、腰には縄を締めています。頭は短く剃り上げられ、顔立ちは穏やかで若々しく、視線は画家ではなく右の方へ向いています。両手は前で組まれており、小さな十字架の付いた長いロザリオがその手から垂れ下がっています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_BEHZAD_1" Language="ja_JP">
+      <Text>この細密画は、ティムールの征服を記録した年代記に基づくペルシャ写本の1ページで、上下に書の欄が設けられています。ティムール軍とエジプトのスルタン軍による密集した騎兵戦が画面いっぱいに描かれ、赤、青、金の鎧をまとった騎馬武者たちが槍や弓を構え、岩や小さなオレンジの木が点在する緑の野を駆け抜けています。青い空の下、上部ではラッパ吹きや太鼓打ちが馬を進め、両側には旗が掲げられています。下の四隅には倒れた兵士や馬が横たわっています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_BEHZAD_2" Language="ja_JP">
+      <Text>この細密画は、サアディーの詩集「果園」に基づくペルシャ写本の1ページで、ヨセフとポティファルの妻の物語をペルシャ風に語ったユースフとズライハーの逸話を描いています。宮殿は平面的な部屋や階段を高く積み重ねたように描かれ、あらゆる面に青いタイル装飾と書の帯が施されています。上階に近い一室では、オレンジ色の衣を着たズライハーが寝台から身を乗り出し、緑色の衣を着たユースフのマントをつかもうとしていますが、頭部に燃える光輪をまとったユースフは身をひねって逃れています。まばゆい建築に比べ、人物は小さく描かれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_BEHZAD_3" Language="ja_JP">
+      <Text>この細密画は、花々が散らばる濃い緑の地上を舞台に、庭園で開かれた王の謁見を描いたペルシャ写本の1ページです。ティムールは青と白のドーム型天幕の下で低い玉座に足を組んで座り、淡い緑色の長衣と王冠を身につけています。色とりどりの長衣を着た廷臣たちがその周りに立ち、侍従たちが下方で控えています。左上では2人の男が革紐につながれた狩猟用のチーターの傍らに座り、天幕の背後には花を咲かせた木がそびえています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_BOSCH_1" Language="ja_JP">
+      <Text>この三連祭壇画は、つなぎ合わせた3枚の板に描かれた初期ネーデルラント絵画の油彩で、何百もの小さな人物像であふれています。左のパネルは緑豊かな楽園を描き、ピンク色の噴水のそばで神がエヴァをアダムに引き合わせています。中央のパネルは明るい庭園で、裸の人々の群れが巨大な果実や奇妙なピンク色の建造物の間で戯れています。暗い右のパネルは燃える都市に照らされた地獄で、空洞の胴体を持つ樹木人間や鳥の頭をした怪物が責め苦を取り仕切っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_BOSCH_2" Language="ja_JP">
+      <Text>この三連祭壇画は、左にエデン、中央に最後の審判、右に地獄を描いた初期ネーデルラント絵画の油彩です。左ではエヴァが創造され、誘惑を受けて追放される一方、反逆した天使たちが上空で光を放つ神のもとから墜落しています。中央ではキリストがわずかな青空の中に座し、その下には暗く焼け焦げた大地が広がり、群がる悪魔たちが罪人たちを焼き、槍で突き、責め立てています。右のパネルは悪魔が支配する燃え盛る地獄の光景です。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_BOSCH_3" Language="ja_JP">
+      <Text>この三連祭壇画は、地獄へ向かって転がり進む巨大な干草車という一つの主題を軸に構成された初期ネーデルラント絵画の油彩です。中央のパネルでは教皇や王、農民の群衆が干草を奪い合うなか、悪魔たちが車を前へ引き、車の上では恋人たちが音楽を奏で、上空の雲には小さなキリストの姿が見えます。左のパネルはアダムとエヴァの創造と追放を、右のパネルは悪魔たちが塔を築く燃え盛る地獄を描いています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_CASSATT_1" Language="ja_JP">
+      <Text>このパステル画は、黄色と緑の伸びやかで輝くような筆触で描かれた印象派の習作で、劇場の桟敷席に座るカサットの姉リディアを捉えています。彼女は赤いビロード張りの手すりに組んだ腕を載せて身を乗り出し、淡い色の夜会服から裸の肩をのぞかせています。赤みがかった髪はまとめ上げられ、ほのかな笑みを浮かべて顔を横に向けています。背後の上隅にはまばゆいシャンデリアと鏡が掛かっています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_CASSATT_2" Language="ja_JP">
+      <Text>この絵画は、母と子を上から見下ろした構図で描いた印象派の油彩画です。女性は緑、ピンク、白の縞模様のドレスを着て裸の幼児を膝に抱え、片腕で抱き寄せながらもう片方の手で白いたらいの水を使って子供の足を洗っています。白いタオルに包まれた子供も女性と一緒に下の水を見つめています。周囲の空間には花柄の水差しと模様入りの絨毯が描かれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_CASSATT_3" Language="ja_JP">
+      <Text>この絵画は、素早い筆致で仕上げられた印象派の油彩画で、明るい部屋でお茶を飲むカサットの姉リディアを描いています。彼女は暗い縞模様の肘掛け椅子に横向きに座り、ピンク色のドレスと、襟元に白い毛皮の縁取りがあるボンネットを身につけています。手袋をはめた両手で、金縁のカップとソーサーを口元へ運んでいます。背後には淡い色の壁を背に、白いヒヤシンスを植えた緑色の鉢が置かれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_COLLOT_1" Language="ja_JP">
+      <Text>この胸像は、コローの夫である画家ピエール・エティエンヌ・ファルコネの石膏による肖像で、肩の下で切り取られ、丸い黒い台座に載せられています。髪は耳元までゆるやかに垂れ、簡素に折り返された上着の下には開いたシャツの襟が見えます。頭部はわずかに横を向き、まっすぐでやや用心深い眼差しを向けており、造形は柔らかく生き生きとしています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_COLLOT_2" Language="ja_JP">
+      <Text>この胸像は白大理石で彫られており、左向きの横顔でロシアのエカチェリーナ2世を表しています。髪は額から滑らかに後ろへ撫でつけられ、頭頂部からは長いヴェールがゆるやかなひだをなして肩の上に垂れています。顔立ちは落ち着いてわずかに微笑み、引き締まった顎と真っ直ぐな鼻筋を備えています。胸像は肩の下で終わり、小さな円形の台座に載っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_COLLOT_3" Language="ja_JP">
+      <Text>この胸像は白大理石で彫られており、頭をわずかに横へ向けた駐露イギリス大使の娘マリー・カスカートを表しています。髪は後ろでまとめられて肩の後ろへ垂れる軽やかな頭巾に覆われ、穏やかな顔には控えめで内気な笑みが浮かんでいます。胸像は丸い台座の上で滑らかな弧を描く胸部で終わっており、彫りは滑らかで繊細です。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_DONATELLO_1" Language="ja_JP">
+      <Text>この彫像は、フィレンツェのオルサンミケーレ教会の壁龕のために彫られた初期イタリア・ルネサンスの大理石像で、福音書記者聖マルコの単独の立像です。深いひだをなして垂れる長い衣をまとい、片足に重心を預けながら閉じた書物を腰に抱えています。高い額の下に重厚で思慮深い表情をたたえ、像は飾りのない低い台座の上に立っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_DONATELLO_2" Language="ja_JP">
+      <Text>この彫像は、ここでは台座なしで示されており、ガッタメラータの通称で知られた傭兵隊長エラスモ・ダ・ナルニの青銅製騎馬記念像です。鎧をまとった指揮官は、片方の前脚を上げて歩み出す重厚な軍馬に落ち着いてまたがっています。右手で指揮杖を前方に掲げ、腰には長い剣を佩いています。これは古代ローマ以来初めて鋳造された大型の青銅製騎馬像です。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_DONATELLO_3" Language="ja_JP">
+      <Text>この彫像は、暗色の四角い台座の上に立つ、まさに斬首を行おうとする瞬間のユディトを表した青銅製の群像です。ヴェールをかぶり厚手の衣をまとった女傑が、足元のクッションにぐったりと崩れ落ち片脚を投げ出した酔ったアッシリアの将軍ホロフェルネスの上に立ちはだかっています。彼女は片手で彼の髪をつかみ、もう片方の手で湾刀を高く振り上げて今にも斬りつけようとしています。風化した暗い青銅が、人物像に厳粛で記念碑的な威厳を与えています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_EOP_1" Language="ja_JP">
+      <Text>この絵画は、縦に細長い朝鮮の淡彩水墨の掛軸で、互いに自分が最年長だと自慢し合う三人の老人の中国故事を描いています。青やオレンジ色の衣をまとった白髭の三人の長老が、渦巻く雲海を見下ろす岩棚の上で小さな鹿の傍らに立って語り合っています。背後には青い色味を帯びた険しい峰々がそびえ、岩棚の下には松の木が広がり、左下のはるか下方には小さな東屋が見えます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_EOP_2" Language="ja_JP">
+      <Text>この絵画は、絹本着色の縦長の朝鮮の掛軸の一部です。誇らしげな雄鶏が横向きに立ち、鮮やかな赤いとさかと肉垂、金茶色の首の羽根、そしてつややかな黒い羽が長く流れる尾を見せています。その足元には淡い色の雌鶏が立ち、左上では墨の滲みで描かれた岩から小さな蜘蛛が糸にぶら下がっています。素地の黄褐色の絹に対して、筆致は素早く生き生きとしています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_EOP_3" Language="ja_JP">
+      <Text>この絵画は、絹本着色の縦長の朝鮮の掛軸の下半分です。髭を生やし黒い帽子と灰青色の衣をまとった体格の良い笑顔の馬丁が2頭の馬の間に立ち、一方の馬勒を握っています。手前の馬は白斑のあるがっしりした黄褐色の小馬で、左側ではそれより毛色が濃く毛深い馬が後ろに控えています。無地の黄褐色の絹を背景に、馬たちは厚みと量感のある体躯で描かれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GIL_1" Language="ja_JP">
+      <Text>この絵画は、何もない茶色の壁を背に寄り添って座る3人の若い女性を描いたインド近代の油彩画です。左の娘は淡い緑色のショールに包まれ、奥の娘はオレンジがかった赤、右の娘は深い深紅の布をまとい、黒い髪は覆いの下に後ろでまとめられています。3人とも膝の上に手を置き、静かで諦観した面持ちで視線を下や横へ落としています。人物は力強い色彩の広く平らな面へと単純化されています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GIL_2" Language="ja_JP">
+      <Text>この絵画は、温かみのある土色の茶や赤を基調とし、婚礼の日に支度を整えられる若い花嫁を描いたインド近代の油彩画です。肌が白く肩を出した花嫁が黒い髪をほどいて中央に座り、左側の女性がその髪をとかし、右側の緑のブラウスを着た女性が小さな鉢を差し出しています。2人の子供が見守り、床には2つの赤い素焼きの壺が置かれています。丸みを帯びて単純化された人物表現は、インドの壁画を思い起こさせます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GIL_3" Language="ja_JP">
+      <Text>この自画像は、18歳頃のアムリタ・シェール＝ギルを腰から上、厳密な左向きの横顔で描いた近代の油彩画です。暗い色の髪の上に鮮やかな黄色のベレー帽をかぶり、輪のイヤリングと赤い口紅をつけ、襟ぐりの深い濃紺のドレスを着ています。手の傍らに小さな真鍮の鉢を置いたテーブルに寄りかかっています。背景は灰色、青、緑の筆致が入り混じったまだらの地で、その表情は冷静で落ち着き払っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GOGH_1" Language="ja_JP">
+      <Text>この絵画は、ファン・ゴッホが南フランスのサン＝レミの療養院に滞在していた時期に描かれたポスト印象派の油彩画で、近代美術において最も広く知られた作品の一つです。うねる夜空が画面の大半を占め、星々は光の輪の中で輝き、渦を巻く気流が中央を横切り、右上には黄色い月が光っています。左端には暗い糸杉が炎のように立ち上がり、丘の下には尖った教会の尖塔を持つ小さな村が眠っています。あらゆる形が青と黄色の厚く曲がりくねった筆致で築かれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GOGH_2" Language="ja_JP">
+      <Text>この絵画は、アルルのフォルム広場にある夜のカフェテラスを描いたポスト印象派の油彩画で、内側から光り輝く黄色い日よけとランプに照らされています。日よけの下の丸テーブルには小さな人々が座り、白い服の給仕がその間に立ち、奥の暗い青い通りでは数人が歩いています。屋根の上の深い青空には大きな黄色い星々が散りばめられています。この絵では黒が一切使われず、冷たい青に対する温かい黄色だけで構成されています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GOGH_3" Language="ja_JP">
+      <Text>この絵画は、アルルの深夜営業の店であるカフェ・ド・ラ・ガールの店内を、激しくぶつかり合う色彩で描いたポスト印象派の油彩画です。血のように赤い壁と緑の天井が黄色い木の床に迫り、4つの吊りランプが渦巻く黄色い筆致の光輪をまとって燃えるように輝いています。中央を緑色のビリヤード台が占め、その傍らに淡い色のスーツを着た店主が立ち、壁際のテーブルでは数人の客がぐったりと身を委ねています。奥の壁の時計は深夜零時過ぎを指しています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GRECO_1" Language="ja_JP">
+      <Text>この板絵は、エル・グレコがまだクレタ島で活動していた頃に明るいヴェネツィア派風の様式で描かれた、初期の小さなテンペラ画です。高い柱の間に聖母マリアが幼子イエスを膝に抱いて座り、その前に三人の王が集っています。金色の衣をまとった一人がひざまずいて幼子の手を取り、別の一人が聖杯を持って身を乗り出し、右では赤いマントを着た浅黒い肌の王が頭を垂れています。背後では雲の浮かぶ空の下、騎手を乗せたラクダと馬が控えています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GRECO_2" Language="ja_JP">
+      <Text>この祭壇画は、トレドのサント・ドミンゴ・エル・アンティグオ教会のために描かれた高さ4メートルのスペイン・ルネサンス期の大型油彩画で、天へと引き上げられる聖母マリアを表しています。上半分では、赤いドレスと翻る青いマントをまとった聖母が淡い三日月の上に立ち、天使や翼のある智天使の頭部に取り囲まれながら両腕を広げて昇っていきます。下方では、十二使徒が空になった石の墓の周りに群がり、驚きの身振りで上を指し示しています。人物像は引き伸ばされ、色彩は冷たく発光するような輝きを帯びています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GRECO_3" Language="ja_JP">
+      <Text>この絵画はスペイン・ルネサンス期の油彩画で、西洋美術における最も初期の純粋風景画の一つであり、最も暗い作品の一つでもあります。激しい嵐の空の下、右側の灰色の岩山の上にスペインの都市トレドがそびえ、大聖堂の尖塔とアルカサル要塞が不気味な白い光に照らされています。緑の丘がアーチ橋の架かる川へと下り、岸辺には小さな建物が点在しています。画面全体が深い緑、青みがかった黒、冷たい白で描かれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HOKUSAI_1" Language="ja_JP">
+      <Text>この版画は「富嶽三十六景」連作の一枚で、日本美術で最も有名な作品です。濃紺の巨大な波が左側から立ち上がり、画面全体を覆うように巻き込みながら、波頭が白い泡の爪のような先端となって砕け散っています。その下の波の谷間を、漕ぎ手を満載した3隻の細長い和船が進んでいます。はるか彼方の中央には、雪を頂いた富士山の円錐形の姿が小さく見えています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HOKUSAI_2" Language="ja_JP">
+      <Text>この版画は、柔らかな青と緑、そしてピンク色で夜明けの諏訪湖を描いた日本の木版画です。手前の岩場から暗くねじれた枝を持つ2本の高い松が伸び、藁葺き屋根の小さな祠を覆っています。その向こうには淡い湖面が広がり、村々と青い山並みが続く対岸へと至ります。左手の水面を小さな帆掛け舟が横切り、遠い地平線上には富士山の白い頂がのぞいています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HOKUSAI_3" Language="ja_JP">
+      <Text>この版画は、「赤富士」とも呼ばれる、初秋の光を受けて赤く輝く富士山を描いた日本の木版画です。山は画面の右3分の2にわたって広くなだらかな円錐形にそびえ、山肌は温かみのある赤茶色で、山頂には白い雪の筋が残っています。裾野には濃い緑色の森林の帯が横たわっています。濃い青空には、白い小さな雲の列が平らな筋となって浮かんでいます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KANDINSKY_1" Language="ja_JP">
+      <Text>この絵画は、カンディンスキーがバウハウスで教鞭をとっていた時期に制作された、具象物を一切含まず幾何学図形のみで構成された抽象油彩画です。円や三角形、市松模様、長い直線が、淡いクリーム色の地の上を浮遊しながら交差しています。左上の赤い光輪をまとった大きな黒と紫の円が最も重い形をなし、その傍らの赤い円板や下方の小さな青と黄色の円と均衡を保っています。色彩は明快で鮮やかであり、形は空間に無重力で浮かんでいるように見えます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KANDINSKY_2" Language="ja_JP">
+      <Text>この絵画は、カンディンスキーが抽象絵画へ転じる前に描かれた初期の油彩画で、後に彼がミュンヘンで創設したグループ「青騎士」の名前の由来となりました。青いマントをまとった小さな騎手が白い馬に乗り、なだらかな緑の草原を前傾姿勢で疾走しています。背後の丘の上には錆色や金色に色づいた秋の木々が立ち、2つの白い雲が浮かぶ青空が広がっています。絵具が厚い点描のように置かれているため、野原は静止しているのではなく揺らめくように見えます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KANDINSKY_3" Language="ja_JP">
+      <Text>この絵画は、「モスクワI」の別題でも知られる、カンディンスキーの故郷モスクワを描いた半抽象的な油彩画です。光り輝く中心の周りで街の色彩豊かな断片が転がり回るように配され、暗い窓を持つ白い宮殿や赤と緑のタマネギ型ドーム、虹、そして小さく描かれた散歩する男女が見えます。小さな黒い鳥の群れが青、ピンク、黄色の空に飛び散っています。街全体が傾き、まるで夢の中で見ているかのように回転しています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KAUFFMAN_1" Language="ja_JP">
+      <Text>この肖像画は、ローマ郊外の木立を舞台に、アンナ・マリア・ジェンキンスと、この街の美術商であった叔父のトーマス・ジェンキンスを描いた新古典主義の油彩画です。彼女は左側に立ち、ピンクの飾り帯を締めた流れるような白いドレスとつばの広い白い帽子を身につけ、白いヒルガオの花の枝を掲げています。彼は暗い色のコートと淡い半ズボン姿で彼女の傍らの木にもたれて座り、片手で帽子を持ち上げ、もう片方の手で白黒の犬を撫でています。背景には遠くの丘とコロッセオが広がっています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KAUFFMAN_2" Language="ja_JP">
+      <Text>この肖像画は、近代美術史学を確立したドイツの学者ヨハン・ヨアヒム・ヴィンケルマンを描いた新古典主義の油彩画です。ゆったりとした灰色のコートにからし色のスカーフを巻いて机の前に座り、開いた本の上に両手を重ね、指の間に羽根ペンを軽く挟んでいます。ちょうど執筆の途中でふと思案が浮かんだかのように、顔を横に向けています。無地の暗い背景の中から、彼の顔と手元に温かな光が差し込んでいます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KAUFFMAN_3" Language="ja_JP">
+      <Text>この肖像画は、抒情詩のミューズに扮したイギリスの歌手サラ・ハロップを描いた新古典主義の油彩画です。バラ色のピンクのドレスを着て肩に緑のスカーフを掛け、粉を振った髪に小花の花冠を載せて、穏やかに画面の外を見つめています。片腕を金めっきの竪琴に預け、もう片方の手には巻いた楽譜を持っています。背景には嵐めいた空と、滝のある暗い木立の崖が描かれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KLIMT_1" Language="ja_JP">
+      <Text>この絵画は、クリムトの最も有名な作品であり、金箔を重ねたウィーンのアール・ヌーヴォー様式の油彩画です。花咲く草原の上で一組の男女が抱擁してひざまずき、男性は目を閉じて顔を上げた女性の頬に口づけしようと身をかがめています。二人の体は一つの黄金色のマントに溶け合い、男性側には黒と白の長方形、女性側には鮮やかな色の円形の文様が施されています。背後には平面的で煌めく金の地が広がっています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KLIMT_2" Language="ja_JP">
+      <Text>この絵画は、オーストリアのアッター湖畔にある屋敷カンマー城へと続く並木道を描いた正方形の油彩風景画です。青みがかった灰色のねじれた幹を持つ高い木々が舗装された道の両側に並び、頭上で枝を交えているため、濃い緑の葉の天蓋が画面のほぼ全体を覆っています。並木道の突き当たりには赤い屋根の黄色い屋敷が建っています。木々の葉は、緑、青、黄色の無数の小さな点描で描かれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KLIMT_3" Language="ja_JP">
+      <Text>この絵画は、地面がまったく見えないほど花々で埋め尽くされた田舎の庭を描いた正方形の油彩画です。広い灰緑色の葉を付けた背の高いヒマワリが右側に伸び、その頂で黄色い花首を垂れています。その下や周囲には、赤、ピンク、青の花々の塊が広がり、紙吹雪のように緑の上に散りばめられています。この絵には空も地平線もなく、端から端まで花だけが続いています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KOBER_1" Language="ja_JP">
+      <Text>この肖像画は、赤いカーテンの前にまっすぐ立つポーランドおよびスウェーデンの3歳の王女アンナ・マリア・ヴァーサを描いたルネサンス期の宮廷油彩画です。彼女は赤と金の刺繍が入った銀白色のドレスと高い白いひだ襟を身につけ、金髪に宝石の付いた帽子をかぶり、鎖に下げた宝石入りの重厚な金の十字架を着けています。小さな片手には畳んだハンカチを持っています。上の隅にはラテン語の銘文で彼女の名前、称号、年齢が記されています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KOBER_2" Language="ja_JP">
+      <Text>この肖像画は、ポーランドおよびスウェーデンの王ジグムント3世ヴァーサの膝から上を描いたルネサンス期の公式油彩画です。彼は黒いダブレットと高く尖った白いひだ襟を身につけ、宝石の飾りが付いた黒い帽子をかぶり、肩には斑点のあるオオヤマネコの毛皮のマントを羽織っています。片手を赤い布の掛かったテーブルに置き、もう片方の手で剣の柄を握っています。暗い背景の左側、彼の背後に赤いカーテンが掛かっています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KOBER_3" Language="ja_JP">
+      <Text>この肖像画は、喪服を着た高齢のポーランド女王アンナ・ヤギェウォを描いたルネサンス期の油彩画です。彼女は簡素な黒いドレスの上に、頭から腰の下まで垂れる長い白いヴェールをまとい、顎と喉元には白い帯布を巻いています。胸元には長い鎖で金の十字架が下がり、片手には小さな書物を持っています。右上では緑と金の錦のカーテンが引き開けられています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_LEWIS_1" Language="ja_JP">
+      <Text>この彫像は、死の直後のクレオパトラを表した等身大の白大理石像です。肘掛けがスフィンクスの頭部に彫られた玉座に座り、体は後ろに崩れ落ち、目を閉じた頭部は横へ傾いています。片方の胸をあらわにしたひだのある衣をまとい、額にコブラの飾りが付いた王家の頭飾りを着けています。片手は膝の上で力なく休み、もう片方の手は玉座の肘掛けから垂れ下がっています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_LEWIS_2" Language="ja_JP">
+      <Text>この彫刻は、ロングフェローの詩に登場する若いアメリカ先住民の男女、ハイアワサとミネハハが並んで立つ姿を刻んだ小さな白大理石の群像です。男性は羽根飾りの頭飾りと房飾りの付いたチュニックを身につけ、女性は鉢巻きをし、短いドレスの上にショールをまとっています。二人は中央で手を取り合い、静かな笑みを浮かべて互いに顔を見つめ合っています。像は円形の台座の上に立っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_LEWIS_3" Language="ja_JP">
+      <Text>この彫像は、追放された後に荒野で一人たたずむ聖書の婢女ハガルを表した白大理石像です。彼女は胸の前で両手を固く組み、長い髪を肩に垂らしたまま祈るように顔を上げています。衣は片肩から滑り落ち、重いひだをなして裸足まで垂れています。足元の台座の上には、空になった水差しが倒れて転がっています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_MICHELANGELO_1" Language="ja_JP">
+      <Text>このフレスコ画は、ヴァティカンのシスティーナ礼拝堂の天井画で最も有名な場面であるアダムの創造です。左側では裸体のアダムが緑の土手に横たわり、片腕を右に向かって力なく伸ばしています。淡い衣を着て髭を蓄えた老人の姿の神が、天使たちで満ちた翻る赤いマントの内側に包まれて右から勢いよく現れ、人差し指を差し伸べています。画面の中央で二つの指先が触れ合う寸前になっています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_MICHELANGELO_2" Language="ja_JP">
+      <Text>この彫像は、高さ5メートルを超える巨大な白大理石のダヴィデ像で、ゴリアテとの戦いを前に裸体で警戒する姿を表しています。右脚に重心を置いて立ち、眉をひそめた油断のない眼差しで頭を鋭く左へ向けています。左肩には投石紐を掛け、下ろした右手には石を握っています。像は飾りのない低い台座の上に単独で立っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_MICHELANGELO_3" Language="ja_JP">
+      <Text>この彫刻は、キリストの亡骸を膝の上に横たえて座る聖母マリアを表した白大理石の群像です。彼女は頭を垂れた若い女性として表され、片手でキリストの肩を支え、もう片方の手を受け入れの身振りで外へ向けて開いています。彼女の衣は深いひだとなって流れ落ち、ほぼ裸で力なく横たわるキリストの体を支えています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_MONET_1" Language="ja_JP">
+      <Text>この絵画は、ジヴェルニーにあるモネの睡蓮の池を真上から見下ろした構図の大型の印象派油彩画で、岸辺も空も描かれていません。平らなスイレンの葉の群れが青緑色と青色の水面を漂い、その間に数輪のピンク色の花と1輪の白い花が浮かんでいます。水面には背の高い草や木々が緑と金のゆるやかな筋となって映り込んでいます。筆致は柔らかくぼかされており、すべてが水面の上に浮かび上がっているように見えます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_MONET_2" Language="ja_JP">
+      <Text>この絵画は、夜明けのル・アーヴルの港を描いた油彩画で、その題名が印象派運動の名前の由来となりました。灰青色の霧の中に小さなオレンジ色の太陽が浮かび、水面へ途切れ途切れのオレンジ色の光の筋を落としています。手前には2隻の小さな暗い手漕ぎ舟が漂い、背後では港のマストやクレーン、煙を吐く煙突が霞の中に溶けています。画面全体が青、灰色、ピンクの素早く薄い筆触で描かれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_MONET_3" Language="ja_JP">
+      <Text>この絵画は、ジヴェルニーのモネの自宅近くの夏の草原に立つ一つの丸みを帯びた干し草の山を描いた印象派の油彩風景画です。その背後に赤いヒナゲシの広い野原が広がり、赤い屋根の農家群と濃い緑の木々の密な並木へと続いています。木々の向こうでは、低い丘が霞んだピンクとラベンダー色の空へと溶け込んでいます。絵具は柔らかな点描で置かれ、草や花、木々の葉が溶け合うように描かれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_ORLOVSKY_1" Language="ja_JP">
+      <Text>この彫像は、ここでは台座なしで示されており、1812年にナポレオンに対するロシア軍を率いた元帥ミハイル・クトゥーゾフの青銅像です。肩章付きの軍服をまとい、片肩に長いマントを掛けて立ち、右手で指揮杖を高く掲げています。左手は体側に下ろした剣を握っています。青銅は経年により濃い緑色に変化しています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_ORLOVSKY_2" Language="ja_JP">
+      <Text>この彫刻は、ここでは単体で示されており、サンクトペテルブルクの宮殿広場に立つ高い花崗岩の円柱の頂を飾る青銅の天使像です。天使は大きな羽毛の翼を後ろに畳んで立ち、片手で高い十字架を持ち、もう片方の手で天を指し示しています。天使の足元では十字架の下に蛇が踏み砕かれており、像の頭部はそれを見下ろすように傾いています。像全体が金色に仕上げられています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_ORLOVSKY_3" Language="ja_JP">
+      <Text>この胸像は、古代ローマの統治者を模した様式でロシア皇帝アレクサンドル1世を表した白大理石の肖像です。短く巻いた髪の上に月桂冠を載せ、髭を剃った顔には穏やかでかすかな笑みが浮かんでいます。肩の鎧の上には重いマントが掛けられ、胸の前でまとめられています。胸像は小さな円形の大理石の台座に載っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_REMBRANDT_1" Language="ja_JP">
+      <Text>この肖像画は、石造りの戸口に立つ裕福なアムステルダムの行政官アンドリース・デ・グラーフの全身を描いたオランダ黄金時代の油彩画です。幅広で平らな白い襟とつばの広い帽子を備えた全身黒ずくめの装いで、長い金髪が肩までゆるやかに垂れています。片手を腰に当て、腕にはマントが掛かり、足元の床には片方の手袋が落ちています。背後の淡い石壁には温かな光が差し込んでいます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_REMBRANDT_2" Language="ja_JP">
+      <Text>この肖像画は、アムステルダムの若い女性アガサ・バスを描いたオランダ黄金時代の油彩画で、画面の縁に沿って描かれた木製の額縁の内側に立つ姿で表されています。彼女は金の刺繍が入った胴衣の黒いドレスと広い白いレースの襟を身につけ、首元には真珠を着けています。片手には畳んだ扇を持ち、もう片方の手は親指が絵の外へ突き出すように額縁の縁に掛けられています。暗い背景の中から青白い顔がまっすぐこちらを見つめています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_REMBRANDT_3" Language="ja_JP">
+      <Text>この絵画は、天使がアブラハムによる息子の生贄を止める瞬間を描いた劇的なバロック期の油彩画です。髭を蓄えた老父が少年の顔を片手で押さえるなか、その手から叩き落とされた輝くナイフが空中に舞っています。天使は左上から舞い降り、片手でアブラハムの手首をつかみ、もう片方の手を上げています。手前の祭壇には縛られて裸のイサクが横たわり、暗い岩場の風景の中でその体が光に照らされています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RUBLEV_1" Language="ja_JP">
+      <Text>このイコンは、ウラジーミルの生神女就寝大聖堂のために描かれた、木の板に卵テンペラを用いたロシアの聖像画です。大天使ガブリエルが金の翼を持ち青緑色の長衣をまとって左から大股で歩み寄り、片手に杖を持ち、もう片方の手をマリアに向けて上げています。マリアは右側で濃い桜色のマントを着てベンチに座り、赤い糸の束を手にしてガブリエルの方へ顔を向けています。背後には屋根同士の間に赤い布を張り渡した淡い色の塔が建っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RUBLEV_2" Language="ja_JP">
+      <Text>このイコンは、ウラジーミルの生神女就寝大聖堂のために描かれた、高さ3メートルを超える木の板にテンペラを用いた大型のロシア聖像画です。中央に金色の衣をまとったキリストが座し、片手を祝福の形に上げ、膝の上には開いた書物を置いています。その背後では光の赤い菱形がかすかな天使たちの姿で満たされた濃い緑色の楕円に重なり、色あせた四隅には四人の福音書記者の象徴が描かれています。絵具の大半が薄れており、人物像は淡い霞を通して浮かび上がっています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RUBLEV_3" Language="ja_JP">
+      <Text>このイコンは、ウラジーミルの生神女就寝大聖堂のために描かれた、木の板にテンペラを用いたロシアの聖像画です。上部ではキリストが丸い青い光の円盤の中に座し、天使たちがそれを淡い金色の地の上へと持ち上げています。中央には暗い赤色のマントを着たマリアが胸の前に両手を上げて立ち、その両脇で白い衣の2人の天使が上を指しています。両側には色とりどりの衣を着た6人ずつの使徒が集い、上を見上げる者もいれば互いに顔を向け合う者もいます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_SAMOSTRZELNIK_1" Language="ja_JP">
+      <Text>この肖像画は、クラクフ司教ピョートル・トミツキの全身を描いたポーランド・ルネサンス期の板絵です。彼は背の高い白いミトラと赤と金の錦織のコープを身につけ、金めっきの司教杖と開いた書物を手にしています。緑の模様入りの垂れ幕を背に小さな天使を伴った金めっきのアーチが彼を縁取り、右下にはテーブルの上に二つ目のミトラと赤い帽子が置かれています。硬直した体つきに比べ、顔はより入念に描かれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_SAMOSTRZELNIK_2" Language="ja_JP">
+      <Text>この細密画は、花模様の枠の内側に鮮やかな色彩と金で描かれた、グニェズノ大司教列伝の彩飾写本からの全ページ挿絵です。中央にはポーランドの守護聖人である聖スタニスワフが金色の祭服と宝石入りのミトラをまとって立ち、手に司教杖を持ち、肩の傍らには2人の天使がいます。その左にはピョートル・トミツキ司教が、右にはポーランドの白鷲が描かれた赤い旗の傍らにジグムント1世がひざまずいています。下方の草葉の中には2つの紋章が掛かっています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_SAMOSTRZELNIK_3" Language="ja_JP">
+      <Text>この細密画は、花模様の枠の内側に色彩と金で描かれた王の時禱書の1ページです。赤いドレスと青いマントを着たマリアが足元に三日月を踏み、燃えるような金色の後光の中に立ち、2人の天使がほどいた金髪の上に王冠を降ろしています。彼女は腕に裸の幼子キリストを抱いています。右下では赤い衣をまとったジグムント1世が、ポーランドの白鷲を記した盾の上でひざまずいています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_TITIAN_1" Language="ja_JP">
+      <Text>この祭壇画は、ヴェネツィアのフラーリ聖堂の主祭壇のために描かれた、上部が丸みを帯びた高さ約7メートルの巨大なルネサンス期の板絵油彩です。中央では赤いドレスと青いマントを着た聖母マリアが雲の塊に乗って昇り、両腕を大きく広げて天へ顔を上げています。小さな天使たちの輪が彼女を黄金の輝きの中へと運び上げ、その上方では父なる神が舞っています。下方では赤と緑の衣を着た使徒たちが集い、驚嘆して上へ手を伸ばしています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_TITIAN_2" Language="ja_JP">
+      <Text>この絵画は、人物を半身に近い大きさで描いたヴェネツィア・ルネサンス期の油彩画です。豊かな赤いドレスにゆったりとした白い袖を着けたサロメが大きな盆を腰に抱え、その上には洗礼者ヨハネの切り落とされた首が載っています。彼女は落ち着いた表情で下と横の方を見つめています。左からは侍女が彼女を見上げ、右上の壁の上には翼を持つ小さな子供が腰掛けています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_TITIAN_3" Language="ja_JP">
+      <Text>この肖像画は、ミュールベルクでの勝利の後、夕暮れ時に暗い森から馬で進み出る皇帝カール5世を描いたヴェネツィア・ルネサンス期の大型油彩画です。磨き上げられた板金鎧に身を包み、胸に赤い飾帯を掛けた彼が黒い馬に背筋を伸ばしてまたがり、右手で長い槍を前方に構えています。馬は赤と金の馬衣を着け、片方の前脚を上げて歩み出しています。右側では低い川沿いの風景の上で灰色の雲間から淡い夕焼けが差し込んでいます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_TOHAKU_1" Language="ja_JP">
+      <Text>この屏風は、紙本墨画で描かれた六曲一双の日本の屏風のうちの一隻です。濃い霧の中に松の群落が立ち並び、力強い濃い墨線で描かれたものもあれば、灰色の影へと薄れていくものもあります。左寄りに2本の暗い幹が立ち上がり、中央を広い群落が占め、右上にはかすかな山の頂が見えています。紙面の大部分が余白として残されており、木々が霧の中から浮かび上がったり消えたりしているように見えます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_TOHAKU_2" Language="ja_JP">
+      <Text>これらの襖絵は、京都の智積院のために金箔地に極彩色で描かれた4面の日本の襖です。中央下部から太く暗い木の幹が立ち上がり、4面全体にわたって枝を広げ、赤、緑、金色のカエデの葉を茂らせています。その下では、深い青色で描かれた小川の傍らに白いキクや赤いケイトウなどの秋の草花が咲き誇っています。葉の隙間ごとに背後の金地が輝きを放っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_TOHAKU_3" Language="ja_JP">
+      <Text>この屏風は、色あせた金紙に墨と淡彩で描かれた六曲の日本の屏風です。左側の岩場から古い梅の木がねじれながら伸び、樹皮には雪が積もり、細い枝には白い花々が点在しています。幹にはつがいのカモが止まり、背後には緑の竹が伸び、余白の多い右側を1羽の小さな鳥が横切って飛んでいます。下端に沿ってアシや水草がわずかに描かれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_YING_1" Language="ja_JP">
+      <Text>この絵巻物は、絹本着色で描かれた長い中国の絵巻の一場面です。白、赤、緑の流れるような衣をまとった宮廷の女官たちが中庭を散策し、左上では他の女官たちが楽器を手にして縁側に座っています。中央の高い赤い格子塀の内側には1本の木が生え、下の石のテラスには庭園の岩が置かれています。緑の柱と障子が、細く均一な線で殿舎を縁取っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_YING_2" Language="ja_JP">
+      <Text>この掛軸は、経年により温かみのある金色に色づいた絹本着色の縦長の中国の掛軸です。上部には青緑の山々が霧の中に柔らかな層をなしてそびえ、中央には広く穏やかな湖が広がっています。右下では暗い木立の中に段々畑と壁に囲まれた屋敷があり、水辺に2人の小さな人物が立ち、1艘の漁船が係留されています。左端に沿って赤い収蔵印が並んでいます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_YING_3" Language="ja_JP">
+      <Text>この絵巻物は、絹本着色で描かれた中国の絵巻です。詩人の蘇軾と2人の同行者、そして従者を乗せた小舟が穏やかな水面を進み、船首では船頭が櫂を手にして立っています。右側には赤壁が緑と黄土色で切り立ってそびえ、その上には暗い松や紅葉した木々が茂り、左側では淡い山々が遠景へと溶けています。余白には赤い収蔵印と1行の題記が記されています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORKOBJECT_WRITING" Language="ja_JP">
+      <Text>濃い茶色の表紙が付いた分厚い書物が開かれています。2ページのクリーム色の紙面には、段落に分かれた小さな手書き文字の行が色あせて記されており、背表紙から緩やかに弧を描き、暗い周囲の中で淡く浮かび上がっています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORKOBJECT_MUSIC" Language="ja_JP">
+      <Text>木製の譜面台の上に開いた総譜が置かれています。譜面受けにはクリーム色の手書き楽譜が2ページ載せられており、五線や音符は灰色に褪せています。譜面台自体は黄褐色の木材に華麗な渦巻き模様が彫り込まれ、下には幅広の棚板と1本の支柱が備わっています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_1" Language="ja_JP">
+      <Text>ミイラになった猫が直立しています。頭部は尖った耳を持つ金めっきの青銅製の猫の顔で、胴体は茶色の亜麻布の帯が交差するように巻かれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_2" Language="ja_JP">
+      <Text>灰色の石版の欠けた破片に、小さな楔形の楔文字が何列にも刻まれています。表面を横切る深い亀裂が走っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_3" Language="ja_JP">
+      <Text>細長い槍で、細い木製の柄と葉のような形をした細い鉄の穂先を備えています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_4" Language="ja_JP">
+      <Text>両端に真鍮の飾りが付いた2本の木製の軸の間で巻物が開かれています。淡い羊皮紙の上には、色あせた手書き文字の行が横に走っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_5" Language="ja_JP">
+      <Text>濃い茶色の木で作られた楕円形の仮面には、細い切れ目の目、長い鼻、歯をのぞかせた小さな口があります。上部から2本の短い角が伸び、左右の縁にはそれぞれ白い三角形の列が並んでいます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_6" Language="ja_JP">
+      <Text>暗い赤茶色の背が高くほっそりした素焼きのアンフォラで、首から肩にかけて弧を描く2つの小さな把手が付いています。底部に向かって細く尖っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_7" Language="ja_JP">
+      <Text>割れた漆喰の板の上に床モザイクの破片が残っています。クリーム色、茶色、黒の小さなタイルが、眉を伴う片目と顔の一部を形作っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_8" Language="ja_JP">
+      <Text>金めっきを施した長い柄の武器であるハルバードで、片側に三日月形の斧刃を備えています。先端には槍先が突き出し、斧刃の反対側には曲がった鉤が突き出ています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_9" Language="ja_JP">
+      <Text>丸い青銅の盾で、経年により緑色に変化しています。中央の突起から花弁状の浮き彫りの模様が放射状に広がっています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_10" Language="ja_JP">
+      <Text>金の腕輪が途切れのある輪をなし、その両端が向き合うグリフィンの頭部の形に作られています。巻いた翼と嘴が隙間を挟んで向かい合う寸前にあります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_11" Language="ja_JP">
+      <Text>背の高い真鍮の聖杯はくすみとへこみがあります。広がった杯部が丸い節のある支柱の上に載り、その下を広い円形の脚部が支えています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_12" Language="ja_JP">
+      <Text>小さな銀貨で、縁がすり減って滑らかになっています。表面には横顔の頭部がうっすらと見えています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_13" Language="ja_JP">
+      <Text>長く真っ直ぐな剣が細い金属製の展示台に置かれています。簡素な十字鍔と丸い柄頭、そして暗く点状の錆跡がある刀身を備えています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_14" Language="ja_JP">
+      <Text>鋼鉄製の胸甲に、おそろいの肩当てが組み合わされています。濃い灰色の金属板は胸の形に合わせて成形され、かすかな彫刻線が刻まれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_15" Language="ja_JP">
+      <Text>小さな金の指輪に、印章として使えるよう平らに削られた赤い石がはめ込まれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_16" Language="ja_JP">
+      <Text>丸い真鍮製のアストロラーベは、目盛りと円が刻まれた円盤の上に、透かし彫りの回転環と真っ直ぐな指針を備えています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_17" Language="ja_JP">
+      <Text>小さな金貨で、表面が鈍い光沢になるまですり減っています。表には十字架がうっすらと刻印されています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_18" Language="ja_JP">
+      <Text>長いパイクは木製の柄を持ち、その先端には刃の根元に小さな翼状の突起がある幅広の三角形の鉄製穂先が付いています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_19" Language="ja_JP">
+      <Text>粗い漆喰の上の壁画の破片で、上部が渦巻き状の輪郭をしています。赤い衣を着て茨の冠をかぶり、目を上へ向けた髭の男性が描かれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_20" Language="ja_JP">
+      <Text>細いフックから一対の金の垂れ下がりイヤリングが吊り下げられています。それぞれの先端には、多面カットを施した菱形の飾りが付いています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_21" Language="ja_JP">
+      <Text>背の高い大型の置き時計が、彫刻を施した濃い茶色の木製ケースに収められています。上部に丸い文字盤があり、下のガラス扉からは振り子が見えます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_22" Language="ja_JP">
+      <Text>折りたたまれた古い新聞が年月を経て黄ばんでいます。第一面には小さな活字の段組みと1枚の図版が載っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_23" Language="ja_JP">
+      <Text>フリントロック式ピストルは、湾曲した木製の銃床とすり減った真鍮の金具を備えています。銃身と撃発機構は錆でくすんでいます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_24" Language="ja_JP">
+      <Text>黄ばんだ羊皮紙に描かれた破れた古い地図の端が丸まっています。表面にはかすかな海岸線や航路の線が引かれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_25" Language="ja_JP">
+      <Text>暗い色の紐に黄褐色の動物の歯あるいは爪を通した首飾りです。連の中央には小さな革の結び目があります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_1" Language="ja_JP">
+      <Text>黄金の箱が、四隅の輪を通された2本の長い木製の棒の上に載っています。蓋の上では翼を持つ2体の像が翼を上げ、向かい合ってひざまずいています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_2" Language="ja_JP">
+      <Text>丸い金のメダリオンに、髭を生やした男性の顔の浮き彫りが施されています。顎の部分の楕円形の窓には、濃い色の髪の小さな房が収められています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_3" Language="ja_JP">
+      <Text>細かく織られた縁取りのある折りたたまれた白い亜麻布に、赤い血の大きな染みが深く染み込んでいます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_4" Language="ja_JP">
+      <Text>茶色く端がほつれた古代のパピルスの巻物が、2つの巻き軸の間で途中まで広げられています。開かれた部分にはかすかな文字の行が見えます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_5" Language="ja_JP">
+      <Text>淡い灰色の大きな岩の上面に、人間の足跡がくぼんで刻まれています。その周囲には小さな石が散らばっています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_6" Language="ja_JP">
+      <Text>日本刀が金色の金具を備えた黒漆塗りの鞘に収められています。柄は濃い色の紐で巻かれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_7" Language="ja_JP">
+      <Text>打ち出しの銅で作られた小さく飾りのない杯で、短い脚の上に浅い鉢部を持ち、簡素な丸い台座が付いています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_8" Language="ja_JP">
+      <Text>蝶番付きの蓋を備えた小さな金めっきの小箱が金銀線細工で覆われ、緑の宝石と真珠が飾られています。前面の留め金には赤い石が使われています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_9" Language="ja_JP">
+      <Text>飾りのない白い長衣がゆったりと垂れ、腰を帯紐で結ばれています。布地は着古されてかすかに染みが付いています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_10" Language="ja_JP">
+      <Text>茶色の人間の頭蓋骨が、小さな宝石をちりばめた金めっきの台座に載せられています。頭蓋骨の頂部には丸い穴が開いています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_11" Language="ja_JP">
+      <Text>細い革紐と小さな金の留め具が付いた履き古された茶色の革製サンダル一足が、つま先を前に向けて並んで置かれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_12" Language="ja_JP">
+      <Text>長い淡い色の亜麻布に、髭のある男性の顔と体の淡い茶色の痕跡が写し取られています。布には一列に並んだ暗い焼け穴の跡が付いています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_13" Language="ja_JP">
+      <Text>細長くボロボロになった茶色の絹の帯が横に並んでいます。それぞれの帯には暗い墨文字が縦列で書かれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_14" Language="ja_JP">
+      <Text>暗い色の木で作られた小さな十字架が金の枠に収められています。直立させられるよう、根元の下から尖った金の突起が伸びています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_15" Language="ja_JP">
+      <Text>赤みがかった砂岩の粗い直方体の塊で、縁が欠けています。一方の端には鉄の輪が固定されています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_16" Language="ja_JP">
+      <Text>緑色の石をあしらったごく小さな金の小箱が蓋を開けた状態で立っています。内部の赤い布の上には1本の歯が置かれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_17" Language="ja_JP">
+      <Text>切妻屋根を持つ教会のような形をした大きな黄金の聖遺物箱です。側面のアーチには小さな立像の列が並び、屋根には丸い突起飾りと宝石が散りばめられています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_18" Language="ja_JP">
+      <Text>背の高い金とガラスの容器の中で、赤いクッションの上に鉄の鎖がとぐろを巻いて置かれています。容器は上部に小さな取っ手が付いたランタンのような形をしています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_19" Language="ja_JP">
+      <Text>丸い青銅鏡を背面から見た姿で、表面は経年により青緑色を帯びています。中央の盛り上がった突起を葉形の文様の輪が取り囲んでいます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_20" Language="ja_JP">
+      <Text>2つの太い取っ手を備えた大きな銀製の大釜です。側面の羽目板には、見開いた目の顔や小さな人物像が浮き彫りにされています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_21" Language="ja_JP">
+      <Text>傾斜した蓋を持つ金と青の七宝で作られた小さな箱が4本の短い脚の上に立っています。側面は動物や翼のある人物を描いたパネルで飾られ、頂部には青い宝石が載っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_22" Language="ja_JP">
+      <Text>宝石の付いた金の両端と彫金の縁取りを持つ細長い銀の容器の中に、巻かれた金の紐が収められています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_23" Language="ja_JP">
+      <Text>2本のブドウの蔓の枝が中央で結ばれて十字架を形作っています。結び目には暗い色の髪または紐の束が巻かれ、枝の先は下へ垂れ下がっています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_24" Language="ja_JP">
+      <Text>鉄製の槍の穂先で、先端が折れています。針金を巻き付けた金の鞘が刃の中ほどを覆っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_ANANSI" Language="ja_JP">
+      <Text>2つの背の高いアフリカのハンドドラムが並んでいます。背の高い方はロープで張られた淡い木材製で、低い方は白い革の打面を持つ赤茶色をしており、どちらもジグザグ模様の帯が描かれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_ARTHUR" Language="ja_JP">
+      <Text>背の高い金の聖杯で、広い鉢部を備えています。縁と支柱には赤と緑の宝石が環状に並び、装飾豊かな広がった脚部の上に立っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_BEOWULF" Language="ja_JP">
+      <Text>幅広の両刃の剣で、先端に向かって広くなる輝く刀身を持ち、革を巻いた握りの上には湾曲した金の鍔が付いています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_HERCULES" Language="ja_JP">
+      <Text>重い木製の棍棒は、骨の棘が突き出た太い先端を持ち、細い握りの部分には紐が巻かれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_HIMIKO" Language="ja_JP">
+      <Text>金の輪状の冠には、正面の丸い太陽円盤から扇状に伸びる高く尖った光芒の飾りが付いています。帯と光芒の全体には渦巻き状の線が刻まれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_HIPPOLYTA" Language="ja_JP">
+      <Text>濃い茶色の革で作られた幅広の腰帯に、丸い青銅の円盤が飾られています。結び目のある革紐で縛られ、端が垂れ下がっています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_HUNAHPU" Language="ja_JP">
+      <Text>淡い色の布のマントが木の棒に掛けられています。首元には緑の羽根の襟が巡らされ、その下の布地はゆるやかなひだをなして垂れています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_MAUI" Language="ja_JP">
+      <Text>木製のたいまつは、束ねられた先端が火花を散らしながら明るい黄色の炎を上げて燃えています。持ち手からはビーズの付いた紐の房飾りが垂れています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_MULAN" Language="ja_JP">
+      <Text>重なり合う小札で作られた暗い色の胴鎧と、赤い羽根飾りの付いた丸い兜の一式が置かれています。各部には赤い紐が結ばれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_OYA" Language="ja_JP">
+      <Text>短剣は一つの柄から平行に伸びる2本の鋼の刃を備えています。握りの部分には赤茶色の紐が巻かれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_SINBAD" Language="ja_JP">
+      <Text>真鍮製の航海用四分儀で、彫刻が施された緑の面を持つ四分円形をしており、角から小さなおもりの付いた下げ振り糸が垂れています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_WUKONG" Language="ja_JP">
+      <Text>長く暗い色の棒は、両端に金の帯飾りがはめられています。片方の端の近くには小さな輪が付いた赤い紐が結ばれています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_EPIC" Language="ja_JP">
+      <Text>巻き端の丸まった羊皮紙の巻物が立ち、その傍らに小さなリュートが立て掛けられています。巻物と弦の間には光る音符が浮かんでいます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_VOIDSINGER_RELIC_1" Language="ja_JP">
+      <Text>吸盤のような跡にくぼんだ湾曲した灰色の牙に、宝石をはめた金の帯飾りが取り付けられています。小さな輪のペンダントが付いた重い鉄の鎖から吊り下げられています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_VOIDSINGER_RELIC_2" Language="ja_JP">
+      <Text>溝模様の縁を持つ暗い色の器から、太い触手が伸び上がってとぐろを巻いています。同じ暗い金属で作られた丸みのある台座の上に立っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_VOIDSINGER_RELIC_3" Language="ja_JP">
+      <Text>真鍮の角金具とガラス張りの蓋を持つ開いた木箱の中に、丸めた巻物や古い本が収められています。手前には骨の頭蓋骨が置かれ、縁にはフジツボがこびりついています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_CITRUS" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、茎に緑の葉が付いた丸ごとのオレンジが入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_COCOA" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、四角く切れ目の入った板状のダークチョコレートが入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_COFFEE" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、金属製のスコップが差し込まれた焙煎コーヒー豆の麻袋が入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_COTTON" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、3つの白い実をつけた綿の枝が入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_DIAMONDS" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、白と青にきらめく大きなカット済みダイヤモンドが1個入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_DYES" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、ピンク、紫、青の染料が入った3本のガラス瓶が入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_FURS" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、オレンジ色のキツネが尾を立てて立っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_HONEY" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、2匹のミツバチが止まった金色の蜂の巣のかけらが入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_GYPSUM" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、淡いピンクと白の結晶の塊が入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_INCENSE" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、小さな炎と一筋の淡い煙が立ち昇る真鍮製の香炉が入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_IVORY" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中から、灰色のゾウの頭と牙が突き出しています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_JADE" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、緑色のヒスイで彫られた龍が入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_MARBLE" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、巻き毛の男性を表した白い大理石の胸像が入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_MERCURY" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、光沢のある液体水銀の丸い粒が3つ入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_PEARLS" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、中に白い真珠が納まった開いた貝殻が入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_SALT" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、金属製の蓋が付いたガラス製の塩振り瓶が入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_SILK" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、紫と赤の広がった反物の絹織物が入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_SILVER" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、湾曲した取っ手が付いた磨き上げられた銀製の水差しが入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_SPICES" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、緑、赤、オレンジ色の香辛料の山と2本の唐辛子が入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_SUGAR" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、白い角砂糖が山盛りにされた青いボウルが入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_TEA" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、紐とタグが付いた紙製のティーバッグが入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_TOBACCO" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、茶色いタバコの葉の傍らに置かれた木製のパイプが入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_TRUFFLES" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、土の中の2つの黒トリュフに鼻先を寄せるピンク色の豚の頭が入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_WINE" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、葉の付いた紫色のブドウの房とワインボトル、注がれたグラスが入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_WHALES" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の上に、シロナガスクジラが横たわっています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_AMBER" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、輝きを帯びたオレンジ色の琥珀の塊がいくつか入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_OLIVES" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱の中に、黒いオリーブの実と銀緑色の葉が付いたオリーブの枝が入っています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_TURTLES" Language="ja_JP">
+      <Text>開いた段ボール製の輸送箱から、緑色のウミガメが這い出ようとしています。</Text>
+    </Replace>
+  </LocalizedText>
+</GameData>
