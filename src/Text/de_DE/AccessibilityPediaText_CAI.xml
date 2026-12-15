@@ -917,5 +917,54 @@
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_ACTION" Language="de_DE">
       <Text>Drückt Eingabe auf einem Baumeintrag mit bildschirmspezifischer Aktion, um diese Aktion auszuführen. Andernfalls wandert Eingabe weiter an den Baum und schaltet den Zweig um. Dadurch wird ein ausführbarer Zweig mit Eingabe aktiviert und mit Rechts und Links auf- oder zugeklappt. Deaktivierte ausführbare Einträge werden nicht ausgeführt.</Text>
     </Replace>
+    <!-- Playing on a Mac (shown on the Mac build only) -->
+    <Replace Tag="LOC_CAI_PEDIA_MAC_TITLE" Language="de_DE">
+      <Text>Spielen auf einem Mac</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_TITLE" Language="de_DE">
+      <Text>Wahltaste und Befehlstaste</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_OPTION" Language="de_DE">
+      <Text>Die Wahltaste ist Alt. Jeder Alt-Befehl dieser Mod funktioniert mit der Wahltaste, und die Eingabehilfe nennt Wahltaste statt Alt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_COMMAND" Language="de_DE">
+      <Text>macOS reserviert Strg plus die Pfeiltasten für Mission Control, daher verwenden Befehle, die Strg mit einer Pfeiltaste nutzen, stattdessen die Befehlstaste, etwa das Springen zwischen Spalten in Tabellen und Rastern. Umschalt lässt sich wie gewohnt damit kombinieren. Alle anderen Strg-Befehle bleiben auf Strg, und die Eingabehilfe nennt immer die zu drückende Taste.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_ACCENTS" Language="de_DE">
+      <Text>Wahltaste plus E, U, I und N führen ihre Befehle aus, statt einen Buchstaben mit Akzent einzuleiten.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_TITLE" Language="de_DE">
+      <Text>Text bearbeiten</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_MOVING" Language="de_DE">
+      <Text>Textfelder verwenden die Mac-Bearbeitungstasten statt der Strg-Tasten, die für Eingabefelder beschrieben sind. Wahltaste plus Links oder Rechts bewegt wortweise. Befehlstaste plus Links oder Rechts springt zum Anfang oder Ende der Zeile, ebenso Pos1 und Ende. Befehlstaste plus Oben oder Unten springt zum Anfang oder Ende des Textes. Haltet bei jeder dieser Tasten Umschalt gedrückt, um zu markieren.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_CHANGING" Language="de_DE">
+      <Text>Wahltaste plus Löschtaste löscht das Wort vor dem Cursor, und Wahltaste plus Entfernentaste löscht das Wort danach. Auf einer Tastatur ohne Entfernentaste drückt Ihr dafür Fn plus Löschtaste. Befehlstaste plus C kopiert, Befehlstaste plus V fügt ein, und Befehlstaste plus A markiert alles.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_UNDO" Language="de_DE">
+      <Text>Im Weltenbauer macht Befehlstaste plus Z rückgängig und Befehlstaste plus Umschalt plus Z wiederholt, zusätzlich zu Strg plus Z und Strg plus Y.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_TITLE" Language="de_DE">
+      <Text>Tasten, die macOS belegen kann</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_INTRO" Language="de_DE">
+      <Text>Einige Befehle teilen sich Tasten mit macOS-Kurzbefehlen. Solange ein solcher Kurzbefehl aktiviert ist, übernimmt macOS die Taste, und das Spiel empfängt sie nie. Um den Befehl zu nutzen, deaktiviert den Kurzbefehl in den Systemeinstellungen unter Tastatur, Tastaturkurzbefehle.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_LIST" Language="de_DE">
+      <Text>F11 öffnet Historische Momente, und der Mission-Control-Kurzbefehl Schreibtisch anzeigen verwendet diese Taste. Strg plus Leertaste führt die nächste Aktion aus, und der Eingabequellen-Kurzbefehl Die vorherige Eingabequelle auswählen verwendet diese Kombination. Strg plus 1 bis 9 springen zu Lesezeichen, und die Mission-Control-Kurzbefehle Zu Schreibtisch 1 bis 9 wechseln verwenden diese Kombinationen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_FUNCTION" Language="de_DE">
+      <Text>Die Funktionstasten erreichen das Spiel nur dann als F1 bis F12, wenn Die Tasten F1, F2 usw. als Standard-Funktionstasten verwenden aktiviert ist, unter Tastaturkurzbefehle, Funktionstasten. Andernfalls haltet beim Drücken Fn gedrückt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_TITLE" Language="de_DE">
+      <Text>Sprachausgabe</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICE" Language="de_DE">
+      <Text>Sofern die Mod nicht über VoiceOver spricht oder über einen anderen Screenreader, der ein Sprach-Plugin für sie installiert hat, spricht sie mit der Stimme und dem Sprechtempo, die in den Systemeinstellungen unter Bedienungshilfen, Gesprochene Inhalte gewählt sind. Jeder Tastendruck stoppt diese Stimme, so wie ein Screenreader seine eigene Sprachausgabe stoppt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICEOVER" Language="de_DE">
+      <Text>Aktiviert Über VoiceOver sprechen im Abschnitt Sprachausgabe der Mod-Einstellungen, um die Mod über VoiceOver zu hören, während VoiceOver läuft. Die Einstellung ist standardmäßig deaktiviert, weil VoiceOver keine Sprachausgabe in eine Warteschlange stellen kann, sodass eine Zeile die nächste abschneiden kann.</Text>
+    </Replace>
   </LocalizedText>
 </GameData>

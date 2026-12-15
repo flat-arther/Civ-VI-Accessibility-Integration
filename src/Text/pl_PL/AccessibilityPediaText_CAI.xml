@@ -915,5 +915,54 @@
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_ACTION" Language="pl_PL">
       <Text>Naciśnij Enter na elemencie drzewa z działaniem zdefiniowanym przez ekran, aby uruchomić to działanie. W przeciwnym razie Enter propaguje do drzewa i przełącza gałąź. Oznacza to, że gałąź z działaniem jest aktywowana klawiszem Enter oraz rozwijana i zwijana klawiszami W prawo i W lewo. Wyłączone elementy z działaniem nie są uruchamiane.</Text>
     </Replace>
+    <!-- Playing on a Mac (shown on the Mac build only) -->
+    <Replace Tag="LOC_CAI_PEDIA_MAC_TITLE" Language="pl_PL">
+      <Text>Gra na Macu</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_TITLE" Language="pl_PL">
+      <Text>Option i Command</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_OPTION" Language="pl_PL">
+      <Text>Klawisz Option to Alt. Każde polecenie z Alt w tym modzie działa z Option, a Pomoc dotycząca sterowania podaje Option zamiast Alt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_COMMAND" Language="pl_PL">
+      <Text>macOS zastrzega Ctrl plus klawisze strzałek dla Mission Control, więc polecenia używające Ctrl ze strzałką używają zamiast tego Command, na przykład przeskakiwanie między kolumnami w tabelach i siatkach. Shift łączy się z nimi jak zwykle. Wszystkie pozostałe polecenia z Ctrl pozostają przy Ctrl, a Pomoc dotycząca sterowania zawsze podaje klawisz do naciśnięcia.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_ACCENTS" Language="pl_PL">
+      <Text>Option plus E, U, I i N wykonują swoje polecenia, zamiast rozpoczynać wpisywanie litery z akcentem.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_TITLE" Language="pl_PL">
+      <Text>Edycja tekstu</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_MOVING" Language="pl_PL">
+      <Text>Pola tekstowe używają klawiszy edycji z Maca zamiast klawiszy z Ctrl opisanych dla pól edycji. Option plus W lewo lub W prawo przesuwa o słowo. Command plus W lewo lub W prawo przesuwa do początku lub końca wiersza, podobnie jak Home i End. Command plus W górę lub W dół przesuwa do początku lub końca tekstu. Przytrzymaj Shift z dowolnym z tych skrótów, aby zaznaczać.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_CHANGING" Language="pl_PL">
+      <Text>Option plus Delete usuwa słowo przed kursorem, a Option plus Forward Delete usuwa słowo po nim. Na klawiaturze bez klawisza Forward Delete naciśnij zamiast niego Fn plus Delete. Command plus C kopiuje, Command plus V wkleja, a Command plus A zaznacza wszystko.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_UNDO" Language="pl_PL">
+      <Text>W Kreatorze świata Command plus Z cofa, a Command plus Shift plus Z ponawia, podobnie jak Ctrl plus Z i Ctrl plus Y.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_TITLE" Language="pl_PL">
+      <Text>Klawisze, które macOS może przejąć</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_INTRO" Language="pl_PL">
+      <Text>Kilka poleceń korzysta z tych samych klawiszy co skróty macOS. Gdy taki skrót jest włączony, macOS przejmuje klawisz i gra nigdy go nie otrzymuje. Aby użyć polecenia, wyłącz skrót w Ustawieniach systemowych, w sekcji Klawiatura, Skróty klawiszowe.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_LIST" Language="pl_PL">
+      <Text>F11 otwiera Momenty historyczne i korzysta z niego skrót Pokaż Biurko z grupy Mission Control. Ctrl plus Spacja wykonuje następne działanie i korzysta z tej kombinacji skrót Poprzednie źródło wprowadzania z grupy Źródła wprowadzania. Ctrl plus 1 do 9 przeskakują do zakładek i korzystają z nich skróty Przełącz na Biurko 1 do 9 z grupy Mission Control.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_FUNCTION" Language="pl_PL">
+      <Text>Klawisze funkcyjne docierają do gry jako F1 do F12 tylko wtedy, gdy włączona jest opcja Używaj klawiszy F1, F2 itd. jako standardowych klawiszy funkcyjnych w sekcji Skróty klawiszowe, Klawisze funkcyjne. W przeciwnym razie przytrzymuj Fn podczas ich naciskania.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_TITLE" Language="pl_PL">
+      <Text>Mowa</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICE" Language="pl_PL">
+      <Text>Jeśli mod nie mówi przez VoiceOver ani przez inny czytnik ekranu, który zainstalował dla niego wtyczkę mowy, mówi głosem i z szybkością mowy wybranymi w Ustawieniach systemowych, w sekcji Dostępność, Zawartość mówiona. Naciśnięcie dowolnego klawisza przerywa ten głos, tak jak czytnik ekranu przerywa własną mowę.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICEOVER" Language="pl_PL">
+      <Text>Włącz Mów przez VoiceOver w sekcji Mowa ustawień moda, aby słyszeć moda przez VoiceOver, gdy VoiceOver jest uruchomiony. Domyślnie ta opcja jest wyłączona, ponieważ VoiceOver nie potrafi kolejkować mowy, więc jedna linia może przerwać następną.</Text>
+    </Replace>
   </LocalizedText>
 </GameData>

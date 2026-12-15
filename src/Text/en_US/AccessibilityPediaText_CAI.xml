@@ -916,5 +916,54 @@
     <Row Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_ACTION" Language="en_US">
       <Text>Press Enter on a tree item with a screen-defined action to run that action. Otherwise Enter bubbles to the tree and toggles the branch. This means an actionable branch is activated with Enter and expanded or collapsed with Right and Left. Disabled actionable items do not run.</Text>
     </Row>
+    <!-- Playing on a Mac (shown on the Mac build only) -->
+    <Row Tag="LOC_CAI_PEDIA_MAC_TITLE" Language="en_US">
+      <Text>Playing on a Mac</Text>
+    </Row>
+    <Row Tag="LOC_CAI_PEDIA_MAC_KEYS_TITLE" Language="en_US">
+      <Text>Option and Command</Text>
+    </Row>
+    <Row Tag="LOC_CAI_PEDIA_MAC_KEYS_OPTION" Language="en_US">
+      <Text>The Option key is Alt. Every Alt command in this mod works with Option, and key help says Option instead of Alt.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_PEDIA_MAC_KEYS_COMMAND" Language="en_US">
+      <Text>macOS keeps Control plus the arrow keys for Mission Control, so commands that use Control with an arrow key use Command instead, such as jumping between columns in tables and grids. Shift combines with them as usual. Every other Control command stays on Control, and key help always names the key to press.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_PEDIA_MAC_KEYS_ACCENTS" Language="en_US">
+      <Text>Option plus E, U, I and N run their commands instead of starting an accented letter.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_PEDIA_MAC_EDITING_TITLE" Language="en_US">
+      <Text>Editing text</Text>
+    </Row>
+    <Row Tag="LOC_CAI_PEDIA_MAC_EDITING_MOVING" Language="en_US">
+      <Text>Text fields use the Mac editing keys instead of the Control keys described for edit boxes. Option plus Left or Right moves by word. Command plus Left or Right moves to the start or end of the line, as do Home and End. Command plus Up or Down moves to the start or end of the text. Hold Shift with any of these to select.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_PEDIA_MAC_EDITING_CHANGING" Language="en_US">
+      <Text>Option plus Delete deletes the word before the cursor, and Option plus Forward Delete deletes the word after it. On a keyboard without Forward Delete, press Fn plus Delete for it. Command plus C copies, Command plus V pastes, and Command plus A selects all.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_PEDIA_MAC_EDITING_UNDO" Language="en_US">
+      <Text>In World Builder, Command plus Z undoes and Command plus Shift plus Z redoes, as well as Control plus Z and Control plus Y.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_TITLE" Language="en_US">
+      <Text>Keys macOS can take</Text>
+    </Row>
+    <Row Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_INTRO" Language="en_US">
+      <Text>A few commands share keys with macOS shortcuts. While such a shortcut is turned on, macOS takes the key and the game never receives it. To use the command, turn the shortcut off in System Settings, under Keyboard, Keyboard Shortcuts.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_LIST" Language="en_US">
+      <Text>F11 opens Historic Moments, and the Mission Control shortcut Show Desktop uses it. Control plus Space performs the next action, and the Input Sources shortcut Select the previous input source uses it. Control plus 1 through 9 jump to bookmarks, and the Mission Control shortcuts Switch to Desktop 1 through 9 use them.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_FUNCTION" Language="en_US">
+      <Text>The function keys reach the game as F1 to F12 only while Use F1, F2, etc. keys as standard function keys is on, under Keyboard Shortcuts, Function Keys. Otherwise hold Fn while pressing them.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_PEDIA_MAC_SPEECH_TITLE" Language="en_US">
+      <Text>Speech</Text>
+    </Row>
+    <Row Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICE" Language="en_US">
+      <Text>Unless the mod speaks through VoiceOver or through another screen reader that installed a speech plugin for it, it speaks with the voice and speaking rate chosen in System Settings under Accessibility, Spoken Content. Any key press stops this voice, as a screen reader stops its own speech.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICEOVER" Language="en_US">
+      <Text>Turn on Speak through VoiceOver in the Speech section of the mod settings to hear the mod through VoiceOver while VoiceOver is running. It is off by default because VoiceOver cannot queue speech, so one line can cut off the next.</Text>
+    </Row>
   </LocalizedText>
 </GameData>

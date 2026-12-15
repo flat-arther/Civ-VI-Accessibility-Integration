@@ -916,5 +916,54 @@
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_ACTION" Language="fr_FR">
       <Text>Appuyez sur Entrée sur un élément d'arborescence doté d'une action définie par l'écran pour exécuter cette action. Sinon, Entrée remonte vers l'arborescence et bascule la branche. Cela signifie qu'une branche actionnable est activée avec Entrée et dépliée ou repliée avec Droite et Gauche. Les éléments actionnables désactivés ne s'exécutent pas.</Text>
     </Replace>
+    <!-- Playing on a Mac (shown on the Mac build only) -->
+    <Replace Tag="LOC_CAI_PEDIA_MAC_TITLE" Language="fr_FR">
+      <Text>Jouer sur Mac</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_TITLE" Language="fr_FR">
+      <Text>Option et Commande</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_OPTION" Language="fr_FR">
+      <Text>La touche Option correspond à Alt. Toutes les commandes Alt de ce mod fonctionnent avec Option, et l'Aide aux commandes indique Option au lieu de Alt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_COMMAND" Language="fr_FR">
+      <Text>macOS réserve Ctrl plus les touches fléchées à Mission Control, donc les commandes qui utilisent Ctrl avec une touche fléchée utilisent Commande à la place, comme le saut entre les colonnes dans les tableaux et les grilles. Maj se combine avec elles comme d'habitude. Toutes les autres commandes Ctrl restent sur Ctrl, et l'Aide aux commandes indique toujours la touche à presser.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_ACCENTS" Language="fr_FR">
+      <Text>Option plus E, U, I et N exécutent leurs commandes au lieu de commencer une lettre accentuée.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_TITLE" Language="fr_FR">
+      <Text>Modifier du texte</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_MOVING" Language="fr_FR">
+      <Text>Les champs de texte utilisent les touches d'édition du Mac au lieu des touches Ctrl décrites pour les zones d'édition. Option plus Gauche ou Droite se déplace par mot. Commande plus Gauche ou Droite va au début ou à la fin de la ligne, tout comme Début et Fin. Commande plus Haut ou Bas va au début ou à la fin du texte. Maintenez Maj avec l'une de ces touches pour sélectionner.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_CHANGING" Language="fr_FR">
+      <Text>Option plus Suppression supprime le mot avant le curseur, et Option plus Suppression vers l'avant supprime le mot après. Sur un clavier sans touche Suppression vers l'avant, appuyez sur Fn plus Suppression à la place. Commande plus C copie, Commande plus V colle, et Commande plus A sélectionne tout.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_UNDO" Language="fr_FR">
+      <Text>Dans l'Éditeur de monde, Commande plus Z annule et Commande plus Maj plus Z rétablit, en plus de Ctrl plus Z et Ctrl plus Y.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_TITLE" Language="fr_FR">
+      <Text>Touches que macOS peut intercepter</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_INTRO" Language="fr_FR">
+      <Text>Quelques commandes partagent des touches avec des raccourcis de macOS. Tant qu'un tel raccourci est activé, macOS intercepte la touche et le jeu ne la reçoit jamais. Pour utiliser la commande, désactivez le raccourci dans Réglages Système, sous Clavier, Raccourcis clavier.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_LIST" Language="fr_FR">
+      <Text>F11 ouvre les Moments historiques, et le raccourci Afficher le bureau de Mission Control l'utilise. Ctrl plus Espace effectue la prochaine action, et le raccourci Sélectionner la méthode de saisie précédente de Méthodes de saisie l'utilise. Ctrl plus 1 à 9 sautent aux signets, et les raccourcis Passer au Bureau 1 à 9 de Mission Control les utilisent.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_FUNCTION" Language="fr_FR">
+      <Text>Les touches de fonction n'arrivent au jeu comme F1 à F12 que lorsque Utiliser les touches F1, F2 etc. comme des touches de fonction standard est activé, sous Raccourcis clavier, Touches de fonction. Sinon, maintenez Fn en appuyant sur ces touches.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_TITLE" Language="fr_FR">
+      <Text>Parole</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICE" Language="fr_FR">
+      <Text>Sauf si le mod parle via VoiceOver ou via un autre lecteur d'écran qui a installé un module vocal pour lui, il parle avec la voix et le débit vocal choisis dans Réglages Système, sous Accessibilité, Contenu énoncé. Toute pression de touche arrête cette voix, comme un lecteur d'écran arrête sa propre parole.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICEOVER" Language="fr_FR">
+      <Text>Activez Parler via VoiceOver dans la section Parole des paramètres du mod pour entendre le mod via VoiceOver lorsque VoiceOver est en cours d'exécution. Ce paramètre est désactivé par défaut car VoiceOver ne peut pas mettre la parole en file d'attente, si bien qu'une ligne peut couper la suivante.</Text>
+    </Replace>
   </LocalizedText>
 </GameData>

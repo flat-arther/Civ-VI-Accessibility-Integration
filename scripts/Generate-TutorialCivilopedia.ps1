@@ -128,6 +128,7 @@ $keyBindingsPage = [pscustomobject]@{
     Id = 'KEY_BINDINGS'
     Title = 'LOC_CAI_PEDIA_KEY_BINDINGS_TITLE'
     Layout = 'CAIKeyBindings'
+    SortIndex = 10
     Chapters = @(
         [pscustomobject]@{ Id = 'USING'; Header = 'LOC_CAI_PEDIA_KEY_BINDINGS_USING_TITLE'; Content = @('LOC_CAI_PEDIA_KEY_BINDINGS_COMMON', 'LOC_CAI_PEDIA_KEY_BINDINGS_HELP', 'LOC_CAI_PEDIA_KEY_BINDINGS_FOCUSED_WIDGET_READER', 'LOC_CAI_PEDIA_KEY_BINDINGS_NAVIGATION', 'LOC_CAI_PEDIA_KEY_BINDINGS_ACTIVATION', 'LOC_CAI_PEDIA_KEY_BINDINGS_CONTEXT') },
         [pscustomobject]@{ Id = 'REMAPPING'; Header = 'LOC_CAI_PEDIA_KEY_BINDINGS_REMAPPING_TITLE'; Content = @('LOC_CAI_PEDIA_KEY_BINDINGS_REMAPPING_OPEN', 'LOC_CAI_PEDIA_KEY_BINDINGS_REMAPPING_CHANGE', 'LOC_CAI_PEDIA_KEY_BINDINGS_REMAPPING_CONFLICTS') },
@@ -144,6 +145,23 @@ $keyBindingsPage = [pscustomobject]@{
         [pscustomobject]@{ Id = 'LENSES'; Header = 'LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_LENSES_TITLE'; Content = @('LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_LENSES') }
     )
 }
+
+# Shown on the Mac build only: CivilopediaScreen_CAI.lua drops it on Windows.
+$macPage = [pscustomobject]@{
+    Id = 'CAI_PLAYING_ON_A_MAC'
+    Title = 'LOC_CAI_PEDIA_MAC_TITLE'
+    Layout = 'CAIPlayingOnAMac'
+    SortIndex = 15
+    Chapters = @(
+        [pscustomobject]@{ Id = 'KEYS'; Header = 'LOC_CAI_PEDIA_MAC_KEYS_TITLE'; Content = @('LOC_CAI_PEDIA_MAC_KEYS_OPTION', 'LOC_CAI_PEDIA_MAC_KEYS_COMMAND', 'LOC_CAI_PEDIA_MAC_KEYS_ACCENTS') },
+        [pscustomobject]@{ Id = 'EDITING'; Header = 'LOC_CAI_PEDIA_MAC_EDITING_TITLE'; Content = @('LOC_CAI_PEDIA_MAC_EDITING_MOVING', 'LOC_CAI_PEDIA_MAC_EDITING_CHANGING', 'LOC_CAI_PEDIA_MAC_EDITING_UNDO') },
+        [pscustomobject]@{ Id = 'SHORTCUTS'; Header = 'LOC_CAI_PEDIA_MAC_SHORTCUTS_TITLE'; Content = @('LOC_CAI_PEDIA_MAC_SHORTCUTS_INTRO', 'LOC_CAI_PEDIA_MAC_SHORTCUTS_LIST', 'LOC_CAI_PEDIA_MAC_SHORTCUTS_FUNCTION') },
+        [pscustomobject]@{ Id = 'SPEECH'; Header = 'LOC_CAI_PEDIA_MAC_SPEECH_TITLE'; Content = @('LOC_CAI_PEDIA_MAC_SPEECH_VOICE', 'LOC_CAI_PEDIA_MAC_SPEECH_VOICEOVER') }
+    )
+}
+
+# Ungrouped reference pages with their own chapter layouts.
+$chapterPages = @($keyBindingsPage, $macPage)
 
 $gameplayPages = @(
     [pscustomobject]@{
@@ -406,10 +424,12 @@ try {
     $writer.WriteEndElement()
 
     $writer.WriteStartElement('CivilopediaPageLayouts')
-    $writer.WriteStartElement('Row')
-    $writer.WriteAttributeString('PageLayoutId', $keyBindingsPage.Layout)
-    $writer.WriteAttributeString('ScriptTemplate', 'Simple')
-    $writer.WriteEndElement()
+    foreach ($page in $chapterPages) {
+        $writer.WriteStartElement('Row')
+        $writer.WriteAttributeString('PageLayoutId', $page.Layout)
+        $writer.WriteAttributeString('ScriptTemplate', 'Simple')
+        $writer.WriteEndElement()
+    }
     foreach ($page in $gameplayPages) {
         $writer.WriteStartElement('Row')
         $writer.WriteAttributeString('PageLayoutId', $page.Layout)
@@ -425,13 +445,15 @@ try {
     $writer.WriteEndElement()
 
     $writer.WriteStartElement('CivilopediaPageLayoutChapters')
-    for ($i = 0; $i -lt $keyBindingsPage.Chapters.Count; $i++) {
-        $chapter = $keyBindingsPage.Chapters[$i]
-        $writer.WriteStartElement('Row')
-        $writer.WriteAttributeString('PageLayoutId', $keyBindingsPage.Layout)
-        $writer.WriteAttributeString('ChapterId', $chapter.Id)
-        $writer.WriteAttributeString('SortIndex', (($i + 1) * 10).ToString())
-        $writer.WriteEndElement()
+    foreach ($page in $chapterPages) {
+        for ($i = 0; $i -lt $page.Chapters.Count; $i++) {
+            $chapter = $page.Chapters[$i]
+            $writer.WriteStartElement('Row')
+            $writer.WriteAttributeString('PageLayoutId', $page.Layout)
+            $writer.WriteAttributeString('ChapterId', $chapter.Id)
+            $writer.WriteAttributeString('SortIndex', (($i + 1) * 10).ToString())
+            $writer.WriteEndElement()
+        }
     }
     foreach ($page in $gameplayPages) {
         for ($i = 0; $i -lt $page.Chapters.Count; $i++) {
@@ -467,14 +489,16 @@ try {
         $writer.WriteAttributeString('SortIndex', $page.SortIndex.ToString())
         $writer.WriteEndElement()
     }
-    $writer.WriteStartElement('Row')
-    $writer.WriteAttributeString('SectionId', 'CAI_ACCESSIBILITY_MOD')
-    $writer.WriteAttributeString('PageId', $keyBindingsPage.Id)
-    $writer.WriteAttributeString('PageLayoutId', $keyBindingsPage.Layout)
-    $writer.WriteAttributeString('Name', $keyBindingsPage.Title)
-    $writer.WriteAttributeString('Tooltip', '')
-    $writer.WriteAttributeString('SortIndex', '10')
-    $writer.WriteEndElement()
+    foreach ($page in $chapterPages) {
+        $writer.WriteStartElement('Row')
+        $writer.WriteAttributeString('SectionId', 'CAI_ACCESSIBILITY_MOD')
+        $writer.WriteAttributeString('PageId', $page.Id)
+        $writer.WriteAttributeString('PageLayoutId', $page.Layout)
+        $writer.WriteAttributeString('Name', $page.Title)
+        $writer.WriteAttributeString('Tooltip', '')
+        $writer.WriteAttributeString('SortIndex', $page.SortIndex.ToString())
+        $writer.WriteEndElement()
+    }
     for ($i = 0; $i -lt $definitions.Count; $i++) {
         $definition = $definitions[$i]
         $writer.WriteStartElement('Row')
@@ -514,13 +538,15 @@ try {
     $writer.WriteEndElement()
 
     $writer.WriteStartElement('CivilopediaPageChapterHeaders')
-    foreach ($chapter in $keyBindingsPage.Chapters) {
-        $writer.WriteStartElement('Row')
-        $writer.WriteAttributeString('SectionId', 'CAI_ACCESSIBILITY_MOD')
-        $writer.WriteAttributeString('PageId', $keyBindingsPage.Id)
-        $writer.WriteAttributeString('ChapterId', $chapter.Id)
-        $writer.WriteAttributeString('Header', $chapter.Header)
-        $writer.WriteEndElement()
+    foreach ($page in $chapterPages) {
+        foreach ($chapter in $page.Chapters) {
+            $writer.WriteStartElement('Row')
+            $writer.WriteAttributeString('SectionId', 'CAI_ACCESSIBILITY_MOD')
+            $writer.WriteAttributeString('PageId', $page.Id)
+            $writer.WriteAttributeString('ChapterId', $chapter.Id)
+            $writer.WriteAttributeString('Header', $chapter.Header)
+            $writer.WriteEndElement()
+        }
     }
     foreach ($page in $gameplayPages) {
         foreach ($chapter in $page.Chapters) {
@@ -556,15 +582,17 @@ try {
             $writer.WriteEndElement()
         }
     }
-    foreach ($chapter in $keyBindingsPage.Chapters) {
-        for ($i = 0; $i -lt $chapter.Content.Count; $i++) {
-            $writer.WriteStartElement('Row')
-            $writer.WriteAttributeString('SectionId', 'CAI_ACCESSIBILITY_MOD')
-            $writer.WriteAttributeString('PageId', $keyBindingsPage.Id)
-            $writer.WriteAttributeString('ChapterId', $chapter.Id)
-            $writer.WriteAttributeString('Paragraph', $chapter.Content[$i])
-            $writer.WriteAttributeString('SortIndex', (($i + 1) * 10).ToString())
-            $writer.WriteEndElement()
+    foreach ($page in $chapterPages) {
+        foreach ($chapter in $page.Chapters) {
+            for ($i = 0; $i -lt $chapter.Content.Count; $i++) {
+                $writer.WriteStartElement('Row')
+                $writer.WriteAttributeString('SectionId', 'CAI_ACCESSIBILITY_MOD')
+                $writer.WriteAttributeString('PageId', $page.Id)
+                $writer.WriteAttributeString('ChapterId', $chapter.Id)
+                $writer.WriteAttributeString('Paragraph', $chapter.Content[$i])
+                $writer.WriteAttributeString('SortIndex', (($i + 1) * 10).ToString())
+                $writer.WriteEndElement()
+            }
         }
     }
     foreach ($definition in $definitions) {
@@ -613,4 +641,4 @@ finally {
     $writer.Dispose()
 }
 
-Write-Output "Generated $($generalPages.Count + 1) guides, $($gameplayPages.Count) gameplay articles, $($definitions.Count) screen tutorials, and $($widgetFamilies.Count) widget-family pages with $($widgetPages.Count) chapters at $OutputPath"
+Write-Output "Generated $($generalPages.Count + $chapterPages.Count) guides, $($gameplayPages.Count) gameplay articles, $($definitions.Count) screen tutorials, and $($widgetFamilies.Count) widget-family pages with $($widgetPages.Count) chapters at $OutputPath"

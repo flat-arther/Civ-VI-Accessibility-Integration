@@ -112,6 +112,7 @@ Everything Mac-specific in `src/`:
 - `src/UI/shared/audioManager_CAI.lua`: a delayed sound is handed to `CAI.PlaySoundDelayed`, which starts it on the engine's own clock, so layered cursor sounds keep exact gaps instead of waiting for the next frame.
 - `src/UI/uiManager/CAIUIScreenManager.lua`: `PollCharInput`, `MarkCharInputBarrier` and the barrier check in `HandleCharInput`, described under "Keyboard and text input"; `CAIWidget_EditBox.lua` marks the barrier in `BeginEdit`. The audio manager is also serviced on every key-up, because a context's update callback stops while a popup such as game setup or the leader picker sits above it, while key events still reach the manager. A stopped or changed output device is then recovered, and a delayed sound played, under such a popup too.
 - The native API has functions the Windows DLL lacks, listed in `src/ideHelpers.lua`; Lua checks for them with `CAI.X ~= nil`. So far: `GetTime`, `PlaySoundDelayed`, `PollCharInput` and `IsCommandDown`.
+- `src/UI/inGame/CivilopediaScreen_CAI.lua`: the Civilopedia page "Playing on a Mac" is defined for both builds and removed on Windows; see `docs/civilopedia.md`. It is the player-facing summary of the Mac keys and speech: keep it in step when a Mac key or the speech order changes.
 - `src/data/settings_CAI.sql`: `CAI_Settings.Platform` (`Any`, `Windows` or `Mac`) limits a setting to one build; `CAISettings.GetDefinitions()` lists only the rows for the running build. The Mac-only "Speak through VoiceOver" setting lives in the Speech section.
 
 ## Cinematic audio

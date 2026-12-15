@@ -920,5 +920,54 @@
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_ACTION" Language="pt_BR">
       <Text>Pressione Enter em um item de árvore com uma ação definida pela tela para executar essa ação. Caso contrário, Enter propaga para a árvore e alterna o ramo. Isto significa que um ramo acionável é ativado com Enter e expandido ou recolhido com Direita e Esquerda. Os itens acionáveis desativados não são executados.</Text>
     </Replace>
+    <!-- Playing on a Mac (shown on the Mac build only) -->
+    <Replace Tag="LOC_CAI_PEDIA_MAC_TITLE" Language="pt_BR">
+      <Text>Jogando no Mac</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_TITLE" Language="pt_BR">
+      <Text>Option e Command</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_OPTION" Language="pt_BR">
+      <Text>A tecla Option é a tecla Alt. Todo comando com Alt deste mod funciona com Option, e a Ajuda de Comandos diz Option em vez de Alt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_COMMAND" Language="pt_BR">
+      <Text>O macOS reserva Ctrl mais as setas para o Mission Control, então os comandos que usam Ctrl com uma seta usam Command no lugar, como saltar entre as colunas em tabelas e grades. Shift se combina com eles normalmente. Todos os outros comandos com Ctrl continuam em Ctrl, e a Ajuda de Comandos sempre indica a tecla a pressionar.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_ACCENTS" Language="pt_BR">
+      <Text>Option mais E, U, I e N executam seus comandos em vez de iniciar uma letra acentuada.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_TITLE" Language="pt_BR">
+      <Text>Edição de texto</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_MOVING" Language="pt_BR">
+      <Text>Os campos de texto usam as teclas de edição do Mac em vez das teclas com Ctrl descritas para as caixas de edição. Option mais Esquerda ou Direita move por palavra. Command mais Esquerda ou Direita move para o início ou o fim da linha, assim como Home e End. Command mais Cima ou Baixo move para o início ou o fim do texto. Segure Shift com qualquer uma delas para selecionar.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_CHANGING" Language="pt_BR">
+      <Text>Option mais Delete apaga a palavra antes do cursor, e Option mais Apagar Adiante apaga a palavra depois dele. Em um teclado sem a tecla Apagar Adiante, pressione Fn mais Delete no lugar dela. Command mais C copia, Command mais V cola, e Command mais A seleciona tudo.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_UNDO" Language="pt_BR">
+      <Text>No Construtor de mundos, Command mais Z desfaz e Command mais Shift mais Z refaz, assim como Ctrl mais Z e Ctrl mais Y.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_TITLE" Language="pt_BR">
+      <Text>Teclas que o macOS pode capturar</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_INTRO" Language="pt_BR">
+      <Text>Alguns comandos compartilham teclas com atalhos do macOS. Enquanto um desses atalhos estiver ativado, o macOS captura a tecla e o jogo nunca a recebe. Para usar o comando, desative o atalho em Ajustes do Sistema, em Teclado, Atalhos de Teclado.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_LIST" Language="pt_BR">
+      <Text>F11 abre os Momentos Históricos, e o atalho Mostrar Mesa do Mission Control usa essa tecla. Ctrl mais Espaço realiza a próxima ação, e o atalho Selecionar o layout do teclado anterior, de Layouts de Teclado, usa essa combinação. Ctrl mais 1 a 9 saltam para os favoritos, e os atalhos Ir para a Mesa 1 a 9 do Mission Control usam essas combinações.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_FUNCTION" Language="pt_BR">
+      <Text>As teclas de função chegam ao jogo como F1 a F12 somente enquanto a opção Usar as teclas F1, F2, etc. como teclas de função padrão estiver ativada, em Atalhos de Teclado, Teclas de Função. Caso contrário, segure Fn ao pressioná-las.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_TITLE" Language="pt_BR">
+      <Text>Fala</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICE" Language="pt_BR">
+      <Text>A menos que o mod fale pelo VoiceOver ou por outro leitor de tela que tenha instalado um plugin de fala para ele, o mod fala com a voz e a velocidade da fala escolhidas em Ajustes do Sistema, em Acessibilidade, Conteúdo Falado. Qualquer tecla pressionada interrompe essa voz, assim como um leitor de tela interrompe a própria fala.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICEOVER" Language="pt_BR">
+      <Text>Ative Falar pelo VoiceOver na seção Fala das configurações do mod para ouvir o mod pelo VoiceOver enquanto o VoiceOver estiver ativo. Essa opção vem desativada por padrão porque o VoiceOver não consegue enfileirar a fala, então uma linha pode cortar a seguinte.</Text>
+    </Replace>
   </LocalizedText>
 </GameData>

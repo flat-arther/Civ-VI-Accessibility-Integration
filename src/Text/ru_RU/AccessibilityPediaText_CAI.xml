@@ -916,5 +916,54 @@
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_ACTION" Language="ru_RU">
       <Text>Нажмите Enter на элементе дерева с действием экрана, чтобы выполнить это действие. Иначе Enter передается дереву и переключает раскрытие ветви. Это означает, что ветвь с действием активируется клавишей Enter и разворачивается или сворачивается клавишами Стрелка вправо и Стрелка влево. Недоступные элементы с действием не запускаются.</Text>
     </Replace>
+    <!-- Playing on a Mac (shown on the Mac build only) -->
+    <Replace Tag="LOC_CAI_PEDIA_MAC_TITLE" Language="ru_RU">
+      <Text>Игра на Mac</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_TITLE" Language="ru_RU">
+      <Text>Option и Command</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_OPTION" Language="ru_RU">
+      <Text>Клавиша Option служит клавишей Alt. Все команды мода с Alt работают с Option, а Справка по управлению называет Option вместо Alt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_COMMAND" Language="ru_RU">
+      <Text>macOS резервирует Ctrl плюс клавиши стрелок для Mission Control, поэтому команды, в которых Ctrl используется со стрелкой, вместо этого используют Command, например переход между столбцами в таблицах и сетках. Shift сочетается с ними как обычно. Все остальные команды с Ctrl остаются на Ctrl, а Справка по управлению всегда называет нужную клавишу.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_ACCENTS" Language="ru_RU">
+      <Text>Option плюс E, U, I и N выполняют свои команды, а не начинают ввод буквы с диакритическим знаком.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_TITLE" Language="ru_RU">
+      <Text>Редактирование текста</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_MOVING" Language="ru_RU">
+      <Text>Текстовые поля используют клавиши редактирования Mac вместо клавиш с Ctrl, описанных для полей ввода. Option плюс Стрелка влево или Стрелка вправо перемещает по словам. Command плюс Стрелка влево или Стрелка вправо переходит к началу или концу строки, как и Home и End. Command плюс Стрелка вверх или Стрелка вниз переходит к началу или концу текста. Удерживайте Shift с любой из этих комбинаций, чтобы выделять текст.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_CHANGING" Language="ru_RU">
+      <Text>Option плюс Delete удаляет слово перед курсором, а Option плюс клавиша удаления следующего символа удаляет слово после него. На клавиатуре без клавиши удаления следующего символа нажимайте вместо нее Fn плюс Delete. Command плюс C копирует, Command плюс V вставляет, а Command плюс A выделяет все.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_UNDO" Language="ru_RU">
+      <Text>В режиме создания мира Command плюс Z отменяет действие, а Command плюс Shift плюс Z повторяет его, как и Ctrl плюс Z и Ctrl плюс Y.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_TITLE" Language="ru_RU">
+      <Text>Клавиши, которые может перехватить macOS</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_INTRO" Language="ru_RU">
+      <Text>Несколько команд используют те же клавиши, что и сочетания клавиш macOS. Пока такое сочетание включено, macOS перехватывает клавишу, и игра ее не получает. Чтобы использовать команду, отключите это сочетание в Системных настройках, в разделе Клавиатура, Сочетания клавиш.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_LIST" Language="ru_RU">
+      <Text>F11 открывает Исторические моменты, и эту клавишу использует сочетание "Показать Рабочий стол" из раздела Mission Control. Ctrl плюс Пробел выполняет следующее действие, и эту комбинацию использует сочетание "Выбрать предыдущий источник ввода" из раздела Источники ввода. Ctrl плюс цифры от 1 до 9 переходят к закладкам, и эти комбинации используют сочетания "Перейти на Рабочий стол" с 1 по 9 из раздела Mission Control.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_FUNCTION" Language="ru_RU">
+      <Text>Функциональные клавиши поступают в игру как клавиши с F1 по F12 только при включенном параметре "Использовать функциональные клавиши F1, F2 и другие как стандартные" в разделе Сочетания клавиш, Функциональные клавиши. В противном случае удерживайте Fn при их нажатии.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_TITLE" Language="ru_RU">
+      <Text>Речь</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICE" Language="ru_RU">
+      <Text>Если мод не говорит через VoiceOver или через другую программу чтения с экрана, которая установила для него плагин речи, он говорит голосом и со скоростью речи, выбранными в Системных настройках, в разделе Универсальный доступ, Устный контент. Любое нажатие клавиши останавливает этот голос, как программа чтения с экрана останавливает собственную речь.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICEOVER" Language="ru_RU">
+      <Text>Включите параметр "Говорить через VoiceOver" в разделе Речь настроек мода, чтобы слышать мод через VoiceOver, пока VoiceOver запущен. По умолчанию этот параметр отключен, так как VoiceOver не умеет ставить речь в очередь и одна строка может оборвать следующую.</Text>
+    </Replace>
   </LocalizedText>
 </GameData>

@@ -916,5 +916,54 @@
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_ACTION" Language="cs_CZ">
       <Text>Stisknutím Enter na položce stromu s akcí definovanou obrazovkou tuto akci spustíte. Jinak Enter probublá do stromu a přepne rozbalení větve. To znamená, že větev s akcí se aktivuje klávesou Enter a rozbaluje či sbaluje klávesami Doprava a Doleva. Zakázané položky s akcí se nespustí.</Text>
     </Replace>
+    <!-- Playing on a Mac (shown on the Mac build only) -->
+    <Replace Tag="LOC_CAI_PEDIA_MAC_TITLE" Language="cs_CZ">
+      <Text>Hraní na Macu</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_TITLE" Language="cs_CZ">
+      <Text>Option a Command</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_OPTION" Language="cs_CZ">
+      <Text>Klávesa Option odpovídá klávese Alt. Každý příkaz tohoto modu s Alt funguje s Option a Nápověda ovládání uvádí Option místo Alt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_COMMAND" Language="cs_CZ">
+      <Text>macOS si vyhrazuje Ctrl plus šipky pro Mission Control, takže příkazy, které používají Ctrl se šipkou, používají místo toho Command, například přeskakování mezi sloupci v tabulkách a mřížkách. Shift se s nimi kombinuje jako obvykle. Všechny ostatní příkazy s Ctrl zůstávají na Ctrl a Nápověda ovládání vždy uvádí klávesu, kterou je třeba stisknout.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_ACCENTS" Language="cs_CZ">
+      <Text>Option plus E, U, I a N spouštějí své příkazy místo zahájení psaní písmene s diakritikou.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_TITLE" Language="cs_CZ">
+      <Text>Úpravy textu</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_MOVING" Language="cs_CZ">
+      <Text>Při úpravách textu platí klávesy pro úpravy z Macu místo kláves s Ctrl, které popisuje článek Textové pole. Option plus Doleva nebo Doprava posouvá po slovech. Command plus Doleva nebo Doprava přesune na začátek nebo konec řádku, stejně jako Home a End. Command plus Nahoru nebo Dolů přesune na začátek nebo konec textu. Podržením Shift s kteroukoli z těchto kombinací vybíráte text.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_CHANGING" Language="cs_CZ">
+      <Text>Option plus Smazat smaže slovo před kurzorem a Option plus Smazat vpřed smaže slovo za ním. Na klávesnici bez klávesy Smazat vpřed místo ní stiskněte Fn plus Smazat. Command plus C kopíruje, Command plus V vkládá a Command plus A vybere vše.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_UNDO" Language="cs_CZ">
+      <Text>Ve World Builderu Command plus Z vrátí akci zpět a Command plus Shift plus Z ji provede znovu, stejně jako Ctrl plus Z a Ctrl plus Y.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_TITLE" Language="cs_CZ">
+      <Text>Klávesy, které může zabrat macOS</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_INTRO" Language="cs_CZ">
+      <Text>Několik příkazů sdílí klávesy se zkratkami macOS. Dokud je taková zkratka zapnutá, macOS si klávesu vezme a hra ji nikdy neobdrží. Chcete-li příkaz použít, vypněte zkratku v Nastavení systému v části Klávesnice, Klávesové zkratky.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_LIST" Language="cs_CZ">
+      <Text>F11 otevírá Historické okamžiky a používá ji zkratka Zobrazit plochu ze skupiny Mission Control. Ctrl plus Mezerník provede další akci a používá ji zkratka Vybrat předchozí vstupní zdroj ze skupiny Vstupní zdroje. Ctrl plus 1 až 9 přeskakují na Záložky a používají je zkratky Přepnout na plochu 1 až 9 ze skupiny Mission Control.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_FUNCTION" Language="cs_CZ">
+      <Text>Funkční klávesy dorazí do hry jako F1 až F12 jen tehdy, když je zapnutá volba Použít klávesy F1, F2 a další jako standardní funkční klávesy v části Klávesové zkratky, Funkční klávesy. Jinak při jejich stisknutí podržte Fn.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_TITLE" Language="cs_CZ">
+      <Text>Řeč</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICE" Language="cs_CZ">
+      <Text>Pokud mod nemluví přes VoiceOver nebo přes jinou čtečku obrazovky, která pro něj nainstalovala řečový plugin, mluví hlasem a rychlostí řeči vybranými v Nastavení systému v části Zpřístupnění, Předčítání obsahu. Stisk jakékoli klávesy tento hlas zastaví, stejně jako čtečka obrazovky zastavuje vlastní řeč.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICEOVER" Language="cs_CZ">
+      <Text>Zapněte Mluvit přes VoiceOver v části Řeč v nastavení modu, abyste mod slyšeli přes VoiceOver, když VoiceOver běží. Ve výchozím stavu je tato volba vypnutá, protože VoiceOver neumí řadit řeč do fronty, takže jeden řádek může přerušit další.</Text>
+    </Replace>
   </LocalizedText>
 </GameData>

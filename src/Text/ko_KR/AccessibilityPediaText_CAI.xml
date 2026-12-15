@@ -916,5 +916,54 @@
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_ACTION" Language="ko_KR">
       <Text>화면이 정의한 작업이 있는 트리 항목에서 Enter를 누르면 해당 작업을 실행합니다. 그렇지 않으면 Enter가 트리로 전달되어 분기를 전환합니다. 즉, 작업 가능한 분기는 Enter로 활성화하고 오른쪽 화살표와 왼쪽 화살표로 펼치거나 접습니다. 비활성화된 작업 가능 항목은 실행되지 않습니다.</Text>
     </Replace>
+    <!-- Playing on a Mac (shown on the Mac build only) -->
+    <Replace Tag="LOC_CAI_PEDIA_MAC_TITLE" Language="ko_KR">
+      <Text>Mac에서 플레이하기</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_TITLE" Language="ko_KR">
+      <Text>Option과 Command</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_OPTION" Language="ko_KR">
+      <Text>Option 키는 Alt에 해당합니다. 이 모드의 모든 Alt 명령은 Option으로 작동하며, 입력 도움말에서도 Alt 대신 Option으로 안내합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_COMMAND" Language="ko_KR">
+      <Text>macOS는 Ctrl 플러스 화살표 키를 Mission Control용으로 사용하므로, Ctrl과 화살표 키를 함께 쓰는 명령은 대신 Command를 사용합니다. 표와 격자에서 열 사이를 건너뛰는 명령이 그 예입니다. Shift는 평소처럼 함께 누를 수 있습니다. 그 밖의 Ctrl 명령은 그대로 Ctrl을 사용하며, 입력 도움말은 항상 눌러야 할 키를 알려 줍니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_ACCENTS" Language="ko_KR">
+      <Text>Option 플러스 E, U, I, N은 악센트 문자 입력을 시작하지 않고 해당 명령을 실행합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_TITLE" Language="ko_KR">
+      <Text>텍스트 편집</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_MOVING" Language="ko_KR">
+      <Text>텍스트 필드에서는 편집 상자에서 설명한 Ctrl 키 대신 Mac 편집 키를 사용합니다. Option 플러스 왼쪽 화살표 또는 오른쪽 화살표는 단어 단위로 이동합니다. Command 플러스 왼쪽 화살표 또는 오른쪽 화살표는 줄의 처음이나 끝으로 이동하며, Home과 End도 마찬가지입니다. Command 플러스 위쪽 화살표 또는 아래쪽 화살표는 텍스트의 처음이나 끝으로 이동합니다. 이 키들과 함께 Shift를 누르고 있으면 선택합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_CHANGING" Language="ko_KR">
+      <Text>Option 플러스 Delete는 커서 앞의 단어를 지우고, Option 플러스 오른쪽 방향 Delete는 커서 뒤의 단어를 지웁니다. 오른쪽 방향 Delete 키가 없는 키보드에서는 대신 Fn 플러스 Delete를 누르십시오. Command 플러스 C는 복사, Command 플러스 V는 붙여넣기, Command 플러스 A는 모두 선택입니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_UNDO" Language="ko_KR">
+      <Text>월드 빌더에서는 Ctrl 플러스 Z와 Ctrl 플러스 Y뿐 아니라 Command 플러스 Z로 실행 취소하고 Command 플러스 Shift 플러스 Z로 다시 실행할 수 있습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_TITLE" Language="ko_KR">
+      <Text>macOS가 가져갈 수 있는 키</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_INTRO" Language="ko_KR">
+      <Text>일부 명령은 macOS 단축키와 키가 겹칩니다. 해당 단축키가 켜져 있는 동안에는 macOS가 키를 가져가므로 게임에 전달되지 않습니다. 명령을 사용하려면 시스템 설정의 키보드, 키보드 단축키에서 해당 단축키를 끄십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_LIST" Language="ko_KR">
+      <Text>F11은 역사적 순간을 열며, Mission Control 단축키인 데스크탑 보기도 이 키를 사용합니다. Ctrl 플러스 Space는 다음 작업을 수행하며, 입력 소스 단축키인 이전 입력 소스 선택도 이 키를 사용합니다. Ctrl 플러스 1~9는 북마크로 이동하며, Mission Control 단축키인 데스크탑 1로 전환부터 데스크탑 9로 전환까지도 이 키들을 사용합니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_FUNCTION" Language="ko_KR">
+      <Text>기능 키는 키보드 단축키의 기능 키에서 F1, F2 등의 키를 표준 기능 키로 사용이 켜져 있을 때만 F1~F12로 게임에 전달됩니다. 그렇지 않으면 Fn을 누른 채로 누르십시오.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_TITLE" Language="ko_KR">
+      <Text>음성</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICE" Language="ko_KR">
+      <Text>모드가 VoiceOver나, 이 모드용 음성 플러그인을 설치한 다른 스크린 리더를 통해 말하지 않을 때는 시스템 설정의 손쉬운 사용, 콘텐츠 말하기에서 선택한 음성과 말하기 속도로 말합니다. 스크린 리더가 자체 음성을 멈추듯이, 아무 키나 누르면 이 음성이 멈춥니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICEOVER" Language="ko_KR">
+      <Text>VoiceOver가 실행 중일 때 VoiceOver로 모드 음성을 들으려면 접근성 모드 설정의 음성 섹션에서 VoiceOver로 말하기를 켜십시오. VoiceOver는 음성을 대기열에 넣을 수 없어 한 줄이 다음 줄을 끊을 수 있으므로 기본값은 꺼짐입니다.</Text>
+    </Replace>
   </LocalizedText>
 </GameData>
