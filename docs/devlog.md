@@ -4,7 +4,7 @@
 
 ### Czech registration in the installer
 
-Clarified in the README that Czech requires a separate registration step in the installer, including after manual installation. Checked the button label and Alt+R shortcut against the installer form.
+Added an optional Czech replacement file and the README to the release ZIP. Documented both manual replacement and the installer shortcut (Alt+R). Verified the optional file in a local test ZIP matched the working game file byte for byte. SQLite loaded all 13 languages with no foreign key errors. Repository static checks passed.
 
 Merged PR #12 into beta. The game logged a missing Languages table for UpdateDatabase. UpdateText loaded the SQL but Czech was still absent. The player confirmed that editing the startup SQL made Czech appear. Moved registration into the installer behind Register unofficial languages (Alt+R). Uninstall removes the marked block independently of the settings choice.
 

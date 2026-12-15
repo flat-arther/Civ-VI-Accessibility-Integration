@@ -392,6 +392,9 @@ jobs:
                   -Force
           }
 
+          ./scripts/Add-ManualLanguages.ps1 -StagingRoot $stagingRoot
+          Copy-Item -LiteralPath readme.md -Destination $stagingRoot
+
           Compress-Archive `
               -Path "$stagingRoot/*" `
               -DestinationPath $archivePath `

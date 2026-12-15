@@ -2,7 +2,7 @@
 
 ### Added
 
-- Added Czech translations and a **Register unofficial languages** button (Alt+R) in the installer. **Uninstall** removes the Czech registration.
+- Added Czech translations and a **Register unofficial languages** button (Alt+R) in the installer. **Uninstall** removes the Czech registration. The release ZIP includes an optional Czech language file for manual installation.
 - Completed Japanese, Korean, Russian, and Traditional Chinese translations across UI strings, Civilopedia, screen tutorials, advisor callouts, symbol key names, and visual descriptions.
 - Added a city management tutorial covering the World Scanner, buying and swapping tiles, locking citizens and assigning specialists.
 - You can now request pause in a multiplayer game (control shift P by default). The online pause dialog shows who paused and lets you request or cancel your own pause. Can't believe I kept forgetting about this one. 

@@ -207,6 +207,13 @@ an identical block. **Uninstall** removes only that block, preserving subsequent
 edits outside it. A third-party Czech registration stays untouched. Modified or
 incomplete CAI blocks require manual review.
 
+During packaging, `scripts/Add-ManualLanguages.ps1` combines the original PC
+language rows in `installer/Core/LocalizationDatabase_Base.sql` with the installer's
+marked Czech block. The release ZIP keeps `Optional/Czech/LocalizationDatabase_Data.sql`
+outside `Base` so ordinary manual installations leave the language list alone.
+When game data changes, compare the baseline with the unmodified game file
+and verify the generated SQL against the current localization schema.
+
 Run `dotnet run --project scripts/InstallerTests` from the repository root for
 temporary-file tests. To check in game, restart after registration, select
 Čeština under Display Language and check Czech speech and English fallback.
