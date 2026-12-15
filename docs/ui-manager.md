@@ -811,7 +811,9 @@ four arrow keys also matches with Command held (Shift stacking), and key help
 speaks it as Command instead of Control. `UIWidget:OnHandleInput` reads Command
 through `IsCommandDown()` in `caiUtils.lua`, and `FormatBinding` uses
 `IsMacCommandKey(key)`. Command sets no `InputStruct` modifier flag, so no other
-binding changes. Alt is the Option key and is spoken as Option. See
+binding changes. Alt is the Option key and is spoken as Option. For Command on
+any other key, a binding sets `IsCommand=true` (Mac only, added only on the Mac
+build); while Command is held, bindings without it do not match. See
 [macOS](macos.md#keyboard-and-text-input).
 
 Non-common bindings are normally consumed without running their action when the

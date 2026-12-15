@@ -205,6 +205,7 @@ end
 
 local function FormatBinding(binding)
     local parts = {}
+    if binding.IsCommand then parts[#parts + 1] = Locale.Lookup("LOC_CAI_KEY_COMMAND") end
     if binding.IsControl then
         -- Mac key rule: Control on an arrow key is spoken as Command.
         local tag = IsMacCommandKey(binding.Key) and "LOC_CAI_KEY_COMMAND" or KEY_NAMES[Keys.VK_CONTROL]

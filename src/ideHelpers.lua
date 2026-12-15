@@ -399,6 +399,7 @@ EditModes = {}
 ---@field IsShift? boolean
 ---@field IsControl? boolean
 ---@field IsAlt? boolean
+---@field IsCommand? boolean  Mac only: the Command key, for bindings on keys other than the four arrows (those use IsControl, see IsMacCommandKey)
 ---@field Description? string  LOC tag describing the binding for the input help overlay
 ---@field Common? boolean  Runs even when the widget is disabled
 ---@field Global? boolean  Honored even while the mod is suspended (mod-toggle binding only)
