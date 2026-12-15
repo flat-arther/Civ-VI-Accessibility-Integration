@@ -7,7 +7,7 @@ local function check(value, message)
     assert(value, message); checks = checks + 1
 end
 local function read(path)
-    local f = assert(io.open(path, 'rb')); local s = f:read('a'):gsub('\r\n', '\n'); f:close(); return s
+    local f = assert(io.open(path, 'rb')); local s = f:read('a'); f:close(); return s
 end
 local function section(source, first, last)
     local a = assert(source:find(first, 1, true))

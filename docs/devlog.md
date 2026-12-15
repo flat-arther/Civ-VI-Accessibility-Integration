@@ -1,21 +1,5 @@
 # Development log
 
-## 2026-12-14
-
-### Localization review and Czech (`cs_CZ`) translation
-
-Audited and corrected the six new localizations on this branch (`de_DE`, `it_IT`, `ja_JP`, `ko_KR`, `ru_RU`, and `zh_Hant_HK`) against the official Civ VI `Assets` and `DLC` translations. Fixed official terminology mismatches (such as `it_IT` `LOC_CAI_KEY_SLASH` literal `/`, `Ricerca sulla mappa`, `Luogo Santo`, and `clan di barbari`; `de_DE` World Rankings/Lobby terms, `Boni`, and `Tab-Steuerelement`; `ko_KR` `바로 시작`, `만족도`, `접근 수준`, and `카테고리`/`초점` unification; `zh_Hant_HK` `導彈發射井`, `歷史任務`, `城市詳情`, `幸福感`, `高興`, `營地`, and `選定` unification), a Russian `1?` plural bug where 21+ turns hardcoded `1`, Japanese placeholder spacing/punctuation and polite register consistency, and localized Civilopedia search examples in `ja_JP`, `ko_KR`, and `ru_RU`.
-
-Localized CAI into Czech (`cs_CZ`) across all ten files in `src/Text/cs_CZ/` using the community Czech translation (`cz/`) as terminology reference, registered `cs_CZ` in `src/CivViAccess.modinfo`, and added `src/data/languages.sql` (registered under `FrontEndActions` `UpdateDatabase`) modeled on Polish (`pl_PL`) with English (`en_US`) fallback and default audio and Czech 3-form plural rules (`PluralRule = 9`). A clean-context fresh-eyes review of `cs_CZ` aligned scenario and relic names (`Rudá smrt`, `Piráti`, `Morová epidemie`, `Virgule`) and cross-file UI/key labels (`Lišta obrazovek`, `Akce blokující tah`, `Numpad`).
-
-Verification: `python .claude/skills/localize-language/scripts/verify_language.py` passed for `cs_CZ`, `de_DE`, `it_IT`, `ja_JP`, `ko_KR`, `ru_RU`, and `zh_Hant_HK`. `scripts/Verify-Repository.ps1 -StaticOnly` passed (107 XML files, 457 VFS files, 94 replacements, 13 locale directories; local test Lua binary was absent in this worktree). Verified `src/data/languages.sql` plus both Czech SQL files against `LocalizationDatabase_Schema.sql`, `LocalizationDatabase_Data.sql`, and `LocalizationDatabase_PostProcessing.sql` in SQLite with `PRAGMA foreign_keys = ON` cleanly (all 116 `cs_CZ` rows inserted). In-game speech and UI checks in Civ VI remain untested.
-
-### Remaining language localizations
-
-Merged `beta` into `localization/remaining-languages` (`55e25a1`) and synced the delta in `cai_text_ui.xml` (52 added, 1 removed, 5 changed) and `TutorialText_CAI.xml` (7 added). Updated `de_DE` and `it_IT` for the added and revised entries. Completed `ja_JP` (`cai_text_ui.xml` plus recent tutorial additions), `ko_KR`, `ru_RU`, and `zh_Hant_HK` across all ten localization files per language and registered `ja_JP`, `ko_KR`, `ru_RU`, and `zh_Hant_HK` across the file list, front-end update text, and in-game update text sections of `src/CivViAccess.modinfo`.
-
-Clean-context fresh-eyes reviews covered all ten files for `it_IT`, `ja_JP`, `ko_KR`, `ru_RU`, and `zh_Hant_HK`, fixing Civ VI official terminology mismatches, cross-file key-name and UI label discrepancies, Korean and Russian grammar agreement, Mainland-vs-Taiwan phrasing in Traditional Chinese, and punctuation conventions. After final edits, `python .claude/skills/localize-language/scripts/verify_language.py` passed for `de_DE`, `it_IT`, `ja_JP`, `ko_KR`, `ru_RU`, and `zh_Hant_HK`. `scripts/Verify-Repository.ps1` passed all static checks (99 XML files, 446 VFS files, 94 replacements, 12 locale directories) and 18 Lua test suites before failing on `scripts/Test-ProductionQueue.lua` line 14 (pre-existing section marker mismatch from merged `beta` commit `a97b567`). In-game speech and screen checks in Civ VI remain untested.
-
 ## 2026-12-12
 
 ### City management tutorial
