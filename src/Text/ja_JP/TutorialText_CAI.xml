@@ -1,0 +1,964 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <!-- 共通チュートリアル画面 -->
+    <Replace Tag="LOC_CAI_TUTORIAL_SHOW_TUTORIALS" Language="ja_JP">
+      <Text>MODチュートリアルを表示</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_SHOW_TUTORIALS_TOOLTIP" Language="ja_JP">
+      <Text>関連するイベントが発生したときに、未視聴のアクセシビリティチュートリアルを表示します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESET" Language="ja_JP">
+      <Text>MODチュートリアルをリセット</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESET_TOOLTIP" Language="ja_JP">
+      <Text>すべてのアクセシビリティチュートリアルが再び表示されるようにします。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIALS_RESET" Language="ja_JP">
+      <Text>チュートリアルをリセットしました</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_SAVE_FAILED" Language="ja_JP">
+      <Text>チュートリアルの設定を保存できませんでした。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESCAPE_BLOCKED" Language="ja_JP">
+      <Text>チュートリアルを閉じるには「続ける」を使用してください</Text>
+    </Replace>
+
+    <!-- メインメニュー -->
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_TITLE" Language="ja_JP">
+      <Text>アクセシビリティMODインターフェース</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_INTERFACE" Language="ja_JP">
+      <Text>『シヴィライゼーション VI』へようこそ。これらの短いチュートリアルでは、各アクセシビリティ対応画面を初めて開いたときに使い方を説明します。無効にするには、いずれかのチュートリアルダイアログで「MODチュートリアルを表示」のチェックを外すか、後からMOD設定のUIセクションで無効にしてください。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_NESTING" Language="ja_JP">
+      <Text>インターフェースは入れ子になったウィジェットで構成されています。ほとんどの画面はパネルであり、その中にコントロールや、リスト、ツリービュー、表、グリッド、グラフ、タブ、ダイアログなどのコンテナが含まれます。コンテナの中へ移動するとフォーカス経路に追加され、外へ移動すると親に戻ります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_FOCUS_SPEECH" Language="ja_JP">
+      <Text>フォーカスが移動すると、MODは設定に応じてコントロールのラベル、役割、値、位置、状態、ツールチップを読み上げます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_NAVIGATION" Language="ja_JP">
+      <Text>Tab と Shift プラス Tab でコントロールのグループ間を移動します。リスト、ツリービュー、表、グリッド、グラフでは、矢印キーで項目間を移動し、Home と End で端へ移動します。ダイアログでは Home と End で最初と最後のコントロールへジャンプします。リストとツリーは Page Up と Page Down にも対応しています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_ACTIVATION" Language="ja_JP">
+      <Text>Enter または Space でフォーカス中のコントロールを実行します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_SEARCH" Language="ja_JP">
+      <Text>リスト、ツリー、表、グリッド、グラフでは、文字を入力すると項目を検索できます。表では行ラベルを、グリッドではすべてのセルを、グラフでは表示中のすべてのノードを検索します。Backspace で最後に入力した文字を削除し、Escape で入力を消去します。対応している場所では Ctrl プラス F を押すと、より詳しい検索パネルが開きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_FOCUSED_WIDGET_READER" Language="ja_JP">
+      <Text>詳細読み上げを使うと、現在フォーカスがあるコントロールの詳しい情報を1セクションずつ聞けます。Alt プラス 上矢印と Alt プラス 下矢印で前後のセクションへ移動して読み上げます。Alt プラス Home と Alt プラス End で最初と最後のセクションへジャンプして読み上げます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_HELP" Language="ja_JP">
+      <Text>Ctrl プラス H を押すと状況に応じた入力ヘルプが開きます。Shift プラス F1 を押すと、フォーカス中のコントロールで使えるコマンドを聞けます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_SETTINGS" Language="ja_JP">
+      <Text>F12 を押すとアクセシビリティMOD設定が開きます。読み上げやナビゲーションの設定を変更したり、MODチュートリアルの無効化やリセットを行ったりできます。</Text>
+    </Replace>
+
+    <!-- 共通の画面ガイダンス -->
+    <Replace Tag="LOC_CAI_TUTORIAL_SCREEN_TITLE" Language="ja_JP">
+      <Text>{1_Name}チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_SCREEN_FALLBACK" Language="ja_JP">
+      <Text>画面</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARIES_TITLE" Language="ja_JP">
+      <Text>栄誉の殿堂チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARY_DETAILS_TITLE" Language="ja_JP">
+      <Text>栄誉の殿堂 ゲーム詳細チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_SCREEN_TITLE" Language="ja_JP">
+      <Text>追加コンテンツチュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_TITLE" Language="ja_JP">
+      <Text>都市管理チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CITY_MANAGEMENT" Language="ja_JP">
+      <Text>都市管理</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SCANNER" Language="ja_JP">
+      <Text>ワールドスキャナーの「都市管理」カテゴリは、現在の状態ごとにタイルをグループ分けします。たとえば、固定された区域は「固定中のタイル」の下に表示されます。「産出物」カテゴリは、タイルが生み出す各産出物の下に、産出量の多い順でタイルを一覧表示します。最も食料が多いタイルを見つけるには、「食料」の先頭の項目を確認してください。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_CITIZENS" Language="ja_JP">
+      <Text>通常どおりマップカーソルを動かして、各タイルの状態を聞いてください。労働可能なタイルの上で Enter を押すと、そこに市民を固定します。タイルで市民が働いていない場合は、都市がそのタイルに市民を配置します。もう一度 Enter を押すとタイルの固定を解除し、都市がその市民を再配置できるようにします。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SPECIALISTS" Language="ja_JP">
+      <Text>専門家スロットのある区域では、配置済みの専門家の数と総スロット数が読み上げられます。Enter を押して配置を切り替え、更新された人数を聞いてください。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_PURCHASE" Language="ja_JP">
+      <Text>購入可能なタイルの上では、必要なゴールドの費用と購入できるかどうかが読み上げられます。Enter を押すとすぐに購入します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SWAP" Language="ja_JP">
+      <Text>交換可能なタイルの上で Ctrl プラス Enter を押すと、別の自都市からこの都市へそのタイルを移します。Escape を押すと都市管理を終了します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_TITLE" Language="ja_JP">
+      <Text>都市概要チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_TITLE" Language="ja_JP">
+      <Text>都市国家チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_CHOOSER_TITLE" Language="ja_JP">
+      <Text>社会制度を選択チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_TITLE" Language="ja_JP">
+      <Text>社会制度ツリーチュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA_TITLE" Language="ja_JP">
+      <Text>シヴィロペディアチュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE_SCREEN_TITLE" Language="ja_JP">
+      <Text>世界の気候チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_VIEW_TITLE" Language="ja_JP">
+      <Text>外交チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_DEAL_VIEW_TITLE" Language="ja_JP">
+      <Text>取引交渉チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME_TITLE" Language="ja_JP">
+      <Text>ゲーム結果チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ERA_PROGRESS_TITLE" Language="ja_JP">
+      <Text>時代の進行状況チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_TITLE" Language="ja_JP">
+      <Text>スパイ活動選択チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_OVERVIEW_TITLE" Language="ja_JP">
+      <Text>スパイ活動概要チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES_TITLE" Language="ja_JP">
+      <Text>世界の資源チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_SCREEN_TITLE" Language="ja_JP">
+      <Text>政府チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNOR_PANEL_TITLE" Language="ja_JP">
+      <Text>総督チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNOR_ASSIGNMENT_TITLE" Language="ja_JP">
+      <Text>総督の配属チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_TITLE" Language="ja_JP">
+      <Text>偉人チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS_OVERVIEW_TITLE" Language="ja_JP">
+      <Text>傑作チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORK_SHOWCASE_TITLE" Language="ja_JP">
+      <Text>傑作展示チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_HISTORIC_MOMENTS_TITLE" Language="ja_JP">
+      <Text>歴史的瞬間チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_LIST_TITLE" Language="ja_JP">
+      <Text>マップピン一覧チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_EDITOR_TITLE" Language="ja_JP">
+      <Text>マップピン編集チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NOTIFICATION_CENTER_TITLE" Language="ja_JP">
+      <Text>通知チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_PANEL_TITLE" Language="ja_JP">
+      <Text>生産チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SCREEN_TITLE" Language="ja_JP">
+      <Text>宗教チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_SCREEN_TITLE" Language="ja_JP">
+      <Text>報告チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESEARCH_CHOOSER_TITLE" Language="ja_JP">
+      <Text>研究を選択チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_TITLE" Language="ja_JP">
+      <Text>技術ツリーチュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW_TITLE" Language="ja_JP">
+      <Text>交易概要チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ROUTE_CHOOSER_TITLE" Language="ja_JP">
+      <Text>交易路選択チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ORIGIN_CHOOSER_TITLE" Language="ja_JP">
+      <Text>交易路の出発地チュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS_TITLE" Language="ja_JP">
+      <Text>ユニットのレベルアップチュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_RANKINGS_TITLE" Language="ja_JP">
+      <Text>世界ランキングチュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAV_LIST" Language="ja_JP">
+      <Text>リストでは、上矢印と下矢印で1項目ずつ移動し、Home と End で最初と最後の項目へ、Page Up と Page Down でページ単位の移動ができます。Enter または Space でボタンやメニュー項目を実行します。文字を入力して項目を探すか、検索に対応したリストでは Ctrl プラス F で検索パネルを開きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAV_TREE" Language="ja_JP">
+      <Text>ツリーでは、上矢印と下矢印で表示中の行を移動します。右矢印で子を展開または中へ入り、左矢印で折りたたむか親へ戻ります。Home と End で同じ階層内の端へ、Ctrl プラス Home と Ctrl プラス End でツリー全体の先頭または末尾へ移動します。Enter で末端項目を実行するか枝の開閉を切り替えます。Page Up と Page Down でページ単位に移動します。文字を入力して項目を探すか、Ctrl プラス F で検索できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAV_TABS" Language="ja_JP">
+      <Text>Tab と Shift プラス Tab でタブページ内のコントロール間を移動します。タブ行にフォーカスがあるときは左矢印と右矢印でタブを切り替えます。Ctrl プラス Tab と Ctrl プラス Shift プラス Tab を使うと、タブコントロール内のどこからでもタブを切り替えられます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GRID_NAVIGATION" Language="ja_JP">
+      <Text>グリッドでは、上矢印と下矢印で現在のティア内を移動します。左矢印と右矢印で同じような行位置を保ったまま隣接するティアへ移動します。Home と End でティア内の最初と最後の項目へ移動します。Ctrl プラス Home と Ctrl プラス End でグリッドの最初と最後の項目へ移動します。Ctrl プラス 左矢印と Ctrl プラス 右矢印で前後の時代や列へジャンプします。文字を入力するとすべてのセルを検索できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GRAPH_NAVIGATION" Language="ja_JP">
+      <Text>グラフ表示では、右矢印でフォーカス中の項目が解放する最初の社会制度または技術へ進み、左矢印でその最初の前提条件へ戻ります。どちらの移動の後も、上矢印と下矢印で同じ接続先の他の候補を切り替えられます。左矢印で前提条件のない項目に移動したときは、上矢印と下矢印でそのような起点項目全体を切り替えます。Home と End で現在の最初と最後の別候補へ、Ctrl プラス Home と Ctrl プラス End で最初と最後の起点へ移動します。文字を入力するとすべてのグラフノードを検索できます。</Text>
+    </Replace>
+
+    <!-- フロントエンド画面 -->
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GAME_SUMMARIES" Language="ja_JP">
+      <Text>栄誉の殿堂</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GAME_SUMMARY_DETAILS" Language="ja_JP">
+      <Text>栄誉の殿堂 ゲーム詳細</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_MODS" Language="ja_JP">
+      <Text>追加コンテンツ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARIES_LAYOUT" Language="ja_JP">
+      <Text>最初のコントロールは「ルールセット」ドロップダウンで、表示されるすべての記録を絞り込みます。その後に「概要」と「履歴」を含む2ページのタブコントロールが続きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARIES_OVERVIEW" Language="ja_JP">
+      <Text>「概要」はツリーです。「勝利の達成状況」を展開すると勝利タイプと達成数が表示されます。「指導者の達成状況」を展開すると指導者ごとの勝利数とプレイ回数が表示されます。その他の統計カテゴリも展開可能なグループとして続きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARIES_HISTORY" Language="ja_JP">
+      <Text>「履歴」には完了したゲームのリストがあり、その後に「並べ替え」ドロップダウンが続きます。各ゲームではスコア、指導者、文明、結果、ターン数が読み上げられます。Enter を押すとそのゲームの詳細画面が開きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARY_DETAILS_OVERVIEW" Language="ja_JP">
+      <Text>「概要」タブはゲーム全体の統計とゲームモードを含む「総合」の枝から始まります。続いてプレイヤーごとに1つの枝があり、指導者、文明、スコア、結果、およびそのプレイヤーの統計カテゴリが含まれます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARY_DETAILS_REPORTS" Language="ja_JP">
+      <Text>「内訳」タブはツリーです。複数のレポートコンテキストがある場合は、コンテキストの枝の中にレポートの種類が入ります。レポートの種類の中には行があり、短い行はまとめて読み上げられ、4列以上の行は展開して個別のセルを確認できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARY_DETAILS_GRAPHS" Language="ja_JP">
+      <Text>「グラフ」タブは視覚的なグラフデータを変化のツリーに変換します。プレイヤーを展開すると、少なくとも1つの記録値が変化したターンのみが表示され、ターンを展開するとそこで変化した値を読めます。同じ値が続く場合は次に変化するまで省略されます。都市と宗教の値には、該当する都市名または宗教名がメッセージに含まれます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_OVERVIEW" Language="ja_JP">
+      <Text>この画面には「インストール済み」タブと、Steam が利用可能な場合は「サブスクリプション」タブがあります。Escape を押すと画面を閉じ、現在選択中のMODグループの有効化状態をゲーム設定に適用します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_INSTALLED" Language="ja_JP">
+      <Text>「インストール済み」ページには順に、インストール済みMODツリー、並べ替えドロップダウン、公式コンテンツチェックボックス、コミュニティ作成コンテンツチェックボックス、条件付きの互換性警告を無視チェックボックス、MODグループドロップダウン、グループを作成、グループを削除、すべて有効にする、すべて無効にする、が並びます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_ROWS" Language="ja_JP">
+      <Text>各MODはツリーの1行です。ラベルでは名前、有効または無効の状態、コンテンツの種類、所有状況や互換性の警告が読み上げられます。Enter でそのMODを有効または無効にします。右矢印で解説、作者、セーブデータやマルチプレイヤーへの対応状況、必須の依存ファイルなどの読み取り専用詳細を展開し、左矢印で折りたたみます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_GROUPS" Language="ja_JP">
+      <Text>MODグループは保存された個別の有効MOD設定です。ドロップダウンからMODグループを切り替えると、編集対象の設定が切り替わります。「グループを作成」では名前を入力して現在のグループの有効化状態を複製します。「グループを削除」は削除可能なグループであれば確認なしで即座に削除します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_BULK" Language="ja_JP">
+      <Text>並べ替えでは「名前」と「有効」を選べます。公式コンテンツとコミュニティ作成コンテンツのチェックボックスでツリーを絞り込めます。Ctrl プラス F でローカライズ済みのMOD名とティーザーを検索します。「すべて有効にする」と「すべて無効にする」は、検索やコンテンツフィルターを含め、現在絞り込まれている結果のみに影響します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_SUBSCRIPTIONS" Language="ja_JP">
+      <Text>「サブスクリプション」ページは名前のみのリストで、その後に「工房をブラウズ」が続きます。行のツールチップには状態と前回のアップデート情報が含まれます。ダウンロードの進捗はフォーカスを奪うことなく自動的に更新されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_BINDINGS" Language="ja_JP">
+      <Text>サブスクリプション項目では、アップデートが利用可能な場合は Enter で「アップデート」を実行し、それ以外の場合は利用可能なら「工房で閲覧」を開きます。Ctrl プラス Enter は常に閲覧を試みます。Delete で登録解除して行を削除します。Escape で「グループを作成」ダイアログまたはMOD画面を閉じます。</Text>
+    </Replace>
+
+    <!-- ゲーム内画面名 -->
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CITY_OVERVIEW" Language="ja_JP">
+      <Text>都市概要</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CITY_STATES" Language="ja_JP">
+      <Text>都市国家</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CIVICS_CHOOSER" Language="ja_JP">
+      <Text>社会制度を選択</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CIVICS_TREE" Language="ja_JP">
+      <Text>社会制度ツリー</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CIVILOPEDIA" Language="ja_JP">
+      <Text>シヴィロペディア</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CLIMATE" Language="ja_JP">
+      <Text>世界の気候</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_DIPLOMACY" Language="ja_JP">
+      <Text>外交</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_DEAL" Language="ja_JP">
+      <Text>取引交渉</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_END_GAME" Language="ja_JP">
+      <Text>ゲーム結果</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_ERA_PROGRESS" Language="ja_JP">
+      <Text>時代の進行状況</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_ESPIONAGE_CHOOSER" Language="ja_JP">
+      <Text>スパイ活動選択</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_ESPIONAGE_OVERVIEW" Language="ja_JP">
+      <Text>スパイ活動概要</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GLOBAL_RESOURCES" Language="ja_JP">
+      <Text>世界の資源</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GOVERNMENT" Language="ja_JP">
+      <Text>政府</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GOVERNORS" Language="ja_JP">
+      <Text>総督</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GOVERNOR_ASSIGNMENT" Language="ja_JP">
+      <Text>総督の配属</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GREAT_PEOPLE" Language="ja_JP">
+      <Text>偉人</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GREAT_WORKS" Language="ja_JP">
+      <Text>傑作</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GREAT_WORK_SHOWCASE" Language="ja_JP">
+      <Text>傑作展示</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_HISTORIC_MOMENTS" Language="ja_JP">
+      <Text>歴史的瞬間</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_MAP_PINS" Language="ja_JP">
+      <Text>マップピン一覧</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_MAP_PIN_EDITOR" Language="ja_JP">
+      <Text>マップピン編集</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_NOTIFICATIONS" Language="ja_JP">
+      <Text>通知</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_PRODUCTION" Language="ja_JP">
+      <Text>生産</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_RELIGION" Language="ja_JP">
+      <Text>宗教</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_REPORTS" Language="ja_JP">
+      <Text>報告</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_RESEARCH" Language="ja_JP">
+      <Text>研究を選択</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_TECH_TREE" Language="ja_JP">
+      <Text>技術ツリー</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_TRADE_OVERVIEW" Language="ja_JP">
+      <Text>交易概要</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_TRADE_ROUTE" Language="ja_JP">
+      <Text>交易路選択</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_TRADE_ORIGIN" Language="ja_JP">
+      <Text>交易路の出発地</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_UNIT_PROMOTIONS" Language="ja_JP">
+      <Text>ユニットのレベルアップ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WORLD_RANKINGS" Language="ja_JP">
+      <Text>世界ランキング</Text>
+    </Replace>
+
+    <!-- ゲーム内画面チュートリアル -->
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW" Language="ja_JP">
+      <Text>この画面は1つの都市詳細ツリーで構成され、名前の変更が許可されている場合はその後に「都市名を変更」ボタンが続きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_LAYOUT" Language="ja_JP">
+      <Text>ツリーの最上位セクションは「市民」、「建造物」、「宗教」、利用可能な場合の「忠誠心」、利用可能な場合の「電力」です。「市民」には食料、成長、住宅、快適性、配置中のタイル、産出物の詳細が含まれます。「建造物」には区域、その建造物、遺産が含まれます。残りのセクションには、それぞれのリアルタイムな詳細内訳が含まれます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_ACTIONS" Language="ja_JP">
+      <Text>セクションや行を展開して詳細を確認してください。ツリーの先へ Tab で移動すると「都市名を変更」があります。名前変更エディターでは Enter で確定し、Escape でキャンセルします。エディターの外で Escape を押すと都市概要を閉じます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES" Language="ja_JP">
+      <Text>既定の表ビューには、遭遇済みの各都市国家が1行ずつ並びます。列ではタイプ、関係、自国の代表団とボーナス、現在の宗主国、進行中のクエスト、他文明との関係、他文明の影響力を比較できます。いずれかのセルにフォーカスするとその都市国家が選択され、表に続くコントロールが更新されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_SECTIONS" Language="ja_JP">
+      <Text>表のヘッダーを使って都市国家を並べ替えます。「代表団」セルでは自国の代表団数に続いて1、3、6および宗主国ボーナスの内訳が読み上げられます。「進行中のクエスト」では件数に続いて各クエストの説明が読まれます。「他文明との関係」には遭遇済みの全非プレイヤー文明および都市国家との関係がまとめられ、その都市国家と戦争中の相手を先頭に、各グループが五十音順またはアルファベット順で並びます。代表団を派遣している既知の他文明には個別の影響力列があり、未遭遇の文明は1つの統合影響力列に匿名でまとめられます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_ENVOYS" Language="ja_JP">
+      <Text>表の任意のデータセル上で、Shift プラス 左矢印を押すと保留中の代表団を1つ減らし、Shift プラス 右矢印を押すと1つ増やします。Ctrl プラス Enter で保留中の代表団変更をすべて確定します。表の後ろにある代表団スライダーと「代表団を確定」ボタンでも同じ操作ができます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_ACTIONS" Language="ja_JP">
+      <Text>代表団コントロールの後には「都市国家を見る」、「宣戦布告」または「和平を結ぶ」、利用可能な場合の「徴兵」、および表示切替ボタンが並びます。ツリー表示は「都市国家の並べ替え」ドロップダウンから始まり、続いて都市国家ごとに展開可能な行があり、関係状態とボーナス、影響力、クエスト、関係のセクションを含みます。ドロップダウンには自然な順序に加え、現在のすべての表列に対応したAからZ、戦争中を優先、最多を優先などの明確に説明された選択肢が並びます。表のヘッダーも同じ説明を使い、両方の表示で選択中の並べ替えが共有されます。Alt プラス 1 で表表示、Alt プラス 2 でツリー表示を選び、選んだ表示は記憶されます。Enter でフォーカス中のボタンを押します。Escape で画面を閉じます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_CHOOSER" Language="ja_JP">
+      <Text>最初のツリーには選択可能な社会制度が含まれます。2番目のツリーには、キューが空でない場合に現在の社会制度とキュー内の社会制度が含まれます。各社会制度は展開して解放要素を確認できます。3番目のコントロールは社会制度ツリー全体を開きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_CHOOSER_ACTIONS" Language="ja_JP">
+      <Text>選択可能な社会制度で Enter を押すと現在の社会制度に設定されます。現在進行中およびキュー内の行は読み取り専用で閲覧のみでき、この選択画面にはキュー追加のショートカットは意図的に用意されていません。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_CHOOSER_BINDINGS" Language="ja_JP">
+      <Text>明らかになっている社会制度で Shift プラス Enter を押すと、そのシヴィロペディア記事が開きます。Tab を使って選択可能な社会制度からキューツリーへ、さらに「社会制度ツリーを開く」へと移動できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_LAYOUT" Language="ja_JP">
+      <Text>コントロールは次の順に並びます。現在有効なグリッド、グラフ、またはツリーの社会制度表示、グリッドとグラフ表示での「解放要素」リスト、フィルターリスト、空でない場合の現在およびキュー内の社会制度リスト、政府とスロット済み政策のツリー、そして表示ドロップダウンです。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_VIEWS" Language="ja_JP">
+      <Text>表示ドロップダウンにはグリッド、グラフ、ツリーがこの順に含まれます。グリッドは時代を列、前提ティアを左から右に並べ、各ティア内に社会制度を縦に配置します。グラフは前提条件のつながりを直接たどります。ツリーは時代、ティア、社会制度の階層で表示します。Alt プラス 1 でグリッド、Alt プラス 2 でグラフ、Alt プラス 3 でツリーを選択します。表示を切り替えても可能な限り同じ社会制度にフォーカスが保たれ、選んだ表示は次回社会制度ツリーを開いたときにも記憶されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_TREE_VIEW" Language="ja_JP">
+      <Text>ツリー表示で時代を展開すると、あらかじめ展開されたティアと、その中の社会制度が表示されます。社会制度の子項目には解放要素、前提条件、後続、およびその社会制度までの計算済み経路が含まれます。参照項目を実行するとそこへジャンプします。Backspace で前の参照ジャンプ元へ戻ります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_ACTIONS" Language="ja_JP">
+      <Text>研究可能な社会制度で Enter を押すと現在の社会制度に設定します。Ctrl プラス Enter で社会制度キューの末尾に追加します。Shift プラス Enter でシヴィロペディアの記事を開きます。この3つの操作はグリッド表示、グラフ表示、およびフィルター結果でも同じように使えます。キューの行で Enter を押すとその社会制度へジャンプし、Shift プラス Enter で記事を開きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_FILTERS" Language="ja_JP">
+      <Text>フィルターで Enter を押すと一時的な結果リストが開きます。結果リストでは、Enter でリストを閉じてその社会制度へジャンプし、Ctrl プラス Enter でキューに追加し、Shift プラス Enter でシヴィロペディアを開き、Escape で結果を閉じてフィルターを解除します。Ctrl プラス F を押すと、どのメイン表示からでもゲーム内の社会制度検索インデックスで社会制度を検索できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_GOVERNMENT" Language="ja_JP">
+      <Text>グリッド表示またはグラフ表示で社会制度にフォーカスすると、隣にある「解放要素」リストがその社会制度の内容に更新されます。政府ツリーのラベルには現在の政府とスロット数の概要が読み上げられます。軍事、経済、外交、ワイルドカードの各行を展開すると、すべての政策スロットと設定中の政策を確認できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA" Language="ja_JP">
+      <Text>シヴィロペディアには3つの兄弟コントロール、すなわちセクションツリー、記事ツリー、履歴リストがあります。Tab でこれらの間を移動します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA_LAYOUT" Language="ja_JP">
+      <Text>セクションツリーにはカテゴリとページが含まれます。ページにフォーカスするとその内容が読み込まれます。記事ツリーには見出し、段落、統計グループ、引用、関連ページリンクが含まれます。関連ページや履歴項目を実行するとその記事を読み込みます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA_SEARCH" Language="ja_JP">
+      <Text>セクションツリーで Ctrl プラス F を押すと、記事本文を含む完全なクエリでシヴィロペディアの全文検索を行えます。検索結果から一致したページを開けます。履歴リストには閲覧したページが記録されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA_BINDINGS" Language="ja_JP">
+      <Text>Alt プラス 左矢印で記事履歴を戻り、Alt プラス 右矢印で記事履歴を進みます。Escape でシヴィロペディアを閉じます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE" Language="ja_JP">
+      <Text>世界の気候画面には「概要」、「CO2レベル」、「災害履歴」のタブがあります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE_OVERVIEW" Language="ja_JP">
+      <Text>「概要」はツリーになっており、現在の気候変動の段階と影響、CO2排出量と気温、災害の激しさの設定、各災害タイプの予測、極地の氷、海面状態の情報を確認できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE_CO2" Language="ja_JP">
+      <Text>「CO2レベル」は最初に文明別、次に資源別にグループ化されたツリーです。自国の資源による排出量と、判明している世界中の排出国のリアルタイム合計が含まれます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE_HISTORY" Language="ja_JP">
+      <Text>「災害履歴」は時系列のツリーです。右矢印で災害の行を展開すると、何が追加、損傷、除去、変化、または失われたかを詳細に表示します。災害の行で Enter を押すと、展開可能な詳細がある場合でもナビゲーションカーソルがその災害の開始タイルへ移動します。影響を受けた項目の行で Enter を押すと、カーソルがその項目のタイルへ移動します。これらのジャンプでは画面は閉じません。場所が判明している発見済みの災害では、カーソルからの方向も読み上げられます。左矢印で行を折りたたみ、Escape で世界の気候画面を閉じます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_OVERVIEW" Language="ja_JP">
+      <Text>通常の概要には指導者ツリーがあり、その後に「行動」リストが続きます。別の指導者にフォーカスするとゲーム内でその指導者が選択され、続く行動リストが更新されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_FLOW" Language="ja_JP">
+      <Text>指導者を展開すると、関係、外交的視野、アジェンダ、協定、ゴシップ、同盟、緊急事態、不平、政府、利用可能な場合は秘密結社データなど、把握しているすべての情報セクションを確認できます。一部の情報セクションにはさらに展開可能な内訳や参照行があります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_CONVERSATION" Language="ja_JP">
+      <Text>外交が会話モードに入ると概要は非表示になり、会話リストに置き換わります。ここには指導者の発言、理由、選択可能な返答が含まれます。Enter または Space で返答を選択します。指導者のシネマティック再生中は、会話コントロールが利用可能になるまでインターフェースは静かに待機します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_NAVIGATION" Language="ja_JP">
+      <Text>指導者ツリーでは通常のツリー操作を使い、Tab で「行動」へ移動します。行動項目はボタンまたはサブメニューになっており、右矢印または Enter でサブメニューを開き、左矢印で閉じ、上矢印または下矢印で中を移動します。Escape はゲーム通常の外交終了または会話動作に従います。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_LAYOUT" Language="ja_JP">
+      <Text>取引画面には「自国の提案」と「相手の提案」のタブがあります。各ページには順に、提案ツリー、所有アイテムツリー、行動リストが含まれます。2つのページは同じリアルタイムな取引の双方の内容を表示します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_EDITING" Language="ja_JP">
+      <Text>所有アイテムは、ゴールド、資源、協定、都市、傑作、または利用可能な場合は虜囚など、取引項目の種類別にグループ化されています。所有アイテムの項目で Enter を押すと取引に追加されます。数量、期間、都市、その他の選択が必要な項目ではエディターまたは選択リストが開き、Enter で確定、Escape でその一時エディターをキャンセルします。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_BINDINGS" Language="ja_JP">
+      <Text>提案ツリーで Delete を押すとフォーカス中の提案項目を削除します。Shift プラス Delete を押すと、相手の指導者が要求してきた項目の提供を中止します。右矢印で都市やその他の子詳細を含む提案項目を展開し、左矢印で折りたたみます。Ctrl プラス Tab で「自国の提案」と「相手の提案」を切り替えます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_ACTIONS" Language="ja_JP">
+      <Text>所有アイテムから Tab で行動リストへ進みます。最初の無効な行では指導者の現在の反応が読み上げられます。続く有効なボタンには、取引を承諾、要求、より対等な条件にする、取引を拒否、再開などが含まれます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_NAVIGATION" Language="ja_JP">
+      <Text>提案と所有アイテムではツリー操作、行動ではリスト操作を使い、Tab でこれら3つのグループ間を移動します。Enter または Space で利用可能なコントロールを実行します。Escape は開いている一時エディターがあればまずそれを閉じ、それ以外の場合はゲーム通常の取引終了経路に従います。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME" Language="ja_JP">
+      <Text>ゲーム結果パネルには「結果」、対応している場合の「ランキング」、「グラフ」、利用可能な場合のマルチプレイヤー「チャット」が含まれ、その後にゲーム通常の終了画面アクションボタンが続きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME_RESULTS" Language="ja_JP">
+      <Text>「結果」はリストになっており、勝利または敗北のバナー、勝者と文明の情報、勝利の説明、その他の結果テキストが含まれます。「ランキング」はリストになっており、スコアの基準値、自分のスコアと引用文、および該当する歴史上の指導者の評価文が含まれます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME_REPLAY" Language="ja_JP">
+      <Text>グラフは、プレイヤー、ターン、そのターンに記録されたすべてのデータセットと値という3階層のツリーです。データのないプレイヤーとターンは省略されます。ツリー操作を使ってリプレイ記録全体を確認してください。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME_CHAT_ACTIONS" Language="ja_JP">
+      <Text>「チャット」にはメッセージ入力欄、送信先ドロップダウン、履歴リストがあり、入力欄で Enter を押すと送信します。タブの後には、ムービーをリプレイ、歴史的瞬間、履歴をエクスポート、観戦、メインメニュー、次のプレイヤー、あと1ターンだけ、などの利用可能なボタンが並びます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ERA_PROGRESS" Language="ja_JP">
+      <Text>この画面は1つのツリーです。Escape で閉じます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ERA_PROGRESS_LAYOUT" Language="ja_JP">
+      <Text>ツリーは時代スコアの概要と以前の公約または時代情報から始まります。次に、該当する場合は暗黒時代、通常の時代、黄金時代の基準値と公約のセクションが続き、その後に判明している各文明の時代状態情報が並びます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_MODES" Language="ja_JP">
+      <Text>スパイ活動選択には2つの別個のモードがあり、現在のモードのみを操作できます。目的地モードはスパイを都市に割り当てるためのツリーです。ミッションモードはすでに都市に潜入したスパイが何を行うかを選ぶためのリストです。パネルは現在のモードを読み上げ、モードが切り替わると正しいツリーまたはリストへフォーカスを移動します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_DESTINATIONS" Language="ja_JP">
+      <Text>目的地モードでは、ツリーの1行ごとに都市と文明が示され、首都には印が付きます。ツールチップでは移動と潜入確立にかかる時間、実行可能なミッション数、その都市で完成している遺産以外の区域が報告されます。選択可能な都市は視界、外交制限、自由都市の拡張処理などリアルタイムのゲームルールに従います。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_PREVIEWS" Language="ja_JP">
+      <Text>目的地の行で右矢印を押すと、読み取り専用の実行可能ミッションの子項目を展開できます。これらのプレビューでは作戦名と、該当する場合は対象区域、期間、成功確率、効果の詳細や失敗理由を確認できます。これらは情報表示専用であり、目的地の選択は都市の行そのものから行います。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_PLACEMENT" Language="ja_JP">
+      <Text>都市の行を実行するとその目的地が選択され、ゲームカメラがそこへ移動して「配置確認」が開きます。都市と所要時間の概要を確認し、「確定」または「目的地を再選択」を選んでください。「確定」を押すとスパイが別の都市へ移動して潜入を開始します。すでにスパイがいる自国の都市を確定すると、代わりに防諜活動を行う区域を選べるようミッションモードへ切り替わります。「目的地を再選択」または Escape を押すと、確定せずに目的地ツリーへ戻ります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_MISSIONS" Language="ja_JP">
+      <Text>ミッションモードには、スパイが現在いる都市で実行できるミッションボタンのリストが1つあり、目的地ツリーは非表示になります。パネルは「情報源の獲得」が有効かどうか、また有効な場合は残りターン数も読み上げます。外国の都市では、各ミッションで作戦名、該当する場合の対象区域、期間、成功確率が読み上げられ、ツールチップに詳細なミッション情報が載っています。実行できないミッションも読み上げ可能であり、ツールチップで開始できない理由を確認できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_MISSION_ACTIONS" Language="ja_JP">
+      <Text>有効な攻撃ミッションを実行すると、バニラ画面のミッション確認ポップアップが別途開きます。リスト行を選ぶだけではミッションは承認されません。ミッション概要、期間、想定される結果、成功確率を確認したうえで、「ミッション開始」または「キャンセル」を選んでください。自国の都市では、ミッションモードには代わりに有効な区域ごとに「防諜活動」が1つずつ並びます。防諜活動の行を実行すると、確認ポップアップを開かずに即座にその区域へ配置されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_CLOSE" Language="ja_JP">
+      <Text>メインの目的地ツリーまたはミッションリストで Escape を押すと、新たに選択せずにスパイ活動選択を閉じます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_OVERVIEW" Language="ja_JP">
+      <Text>「諜報員」タブと「諜報活動履歴」タブにはそれぞれツリーが含まれます。「嵐の訪れ」では「諜報員」タブに「都市の詳細を表示」ボタンもあります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_OVERVIEW_OPERATIVES" Language="ja_JP">
+      <Text>「諜報員」は移動中のスパイ、捕獲された自国スパイ、および都市ごとにグループ化します。都市の行には配置中のスパイとそのミッション、レベルアップ、状態の詳細が含まれます。「諜報活動履歴」は完了した活動を捕獲した敵エージェントとミッションの場所でグループ化します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_OVERVIEW_BINDINGS" Language="ja_JP">
+      <Text>対応している都市またはスパイの行で Ctrl プラス Enter を押すと、その都市の詳細が開きます。「都市の詳細を表示」ボタンも選択中の場所に対して同じ操作を行います。捕獲されたスパイの行で Enter を押すと、捕獲されたスパイの取引を開始します。Escape で画面を閉じます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES" Language="ja_JP">
+      <Text>この画面は既定では並べ替え可能な比較表で開きます。Alt プラス 2 でツリー表示に切り替わり、Alt プラス 1 で表に戻ります。選んだ表示は記憶されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES_LAYOUT" Language="ja_JP">
+      <Text>表の各行は1つの資源です。最初の列で名前、分類、合計量が示され、続いて既知の文明ごとの数量列が並びます。ツリーでは同じ資源を分類別にグループ化し、所有者の詳細も保持します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES_ACTIONS" Language="ja_JP">
+      <Text>表では、文明の列で Enter または Space を押すと世界の資源を閉じてその指導者との外交画面を開きます。ツリーでは指導者の行で Enter を押すと同じ操作を行います。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES_SORT" Language="ja_JP">
+      <Text>並べ替え可能な表ヘッダーを実行すると並び順が切り替わります。ツリー表示には「資源の並べ替え」ドロップダウンがあり、自然な順序、名前の昇順と降順、合計量の昇順と降順、既知の各文明における数量の昇順と降順を選べます。Escape で画面を閉じます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT" Language="ja_JP">
+      <Text>海賊シナリオ以外では、この画面には「政府」と「政策」のタブがあります。海賊では、政策レイアウトが3つの遺物スロット用に転用されています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_GOVERNMENTS" Language="ja_JP">
+      <Text>「政府」は単階層のリストです。各行ではティア、政策スロットの構成、ボーナス、レガシー情報、解除条件、現在の状態が読み上げられます。Enter で利用可能な政府を採用します。Shift プラス Enter でシヴィロペディアの記事を開きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_POLICIES" Language="ja_JP">
+      <Text>「政策」は政策行とスロットのツリーです。スロットで Enter を押すと、該当する軍事、経済、外交、ワイルドカードの各カテゴリ別にグループ化された一時的な政策選択ツリーが開きます。政策で Enter を押すとその政策を割り当てて選択ツリーを閉じます。Escape で選択をキャンセルします。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_POLICY_ACTIONS" Language="ja_JP">
+      <Text>政策が入っているスロットで Delete を押すとその政策を外し、Shift プラス Enter を押すとシヴィロペディアの記事を開きます。政策選択ツリーの項目でも Shift プラス Enter でシヴィロペディアを開けます。変更がロックされている間もスロットは読み上げられますが、実行するとロック中である旨の説明またはゲーム側の制限に従います。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_BOTTOM_ACTIONS" Language="ja_JP">
+      <Text>政策ツリーの後ろには「政策を承認」、「すべての政策を表示」、および利用可能な場合は解除関連のアクションがあります。「すべての政策を表示」は別のカテゴリ分けツリーを開き、Escape で閉じます。「承認」はスロットの配置全体を適用し、無効になっているときは空スロットや変更がない旨を説明します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS" Language="ja_JP">
+      <Text>この画面は並べ替え可能な「総督」表から始まり、その後にレベルアップグリッド、または秘密結社の総督用のレベルアップリストが続きます。Alt プラス 2 でツリー表示を選び、Alt プラス 1 で表表示に戻ります。フォーカス中の総督に適したレベルアップ表示のみが表示されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS_TREE" Language="ja_JP">
+      <Text>表では名前、状態、バニラ画面の着任速度統計、バニラ画面の忠誠心圧力統計、獲得済みレベルアップを比較できます。名前セルのツールチップには総督の称号、説明、基本能力が含まれ、他の列では繰り返されません。代替のツリー表示は「総督の並べ替え」ドロップダウンから始まり、任命済みの総督を展開して獲得済みレベルアップを確認できます。並べ替え可能な表ヘッダーとドロップダウン選択肢では、有効を優先、最速を優先、最多を優先など、実際の並び順が説明されます。両方の表示は同じ並べ替えを共有します。どちらの表示でも総督にフォーカスすると隣のレベルアップ表示が更新されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS_PROMOTION_GRID" Language="ja_JP">
+      <Text>通常の総督では、レベルアップにグリッドを使います。最初の列が基本能力で、以降の列がレベルアップのティアです。グリッド操作でティアをまたいだ進行をたどれます。取得可能なセルを実行すると確認ダイアログが開きます。獲得済み、ロック中、基本能力、読み取り専用のセルは読み上げられますが実行はできません。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS_SECRET_VIEW" Language="ja_JP">
+      <Text>秘密結社の総督では、見える進行ツリーではなく称号が隠されている場合があるため、単階層のレベルアップリストを使います。未公開の項目も、ゲーム内の現在の解除条件の説明とともに未公開として読み上げられます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS_ACTIONS" Language="ja_JP">
+      <Text>総督表の任意のセルまたは総督ツリーの行で Enter を押すと、任命、配属、再配属などの現在のアクションを実行します。未参加の利用可能な秘密結社で同じ操作をするとその秘密結社に参加します。Tab で一覧表示から現在表示中のレベルアップグリッドまたはリストへ移動します。取得可能なレベルアップで Enter を押すと確認ダイアログが開きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNOR_ASSIGNMENT" Language="ja_JP">
+      <Text>この選択画面は、現在配属または再配属しようとしている総督向けの都市リストです。各行では都市名、現在の総督の状態、着任情報、配属制限が読み上げられます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNOR_ASSIGNMENT_CONFIRM" Language="ja_JP">
+      <Text>Enter で都市を選ぶと「確定」と「再選択」のある確認ダイアログが開きます。「確定」で配属を決定し、「再選択」で都市リストに戻り、Escape でダイアログまたは選択画面を閉じます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE" Language="ja_JP">
+      <Text>この画面には「偉人」タブ、「過去の採用」タブ、および「英雄と伝説」モードが有効な場合は「英雄」タブがあります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_CURRENT" Language="ja_JP">
+      <Text>「偉人」は既定では比較表で開きます。行が各文明、列が現在の偉人です。各偉人の列では人物名、分野、時代、能力、使用回数、発動条件、および採用制限が示されます。各データセルではその文明の現在ポイント、採用コスト、ターン毎のポイントが読み上げられます。Alt プラス 2 でツリー表示に切り替わり、「文明の並べ替え」では自然な順序、文明名の昇順または降順、各偉人分野の進捗が少ない順または多い順を選べます。並べ替え可能な表ヘッダーも同じ説明を使います。Alt プラス 1 で表に戻ります。両方の表示は選んだ並べ替えを共有します。偉人の列にフォーカスすると、現在の表示に続く読み取り専用の伝記と行動ボタンが更新されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_ACTIONS" Language="ja_JP">
+      <Text>どちらの表示でも、採用可能な偉人で Enter または Space を押すとその偉人を採用し、それ以外の場合は自分の進捗を読み上げます。パス可能な場合は Delete でパスします。表ではどの文明の行にフォーカスしていても、これらのコマンドはフォーカス中の偉人の列に対して働きます。現在の表示の後には状況に応じた「採用」、「パス」、「ゴールドで後援」、「信仰力で後援」ボタンが続き、その後に伝記欄と表示切替ボタンが並びます。使用できない状況ボタンは非表示になります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_PAST" Language="ja_JP">
+      <Text>「過去の採用」は獲得済みの偉人、その分野、採用者、関連状態が並ぶ単階層のリストです。閲覧専用です。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_HEROES" Language="ja_JP">
+      <Text>「英雄」は既定では並べ替え可能な表で開き、名前、状態、寿命、移動力、戦闘力、長距離戦闘力、攻撃範囲、チャージ、パッシブ能力、コマンドの列があります。Alt プラス 2 で詳細リストとそれに続く「英雄の並べ替え」ドロップダウンに切り替わり、Alt プラス 1 で表に戻ります。選んだ表示は記憶されます。英雄のフィルターはありません。両方の表示は選んだ並べ替えを共有します。Enter または Space で現在の英雄アクションを実行し、Shift プラス Enter でフォーカス中の英雄のシヴィロペディア記事を開き、利用可能な場合は「信仰力を使って召喚」が現在の表示の後に続きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS" Language="ja_JP">
+      <Text>概要画面には傑作ツリーがあり、その後に「傑作を見る」、「ギャラリーを見る」、「建造物でグループ化」チェックボックスが続きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS_GROUPING" Language="ja_JP">
+      <Text>「建造物でグループ化」がオフのときは、ツリーは都市、建造物、スロットの順になります。オンのときは、建造物の種類、都市ごとの建物、スロットの順になります。建物の項目では産出物、観光力、テーマ化の進捗、ナビゲーションカーソルからの方向が読み上げられます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS_SLOTS" Language="ja_JP">
+      <Text>各スロットではスロットの種類と収蔵されている傑作が読み上げられます。ツールチップには作品の詳細、テーマ適合、移動ロックの有無が含まれます。Enter を押すと反対の都市または建造物階層でグループ化された対応作品の一時選択ツリーが開きます。作品で Enter を押すと移動し、Escape でキャンセルします。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS_ACTIONS" Language="ja_JP">
+      <Text>傑作が入っているスロットで Ctrl プラス Enter を押すとその作品の展示画面が開きます。「傑作を見る」は最後にフォーカスした収蔵済みスロットを開き、「ギャラリーを見る」はゲーム側のギャラリーを開き、チェックボックスは階層を再構築します。建物の項目で Enter を押すと、概要画面を閉じずにマップカーソルをそこへ移動させます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORK_SHOWCASE" Language="ja_JP">
+      <Text>展示画面には詳細全体をまとめた1行があり、その後に利用可能な場合は「前へ」、「次へ」、「戻る」ボタンが続きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORK_SHOWCASE_BINDINGS" Language="ja_JP">
+      <Text>左矢印または上矢印で前の傑作を選び、右矢印または下矢印で次の傑作を選びます。ボタンでも同じ操作ができます。「戻る」で概要画面へ戻り、ゲーム通常どおり展示音声を停止します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_HISTORIC_MOMENTS" Language="ja_JP">
+      <Text>この画面は1つの時系列ツリーです。Escape で閉じます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_HISTORIC_MOMENTS_LAYOUT" Language="ja_JP">
+      <Text>最上位の行は時代です。各時代には、存在する場合「重要な瞬間」と「その他の瞬間」のグループが含まれます。その子項目は記録されたタイトル、説明、年代、時代スコアなどの最新詳細を含む読み取り専用の瞬間項目です。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PINS" Language="ja_JP">
+      <Text>共有視界で許可されている他プレイヤーのピンを含め、現在見えているすべてのマップピンのリストです。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PINS_ACTIONS" Language="ja_JP">
+      <Text>Enter でナビゲーションカーソルをフォーカス中のピンへ移動します。自分のピンでは、Ctrl プラス Enter で編集画面を開き、Delete で「はい」または「いいえ」の削除確認を開きます。他プレイヤーが所有するピンは編集や削除ができません。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PINS_BINDINGS" Language="ja_JP">
+      <Text>Escape でピン一覧を閉じます。削除ダイアログでは Enter でフォーカス中の回答を実行し、Escape で「いいえ」を選びます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_EDITOR" Language="ja_JP">
+      <Text>編集画面では1つのマップピンを作成または変更します。表示される入力欄やボタンは、ピンが新規か既存か、自国のものか共有のものかによって異なります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_EDITOR_LAYOUT" Language="ja_JP">
+      <Text>コントロールは順に、編集可能な場合の名前入力欄、アイコンドロップダウン、利用可能な場合のマルチプレイヤー公開範囲ドロップダウン、確定、利用可能な場合のチャットに共有、既存の自国ピンの場合の削除、の順に並びます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_EDITOR_BINDINGS" Language="ja_JP">
+      <Text>Enter で入力欄を確定するかフォーカス中のコントロールを実行します。編集画面内のどこからでも Ctrl プラス Enter でピン全体を確定できます。Escape でキャンセルして閉じます。ドロップダウンは Enter で開き、矢印キーで選び、Enter で確定し、Escape で変更せずに閉じます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NOTIFICATIONS" Language="ja_JP">
+      <Text>「通知」タブはツリーです。単一の通知は直接表示され、同じ種類の複数の通知は展開可能なグループ内に表示されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NOTIFICATIONS_ACTIONS" Language="ja_JP">
+      <Text>Enter または Space で通常のゲーム内アクションを使って通知を実行します。許可されている場合、Delete でフォーカス中の通知を閉じます。グループ上で Delete を押すと、そのグループ内の閉じられるすべての通知を閉じます。ツールチップには種類、閉じられるかどうか、失効ターン、判明している場合の位置情報が含まれます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MESSAGES" Language="ja_JP">
+      <Text>「メッセージ」タブは履歴リストで、その後に種類フィルタードロップダウンと「メッセージバッファをコピー」が続きます。メッセージ行には読み取り専用のテキストと、マップ位置へ移動できる項目があり、移動可能なメッセージで Enter を押すとその場所へジャンプします。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MESSAGES_ACTIONS" Language="ja_JP">
+      <Text>フィルターを変更して目的のメッセージ種類を表示します。「メッセージバッファをコピー」は現在絞り込まれているアクセシビリティ履歴をクリップボードにコピーします。Escape で通知センターを閉じます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_OVERVIEW" Language="ja_JP">
+      <Text>このパネルでは選択中の都市の生産と購入を管理します。タブには「生産」、「ゴールドで購入」、利用可能な場合の「信仰力で購入」、「キュー」があります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_LAYOUT" Language="ja_JP">
+      <Text>各ページはカテゴリと項目のツリーです。項目を展開すると、利用可能な場合はボーナスと解放要素を確認できます。タブコントロールの後には都市リストと並べ替えドロップダウンが続きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_BINDINGS" Language="ja_JP">
+      <Text>項目で Enter を押すとそれを生産または購入します。生産項目で Ctrl プラス Enter を押すとキューの末尾に追加します。Shift プラス Enter でシヴィロペディアの記事を開きます。Alt プラス 左矢印と Alt プラス 右矢印で前後の都市を選びます。都市の行にフォーカスするとその都市が選択され、パネルが更新されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION" Language="ja_JP">
+      <Text>この画面は宗教概要ツリーと創始または強化の設定パネルが切り替わります。現在の宗教状態に適した表示のみが表示されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_OVERVIEW" Language="ja_JP">
+      <Text>概要は創始済みの場合は自国の宗教から始まり、続いて他の既知の宗教が並びます。各宗教の行には信仰、都市、宗教ユニットのセクションがあり、信者数、宗教圧力、過半数、ユニット、信仰の詳細をリアルタイムで確認できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_CITY_FILTERS" Language="ja_JP">
+      <Text>「都市」の中には「この宗教を信仰」と「宗教が存在」のフィルター枝があり、それぞれ条件に一致する都市が入っています。都市の行を展開すると、その都市の宗教内訳全体を確認できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_OPEN" Language="ja_JP">
+      <Text>宗教の創始または既存宗教への信仰追加の権利を得ると、宗教設定が表示されます。概要ツリーで「自分の宗教」を選んで移動してください。パンテオンはこの画面ではなく専用の選択画面で選びます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_IDENTITY" Language="ja_JP">
+      <Text>創始時には設定パネルが表示されます。最初のコントロールはパラメーターリストです。その中に宗教アイコンドロップダウンがあります。これを開き、使用可能な宗教シンボルを選んで選択を確定してください。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_BELIEFS" Language="ja_JP">
+      <Text>アイコンの後には信仰の行が続きます。既存のパンテオンやその宗教にすでに組み込まれている信仰は読み取り専用の確認行です。空の必須行はすべて埋める必要があります。創始時の最初の新しい信仰は必ず信者の信仰であり、それ以降の行ではその宗教でまだ使われていない信仰クラスのみを選択できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_PICKER" Language="ja_JP">
+      <Text>空または選択済みの信仰行を実行すると、信仰カテゴリツリーが開きます。カテゴリを展開し、ツールチップで各信仰の効果を読み、選びたい信仰を実行してください。選択画面が閉じ、設定行に選択内容が反映されます。保留中の信仰行で Delete を押すとクリアでき、選択画面で Escape を押すとその行を変更せずに戻ります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_ENHANCE" Language="ja_JP">
+      <Text>既存の宗教を強化するときは、アイコン、名前、パンテオン、装備済みの信仰は読み取り専用のままです。新しい空の信仰行だけを操作してください。装備済みまたは保留中の信仰で選ばれている信仰クラスは他の選択画面では使えないため、新しい選択ごとにそれぞれ対象となる別のクラスを使う必要があります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_CONFIRM" Language="ja_JP">
+      <Text>パラメーターリストの後には名前入力欄があります。選んだ宗教アイコンで独自の名前が許可されている場合、この欄が編集可能になります。最後のコントロールは「この宗教を創始する」または「変更を確定」です。必要なアイコン、有効な名前、すべての新しい信仰が揃うまで無効になっており、ツールチップに不足している項目が表示されます。これを実行すると確認ダイアログが開くので、アイコン、名前、信仰を確認し、「はい」で確定するか「いいえ」で創始や強化をせずに戻ります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS" Language="ja_JP">
+      <Text>「報告」画面には「産出物」、「資源」、「都市の状態」、対応している場合の「ゴシップ」のタブがあります。「産出物」と「資源」はツリー、「都市の状態」は表と詳細リストの表示、「ゴシップ」はリストです。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_YIELDS" Language="ja_JP">
+      <Text>「産出物」には「都市の収入」と「帝国経済」が含まれます。都市の枝には区域、建造物、傑作、交易路、遺産などの産出物内訳が含まれます。「帝国経済」には産出物合計と詳細な収入源が含まれ、ゴールドの下では取引による収入と支出を展開して個々のゴールド取引を確認できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_RESOURCES" Language="ja_JP">
+      <Text>「資源」には資源ごとに展開可能な行が1つずつあります。備蓄量または合計量、蓄積源と採掘源、都市国家からの供給、消費量、外交取引による輸入と輸出、およびルールセット固有の追加詳細を確認できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_CITY_STATUS" Language="ja_JP">
+      <Text>「都市の状態」は既定では並べ替え可能な表で開き、都市名、ナビゲーションカーソルからの方向と距離、人口、住宅、成長、快適性、幸福度、戦争による疲労、防衛力、ダメージ、利用可能なすべての産出物、拡張パック固有の忠誠心が含まれます。都市の行ラベルでは通常以外の状態と、利用可能な場合は総督の状態も示されます。並べ替え可能なヘッダーを実行すると並び順が切り替わり、フォーカス中のヘッダーはAからZ、最寄りを優先、最強を優先、最高を優先などの並べ替え方法を読み上げます。任意のデータセルから Enter または Space を押すとその都市を選択して報告画面を閉じます。Alt プラス 2 で詳細な都市ボタンリストに切り替わり、そのドロップダウンラベルでも距離、都市値、産出物に使われる正確な並び順が示されます。Alt プラス 1 で表に戻ります。選んだ表示は記憶されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_GOSSIP" Language="ja_JP">
+      <Text>「ゴシップ」には条件に一致する表示可能なすべてのゴシップ項目が時系列の単階層リストで並び、その後にプレイヤーと種類のフィルタードロップダウンが続きます。いずれかのドロップダウンを変更するとリストが再構築されます。Escape で報告画面を閉じます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESEARCH" Language="ja_JP">
+      <Text>最初のツリーには研究可能な技術が含まれます。2番目のツリーには、キューが空でない場合に現在研究中の技術とキュー内の技術が含まれます。各技術は展開して解放要素を確認できます。3番目のコントロールは技術ツリー全体を開きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESEARCH_ACTIONS" Language="ja_JP">
+      <Text>研究可能な技術で Enter を押すと現在の研究に設定されます。現在進行中およびキュー内の行は読み取り専用で閲覧のみでき、この選択画面にはキュー追加のショートカットは意図的に用意されていません。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESEARCH_BINDINGS" Language="ja_JP">
+      <Text>明らかになっている技術で Shift プラス Enter を押すと、そのシヴィロペディア記事が開きます。Tab を使って研究可能な技術からキューツリーへ、さらに「技術ツリーを開く」へと移動できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_LAYOUT" Language="ja_JP">
+      <Text>コントロールは次の順に並びます。現在有効なグリッド、グラフ、またはツリーの技術表示、グリッドとグラフ表示での「解放要素」リスト、フィルターリスト、空でない場合の現在およびキュー内の技術リスト、そして表示ドロップダウンです。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_VIEWS" Language="ja_JP">
+      <Text>表示ドロップダウンにはグリッド、グラフ、ツリーがこの順に含まれます。グリッドは時代を列、前提ティアを左から右に並べ、各ティア内に技術を縦に配置します。グラフは前提条件のつながりを直接たどります。ツリーは時代、ティア、技術の階層で表示します。Alt プラス 1 でグリッド、Alt プラス 2 でグラフ、Alt プラス 3 でツリーを選択します。表示を切り替えても可能な限り同じ技術にフォーカスが保たれ、選んだ表示は次回技術ツリーを開いたときにも記憶されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_TREE_VIEW" Language="ja_JP">
+      <Text>ツリー表示で時代を展開すると、あらかじめ展開されたティアと、その中の技術が表示されます。技術の子項目には解放要素、前提条件、後続、およびその技術までの計算済み経路が含まれます。参照項目を実行するとそこへジャンプします。Backspace で前の参照ジャンプ元へ戻ります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_ACTIONS" Language="ja_JP">
+      <Text>研究可能な技術で Enter を押すと現在の研究に設定します。Ctrl プラス Enter で研究キューの末尾に追加します。Shift プラス Enter でシヴィロペディアの記事を開きます。この3つの操作はグリッド表示、グラフ表示、およびフィルター結果でも同じように使えます。キューの行で Enter を押すとその技術へジャンプし、Shift プラス Enter で記事を開きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_FILTERS" Language="ja_JP">
+      <Text>フィルターで Enter を押すと一時的な結果リストが開きます。結果リストでは、Enter でリストを閉じてその技術へジャンプし、Ctrl プラス Enter でキューに追加し、Shift プラス Enter でシヴィロペディアを開き、Escape で結果を閉じてフィルターを解除します。Ctrl プラス F を押すと、どのメイン表示からでもゲーム内の技術検索インデックスで検索できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_UNLOCKS" Language="ja_JP">
+      <Text>グリッド表示またはグラフ表示で技術にフォーカスすると、隣にある「解放要素」リストがその技術の内容に更新されます。Tab で現在の表示のすぐ次に移動でき、その後にフィルター、空でないキュー、表示ドロップダウンが続きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW" Language="ja_JP">
+      <Text>交易概要には「自分のルート」、「他文明からのルート」、「利用可能なルート」のタブがあります。各ページは文明、都市国家、その他のリアルタイムなルートカテゴリでグループ化されたツリーです。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW_ACTIVE" Language="ja_JP">
+      <Text>「自分のルート」では使用中および利用可能な交易路の上限が読み上げられます。ルートの行には出発地、目的地、期間またはターン数、交易施設、産出物の情報が含まれます。ルートを展開すると出発地と目的地の産出物内訳を個別に確認できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW_AVAILABLE" Language="ja_JP">
+      <Text>「他文明からのルート」には他の文明から来ている交易商が表示されます。「利用可能なルート」には選択できる交易商と目的地が表示されます。一部の行は「ルートを選択」アクションであり、利用可能な交易商がいない場合は「交易商を生産」の案内行が表示されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW_ACTIONS" Language="ja_JP">
+      <Text>稼働中のルートで Enter を押すとその交易商を選択し、カーソルをそこへ移動させる場合があります。「ルートを選択」で Enter を押すとその交易商を選んでルート選択を開きます。Escape で概要画面を閉じます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ROUTE" Language="ja_JP">
+      <Text>この選択画面は目的地ツリーと、その後に続くルートフィルタードロップダウンで構成されています。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ROUTE_LAYOUT" Language="ja_JP">
+      <Text>目的地は「自国の都市」、「他の文明」、「都市国家」にグループ化されています。各ルートの行には目的地と概要の産出物が表示され、展開すると出発地と目的地の産出物詳細を個別に確認できます。フィルタードロップダウンでは、どのルート産出物を重視または表示するかを切り替えられます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ROUTE_ACTIONS" Language="ja_JP">
+      <Text>ルートで Enter を押すと「確定」と「キャンセル」のある確認ダイアログが開きます。「確定」で交易路を確立し、「キャンセル」または Escape で選択画面へ戻ります。選択画面で Escape を押すとゲーム通常の閉じる動作に従います。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ORIGIN" Language="ja_JP">
+      <Text>この画面は、選択中の交易商の出発地として利用できる都市を並べた単階層のリストです。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ORIGIN_ACTIONS" Language="ja_JP">
+      <Text>各行では都市名と関連する交易路容量または交易商情報が読み上げられます。Enter を押すと通常のゲーム動作で交易商の出発地をその都市へ変更し、選択画面を閉じます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS" Language="ja_JP">
+      <Text>この画面には切り替え可能なグリッド表示とツリー表示があり、その後に「表示を切り替え」ボタンが続きます。最初はグリッド表示で開きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS_VIEWS" Language="ja_JP">
+      <Text>グリッド表示ではレベルアップのティアごとに1列を使い、そのティア内の選択肢を縦に並べます。ツリー表示に切り替えても、可能な限り同じレベルアップにフォーカスが保たれます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS_TREE" Language="ja_JP">
+      <Text>ツリー表示ではあらかじめ展開されたティアごとにレベルアップをグループ化します。レベルアップを展開すると「前提条件」と「後続」の枝を確認でき、参照項目を実行すると関連するレベルアップへジャンプします。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS_ACTIONS" Language="ja_JP">
+      <Text>Enter または Space を押すと、通常のゲーム内レベルアップ要求を通じて利用可能なレベルアップを適用します。ロック中のレベルアップは読み上げ可能ですが実行はできません。表示を切り替えるには「表示を切り替え」ボタンを使います。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_RANKINGS" Language="ja_JP">
+      <Text>世界ランキングでは現在のルールセットで利用可能なすべてのランキングページごとにタブが作られます。既定では表表示で開き、画面全体で共有される1つの表示選択を記憶します。「表示を切り替え」ボタン、表表示の Alt プラス 1、ツリー表示の Alt プラス 2 で、対応するすべてのタブをまとめて切り替えられます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_RANKINGS_LAYOUT" Language="ja_JP">
+      <Text>総合、スコア、科学、文化、制覇、宗教、外交による勝利では、構造化データが利用可能な場合に並べ替え可能な表を使います。物語形式のシナリオページや独自のカスタム勝利条件はツリーのままとなり、そうしたタブで表表示を選ぶと代わりにツリーが表示される旨が読み上げられます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_RANKINGS_CONTENT" Language="ja_JP">
+      <Text>各表には競合相手ごとに1行があり、単独で競う場合は文明、複数文明で組む場合はチームになります。競合相手のツールチップにはチームメンバーが一覧表示されます。指標セルはチームの結果を示し、そのツールチップに文明ごとの内訳が載っています。ツリーでは展開可能なチーム、文明、目標、アドバイザーの詳細が保持されます。Escape で画面を閉じます。</Text>
+    </Replace>
+
+    <!-- 生産キュー -->
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_QUEUE_TITLE" Language="ja_JP">
+      <Text>生産キューチュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_QUEUE_LAYOUT" Language="ja_JP">
+      <Text>キューは順序付きのリストです。都市がすでに何かを建設中の場合は現在の生産物が先頭にあり、その後に都市が生産を開始する順でキュー内の各項目が続きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_QUEUE_ADD" Language="ja_JP">
+      <Text>項目を追加するには、「生産」タブに戻って生産したい項目で Ctrl プラス Enter を押してください。Enter だけを押すとキュー末尾への追加ではなく、通常の生産の開始または置き換えになります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_QUEUE_BINDINGS" Language="ja_JP">
+      <Text>キュー内で Shift プラス 上矢印または Shift プラス 下矢印を押すとフォーカス中の項目を移動でき、Delete を押すと削除できます。現在の項目も削除でき、削除するとキュー内の次の項目が現在の生産になります。</Text>
+    </Replace>
+
+    <!-- 世界会議の行動段階 -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_TITLE" Language="ja_JP">
+      <Text>決議への投票</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_LAYOUT" Language="ja_JP">
+      <Text>投票用紙は残りの外交的支持から始まり、その後に各決議の展開可能な行が1つずつ続きます。行の説明と前回の会議情報を読んでから展開してください。子項目には「結果」ドロップダウン、「票を追加」、「票を取り消す」、「対象」ドロップダウンがあります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_OUTCOME" Language="ja_JP">
+      <Text>「結果」ドロップダウンを開き、両方の効果を読んだうえで選択肢 A または選択肢 B を選んでください。どちらかの選択肢を確定すると、その決議に無償の1票目が自動的に入ります。結果を切り替えた場合、追加票のコストを払うのではなく、その票が新しい結果へ移ります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_TARGET" Language="ja_JP">
+      <Text>「対象」ドロップダウンを開き、選んだ効果を適用する文明、指導者、ユニットクラス、区域、資源、その他の対象を選んでください。対象は結果を選ぶ前でも後でも選択でき、選択肢 A と選択肢 B を切り替えても選ばれたまま残ります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_FAVOR" Language="ja_JP">
+      <Text>結果を選んだ後、「票を追加」を実行すると無償の1票より強く支持できます。追加の票は外交的支持を消費し、票数が増えるほど段階的に高くなります。「票を取り消す」で取り消し可能な票の外交的支持を払い戻せます。ボタンのツールチップでは現在の票数とコストが報告され、投票用紙の最初の項目では残りの外交的支持が報告されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_COMPLETE" Language="ja_JP">
+      <Text>すべての決議について結果と対象の選択を繰り返してください。追加の有料票は任意です。いずれかの決議で結果または対象が未選択の間は「次」が無効のままになります。「次」にフォーカスすると、未完了のすべての決議名と、結果と対象のどちらが未選択かが読み上げられます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SUBMIT" Language="ja_JP">
+      <Text>投票用紙がすべて埋まったら「次」を実行してください。確認ダイアログに選択した結果、対象、票数、コストが一覧表示されます。「戻る」で編集可能な投票用紙に戻り、「提出」ですべての票を確定して世界会議のターンを終了します。提出後、待機画面ではどの参加国が提出済みかが報告され、処理された結果は後から世界会議の結果確認に表示されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_TITLE" Language="ja_JP">
+      <Text>特別会合の議案への投票</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_LAYOUT" Language="ja_JP">
+      <Text>投票用紙は残りの外交的支持から始まり、その後に各議案の展開可能な行が続きます。行のツールチップには緊急事態、対象、参加者、報酬、結果が記載されています。展開すると「賛成」、「反対」、および該当する場合は残りターン数へ移動できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_DIRECTION" Language="ja_JP">
+      <Text>「賛成」または「反対」を実行すると、その方向へ明示的な最初の1票を投じます。方向を逆にするには反対側のコントロールを使います。票が残っている間は「票を取り消す」として読み上げられます。現在の票をゼロまで取り消してから、使用可能になった「賛成」または「反対」を実行して反対方向への投票を始めてください。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_FAVOR" Language="ja_JP">
+      <Text>選択中の方向をもう一度実行すると票を追加できます。追加の票は段階的に多くの外交的支持を消費し、反対側のコントロールは票を取り消して取り消し可能なコストを払い戻します。ツールチップは現在の方向、票数、コストを報告し、投票用紙の最初の項目は残りの外交的支持を報告します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_COMPLETE" Language="ja_JP">
+      <Text>通常の決議とは異なり、すべての投票対象議案では明示的に票を追加する必要があります。すべての議案行でこれを繰り返してください。必要な各議案に少なくとも1票の賛成票または反対票が入るまで「次」は無効のままです。「次」にフォーカスするとどの議案が未完了かを聞けます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_TITLE" Language="ja_JP">
+      <Text>特別会合の議案の提出</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_LAYOUT" Language="ja_JP">
+      <Text>「可能な議案」は世界会議の確認画面にある1ページです。将来の特別会合に向けて現在提案する資格がある緊急事態が一覧表示されます。このページでは何を提案するかを選び、後続の賛成・反対投票を行う場ではありません。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_DETAILS" Language="ja_JP">
+      <Text>議案リストを移動し、各チェックボックス行のツールチップを読んでください。議案の説明、危機の詳細、報酬、およびゲームが報告する制限やコストが含まれます。複数の緊急事態タイプがグループ化されている場合は、議案タイトルの前にカテゴリ名が読み上げられます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_SELECT" Language="ja_JP">
+      <Text>議案チェックボックスを実行すると選択または解除ができます。リストを順に進み、提出したい議案がチェックされた状態であることを確認してください。無効または利用不可の議案も読み上げは可能ですが選択できません。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_SUBMIT" Language="ja_JP">
+      <Text>議案リストの後には現在の提出ボタンと「パス」ボタンがあります。チェックした議案を送るには提出ボタンを実行してください。議案を1つも提出しない場合のみ「パス」を実行してください。特別会合が始まると、別の投票用紙で後から全参加国に賛成または反対の投票が求められます。</Text>
+    </Replace>
+
+    <!-- ワールドビルダー画面名 -->
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WORLD_BUILDER" Language="ja_JP">
+      <Text>ワールドビルダー</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WORLD_BUILDER_TOOLS" Language="ja_JP">
+      <Text>ワールドビルダーツール</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WB_MAP_EDITOR" Language="ja_JP">
+      <Text>マップエディター</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WB_PLAYER_EDITOR" Language="ja_JP">
+      <Text>プレイヤーエディター</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WB_PLOT_EDITOR" Language="ja_JP">
+      <Text>土地エディター</Text>
+    </Replace>
+
+    <!-- ワールドビルダー画面タイトル -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_TITLE" Language="ja_JP">
+      <Text>ワールドビルダーチュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_TOOLS_TITLE" Language="ja_JP">
+      <Text>ワールドビルダーツールチュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_MAP_EDITOR_TITLE" Language="ja_JP">
+      <Text>マップエディターチュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLAYER_EDITOR_TITLE" Language="ja_JP">
+      <Text>プレイヤーエディターチュートリアル</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLOT_EDITOR_TITLE" Language="ja_JP">
+      <Text>土地エディターチュートリアル</Text>
+    </Replace>
+
+    <!-- ワールドビルダー メインインターフェース -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_OVERVIEW" Language="ja_JP">
+      <Text>ワールドビルダーではマップを直接編集できます。マップ画面そのものにおり、通常どおりマップカーソルを動かすと、カーソル下のタイルに編集が適用されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLACE" Language="ja_JP">
+      <Text>Enter を押すと選択中のツールの項目をカーソル位置のタイルに配置します。Delete を押すと削除します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_LOCK" Language="ja_JP">
+      <Text>M を押すと配置先を現在のタイルに固定でき、他のタイルをカーソルで巡回して確認しながらも、編集は固定されたタイルに適用されます。もう一度 M を押すと固定を解除します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLOT_EDITOR" Language="ja_JP">
+      <Text>F3 を押すとカーソル位置のタイル、または固定タイルがある場合はその固定タイルの土地エディターが開き、その1タイルのすべての要素を変更できます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_UNDO" Language="ja_JP">
+      <Text>Ctrl プラス Z で直前の編集を取り消し、Ctrl プラス Y でやり直します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_GOTO" Language="ja_JP">
+      <Text>Ctrl プラス G を押すと、入力した絶対座標またはカーソルからの相対座標へジャンプする入力欄が開きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_EDITORS" Language="ja_JP">
+      <Text>F1 を押すとマップエディターが開き、F2 を押すとプレイヤーエディターが開きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_TOOLS_PANEL" Language="ja_JP">
+      <Text>ツールを切り替えるには、Tab を押してツールパネルを開き、すべてのツールとその設定を確認します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_TOOL_NUMBERS" Language="ja_JP">
+      <Text>パネルを開かずにツールを直接選択することもできます。数字キーの 1 から 0 で最初の10個のツールを選び、Shift プラス 1 から Shift プラス 6 で残りの6個を選びます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLACEMENT" Language="ja_JP">
+      <Text>配置は、項目の種類とブラシの大きさなどの設定をツールにセットしたうえで、Enter を押してカーソル位置のタイルに適用する仕組みです。大きいブラシは単一タイルではなくカーソル周囲のリング状のタイルを覆います。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_QUICKNAV" Language="ja_JP">
+      <Text>パネルを開かずにマップ上から直接ツールを切り替えたりパラメーターを調整したりできます。左矢印と右矢印でパラメーター間を移動します。最初のパラメーターがツール自体であり、残りが選択中ツールの設定です。上矢印と下矢印でフォーカス中のパラメーターの値を変更するため、最初のパラメーター上では選択中のツールが切り替わります。Shift を押しながらこれらのキーを押すと、最初または最後のパラメーター、あるいは最初または最後の値へジャンプします。</Text>
+    </Replace>
+
+    <!-- ワールドビルダー ツールパネル -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_OVERVIEW" Language="ja_JP">
+      <Text>ツールパネルではどのツールを使うかを選び、そのオプションを設定します。パネルを開くと現在選択中のツールにフォーカスした状態で開きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_LIST" Language="ja_JP">
+      <Text>最初のコントロールは地形、特徴、遺産、河川、崖、資源、都市、区域、施設など16種類の配置ツールのリストです。ツールに移動するとそのツールが選択されます。ツール上で Enter を押すとパネルを閉じてマップへ戻ります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_SETTINGS" Language="ja_JP">
+      <Text>ツールリストの後には、選択中のツールに合わせて切り替わる設定エリアがあります。常に項目の種類の選択から始まり、その後にブラシの大きさ、特徴の方向、資源量、所有者、プレイヤー、大陸、略奪状態チェックボックスなど、そのツールの追加オプションが続きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_DROPDOWNS" Language="ja_JP">
+      <Text>各オプションはドロップダウンまたは入力欄になっているため、選択肢を移動しただけで意図せず変更されることはありません。ドロップダウンを開いて選択肢を実行するか、入力欄を確定したときのみ変更が適用されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_SCANNER" Language="ja_JP">
+      <Text>ワールドビルダーが有効な間、ワールドスキャナーに「ワールドビルダー」カテゴリが追加されます。配置済みのすべての開始地点を種類別に並べた「開始地点」セクションと、所有されているタイルを所有者別に並べた「所有権」セクションがあります。</Text>
+    </Replace>
+
+    <!-- ワールドビルダー マップエディター -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_MAP_EDITOR_OVERVIEW" Language="ja_JP">
+      <Text>マップエディターでは、マップ全体の設定とテキストを「一般」と「テキスト」の2ページのタブコントロールで管理します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_MAP_EDITOR_GENERAL" Language="ja_JP">
+      <Text>「一般」タブはマップメタデータリストから始まります。行はマップID、幅、高さで構成され、マップIDの行は押すと新しいIDを生成するボタンになっており、幅と高さは読み取り専用です。リストの後には「マップのMOD化」チェックボックスと、ルールセット、マップスクリプト、参照マップ、参照アルファの入力欄が続きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_MAP_EDITOR_TEXT" Language="ja_JP">
+      <Text>「テキスト」タブはマップのローカライズエディターです。言語ドロップダウンから始まり、テキスト項目のリスト、そしてリストの下の「追加」ボタンが続きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_MAP_EDITOR_TEXT_ACTIONS" Language="ja_JP">
+      <Text>項目リストで Enter を押すとタグと文字列の編集画面が開き、「OK」ボタンで保存します。Delete でフォーカス中の項目を削除できますが、最初の4つのシステム項目は削除できません。「追加」ボタンは新規項目用に同じ編集画面を開きます。</Text>
+    </Replace>
+
+    <!-- ワールドビルダー プレイヤーエディター -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_OVERVIEW" Language="ja_JP">
+      <Text>プレイヤーエディターではゲーム内のプレイヤーを管理します。プレイヤーリストの後に4ページのタブコントロールが続き、タブは常にリストで選択されたプレイヤーに対して機能します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_LIST" Language="ja_JP">
+      <Text>プレイヤーリストにはプレイヤーごとに1行があります。プレイヤーへ移動するとそのプレイヤーが選択され、タブが更新されます。リストの末尾には「プレイヤーを追加」と「AIプレイヤーを追加」の行があり、Delete でフォーカス中のプレイヤーを削除します。Tab でリストからタブへ移動します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_GENERAL" Language="ja_JP">
+      <Text>「一般」タブでは、選択中のプレイヤーの「文明」、「指導者」、「文明レベル」、「時代」のドロップダウンと、「ゴールド」、「信仰力」の数値欄を設定します。プレイヤーが初期化されるまで、または蛮族プレイヤーのゴールドや信仰力など該当しない項目では、一部の欄が無効のままになります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_TECHS" Language="ja_JP">
+      <Text>「技術」タブはすべての技術のチェックボックスリストです。チェックを入れるとその技術をプレイヤーに付与し、外すと取り除きます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_CIVICS" Language="ja_JP">
+      <Text>「社会制度」タブはすべての社会制度のチェックボックスリストで、「技術」タブと同じように動作します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_CITIES" Language="ja_JP">
+      <Text>「都市」タブは選択中プレイヤーの都市のツリーです。各都市を展開すると、人口の値と、区域および建造物のサブツリーが表示されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_CITIES_DETAIL" Language="ja_JP">
+      <Text>「人口」で Enter を押すと都市規模のインラインエディターが開きます。区域と建造物の下では、各項目が「追加済み」、「未追加」、または「略奪状態」として現在の状態を読み上げます。「未追加」の項目で Enter を押すと追加され、Delete で削除されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_CITIES_PLACEMENT" Language="ja_JP">
+      <Text>都市やタイルが必要な区域を追加する場合はマップ操作へ引き継がれます。エディターが閉じ、タイル上に配置できるよう対応するツールが選択された状態になります。建造物はタイルを必要とせず直接追加されます。「都市を追加」ボタンは都市ツリーの下にあります。</Text>
+    </Replace>
+
+    <!-- ワールドビルダー 土地エディター -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLOT_EDITOR_OVERVIEW" Language="ja_JP">
+      <Text>土地エディターは、開いたときのカーソルタイルまたは固定タイルの1タイル上のすべての要素を変更します。単一のリストになっており、Escape で閉じてマップへ戻ります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLOT_EDITOR_ROWS" Language="ja_JP">
+      <Text>リストには順に、地形、特徴、資源、施設、区域、ルート、開始地点、所有者、および「嵐の訪れ」では低地が並びます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLOT_EDITOR_SUBMENUS" Language="ja_JP">
+      <Text>地形と所有者は単一のドロップダウンです。それ以外はラベルでタイルの状態を要約する展開可能な行になっています。「特徴」は特徴とその方向を追加し、「資源」は資源と戦略資源の場合は数量を追加し、「施設」、「区域」、「ルート」はそれぞれ種類と略奪状態チェックボックスを追加し、「開始地点」は開始タイプとそのプレイヤー、指導者、または文明を設定します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLOT_EDITOR_COMMIT" Language="ja_JP">
+      <Text>値を選ぶとそのままタイルに書き込まれるため、地形変更によって無効になった特徴が取り除かれたり沿岸が調整されたりするなど、すべてのゲームルールが実行されます。意図しない連鎖変更が起きた場合は Ctrl プラス Z で取り消してください。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_BRUSH_LOCK" Language="ja_JP">
+      <Text>L を押すとブラシロックのオン・オフを切り替えます。オンの間は、M で別のタイルを固定していても、カーソルを動かすたびに新しい座標へ現在の設定とブラシの大きさで選択中のツールが即座に適用されます。もう一度 L を押すと自動配置を停止します。</Text>
+    </Replace>
+  </LocalizedText>
+</GameData>

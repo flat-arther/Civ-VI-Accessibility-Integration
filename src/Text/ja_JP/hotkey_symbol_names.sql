@@ -1,0 +1,12 @@
+UPDATE LocalizedText SET Text = 'アンダースコア' WHERE Tag = 'LOC_OPTIONS_KEY_UNDERSCORE' AND Language = 'ja_JP';
+UPDATE LocalizedText SET Text = 'セミコロン' WHERE Tag = 'LOC_OPTIONS_KEY_SEMICOLON' AND Language = 'ja_JP';
+UPDATE LocalizedText SET Text = 'イコール' WHERE Tag = 'LOC_OPTIONS_KEY_PLUS' AND Language = 'ja_JP';
+UPDATE LocalizedText SET Text = 'カンマ' WHERE Tag = 'LOC_OPTIONS_KEY_COMMA' AND Language = 'ja_JP';
+UPDATE LocalizedText SET Text = 'マイナス' WHERE Tag = 'LOC_OPTIONS_KEY_MINUS' AND Language = 'ja_JP';
+UPDATE LocalizedText SET Text = 'ピリオド' WHERE Tag = 'LOC_OPTIONS_KEY_PERIOD' AND Language = 'ja_JP';
+UPDATE LocalizedText SET Text = 'スラッシュ' WHERE Tag = 'LOC_OPTIONS_KEY_SLASH' AND Language = 'ja_JP';
+UPDATE LocalizedText SET Text = 'チルダ' WHERE Tag = 'LOC_OPTIONS_KEY_TILDE' AND Language = 'ja_JP';
+UPDATE LocalizedText SET Text = '左角括弧' WHERE Tag = 'LOC_OPTIONS_KEY_LBRACKET' AND Language = 'ja_JP';
+UPDATE LocalizedText SET Text = 'バックスラッシュ' WHERE Tag = 'LOC_OPTIONS_KEY_BACKSLASH' AND Language = 'ja_JP';
+UPDATE LocalizedText SET Text = '右角括弧' WHERE Tag = 'LOC_OPTIONS_KEY_RBRACKET' AND Language = 'ja_JP';
+UPDATE LocalizedText SET Text = 'クォート' WHERE Tag = 'LOC_OPTIONS_KEY_QUOTE' AND Language = 'ja_JP';

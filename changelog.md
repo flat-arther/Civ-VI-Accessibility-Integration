@@ -2,6 +2,8 @@
 
 ### Added
 
+- Added Czech (`cs_CZ`) localization across UI strings, Civilopedia, screen tutorials, advisor callouts, symbol key names, and visual descriptions, along with language registration in `src/data/languages.sql`.
+- Completed Japanese, Korean, Russian, and Traditional Chinese translations across UI strings, Civilopedia, screen tutorials, advisor callouts, symbol key names, and visual descriptions.
 - Added a city management tutorial covering the World Scanner, buying and swapping tiles, locking citizens and assigning specialists.
 - You can now request pause in a multiplayer game (control shift P by default). The online pause dialog shows who paused and lets you request or cancel your own pause. Can't believe I kept forgetting about this one. 
 - Nuclear strikes have combat summaries naming the target and reporting casualties, population losses, pillaged districts and improvements by name, and fallout. I kept forgetting this one too
@@ -11,6 +13,8 @@
 
 ### Changed
 
+- Audited and refined German, Italian, Japanese, Korean, Russian, and Traditional Chinese translations against official Civilization VI game text, fixing terminology, spoken key names, placeholder formatting, and plural rules.
+- Updated German, Italian, and Japanese translations for recent UI and city management tutorial additions, and refined Italian and Japanese Civ VI terminology and spoken key names.
 - Replaced repeated screen titles with labels that describe each control. For example, the pause menu now announces Actions for its list. The Production panel says "Manage production for" followed by the city name. The City Details tree and Options lists and tree no longer repeat their parent titles.
 - Removed redundant role announcements for the game view and interface modes. You still hear their labels.
 - Message buffer entries introduce locations with "at" or its equivalent in every supported language.

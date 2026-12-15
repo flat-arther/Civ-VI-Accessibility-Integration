@@ -1,0 +1,523 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <!-- CZECH -->
+    <!-- Great work image accessibility descriptions (CAI). Appended to the Great Work Showcase details.
+         Keys: LOC_CAI_GWDESC_GREATWORK_<TYPE> for paintings, sculptures and relics;
+         LOC_CAI_GWDESC_GREATWORKOBJECT_WRITING / _MUSIC for the shared backgrounds;
+         LOC_CAI_GWDESC_ARTIFACT_<1-25> for the artifact textures;
+         LOC_CAI_GWDESC_GREATWORK_HERO_EPIC for the shared hero epic image;
+         LOC_CAI_GWDESC_VOIDSINGER_RELIC_<1-3> for the three Secret Societies relic icons;
+         LOC_CAI_GWDESC_PRODUCT_<RESOURCE> for the Monopolies and Corporations product icons. -->
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_ANGUISSOLA_1" Language="cs_CZ">
+      <Text>Tento obraz je italská renesanční olejomalba zobrazující tři mladší sestry Anguissoly shromážděné venku kolem šachovnice na stole pokrytém kobercem, s mlhavými kopci v pozadí. Nejstarší Lucia sedí vlevo, právě vzala figurku a klidně hledí ven z obrazu. Minerva vpravo na protest zvedá ruku a nejmladší Europa uprostřed se její reakci směje. Zprava se naklání starší služebná, aby partii sledovala.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_ANGUISSOLA_2" Language="cs_CZ">
+      <Text>Tento portrét je olejomalba španělského krále Filipa II. zobrazeného od boků nahoru na prostém šedém pozadí. Má na sobě vysoký černý baret, černý kabátec a plášť a bílé krajkové okruží, na hrudi mu na tenkém řetízku visí Řád zlatého rouna. Jeho bledá tvář s upraveným světlým plnovousem nese klidný, ostražitý výraz. Jedna ruka spočívá na opěrce červeného křesla, zatímco druhá drží šňůru růžence.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_ANGUISSOLA_3" Language="cs_CZ">
+      <Text>Tento portrét je renesanční olejomalba mladého mnicha stojícího před téměř černým pozadím. Má na sobě světlý krémový hábit s těžkou kapucí přehozenou přes ramena a provazem uvázaným v pase. Hlavu má nakrátko oholenou, tvář je klidná a mladistvá a pohled upírá spíše doprava než na malíře. Ruce má sepjaté před sebou a visí mu z nich dlouhý růženec s malým křížkem.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_BEHZAD_1" Language="cs_CZ">
+      <Text>Tato miniatura je list z perského rukopisu kroniky Tímúrových výbojů s poli kaligrafie nahoře i dole. Stránku zaplňuje hustá jezdecká bitva mezi Tímúrovým vojskem a silami egyptského sultána, v níž jezdci v červené, modré a zlaté zbroji útočí s kopími a luky přes zelenou pláň přerušovanou skalami a malými oranžovými stromy. Pod modrou oblohou nahoře jedou trubači a bubeníci a po obou stranách se zvedají korouhve. V dolních rozích leží padlí muži a koně.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_BEHZAD_2" Language="cs_CZ">
+      <Text>Tato miniatura je list z perského rukopisu Sa'dího Bústánu, který ilustruje příběh Júsufa a Zulejchy, perské podání příběhu o Josefovi a Putifarově ženě. Palác se tyčí jako vysoká sestava plochých místností a schodišť, přičemž každý povrch pokrývají modré kachle a pásy kaligrafie. V komnatě poblíž vrcholu se Zulejcha v oranžovém oděvu vrhá ze svého lůžka, aby zachytila plášť Júsufa v zeleném, který se jí vytrhává s plamennou svatozáří kolem hlavy. Postavy jsou vůči oslnivé architektuře drobné.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_BEHZAD_3" Language="cs_CZ">
+      <Text>Tato miniatura je list z perského rukopisu zobrazující královskou audienci v zahradě na tmavě zelené louce poseté květy. Tímúr sedí se zkříženýma nohama na nízkém trůnu pod kopulovitým modrobílým stanem, oblečený ve světle zeleném rouchu a s korunou. Kolem něj stojí dvořané v barevných rouchách, zatímco služebníci čekají níže. Vlevo nahoře sedí dva muži vedle loveckého geparda na vodítku a za stanem se zvedá kvetoucí strom.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_BOSCH_1" Language="cs_CZ">
+      <Text>Tento triptych je nizozemská olejomalba na třech spojených dřevěných deskách, která se hemží stovkami drobných postav. Levé křídlo ukazuje zelený ráj, kde Bůh představuje Evu Adamovi vedle růžové kašny. Střední deska je jasná zahrada, kde zástupy nahých postav dovádějí mezi obřími plody a podivnými růžovými stavbami. Temné pravé křídlo je peklo osvětlené hořícím městem, kde dutý stromový muž a nestvůra s ptačí hlavou předsedají mukám.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_BOSCH_2" Language="cs_CZ">
+      <Text>Tento triptych je nizozemská olejomalba s rájem vlevo, soudem uprostřed a peklem vpravo. Vlevo je Eva stvořena, svedena a vyhnána, zatímco vzbouření andělé padají shora od zářícího Boha. Uprostřed sedí Kristus na malé skvrně modré oblohy a pod ním se temná spálená krajina hemží démony, kteří pečou, probodávají a mučí zatracené. Pravé křídlo je hořící pekelná krajina ovládaná ďábly.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_BOSCH_3" Language="cs_CZ">
+      <Text>Tento triptych je nizozemská olejomalba vystavěná kolem jediného výjevu: obrovského vozu se senem valícího se do pekla. Na střední desce se dav papežů, králů a rolníků pere o seno, zatímco démoni táhnou vůz vpřed a milenci nahoře muzicírují pod drobným Kristem v oblacích. Levé křídlo ukazuje stvoření a vyhnání Adama a Evy a pravé křídlo hořící peklo, kde ďáblové stavějí věž.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_CASSATT_1" Language="cs_CZ">
+      <Text>Tento pastel, nakreslený uvolněnými zářivými tahy žluté a zelené, je impresionistická studie Lydie, sestry Cassattové, sedící v divadelní lóži. Naklání se dopředu se založenýma rukama opřenýma o plyšový červený okraj, z bledé večerní róby jí vystupují odhalená ramena. Zrzavé vlasy má vyčesané nahoru a hlavu otáčí stranou s lehkým úsměvem. V horním rohu za ní visí zářící lustr a zrcadlo.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_CASSATT_2" Language="cs_CZ">
+      <Text>Tento obraz je impresionistická olejomalba matky a dítěte viděných shora. Žena má šaty se zelenými, růžovými a bílými pruhy a drží na klíně nahé batole, jednou paží jej objímá a druhou rukou mu myje nožky v bílém umyvadle. Dítě zabalené v bílém ručníku spolu s ní shlíží dolů do vody. Okolní prostor zaplňuje květovaný džbán a vzorovaný koberec.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_CASSATT_3" Language="cs_CZ">
+      <Text>Tento obraz, provedený rychlými tahy štětce, je impresionistická olejomalba Lydie, sestry Cassattové, pijící čaj ve světlém pokoji. Sedí z profilu v tmavém pruhovaném křesle, oblečená v růžových šatech a čepci s bílým kožešinovým lemem u límce. Rukama v rukavicích zvedá ke rtům zlacený šálek s podšálkem. Za ní stojí u světlé stěny zelený květináč s bílými hyacinty.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_COLLOT_1" Language="cs_CZ">
+      <Text>Tato busta je sádrový portrét malíře Pierra-Étienna Falconeta, manžela Collotové, ukončený pod rameny a posazený na kulatém černém podstavci. Vlasy mu volně splývají k uším a pod jednoduše přeloženým kabátem má rozhalený límec košile. Hlava je mírně natočená na stranu s přímým, lehce ostražitým pohledem a modelace je měkká a živá.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_COLLOT_2" Language="cs_CZ">
+      <Text>Tato busta je vytesaná z bílého mramoru a zachycuje ruskou carevnu Kateřinu II. z profilu obrácenou doleva. Vlasy má hladce sčesané z čela a z temene hlavy jí přes ramena splývá dlouhý závoj ve volných záhybech. Tvář je vyrovnaná s lehkým úsměvem, pevnou bradou a rovným nosem. Busta končí pod rameny a spočívá na malém kulatém soklu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_COLLOT_3" Language="cs_CZ">
+      <Text>Tato busta je vytesaná z bílého mramoru a zobrazuje Marii Cathcartovou, dceru britského velvyslance v Rusku, s hlavou mírně natočenou na stranu. Vlasy má sčesané dozadu pod lehkou pokrývkou hlavy, která splývá za ramena, a její klidná tvář nese drobný, soukromý úsměv. Busta končí hladce zaoblenou hrudí nad kulatým soklem a zpracování je jemné a hladké.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_DONATELLO_1" Language="cs_CZ">
+      <Text>Tato socha, vytesaná pro výklenek na kostele Orsanmichele ve Florencii, je raně renesanční italská mramorová postava svatého Marka Evangelisty stojícího samostatně. Má na sobě dlouhé řasené roucho, které spadá v hlubokých záhybech, váhu přenáší na jednu nohu a u boku drží zavřenou knihu. Jeho tvář pod vysokým čelem je vážná a zamyšlená a socha stojí na prostém nízkém podstavci.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_DONATELLO_2" Language="cs_CZ">
+      <Text>Tato socha, zde zobrazená bez podstavce, je bronzový jezdecký pomník Erasma da Narni, žoldnéřského velitele přezdívaného Gattamelata. Velitel ve zbroji klidně sedí v sedle mohutného válečného koně, který vykračuje vpřed s jedním předním kopytem zvednutým. V pravé ruce drží velitelskou hůl a po boku má dlouhý meč. Je to první velký bronzový jezdecký pomník odlitý od dob starověkého Říma.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_DONATELLO_3" Language="cs_CZ">
+      <Text>Tato socha je bronzové sousoší Judity v okamžiku jejího činu, stojící na tmavém čtvercovém podstavci. Zahalená hrdinka v těžkém rouchu stojí nad opilým asyrským vojevůdcem Holofernem, který se zhroutil na polštář u jejích nohou a jedna jeho noha bezvládně visí. Jednou rukou jej svírá za vlasy a druhou zvedá vysoko zahnutý meč, připravená udeřit. Tmavý zvětralý bronz dodává postavám přísnost a monumentalitu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_EOP_1" Language="cs_CZ">
+      <Text>Tento obraz je vysoký, úzký korejský závěsný svitek malovaný tuší a jemnými barvami, který ilustruje čínský příběh o třech starcích, z nichž se každý chlubí, že je nejstarší. Tři bělovousí starci v modrých a oranžových rouchách stojí a rozmlouvají vedle malého jelena na skalnaté římse nad mořem vířících oblaků. Za nimi se zvedají rozeklané namodralé štíty, pod římsou se rozkládá borovice a hluboko dole vlevo stojí drobný pavilon.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_EOP_2" Language="cs_CZ">
+      <Text>Tento obraz je výřez z vysokého korejského závěsného svitku malovaného tuší a barvami na hedvábí. Hrdý kohout stojí z profilu s jasně červeným hřebenem a laloky, zlato-hnědým peřím na krku a dlouhým klenutým ocasem z lesklých černých per. Pod ním stojí světlá slepice a ze skály malované lavírovanou tuší vlevo nahoře visí na vlákně malý pavouk. Tahy štětce jsou rychlé a živé na holém béžovém hedvábí.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_EOP_3" Language="cs_CZ">
+      <Text>Tento obraz je dolní polovina vysokého korejského závěsného svitku malovaného tuší a barvami na hedvábí. Zavalitý, usměvavý podkoní s plnovousem, černou čapkou a šedomodrým rouchem stojí mezi dvěma koňmi a drží jednoho za uzdu. Bližší kůň je podsaditý hnědobílý strakáč a za ním vlevo čeká tmavší, huňatější kůň. Zvířata mají silná, pevná těla vystupující proti prostému béžovému hedvábí.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GIL_1" Language="cs_CZ">
+      <Text>Tento obraz je moderní indická olejomalba tří mladých žen sedících těsně vedle sebe u holé hnědé stěny. Dívka vlevo je zahalená do světle zeleného šálu, ta za ní do oranžovočerveného a ta vpravo do temně karmínového, jejich černé vlasy jsou sčesané pod závoji. Všechny tři hledí dolů a stranou s tichými, odevzdanými tvářemi a rukama složenýma v klíně. Postavy jsou zjednodušeny do širokých ploch výrazných barev.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GIL_2" Language="cs_CZ">
+      <Text>Tento obraz v teplých zemitých hnědých a červených tónech je moderní indická olejomalba mladé nevěsty připravované ve svatební den. Bledá nevěsta s odhalenými rameny sedí uprostřed s rozpuštěnými černými vlasy, zatímco žena vlevo ji češe a další vpravo v zelené halence podává malou misku. Přihlížejí dvě děti a na podlaze stojí dva červené hliněné hrnce. Zaoblené, zjednodušené postavy připomínají indickou nástěnnou malbu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GIL_3" Language="cs_CZ">
+      <Text>Tento autoportrét je moderní olejomalba Amrity Sher-Gil ve věku asi osmnácti let, zobrazené od pasu nahoru v přísném profilu obráceném doleva. Na tmavých vlasech má jasně žlutý baret, nosí kruhovou náušnici, červenou rtěnku a tmavě modré šaty s hlubokým výstřihem. Opírá se o stůl, na němž vedle její ruky stojí malá mosazná miska. Pozadí tvoří skvrnitá směs šedých, modrých a zelených tahů štětce a její výraz je chladný a sebejistý.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GOGH_1" Language="cs_CZ">
+      <Text>Tento obraz je postimpresionistická olejomalba vytvořená během van Goghova pobytu v léčebně v Saint-Rémy v jižní Francii a patří k nejznámějším dílům moderního umění. Většinu plátna zaplňuje vířící noční obloha: hvězdy planou v prstencích světla, středem se valí spirálovitý proud a vpravo nahoře září žlutý měsíc. Podél levého okraje šlehá tmavý cypřiš a pod kopci spí malá vesnice se špičatou kostelní věží. Každý tvar je vystavěn ze silných kroucených tahů modré a žluté.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GOGH_2" Language="cs_CZ">
+      <Text>Tento obraz je postimpresionistická olejomalba noční terasy kavárny na Place du Forum v Arles, zevnitř osvětlené zářící žlutou markýzou a lampou. Drobné postavy sedí u kulatých stolků pod markýzou, mezi nimi stojí číšník v bílém a opodál tmavě modrou ulicí prochází několik lidí. Nad střechami je temně modrá obloha posetá velkými žlutými hvězdami. Obraz vůbec nepoužívá černou barvu, pouze teplé žluté odstíny proti chladné modré.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GOGH_3" Language="cs_CZ">
+      <Text>Tento obraz je postimpresionistická olejomalba interiéru Café de la Gare, noční kavárny v Arles, v ostrých kontrastních barvách. Krvavě červené stěny a zelený strop doléhají na žlutou dřevěnou podlahu a čtyři visící lampy září se svatozářemi vířících žlutých tahů. Středu vévodí zelený kulečníkový stůl, vedle nějž stojí majitel ve světlém obleku, zatímco podél stěn se u stolů hrbí několik hostů. Hodiny na zadní stěně ukazují po půlnoci.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GRECO_1" Language="cs_CZ">
+      <Text>Tato deska, namalovaná v jasném benátském stylu ještě v době, kdy El Greco působil na Krétě, je menší rané dílo v tempeře. Panna Maria sedí mezi vysokými sloupy s Ježíškem na klíně, zatímco se před ní shromažďují tři králové: jeden ve zlatém klečí a bere dítě za ruku, druhý se naklání s kalichem a vpravo se uklání král tmavé pleti v červeném plášti. Za nimi čeká pod zataženou oblohou velbloud s jezdcem a kůň.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GRECO_2" Language="cs_CZ">
+      <Text>Tento oltářní obraz, namalovaný pro kostel Santo Domingo el Antiguo v Toledu, je vysoká španělská renesanční olejomalba měřící čtyři metry a zobrazující nanebevzetí Panny Marie. V horní polovině se vznáší na bledém srpku měsíce s rozpaženýma rukama, oděná v červených šatech a vzdouvajícím se modrém plášti mezi anděly a okřídlenými hlavičkami cherubínů. Dole se kolem jejího prázdného kamenného hrobu tísní dvanáct apoštolů a v úžasu ukazují vzhůru. Postavy jsou protažené a barvy chladné a zářivé.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_GRECO_3" Language="cs_CZ">
+      <Text>Tento obraz je španělská renesanční olejomalba, jedna z nejranějších čistých krajinomaleb v západním umění a zároveň jedna z nejtemnějších. Španělské město Toledo se tyčí na svém kopci z šedého kamene vpravo pod prudkou bouřkovou oblohou, přičemž věž jeho katedrály a pevnost Alcázar ozařuje přízračné bílé světlo. Zelené kopce se svažují k řece překlenuté obloukovým mostem a podél břehů jsou roztroušeny malé stavby. Celá scéna je namalována v hluboké zeleni, modročerných tónech a chladné bílé.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HOKUSAI_1" Language="cs_CZ">
+      <Text>Tento tisk patří do série Třicet šest pohledů na horu Fudži a je nejslavnějším obrazem japonského umění. Zleva se zvedá obrovská temně modrá vlna a stáčí se přes celou scénu, přičemž její hřeben se tříští do drápovitých prstů bílé pěny. V údolích pod ní plují tři dlouhé otevřené čluny plné veslařů. Daleko v pozadí, drobný uprostřed, sedí zasněžený kužel hory Fudži.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HOKUSAI_2" Language="cs_CZ">
+      <Text>Tento tisk je japonský dřevořez zachycující jezero Suwa za úsvitu v jemných modrých, zelených a růžových tónech. Ze skalnatého výběžku v popředí vyrůstají dvě vysoké borovice s tmavými pokroucenými větvemi a chrání malou svatyni s doškovou střechou. Za nimi se rozprostírá bledé jezero k pobřeží s vesnicemi a modrými kopci. Vlevo pluje po vodě drobná plachetnice a na vzdáleném obzoru se ukazuje bílý vrchol hory Fudži.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HOKUSAI_3" Language="cs_CZ">
+      <Text>Tento tisk, často nazývaný Rudá Fudži, je japonský dřevořez hory Fudži zářící rudě v časném podzimním světle. Hora se zvedá jako široký hladký kužel přes pravé dvě třetiny obrazu, její svah má teplý červenohnědý odstín a u vrcholu lpějí pruhy bílého sněhu. Podél jejího úpatí se táhne pás temně zeleného lesa. Přes hluboce modrou oblohu leží řady drobných bílých oblaků v plochých pruzích.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KANDINSKY_1" Language="cs_CZ">
+      <Text>Tento obraz, vytvořený v době, kdy Kandinskij učil na Bauhausu, je abstraktní olejomalba bez rozpoznatelných předmětů, vystavěná výhradně z geometrie. Kruhy, trojúhelníky, šachovnice a dlouhé přímky se vznášejí a kříží na světlém krémovém podkladu. Nejtěžším tvarem je velký černo-fialový kruh s červenou září vlevo nahoře, vyvážený červeným kotoučem vedle něj a menšími modrými a žlutými kruhy dole. Barvy jsou čisté a jasné a tvary působí, jako by bez tíže visely v prostoru.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KANDINSKY_2" Language="cs_CZ">
+      <Text>Tento obraz je raná olejomalba z doby předtím, než se Kandinskij obrátil k abstrakci, a později dal jméno skupině Modrý jezdec, kterou založil v Mnichově. Malý jezdec v modrém plášti cválá na bílém koni přes zvlněnou zelenou louku a naklání se vpřed v pohybu. Na vrcholku kopce v pozadí stojí podzimní stromy v rezavé a zlaté barvě pod modrou oblohou se dvěma bílými mraky. Barva je nanášena v hustých skvrnách, takže louka se spíše chvěje, než aby zůstávala v klidu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KANDINSKY_3" Language="cs_CZ">
+      <Text>Tento obraz, nazývaný také Moskva I, je téměř abstraktní olejomalba Moskvy, Kandinského rodného města. Kolem zářícího středu se převalují barevné útržky města: bílý palác s tmavými okny, červené a zelené cibulovité kupole, duha a procházející se dvojice namalovaná jako drobné postavičky. Přes oblohu modré, růžové a žluté barvy se rozletují hejna malých černých ptáků. Celý výjev se naklání a točí, jako by město bylo viděno ve snu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KAUFFMAN_1" Language="cs_CZ">
+      <Text>Tento portrét, zasazený do zalesněné krajiny u Říma, je klasicistní olejomalba Anny Marie Jenkinsové a jejího strýce Thomase Jenkinse, obchodníka s uměním ve městě. Ona stojí vlevo ve splývavých bílých šatech s růžovou šerpou a širokým bílým kloboukem a zvedá snítku bílého svlačce. On sedí vedle ní opřený o strom v tmavém kabátu a světlých kalhotách, jednou rukou zvedá klobouk a druhou hladí černobílého psa. Pozadí vyplňují vzdálené kopce a Koloseum.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KAUFFMAN_2" Language="cs_CZ">
+      <Text>Tento portrét je klasicistní olejomalba Johanna Joachima Winckelmanna, německého učence, který založil moderní dějiny umění. Sedí u stolu ve volném šedém kabátu s hořčicově žlutou šálou, ruce má složené nad otevřenou knihou a mezi prsty volně drží brk. Hlavu otáčí stranou, jako by jej při psaní právě vyrušila myšlenka. Z prostého tmavého pozadí dopadá na jeho tvář a ruce teplé světlo.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KAUFFMAN_3" Language="cs_CZ">
+      <Text>Tento portrét je klasicistní olejomalba anglické zpěvačky Sarah Harropové pózující jako múza lyrického básnictví. Sedí ve starorůžových šatech se zelenou šálou přes ramena a věnečkem drobných květů v napudrovaných vlasech a klidně hledí z obrazu. Jedna paže spočívá na pozlacené lyře, zatímco druhá ruka drží svinutý notový list. Pozadí zaplňuje bouřková obloha a tmavý zalesněný útes s vodopádem.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KLIMT_1" Language="cs_CZ">
+      <Text>Tento obraz, nejslavnější Klimtovo dílo, je olejomalba vídeňské secese proložená zlatou fólií. Dvojice klečí v objetí na rozkvetlé louce, muž se sklání, aby políbil ženu na tvář, zatímco ona se zavřenýma očima zvedá obličej. Jejich těla splývají v jediný zlatý plášť, na jeho straně zdobený černobílými obdélníky a na její straně pestrými barevnými kruhy. Za nimi se rozprostírá ploché třpytivé zlaté pozadí.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KLIMT_2" Language="cs_CZ">
+      <Text>Tento obraz je čtvercová olejomalba krajiny se stromořadím vedoucím k zámku Kammer, venkovskému sídlu u jezera Attersee v Rakousku. Vysoké stromy s pokroucenými modrošedými kmeny lemují obě strany dlážděné cesty a nahoře se spojují, takže hustá klenba zeleného listí zaplňuje téměř celý obraz. Na konci aleje stojí žlutý zámek s červenou střechou. Listoví je namalováno z tisíců drobných skvrn zelené, modré a žluté.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KLIMT_3" Language="cs_CZ">
+      <Text>Tento obraz je čtvercová olejomalba venkovské zahrady tak hustě zarostlé květinami, že nikde neprosvítá zem. Vpravo se zvedají vysoké slunečnice se širokými šedozelenými listy a jejich žluté květy se nahoře sklánějí. Pod nimi a kolem nich se rozprostírají záplavy červených, růžových a modrých květů roztroušených v zeleni jako konfety. Obraz nemá žádnou oblohu ani horizont, jen květiny od okraje k okraji.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KOBER_1" Language="cs_CZ">
+      <Text>Tento portrét je renesanční dvorská olejomalba Anny Marie Vasovny, tříleté polské a švédské princezny stojící strnule před červeným závěsem. Má na sobě stříbřitě bílé šaty s červenou a zlatou výšivkou, vysoké bílé okruží, čepeček zdobený drahokamy na světlých vlasech a těžký zlatý kříž s drahokamy na řetězu. Jedna drobná ruka drží složený kapesník. Latinské nápisy v horních rozích uvádějí její jméno, tituly a věk.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KOBER_2" Language="cs_CZ">
+      <Text>Tento portrét je renesanční státní olejomalba Zikmunda III. Vasy, krále Polska a Švédska, zobrazeného od kolen nahoru. Stojí v černém kabátci a vysokém špičatém bílém okruží, na hlavě má černý baret s klenotnickými odznaky a přes ramena přehozený plášť ze skvrnité rysí kožešiny. Jedna ruka spočívá na stole pokrytém červenou látkou, zatímco druhá drží jílec meče. Za ním vlevo visí na tmavém pozadí červený závěs.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_KOBER_3" Language="cs_CZ">
+      <Text>Tento portrét je renesanční olejomalba Anny Jagellonské, starší polské královny ve vdovském šatu. Stojí v prostých černých šatech pod dlouhým bílým závojem, který splývá z hlavy až pod pas, s bílým pruhem látky přes bradu a hrdlo. Na hrudi jí visí zlatý kříž na dlouhém řetězu a v jedné ruce drží malou knihu. Vpravo nahoře je odhrnut zeleno-zlatý brokátový závěs.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_LEWIS_1" Language="cs_CZ">
+      <Text>Tato socha je postava Kleopatry z bílého mramoru v životní velikosti v okamžiku po její smrti. Sedí na trůnu, jehož opěrky jsou vytesány v podobě hlav sfing, tělo má zborcené dozadu a hlava se zavřenýma očima jí klesla na stranu. Má na sobě skládané roucho, které nechává jeden prs odhalený, a královskou pokrývku hlavy s kobrou na čele. Jedna ruka jí bezvládně leží v klíně, zatímco druhá visí přes opěrku trůnu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_LEWIS_2" Language="cs_CZ">
+      <Text>Tato socha je malé sousoší z bílého mramoru zobrazující Hiawathu a Minnehahu, mladý indiánský pár z Longfellowovy básně, stojící bok po boku. Muž má péřovou čelenku a tuniku s třásněmi a žena nosí čelenku a přehozený šál přes krátké šaty. Uprostřed se drží za ruce a otáčejí k sobě tváře s tichým úsměvem. Postavy stojí na kulatém podstavci.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_LEWIS_3" Language="cs_CZ">
+      <Text>Tato socha je postava biblické služebné Hagar z bílého mramoru, osamocené na poušti po svém vyhnání. Stojí s rukama pevně sepjatýma na hrudi a tváří zdviženou v modlitbě vzhůru, dlouhé vlasy jí volně splývají přes ramena. Šaty jí sklouzávají z jednoho ramene a v těžkých záhybech padají až k bosým nohám. Vedle jejího chodidla leží na podstavci převrácený prázdný džbán na vodu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_MICHELANGELO_1" Language="cs_CZ">
+      <Text>Tato freska je Stvoření Adama, nejznámější pole stropu Sixtinské kaple ve Vatikánu. Vlevo leží nahý Adam na zeleném svahu a jednu paži bezvládně natahuje doprava. Bůh, starý vousatý muž ve světlém rouchu, se snáší zprava uvnitř vířícího červeného pláště plného andělů a natahuje ukazováček. Špičky jejich prstů se ve středu obrazu téměř dotýkají.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_MICHELANGELO_2" Language="cs_CZ">
+      <Text>Tato socha je kolosální postava Davida z bílého mramoru, vysoká přes pět metrů, nahá a ve střehu před bojem s Goliášem. Stojí s váhou na pravé noze, hlavu má ostře natočenou doleva se zamračeným, ostražitým pohledem. Přes levé rameno mu visí prak a v spuštěné pravé ruce svírá kámen. Postava stojí samostatně na nízkém prostém podstavci.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_MICHELANGELO_3" Language="cs_CZ">
+      <Text>Tato socha je sousoší z bílého mramoru zobrazující sedící Pannu Marii s mrtvým tělem Krista ležícím na jejím klíně. Je to mladá žena se skloněnou hlavou, jedna ruka podpírá jeho ramena, zatímco druhá se otevírá ven v gestu odevzdání. Její roucho se rozlévá v hlubokých záhybech, které podpírají jeho bezvládné, téměř nahé tělo.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_MONET_1" Language="cs_CZ">
+      <Text>Tento obraz je velká impresionistická olejomalba, která hledí přímo dolů na Monetovo leknínové jezírko v Giverny, bez břehu či oblohy v dohledu. Po tyrkysové a modré vodě plují shluky plochých leknínových listů a mezi nimi několik růžových květů a jeden bílý. Voda odráží vysokou trávu a stromy jako volné pruhy zelené a zlaté. Tahy štětce jsou měkké a rozostřené, takže vše vypadá, jako by se vznášelo na hladině.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_MONET_2" Language="cs_CZ">
+      <Text>Tento obraz je olejomalba přístavu Le Havre za svítání a jeho název dal jméno impresionistickému hnutí. Malé oranžové slunce visí v šedomodré mlze a vrhá na vodu přerušovaný pruh oranžového odrazu. V popředí plují dvě malé tmavé veslice, zatímco stěžně, jeřáby a kouřící komíny přístavu mizí v oparu v pozadí. Celá scéna je namalována rychlými, tenkými tahy modré, šedé a růžové.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_MONET_3" Language="cs_CZ">
+      <Text>Tento obraz je impresionistická olejomalba krajiny s jedinou zaoblenou kupkou sena na letní louce poblíž Monetova domu v Giverny. Za ní se táhne široké pole červených vlčích máků směrem k řadě statků s červenými střechami a husté linii temně zelených stromů. Za stromy se nízké kopce ztrácejí v mlhavé růžové a levandulové obloze. Barva je nanesena v měkkých skvrnách, které spojují trávu, květy i listoví dohromady.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_ORLOVSKY_1" Language="cs_CZ">
+      <Text>Tato socha, zde zobrazená bez podstavce, je bronzová postava Michaila Kutuzova, polního maršála, který vedl Rusko proti Napoleonovi v roce 1812. Stojí ve vojenské uniformě s nárameníky a dlouhým pláštěm přehozeným přes jedno rameno a pravou rukou zvedá vysoko maršálskou hůl. Levou rukou drží meč spuštěný podél boku. Bronz zvětral do tmavě zeleného odstínu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_ORLOVSKY_2" Language="cs_CZ">
+      <Text>Tato socha, zde zobrazená samostatně, je bronzový anděl, který korunuje vysoký žulový sloup na Palácovém náměstí v Petrohradě. Anděl stojí s velkými opeřenými křídly složenými za zády, v jedné ruce drží vysoký kříž a druhou rukou ukazuje vzhůru k nebi. U jeho nohou leží pod křížem rozdrcený had a postava k němu sklání hlavu. Celá socha má zlatou barvu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_ORLOVSKY_3" Language="cs_CZ">
+      <Text>Tato busta je portrét ruského cara Alexandra I. z bílého mramoru v duchu starověkého římského vládce. Na krátkých kudrnatých vlasech má vavřínový věnec a jeho hladce oholená tvář nese klidný, lehký úsměv. Přes zbroj na ramenou je přehozen těžký plášť a sepnut na hrudi. Busta spočívá na malém kulatém mramorovém soklu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_REMBRANDT_1" Language="cs_CZ">
+      <Text>Tento portrét je celopostavová olejomalba nizozemského zlatého věku zobrazující Andriese de Graeffa, zámožného amsterdamského úředníka stojícího v kamenném portálu. Je oblečen zcela v černém se širokým plochým bílým límcem a kloboukem se širokou krempou, dlouhé světlé vlasy mu volně splývají na ramena. Jednu ruku má opřenou v bok, přes paži mu visí plášť a na podlaze u jeho nohou leží upuštěná rukavice. Na světlý kámen za ním dopadá teplé světlo.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_REMBRANDT_2" Language="cs_CZ">
+      <Text>Tento portrét je olejomalba nizozemského zlatého věku zobrazující Agathu Bas, mladou amsterdamskou ženu stojící uvnitř namalovaného dřevěného rámu po okrajích obrazu. Má černé šaty se zlatě vyšívaným živůtkem, široký bílý krajkový límec a perly na krku. Jednou rukou drží složený vějíř a druhou opírá o okraj rámu tak, že palec zdánlivě vystupuje z obrazu. Její bledá tvář hledí přímo ven z tmavého pozadí.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_REMBRANDT_3" Language="cs_CZ">
+      <Text>Tento obraz je dramatická barokní olejomalba okamžiku, kdy anděl zastaví Abraháma před obětováním jeho syna. Starý vousatý otec tiskne ruku na chlapcovu tvář, zatímco lesklý nůž vyražený z jeho sevření padá vzduchem. Zleva shora se snáší anděl, jednou rukou mu svírá zápěstí a druhou zvedá. Izák leží svázaný a obnažený na oltáři v popředí, jeho tělo je osvětleno proti temné skalnaté krajině.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RUBLEV_1" Language="cs_CZ">
+      <Text>Tato ikona, namalovaná pro chrám Zesnutí přesvaté Bohorodice ve Vladimiru, je ruská deska provedená vaječnou temperou na dřevě. Archanděl Gabriel přichází zleva v modrozeleném rouchu se zlatými křídly, s holí v jedné ruce a druhou pozdviženou k Marii. Ta sedí vpravo na lavici v tmavém třešňově červeném plášti, drží pramen červené příze a otáčí k němu hlavu. Za nimi stojí světlé věže pod červeným suknem napjatým mezi střechami.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RUBLEV_2" Language="cs_CZ">
+      <Text>Tato ikona, namalovaná pro chrám Zesnutí přesvaté Bohorodice ve Vladimiru, je velká ruská deska v tempeře na dřevě, vysoká přes tři metry. Uprostřed sedí Kristus ve zlatém rouchu, s jednou rukou zdviženou k požehnání a otevřenou knihou na koleni. Za ním leží červený kosočtverec světla přes tmavě zelený ovál zaplněný nevýraznými andělskými bytostmi a vybledlé rohy nesou symboly čtyř evangelistů. Většina barvy se setřela, takže postavy prosvítají bledým oparem.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RUBLEV_3" Language="cs_CZ">
+      <Text>Tato ikona, namalovaná pro chrám Zesnutí přesvaté Bohorodice ve Vladimiru, je ruská deska v tempeře na dřevě. Nahoře sedí Kristus uvnitř kulatého modrého kotouče světla, který andělé vynášejí vzhůru nad bledě zlatým pozadím. Uprostřed stojí Marie v tmavě červeném plášti s rukama zdviženýma před hrudí, po stranách provázená dvěma anděly v bílém, kteří ukazují nahoru. Na každé straně se shromažďuje šest apoštolů v barevných rouchách, někteří vzhlížejí vzhůru a jiní se obracejí k sobě.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_SAMOSTRZELNIK_1" Language="cs_CZ">
+      <Text>Tento portrét je polská renesanční desková malba Piotra Tomického, krakovského biskupa, zobrazeného v celé postavě. Stojí ve vysoké bílé mitře a červeno-zlatém brokátovém pluviálu, drží pozlacenou berlu a otevřenou knihu. Proti zelenému vzorovanému závěsu jej rámuje pozlacený oblouk s malými andílky a na stole vpravo dole leží druhá mitra a červený klobouk. Tvář je namalována pečlivěji než strnulá postava.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_SAMOSTRZELNIK_2" Language="cs_CZ">
+      <Text>Tato miniatura, namalovaná jasnými barvami a zlatem uvnitř květinového rámu, je celostránková iluminace z katalogu hnězdenských arcibiskupů. Uprostřed stojí svatý Stanislav, patron Polska, ve zlatém ornátu a mitře s drahokamy, s berlou v ruce a dvěma anděly u ramen. Po jeho levici klečí biskup Piotr Tomicki a po jeho pravici král Zikmund I. vedle červené korouhve s bílou polskou orlicí. V listoví dole visí dva erby.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_SAMOSTRZELNIK_3" Language="cs_CZ">
+      <Text>Tato miniatura je list z královské modlitební knihy v barvách a zlatě uvnitř květinového rámu. Marie stojí v zářící zlaté svatozáři se srpkem měsíce u nohou, v červených šatech a modrém plášti, zatímco dva andělé snášejí korunu na její rozpuštěné zlaté vlasy. Na paži drží nahého Ježíška. Vpravo dole klečí král Zikmund I. v červeném rouchu nad štítem s bílou polskou orlicí.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_TITIAN_1" Language="cs_CZ">
+      <Text>Tento oltářní obraz, namalovaný pro hlavní oltář baziliky Frari v Benátkách, je obrovská renesanční olejomalba na dřevě, téměř sedm metrů vysoká a nahoře zaoblená. Uprostřed stoupá na vrstvě oblaků Panna Maria v červených šatech a modrém plášti, s široce rozpaženýma rukama a tváří zdviženou k nebi. Kruh malých andílků ji vynáší vzhůru do zlaté záře, kde se nad ní vznáší Bůh Otec. Dole se tísní apoštolové v červených a zelených rouchách a v úžasu vztahují ruce vzhůru.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_TITIAN_2" Language="cs_CZ">
+      <Text>Tento obraz je benátská renesanční olejomalba s postavami zobrazenými téměř do půli těla. Salomé v plných červených šatech s volnými bílými rukávy drží u boku velkou mísu, na níž leží uťatá hlava Jana Křtitele. S klidnou tváří hledí dolů a stranou. Zleva k ní vzhlíží služebná a vpravo nahoře sedí na zdi malý okřídlený andílek.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_TITIAN_3" Language="cs_CZ">
+      <Text>Tento portrét je velká benátská renesanční olejomalba císaře Karla V. vyjíždějícího za soumraku z temného lesa po vítězství u Mühlberga. Sedí vzpřímeně na černém koni v leštěné plátové zbroji, s červenou šerpou přes hruď a dlouhým kopím namířeným vpřed v pravé ruce. Kůň má červeno-zlatou čabraku a vykračuje vpřed s jednou zvednutou přední nohou. Vpravo nad nízkou říční krajinou proniká šedými mraky bledý západ slunce.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_TOHAKU_1" Language="cs_CZ">
+      <Text>Tato zástěna je jednou z dvojice šestidílných japonských skládacích zástěn malovaných tuší na papíře. V husté mlze stojí shluky borovic, některé nakreslené výraznými tmavými tahy a jiné mizející v šedých stínech. Poblíž levého okraje se zvedají dva tmavé kmeny, střed zaplňuje široká skupina stromů a vpravo nahoře se rýsuje slabý horský vrchol. Většina papíru zůstává prázdná, takže stromy jako by se vynořovaly z mlhy a zase v ní mizely.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_TOHAKU_2" Language="cs_CZ">
+      <Text>Tyto panely, namalované pro chrám Čišaku-in v Kjótu, tvoří sadu čtyř japonských posuvných dveří malovaných barvami na zlaté fólii. Ze spodního středu se zvedá mohutný tmavý kmen stromu a rozkládá větve přes všechny čtyři panely, obalené javorovým listím v červené, zelené a zlaté barvě. Pod ním kvete břeh podzimních rostlin, včetně bílých chryzantém a červených nevadleců, vedle potoka namalovaného temně modrou barvou. Každým průhledem v listoví září zlaté pozadí.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_TOHAKU_3" Language="cs_CZ">
+      <Text>Tato zástěna je šestidílná japonská skládací zástěna malovaná tuší a jemnými barvami na vybledlém zlatém papíře. Ze skal vlevo se kroutí vzhůru stará slivoň s kůrou posetou sněhem a tenkými větvemi s bílými květy. Na kmeni sedí dvojice kachen, za nimi vyrůstá zelený bambus a přes prázdnou pravou stranu letí jediný malý ptáček. Podél dolního okraje se táhne rákosí a několik vodních rostlin.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_YING_1" Language="cs_CZ">
+      <Text>Tento svitek je část dlouhého čínského horizontálního svitku malovaného tuší a barvami na hedvábí. Palácové dámy ve splývavých bílých, červených a zelených rouchách se procházejí po nádvoří, zatímco jiné sedí vlevo nahoře na verandě s hudebními nástroji. Uprostřed roste strom za vysokým červeným mřížovým plotem a na kamenné terase dole stojí zahradní kameny. Zelené sloupy a papírové zástěny vymezují síně jemnými, pravidelnými liniemi.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_YING_2" Language="cs_CZ">
+      <Text>Tento svitek je vysoký čínský závěsný svitek malovaný tuší a barvami na hedvábí, které stářím zežloutlo do teplého zlatavého odstínu. Nahoře se v jemných vrstvách mlhou zvedají modrozelené hory a středem se rozprostírá široké klidné jezero. Vpravo dole leží mezi tmavými stromy terasovitá pole a obezděný dům, u vody stojí dvě drobné postavy a kotví tam rybářská loďka. Podél levého okraje se táhnou červené sběratelské pečeti.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_YING_3" Language="cs_CZ">
+      <Text>Tento svitek je čínský horizontální svitek malovaný tuší a barvami na hedvábí. Malý člun veze básníka Su Š', dva společníky a sluhu po klidné vodě, zatímco na přídi stojí převozník s veslem. Vpravo se strmě zvedá Rudý útes v zelené a okrové barvě, porostlý tmavými borovicemi a stromy s červeným listím, a vlevo se do dálky ztrácejí bledé hory. Prázdná místa vyplňují červené sběratelské pečeti a sloupec nápisu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORKOBJECT_WRITING" Language="cs_CZ">
+      <Text>Otevřená silná kniha s tmavě hnědými deskami. Její dvě krémové stránky nesou vybledlé řádky drobného ručně psaného textu uspořádaného do odstavců, mírně se klenou od hřbetu a světle září proti tmavému okolí.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORKOBJECT_MUSIC" Language="cs_CZ">
+      <Text>Na dřevěném notovém stojanu leží otevřená partitura. Na liště stojanu spočívají dvě krémové stránky ručně psaných not, jejichž notové osnovy a noty vybledly do šeda, a samotný stojan je vyřezán do zdobných volut ze zlato-hnědého dřeva se širokou poličkou dole a jediným středovým sloupkem.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_1" Language="cs_CZ">
+      <Text>Mumifikovaná kočka stojící vzpřímeně. Její hlava je zlacená bronzová kočičí tvář se špičatýma ušima a tělo má ovinuté zkříženými pruhy hnědého plátna.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_2" Language="cs_CZ">
+      <Text>Úlomek šedé kamenné destičky pokrytý řadami drobných klínových znaků. Napříč jím probíhá hluboká prasklina.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_3" Language="cs_CZ">
+      <Text>Dlouhé tenké kopí se štíhlou dřevěnou násadou a úzkým železným hrotem tvaru listu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_4" Language="cs_CZ">
+      <Text>Svitek rozvinutý mezi dvěma dřevěnými válečky s mosaznými koncovkami. Přes bledý pergamen se táhnou řádky vybledlého rukopisu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_5" Language="cs_CZ">
+      <Text>Oválná maska z tmavě hnědého dřeva má úzké štěrbinové oči, dlouhý nos a malá ústa odhalující zuby. Z horního okraje vyrůstají dva krátké rohy a podél obou stran se táhne řada bílých trojúhelníků.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_6" Language="cs_CZ">
+      <Text>Vysoká štíhlá hliněná amfora tmavě červenohnědé barvy má dvě malá ucha klenoucí se od hrdla k ramenům. Směrem dolů se zužuje do špičatého dna.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_7" Language="cs_CZ">
+      <Text>Úlomek podlahové mozaiky na prasklé desce omítky. Drobné krémové, hnědé a černé kamínky tvoří jedno oko s obočím a část tváře.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_8" Language="cs_CZ">
+      <Text>Pozlacená halapartna, dlouhá tyčová zbraň, nese na jedné straně půlměsícovitou čepel sekery. Z vrcholu vyčnívá bodec a za čepelí vybíhá zahnutý hák.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_9" Language="cs_CZ">
+      <Text>Kulatý bronzový štít stářím zezelenal. Ze středové puklice se paprskovitě rozbíhá plastický vzor okvětních lístků.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_10" Language="cs_CZ">
+      <Text>Zlatý náramek tvoří otevřený kruh, jehož oba konce mají podobu proti sobě obrácených hlav gryfů. Jejich stočená křídla a zobáky se u mezery téměř dotýkají.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_11" Language="cs_CZ">
+      <Text>Vysoký mosazný kalich je zašlý a promáčklý. Jeho rozevřená číše sedí na nožce se zaobleným ořechem nad širokou kulatou patkou.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_12" Language="cs_CZ">
+      <Text>Malá stříbrná mince má okraje ohlazené opotřebením. Na její lícní straně je slabě patrná hlava z profilu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_13" Language="cs_CZ">
+      <Text>Dlouhý rovný meč leží na tenkém kovovém výstavním stojánku. Má prostou příčnou záštitu, kulatou hlavici a tmavou důlkovanou čepel.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_14" Language="cs_CZ">
+      <Text>Ocelový kyrys doplněný odpovídajícími nárameníky. Tmavě šedý plát je vytvarován podle hrudi a zdoben jemnými rytými liniemi.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_15" Language="cs_CZ">
+      <Text>Malý zlatý prsten je osazen plochým červeným kamenem vybroušeným jako pečetidlo.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_16" Language="cs_CZ">
+      <Text>Kulatý mosazný astroláb nese prořezávané otočné kruhy a rovné ukazovátko nad kotoučem vyrytým stupnicemi a kružnicemi.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_17" Language="cs_CZ">
+      <Text>Malá zlatá mince je ošoupaná do matného povrchu. Na její ploše je slabě vyražený kříž.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_18" Language="cs_CZ">
+      <Text>Dlouhá píka má dřevěnou násadu zakončenou širokým trojúhelníkovým železným hrotem s malými křidélky u paty čepele.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_19" Language="cs_CZ">
+      <Text>Úlomek nástěnné malby na hrubé omítce má nahoře tvar svitku. Zobrazuje vousatého muže s trnovou korunou v červeném rouchu, který zvedá oči vzhůru.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_20" Language="cs_CZ">
+      <Text>Pár zlatých visacích náušnic na tenkých háčcích. Každá je zakončena broušeným kosočtvercovým přívěskem.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_21" Language="cs_CZ">
+      <Text>Vysoké stojací hodiny ve vyřezávané skříni z tmavě hnědého dřeva. Nahoře je kulatý ciferník a skleněnými dvířky dole je vidět kyvadlo.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_22" Language="cs_CZ">
+      <Text>Složené staré noviny zažloutlé stářím. Na jejich titulní straně jsou sloupce drobného písma a jeden obrázek.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_23" Language="cs_CZ">
+      <Text>Křesadlová pistole má zahnutou dřevěnou pažbu a ošoupané mosazné kování. Její hlaveň i zámek jsou zmatnělé rzí.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_24" Language="cs_CZ">
+      <Text>Natržená stará mapa na zažloutlém pergamenu se na okrajích kroutí. Přes její plochu se táhnou slabé linie pobřeží a tras.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_ARTIFACT_25" Language="cs_CZ">
+      <Text>Náhrdelník ze světle hnědých zvířecích zubů nebo drápů navlečených na tmavé šňůře. Uprostřed šňůry je malý kožený uzel.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_1" Language="cs_CZ">
+      <Text>Zlatá truhla spočívá na dvou dlouhých dřevěných tyčích procházejících kruhy na jejích rozích. Na víku klečí dvě okřídlené postavy obrácené k sobě se zvednutými křídly.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_2" Language="cs_CZ">
+      <Text>Kulatý zlatý medailon nese reliéf tváře vousatého muže. V oválném okénku u jeho brady je zasazen malý pramen tmavých vlasů.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_3" Language="cs_CZ">
+      <Text>Složené bílé plátno s jemně tkaným okrajem je prosáklé velkými skvrnami červené krve.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_4" Language="cs_CZ">
+      <Text>Starobylý papyrový svitek, hnědý a roztřepený, leží částečně rozvinutý mezi svými dvěma ruličkami. Na otevřené části jsou patrné slabé řádky písma.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_5" Language="cs_CZ">
+      <Text>Světle šedý balvan má na vrcholu otisk lidského chodidla. Kolem něj leží roztroušené menší kameny.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_6" Language="cs_CZ">
+      <Text>Japonský meč spočívá v černě lakované pochvě se zlatým kováním. Jeho rukojeť je ovinutá tmavou šňůrou.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_7" Language="cs_CZ">
+      <Text>Malý prostý pohár z tepané mědi má mělkou číši na krátké nožce a jednoduchou kulatou patku.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_8" Language="cs_CZ">
+      <Text>Malá zlacená schránka s odklápěcím víkem je pokryta filigránem a osazena zelenými drahokamy a perlami. Vpředu tvoří sponu červený kámen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_9" Language="cs_CZ">
+      <Text>Prosté bílé roucho visí volně, v pase převázané šerpou. Látka je obnošená a místy slabě zašpiněná.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_10" Language="cs_CZ">
+      <Text>Hnědá lidská lebka spočívá na zlaceném podstavci osazeném drobnými drahokamy. Vrchol lebky proráží kulatý otvor.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_11" Language="cs_CZ">
+      <Text>Pár obnošených hnědých kožených sandálů s tenkými pásky a malými zlatými přezkami leží vedle sebe špičkami dopředu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_12" Language="cs_CZ">
+      <Text>Dlouhý pruh světlého plátna nese slabý hnědý otisk tváře a těla vousatého muže. Látku v řadě poznamenávají tmavé propálené otvory.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_13" Language="cs_CZ">
+      <Text>Úzké roztřepené pruhy hnědého hedvábí leží vedle sebe. Po každém pruhu se svisle táhnou sloupce tmavých znaků.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_14" Language="cs_CZ">
+      <Text>Malý kříž z tmavého dřeva je zasazen do zlatého rámu. Pod jeho patou vybíhá špičatý zlatý bodec, díky němuž může stát vzpřímeně.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_15" Language="cs_CZ">
+      <Text>Hrubý obdélníkový blok načervenalého pískovce je po okrajích otlučený. K jednomu konci je upevněn železný kruh.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_16" Language="cs_CZ">
+      <Text>Drobná zlatá schránka osazená zelenými kameny stojí s otevřeným víkem. Uvnitř na červené látce leží jediný zub.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_17" Language="cs_CZ">
+      <Text>Velký zlatý relikviář má tvar kostela se sedlovou střechou. Oblouky po jeho bocích vyplňují řady malých stojících postav a střechu zdobí kulaté puklice a drahokamy.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_18" Language="cs_CZ">
+      <Text>Železný řetěz leží stočený na červeném polštářku uvnitř vysoké zlato-skleněné schránky. Schránka má tvar lucerny s malým uchem nahoře.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_19" Language="cs_CZ">
+      <Text>Kulaté bronzové zrcadlo viděné ze zadní strany, jehož povrch stářím získal zelenomodrý odstín. Kolem vyvýšeného středu obíhá věnec listových tvarů.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_20" Language="cs_CZ">
+      <Text>Velký stříbrný kotel má dvě těžká ucha. Pole kolem jeho boků jsou vytepána strnulými tvářemi a malými postavami.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_21" Language="cs_CZ">
+      <Text>Malá truhlička ze zlata a modrého smaltu se skloněným víkem stojí na čtyřech krátkých nožkách. Její boky zdobí pole se zvířaty a okřídlenými postavami a na vrcholu je zasazen modrý drahokam.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_22" Language="cs_CZ">
+      <Text>Dlouhé úzké stříbrné pouzdro se zlatými konci posázenými drahokamy a rytými okraji ukrývá uvnitř stočenou zlatou šňůru.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_23" Language="cs_CZ">
+      <Text>Dvě větve vinné révy svázané uprostřed tvoří kříž. Spoj převazují prameny tmavých vlasů nebo šňůry a konce větví se sklánějí dolů.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_RELIC_24" Language="cs_CZ">
+      <Text>Železný hrot kopí má ulomenou špičku. Střed čepele obepíná zlaté pouzdro ovinuté drátem.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_ANANSI" Language="cs_CZ">
+      <Text>Dva vysoké africké ruční bubny stojí vedle sebe. Vyšší je ze světlého dřeva napnutého provazem a nižší je červenohnědý s bílou koženou blánou, oba malované pásy klikatých linií.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_ARTHUR" Language="cs_CZ">
+      <Text>Vysoký zlatý kalich se širokou číší. Jeho okraj a nožku lemují červené a zelené drahokamy a stojí na zdobné rozšiřující se patce.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_BEOWULF" Language="cs_CZ">
+      <Text>Široký dvoubřitý meč má lesklou čepel rozšiřující se ke špičce a zahnutou zlatou záštitu nad rukojetí ovinutou kůží.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_HERCULES" Language="cs_CZ">
+      <Text>Těžký dřevěný kyj má silný konec naježený kostěnými hroty a úzké držadlo ovinuté šňůrou.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_HIMIKO" Language="cs_CZ">
+      <Text>Zlatá čelenka nese vějíř vysokých špičatých paprsků vyrůstajících z kulatého slunečního kotouče vpředu. Po obroučce i paprscích jsou vyryty spirálovité linie.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_HIPPOLYTA" Language="cs_CZ">
+      <Text>Široký opasek z tmavě hnědé kůže je pobit kulatými bronzovými terči. Je zavázán zauzlovaným řemínkem, který volně splývá.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_HUNAHPU" Language="cs_CZ">
+      <Text>Světlý látkový plášť visí na dřevěné tyči. Kolem krku jej lemuje límec ze zeleného peří a látka pod ním splývá ve volných záhybech.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_MAUI" Language="cs_CZ">
+      <Text>Dřevěná pochodeň má omotanou hlavici planoucí jasným žlutým plamenem, z něhož odlétají jiskry. Z rukojeti visí šňůrový střapec s korálky.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_MULAN" Language="cs_CZ">
+      <Text>Sada zbroje složená pohromadě: tmavý kyrys z překrývajících se plátů a kulatá přilba zdobená červeným chocholem. Jednotlivé kusy svazují červené šňůry.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_OYA" Language="cs_CZ">
+      <Text>Dýka se dvěma rovnoběžnými ocelovými čepelemi vyrůstajícími z jediného jílce. Rukojeť je ovinutá červenohnědou šňůrou.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_SINBAD" Language="cs_CZ">
+      <Text>Mosazný námořnický kvadrant, čtvrtkruh s rytou zelenou plochou, z jehož rohu visí olovnice s malým závažím.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_SYMBOL_WUKONG" Language="cs_CZ">
+      <Text>Dlouhá tmavá hůl zakončená zlatými obroučkami na obou koncích. Poblíž jednoho konce je uvázána červená šňůra s malými kroužky.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_GREATWORK_HERO_EPIC" Language="cs_CZ">
+      <Text>Kroutící se pergamenový svitek, o který je opřená malá loutna. Mezi svitkem a strunami se vznášejí zářící hudební noty.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_VOIDSINGER_RELIC_1" Language="cs_CZ">
+      <Text>Zahnutý šedý kel posetý jamkami připomínajícími přísavky je zakončen zlatými obroučkami s drahokamy. Visí na těžkém železném řetězu s malým kroužkovým přívěskem.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_VOIDSINGER_RELIC_2" Language="cs_CZ">
+      <Text>Z tmavé nádoby se zvlněným okrajem vyrůstají silná chapadla, která se zvedají a stáčejí. Stojí na zaobleném podstavci ze stejného tmavého kovu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_VOIDSINGER_RELIC_3" Language="cs_CZ">
+      <Text>Otevřená dřevěná truhla s mosazným kováním na rozích a proskleným víkem ukrývá svinuté svitky a staré knihy. Vpředu leží kostěná lebka a okraje obrůstají svijonožci.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_CITRUS" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje celý pomeranč se zeleným listem na stopce.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_COCOA" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje tabulku hořké čokolády rozdělenou na čtverečky.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_COFFEE" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje jutový pytel pražených kávových zrn s kovovou naběračkou uvnitř.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_COTTON" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje větvičku bavlníku se třemi bílými tobolkami.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_DIAMONDS" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje jediný velký broušený diamant, který se bíle a modře třpytí.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_DYES" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje tři skleněné lahvičky barviva v růžové, fialové a modré barvě.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_FURS" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje oranžovou lišku stojící uvnitř se zdviženým ocasem.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_HONEY" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje kus zlaté medové plástve se dvěma včelami.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_GYPSUM" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje shluk světle růžových a bílých krystalů.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_INCENSE" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje mosaznou kadidelnici s malým plamínkem a proužkem světlého kouře stoupajícím vzhůru.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_IVORY" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje hlavu a kly šedého slona vyčnívající ven.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_JADE" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje vyřezávaného draka ze zeleného nefritu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_MARBLE" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje bustu muže s kudrnatými vlasy z bílého mramoru.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_MERCURY" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje tři zaoblené kapičky lesklé tekuté rtuti.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_PEARLS" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje otevřenou lasturu ústřice s bílou perlou uvnitř.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_SALT" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje skleněnou slánku s kovovým víčkem.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_SILK" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje rozvíjející se balík fialového a červeného hedvábí.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_SILVER" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje leštěný stříbrný džbán se zahnutým uchem.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_SPICES" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje hromádky zeleného, červeného a oranžového koření se dvěma chilli papričkami.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_SUGAR" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje modrou misku naplněnou bílými kostkami cukru.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_TEA" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje papírový čajový sáček se šňůrkou a štítkem.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_TOBACCO" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje dřevěnou dýmku vedle hnědého tabákového listu.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_TRUFFLES" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje hlavu růžového prasete čichajícího ke dvěma tmavým lanýžům v hlíně.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_WINE" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje hrozen fialových hroznů s listy, láhev vína a naplněnou sklenici.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_WHALES" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje plejtváka obrovského ležícího napříč přes ni.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_AMBER" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje kusy zářícího oranžového jantaru.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_OLIVES" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje olivovou větvičku s černými olivami a stříbrozelenými listy.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_GWDESC_PRODUCT_TURTLES" Language="cs_CZ">
+      <Text>Otevřená kartonová přepravní krabice obsahuje zelenou mořskou želvu vylézající ven.</Text>
+    </Replace>
+  </LocalizedText>
+</GameData>

@@ -1,67 +1,67 @@
 # Localizing the mod into a new language
 
-This guide explains how to translate the accessibility mod (CAI) into one of
-Civilization VI's supported languages. It documents the workflow used to
-produce the French (`fr_FR`) localization, which can be followed to add any
-other language.
+This guide explains how to translate the Civilization VI accessibility mod (CAI)
+into one of the game's supported languages. It combines the workflow from
+`.claude/skills/localize-language/SKILL.md` with the mod's terminology,
+register, formatting, and validation rules.
 
-The mod already ships English (`en_US`) and Simplified Chinese
-(`zh_Hans_CN`). Both are good reference examples: `en_US` is the source of
-truth for every tag, and `zh_Hans_CN` shows the exact structure a completed
-non-English language must follow.
+`en_US` is the source of truth for every tag. `cs_CZ`, `de_DE`, `es_ES`, `fr_FR`, `it_IT`, `ja_JP`, `ko_KR`, `pl_PL`, `pt_BR`, `ru_RU`, `zh_Hans_CN`, and `zh_Hant_HK` are complete translations.
 
 ## The language folders
 
 Each language lives in `src/Text/<lang>/`, where `<lang>` is the Civ VI locale
-code. The codes the game supports are:
+code:
 
-`de_DE` (German), `en_US` (English), `es_ES` (Spanish), `fr_FR` (French),
+`cs_CZ` (Czech, unofficial — requires game-level registration), `de_DE` (German), `en_US` (English), `es_ES` (Spanish), `fr_FR` (French),
 `it_IT` (Italian), `ja_JP` (Japanese), `ko_KR` (Korean), `pl_PL` (Polish),
 `pt_BR` (Brazilian Portuguese), `ru_RU` (Russian), `zh_Hans_CN` (Simplified
 Chinese), and `zh_Hant_HK` (Traditional Chinese).
 
 ## Files to translate per language
 
-A fully localized language contains six files. Translate them all from the
-matching `en_US` file:
+A fully localized language contains ten files, translated from the matching
+`en_US` file in exact key order:
 
-1. `cai_text_ui.xml` — the main string table (roughly 2300 entries). Widget
-   roles, screen labels, hotkey descriptions, spoken key names, settings, and
-   feedback messages.
-2. `AccessibilityPediaText_CAI.xml` — the in-game Civilopedia articles that
-   document the mod (navigation cursor, Surveyor, World Scanner, lenses, each
-   widget type, key-binding reference).
-3. `TutorialText_CAI.xml` — per-screen tutorial text.
-4. `hotkey_symbol_names.sql` — spoken names for symbol keys (semicolon,
-   equals, and so on).
-5. `tutorial_advisor_text_CAI.sql` — advisor callout text used by the on-rails
-   tutorial.
-6. `modinfo_CAI.xml` — the mod's Name, Teaser, Description, and Authors as
-   shown in the game's Additional Content list.
-
-The `.xml` files hold `LocalizedText`; the `.sql` files update `LocalizedText`
-rows directly.
+1. `cai_text_ui.xml` — the main string table (~2,735 entries): widget roles,
+   screen labels, hotkey descriptions, spoken key names, settings, and feedback
+   messages.
+2. `AccessibilityPediaText_CAI.xml` — in-game Civilopedia articles (~289
+   entries) documenting the mod's cursor, Surveyor, World Scanner, lenses,
+   widgets, and key bindings.
+3. `TutorialText_CAI.xml` — per-screen tutorial text (~310 entries).
+4. `LeaderDescStrings_CAI.xml` — diplomatic leader scene descriptions (82
+   entries), read on demand in the FrontEnd leader picker and InGame diplomacy
+   views.
+5. `GreatworkDescStrings_CAI.xml` — Great Work Showcase image descriptions (170
+   entries).
+6. `WonderDescStrings_CAI.xml` — World Wonder and Natural Wonder movie
+   descriptions (87 entries).
+7. `ReligionIconDescStrings_CAI.xml` — custom religion icon names (24 entries).
+8. `hotkey_symbol_names.sql` — spoken names for symbol keys (12 `UPDATE`
+   statements).
+9. `tutorial_advisor_text_CAI.sql` — advisor callout text used by the on-rails
+   tutorial (104 `UPDATE` statements).
+10. `modinfo_CAI.xml` — mod Name, Teaser, Description, and Authors shown in
+    Additional Content (already present for all 12 languages; verify against
+    `en_US`).
 
 ## Rule 1: use Replace, not Row, in non-English XML
 
-`en_US` defines each string with a `Row`:
+`en_US` defines each string with `<Row>`:
 
     <Row Tag="LOC_CAI_EXAMPLE" Language="en_US">
       <Text>English text</Text>
     </Row>
 
-Every other language overrides that field with a `Replace` and its own
-`Language` code — this is the vanilla game pattern for overriding an existing
-`LocalizedText` field:
+Every other language overrides that field with `<Replace>` and its own
+`Language` code:
 
     <Replace Tag="LOC_CAI_EXAMPLE" Language="fr_FR">
       <Text>Texte français</Text>
     </Replace>
 
-Use `Replace` (never `Row`) in every non-`en_US` XML file. The tag stays
-identical; only the `Language` code and the text change. A tag that is missing
-from a language silently falls back to English, which breaks that translation,
-so keep the full tag set identical to `en_US`.
+Use `<Replace>` (never `<Row>`) in every non-`en_US` XML file. Keep the `Tag`
+set identical to `en_US`; a missing tag silently falls back to English.
 
 ## Rule 2: escape apostrophes in SQL
 
@@ -69,130 +69,147 @@ The `.sql` files use `UPDATE` statements:
 
     UPDATE LocalizedText SET Text = '...' WHERE Tag = '...' AND Language = 'fr_FR';
 
-SQL uses a single quote to delimit strings, so any apostrophe inside French (or
-other) text must be doubled:
+Double every apostrophe inside the text (`'` becomes `''`), set `Language` to
+the target locale code, and keep an even number of single quotes on each
+`UPDATE` line.
 
-    ...SET Text = 'Aujourd''hui' WHERE...
+## Rule 3: preserve every token verbatim and join per locale
 
-Set the `Language` column to the target locale code. A quick check: the number
-of single quotes on each `UPDATE` line should be even.
-
-## Rule 3: preserve every token verbatim
-
-Localized strings contain markup and placeholders that the game replaces or
-renders at runtime. Copy them exactly; only translate the surrounding words.
+Localized strings contain markup and placeholders resolved by Civ VI at runtime.
+Copy tokens intact; only translate surrounding words:
 
 - Icon tokens: `[ICON_Gold]`, `[ICON_Faith]`, `[ICON_Production]`,
-  `[ICON_Movement]`, and so on.
+  `[ICON_Movement]`, etc.
 - Formatting tokens: `[NEWLINE]`, `[COLOR_...]`/`[ENDCOLOR]`.
-- Numbered placeholders: `{1_Name}`, `{2_Cost}`, `{1}`, and similar. Keep the
-  number and the underscore-name unchanged; reorder them in the sentence if the
-  target grammar requires it.
-- Plural syntax: `{1_Count : plural 1?item; other?items;}`. Translate the words
-  inside each branch but keep the `plural`, `1?`, `other?`, and semicolons:
-  `{1_Count : plural 1?élément; other?éléments;}`.
+- Numbered placeholders: `{1_Name}`, `{2_Cost}`, `{1}`, etc. Reorder them in
+  the sentence if target grammar requires it, keeping the parameter number and
+  suffix unchanged.
+- Plural syntax: `{1_Count : plural 1?item; other?items;}`. Use the target
+  language's Civ VI plural branches as verified in `decompiled/Assets/Text/Vanilla_<lang>.xml`
+  (for example, `1?`, `2?`, `other?` for Russian and Polish; `1?`, `other?` for
+  German, Italian, French, Spanish, and Portuguese).
+- Locale-appropriate joining: do not blindly copy English spaces or commas
+  around `{1_...}` placeholders into CJK or other scripts; use the target
+  language's spacing and punctuation.
+- Gendered languages: never inflect a standalone adjective/status key for a
+  runtime-supplied noun if those nouns vary in grammatical gender; use
+  invariant phrasing or a head noun.
 
-Percent signs in body text may be adjusted for local typography (French, for
-example, uses a space before `%`), but never alter a placeholder itself.
+## Rule 4: screen-reader style and plain punctuation
 
-## Rule 4: the spoken key-name convention
+- Keep UI labels, values, and feedback terse and spoken-first, with the
+  distinguishing word first. Match the capitalization conventions of the English
+  entry while respecting target-language orthography (such as German noun
+  capitalization).
+- Use plain punctuation only in mod-authored strings: no em-dashes (`—`),
+  en-dashes (`–`), or typographic/curly quotes (`“ ” ‘ ’`). Use plain ASCII
+  quotes or hyphens (or standard corner brackets `「」`/`『』` where appropriate in
+  Japanese or Traditional Chinese).
+- Write strings in logical character order.
 
-The mod defines its own translatable names for keyboard keys, because a screen
-reader speaks them out loud. These must be translated consistently everywhere
-they appear, so a key is always announced the same way.
+## Rule 5: match the game's official terminology and register
 
-They live in two places that must agree:
+Do not translate Civ VI terms from memory. Harvest official terminology from:
 
-- The `LOC_CAI_KEY_*` block in `cai_text_ui.xml` (Enter, Escape, Space, arrows,
-  Home, End, Page Up/Down, Delete, Backspace, Ctrl, Shift, Alt, and so on).
-- Any prose that names keys in `AccessibilityPediaText_CAI.xml`,
-  `TutorialText_CAI.xml`, and the advisor SQL.
+- Base game: `decompiled/Assets/Text/Vanilla_<lang>.xml` (and `en_US/`).
+- Expansions and DLCs: `decompiled/DLC/*/Text/*_Translations_*.xml` (especially
+  `Expansion1` and `Expansion2`) alongside `decompiled/DLC/*/Text/en_US/`.
+
+For example, the French terms in this mod come from `Vanilla_fr_FR.xml` and
+expansion translations:
+
+- Amenities -> Activités (not "Équipements").
+- Housing -> Habitations.
+- Appeal -> Attrait (Époustouflant, Charmant, Moyen, Peu accueillant,
+  Repoussant).
+- Policy -> Doctrine; Civic -> Dogme.
+- Great People -> Personnages illustres; Great Works -> Chefs-d'œuvre.
+- City-States -> Cités-États; World Congress -> Congrès mondial.
+- Governors -> Gouverneurs; Grievances -> Griefs; Favor -> Faveur.
+- Key Bindings tab -> Assignations; World Builder -> Éditeur de monde.
+- Expansion product names (Rise and Fall, Gathering Storm) stay in English when
+  the game keeps them in English ("l'extension Gathering Storm").
+
+Match the register Civ VI uses in `<lang>` (check `LOC_META_*` advisor tutorials
+and `LOC_OPTIONS_*` in `Vanilla_<lang>.xml`, such as German `Ihr`/`Euer` in
+advisor prose, French `vous`, Italian `tu`, Japanese `です・ます`, Russian `вы`).
+
+The mod also defines names for its own features (`Navigation Cursor`,
+`Surveyor`, `World Scanner`, `Message Buffer`, `Map Tac`, `Bookmark`). Translate
+these once upfront per language and reuse them identically across every file.
+
+## Rule 6: spoken key-name convention
+
+`LOC_CAI_KEY_*` in `cai_text_ui.xml`, `hotkey_symbol_names.sql`, and all prose
+naming keys in `AccessibilityPediaText_CAI.xml`, `TutorialText_CAI.xml`, and
+`tutorial_advisor_text_CAI.sql` must announce each key identically.
+`LOC_CAI_KEY_SLASH` stays literal `/`, and physical letter bindings (`Q`, `E`,
+`A`, `D`, ...) stay as Latin letters.
 
 For French the convention is:
 
-- Enter → Entrée; Escape → Échap; Space → Espace; Tab → Tab.
-- Up/Down/Left/Right → Haut/Bas/Gauche/Droite.
-- Home → Début; End → Fin; Page Up → Page précédente; Page Down → Page suivante.
-- Delete → Suppr; Backspace → Retour arrière.
-- Ctrl → Ctrl; Shift → Maj; Alt → Alt.
-- "plus" (as in "Ctrl plus S") stays "plus".
-- `LOC_CAI_KEY_SLASH` stays the literal `/`.
+- Enter -> Entrée; Escape -> Échap; Space -> Espace; Tab -> Tab.
+- Up/Down/Left/Right -> Haut/Bas/Gauche/Droite.
+- Home -> Début; End -> Fin; Page Up -> Page précédente; Page Down -> Page suivante.
+- Delete -> Suppr; Backspace -> Retour arrière.
+- Ctrl -> Ctrl; Shift -> Maj; Alt -> Alt; "plus" stays "plus".
 
-Letter keys used as bindings (Q, E, A, D, and so on) refer to physical key
-positions and stay as the Latin letter.
+## Rule 7: never use `%s` or `%S` on localized text in Lua
 
-## Rule 5: match the game's official terminology
+Civ VI's Lua treats `%s`/`%S` as locale-sensitive and under some languages
+misclassifies UTF-8 continuation bytes (such as `0xA0` in Simplified Chinese),
+corrupting multibyte text. Mod Lua uses explicit ASCII whitespace classes and
+central `ProcessText()` formatting; translators only supply text with tokens
+intact.
 
-Game concepts must use the terms Civilization VI already uses in the target
-language, not a generic translation, so the mod sounds native and consistent
-with the rest of the interface.
+## Registering the files in `src/CivViAccess.modinfo`
 
-The most reliable glossary is the game's own text. The decompiled vanilla
-strings live at `decompiled/Assets/Text/Vanilla_<lang>.xml` and can be searched
-for the official wording of any concept. For example, the French terms used in
-this mod were taken from `Vanilla_fr_FR.xml`, including some that are not the
-obvious literal translation:
+Every translated language must register its 9 content files (`modinfo_CAI.xml`
+is already registered for all 12 languages) in three blocks:
 
-- Amenities → Activités (not "Équipements").
-- Housing → Habitations.
-- Appeal → Attrait, with bands Époustouflant, Charmant, Moyen, Peu accueillant,
-  Repoussant.
-- Policy → Doctrine; Civic → Dogme.
-- Great People → Personnages illustres; Great Works → Chefs-d'œuvre.
-- City-States → Cités-États; World Congress → Congrès mondial.
-- Governors → Gouverneurs; Grievances → Griefs; Favor → Faveur.
-- Key Bindings tab → Assignations; World Builder → Éditeur de monde.
-- Expansion product names (Rise and Fall, Gathering Storm) stay in English, as
-  the game keeps them: "l'extension Gathering Storm".
-
-The mod also invents names for its own features. Translate these once and reuse
-them everywhere. The French choices are: navigation cursor → curseur de
-navigation; Surveyor → Arpenteur; World Scanner → Scanner de monde; message
-buffer → tampon de messages; map tac → marqueur de carte; bookmark → signet.
-
-## Rule 6: never use %s or %S on localized text in Lua
-
-This is a Lua-side rule, but worth knowing when localizing. Civ VI's Lua treats
-the `%s`/`%S` pattern classes as locale-sensitive, and under some languages they
-misclassify UTF-8 continuation bytes, corrupting multibyte text. The mod's code
-already avoids these patterns and processes all text centrally; translators do
-not need to strip or normalize anything — just provide the translated text with
-its tokens intact.
-
-## Registering the files in the modinfo
-
-Adding the six files to `src/Text/<lang>/` is not enough; each must be listed in
-`src/CivViAccess.modinfo` or the game will not load it. The `modinfo_CAI.xml`
-metadata file is already listed for every language. The five content files must
-be added to three `File` blocks, mirroring the existing `zh_Hans_CN` entries:
-
-1. The top-level `<Files>` list. Add all five content files here.
-2. `FrontEndActions` → `UpdateText id="CAI_LOC_FrontEnd"`. Add four files here:
+1. Top-level `<Files>` — all 9 content files.
+2. `FrontEndActions` -> `UpdateText id="CAI_LOC_FrontEnd"` — 5 files only:
    `cai_text_ui.xml`, `AccessibilityPediaText_CAI.xml`, `TutorialText_CAI.xml`,
-   and `hotkey_symbol_names.sql`. Do not add `tutorial_advisor_text_CAI.sql` to
-   this block — the tutorial advisor text is only needed in game, and both
-   `en_US` and `zh_Hans_CN` omit it here.
-3. `InGameActions` → `UpdateText id="CAI_LOC_Ingame"`. Add all five content
-   files here.
+   `hotkey_symbol_names.sql`, and `LeaderDescStrings_CAI.xml`. Do **not** add
+   `tutorial_advisor_text_CAI.sql`, `GreatworkDescStrings_CAI.xml`,
+   `WonderDescStrings_CAI.xml`, or `ReligionIconDescStrings_CAI.xml` here.
+3. `InGameActions` -> `UpdateText id="CAI_LOC_Ingame"` — all 9 content files.
 
-The simplest approach is to copy the block of `zh_Hans_CN` lines in each of the
-three places and change `zh_Hans_CN` to the new locale code.
+## Verifying and reviewing a completed language
 
-## Verifying a completed language
+1. Run the mechanical validator:
+   ```powershell
+   python .claude/skills/localize-language/scripts/verify_language.py <lang>
+   ```
+2. Run the repository check:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts/Verify-Repository.ps1
+   ```
+3. Run a clean-context fresh-eyes review comparing `src/Text/<lang>/*` against
+   `src/Text/en_US/*` and the harvested official vocabulary to catch factual
+   mistranslations, terminology mismatches, register breaks, or dropped
+   information.
+4. Perform a final in-game check with Civ VI set to `<lang>` to confirm menus,
+   leader picker, Civilopedia, tutorials, descriptions, and spoken key names
+   read cleanly with no English fallback.
 
-After translating and registering, check each file:
+## Unofficial language registration (Czech `cs_CZ`)
 
-- The whole `.modinfo` still parses as XML.
-- Each new `.xml` parses as XML.
-- The `Tag="..."` set in each translated `.xml` is identical to its `en_US`
-  counterpart (no missing or extra tags).
-- No `Language="en_US"` remains in a translated file.
-- Every `.sql` line has an even number of single quotes (apostrophes doubled).
+Civilization VI does not include Czech in its base localization database. CAI
+treats `cs_CZ` identically to official languages inside `src/Text/cs_CZ/` and
+`src/CivViAccess.modinfo`, and registers `cs_CZ` via `src/data/languages.sql`
+under `FrontEndActions` -> `UpdateDatabase id="FRONTEND_CAI_CONFIG"`.
 
-A quick way to confirm tag parity for one file is to compare the sorted list of
-`Tag="..."` values between the `en_US` file and the translated file; the two
-lists should be identical.
+Because Civ VI ships no base `cs_CZ` rows in `LocalizedText`, `src/Text/cs_CZ/hotkey_symbol_names.sql`
+and `src/Text/cs_CZ/tutorial_advisor_text_CAI.sql` use `INSERT OR REPLACE INTO LocalizedText`
+instead of `UPDATE` so all 116 strings are inserted even without a separate
+`cs_CZ` base-game pack.
 
+`src/data/languages.sql` follows `pl_PL` structurally, sets Czech's 3-form
+plural rule (`PluralRule = 9`: `1?`, `2?`, `other?`), uses `en_US` as the
+fallback language (`LanguagePriorities`: `cs_CZ` at 100, `en_US` at 50) and
+default audio language (`English(US)`), and uses `Civ6_FontStyles_EFIGS.xml`
+with `MinionPro-Medium.otf`.
 
 ## Locale
 

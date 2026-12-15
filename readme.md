@@ -19,6 +19,10 @@ Epic Games' default installation folder is: `C:\Program Files\Epic Games\SidMeie
 2. Copy the `CivVi-Accessibility-Integration` folder into: `%USERPROFILE%\Documents\My Games\Sid Meier's Civilization VI\Mods`. Note that sometimes the documents folder is in one drive. If the `Sid Meier's Civilization VI` folder does not exist, launch the game once and then close it. You may also create the folders yourself
 3. Launch Civilization VI. The mod is enabled automatically.
 
+### Czech language support (unofficial)
+
+Civilization VI does not include Czech (`cs_CZ`) in its built-in language list. CAI ships a complete Czech translation under `src/Text/cs_CZ/` and registers `cs_CZ` in the localization tables via `src/data/languages.sql` (with English fallback and default English audio).
+
 ## Supported mods
 
 All content mods work with CAI. This includes mods that add or change civilizations, leaders, units, buildings, technologies, civics, rules, maps, and other gameplay content, because CAI reads that content from the live game state.

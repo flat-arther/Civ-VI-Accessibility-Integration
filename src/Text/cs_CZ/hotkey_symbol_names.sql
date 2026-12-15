@@ -1,0 +1,12 @@
+INSERT OR REPLACE INTO LocalizedText (Language, Tag, Text) VALUES ('cs_CZ', 'LOC_OPTIONS_KEY_UNDERSCORE', 'Podtržítko');
+INSERT OR REPLACE INTO LocalizedText (Language, Tag, Text) VALUES ('cs_CZ', 'LOC_OPTIONS_KEY_SEMICOLON', 'Středník');
+INSERT OR REPLACE INTO LocalizedText (Language, Tag, Text) VALUES ('cs_CZ', 'LOC_OPTIONS_KEY_PLUS', 'Rovnítko');
+INSERT OR REPLACE INTO LocalizedText (Language, Tag, Text) VALUES ('cs_CZ', 'LOC_OPTIONS_KEY_COMMA', 'Čárka');
+INSERT OR REPLACE INTO LocalizedText (Language, Tag, Text) VALUES ('cs_CZ', 'LOC_OPTIONS_KEY_MINUS', 'Mínus');
+INSERT OR REPLACE INTO LocalizedText (Language, Tag, Text) VALUES ('cs_CZ', 'LOC_OPTIONS_KEY_PERIOD', 'Tečka');
+INSERT OR REPLACE INTO LocalizedText (Language, Tag, Text) VALUES ('cs_CZ', 'LOC_OPTIONS_KEY_SLASH', 'Lomítko');
+INSERT OR REPLACE INTO LocalizedText (Language, Tag, Text) VALUES ('cs_CZ', 'LOC_OPTIONS_KEY_TILDE', 'Vlnovka');
+INSERT OR REPLACE INTO LocalizedText (Language, Tag, Text) VALUES ('cs_CZ', 'LOC_OPTIONS_KEY_LBRACKET', 'Levá hranatá závorka');
+INSERT OR REPLACE INTO LocalizedText (Language, Tag, Text) VALUES ('cs_CZ', 'LOC_OPTIONS_KEY_BACKSLASH', 'Zpětné lomítko');
+INSERT OR REPLACE INTO LocalizedText (Language, Tag, Text) VALUES ('cs_CZ', 'LOC_OPTIONS_KEY_RBRACKET', 'Pravá hranatá závorka');
+INSERT OR REPLACE INTO LocalizedText (Language, Tag, Text) VALUES ('cs_CZ', 'LOC_OPTIONS_KEY_QUOTE', 'Uvozovka');

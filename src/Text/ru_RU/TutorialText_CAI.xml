@@ -1,0 +1,964 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <!-- Shared tutorial interface -->
+    <Replace Tag="LOC_CAI_TUTORIAL_SHOW_TUTORIALS" Language="ru_RU">
+      <Text>Показывать обучение мода</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_SHOW_TUTORIALS_TOOLTIP" Language="ru_RU">
+      <Text>Показывать еще не просмотренные подсказки обучения мода доступности при наступлении связанных событий.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESET" Language="ru_RU">
+      <Text>Сбросить обучение мода</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESET_TOOLTIP" Language="ru_RU">
+      <Text>Сделать все подсказки обучения мода доступности доступными для повторного показа.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIALS_RESET" Language="ru_RU">
+      <Text>Обучение сброшено</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_SAVE_FAILED" Language="ru_RU">
+      <Text>Не удалось сохранить настройку обучения.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESCAPE_BLOCKED" Language="ru_RU">
+      <Text>Нажмите Продолжить, чтобы закрыть обучение</Text>
+    </Replace>
+
+    <!-- Main Menu -->
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_TITLE" Language="ru_RU">
+      <Text>Интерфейс мода доступности</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_INTERFACE" Language="ru_RU">
+      <Text>Добро пожаловать в Civilization VI. Эти краткие подсказки объясняют, как пользоваться каждым доступным экраном при первом его открытии. Чтобы отключить их, снимите флажок "Показывать обучение мода" в одном из диалогов обучения или отключите их позже в Настройках мода, в разделе интерфейса.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_NESTING" Language="ru_RU">
+      <Text>Интерфейс построен из вложенных виджетов. Большинство экранов представляют собой панели, содержащие элементы управления и другие контейнеры, такие как списки, деревья, таблицы, сетки, графы, вкладки и диалоги. Вход в контейнер добавляет его в путь фокуса, а выход возвращает к его родительскому элементу.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_FOCUS_SPEECH" Language="ru_RU">
+      <Text>При перемещении фокуса мод озвучивает подпись элемента управления, его роль, значение, позицию, состояние и подсказку в соответствии с вашими настройками.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_NAVIGATION" Language="ru_RU">
+      <Text>Используйте Tab и Shift плюс Tab для перехода между группами элементов управления. В списках, деревьях, таблицах, сетках и графах используйте клавиши стрелок для перемещения между элементами, а Home и End - для перехода к границам. В диалогах Home и End переходят к первому и последнему элементу. Списки и деревья также поддерживают Page Up и Page Down.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_ACTIVATION" Language="ru_RU">
+      <Text>Используйте Enter или Пробел для активации выбранного элемента управления.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_SEARCH" Language="ru_RU">
+      <Text>В списках, деревьях, таблицах, сетках и графах начните вводить текст, чтобы найти элемент. Таблицы ищут по подписям строк, сетки - по каждой ячейке, а графы - по каждому видимому узлу. Backspace удаляет последний введенный символ, а Escape очищает поиск. Нажмите Ctrl плюс F там, где это доступно, чтобы открыть панель поиска для более точного поиска.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_FOCUSED_WIDGET_READER" Language="ru_RU">
+      <Text>Функция Чтение деталей элемента позволяет прослушать подробные сведения об элементе управления в фокусе по одному разделу за раз. Используйте Alt плюс Стрелка вверх и Alt плюс Стрелка вниз для перехода к предыдущему или следующему разделу и его чтения. Используйте Alt плюс Home и Alt плюс End для перехода к первому или последнему разделу и его чтения.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_HELP" Language="ru_RU">
+      <Text>Нажмите Ctrl плюс H для открытия контекстной Справки по управлению. Нажмите Shift плюс F1, чтобы прослушать доступные команды для элемента в фокусе.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAIN_MENU_SETTINGS" Language="ru_RU">
+      <Text>Нажмите F12, чтобы открыть настройки мода доступности. Там можно изменить параметры речи и навигации, отключить обучение мода или сбросить его.</Text>
+    </Replace>
+
+    <!-- Shared screen guidance -->
+    <Replace Tag="LOC_CAI_TUTORIAL_SCREEN_TITLE" Language="ru_RU">
+      <Text>Обучение: {1_Name}</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_SCREEN_FALLBACK" Language="ru_RU">
+      <Text>Экран</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARIES_TITLE" Language="ru_RU">
+      <Text>Обучение: Зал славы</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARY_DETAILS_TITLE" Language="ru_RU">
+      <Text>Обучение: подробности игры в Зале славы</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_SCREEN_TITLE" Language="ru_RU">
+      <Text>Обучение: Дополнительный контент</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_TITLE" Language="ru_RU">
+      <Text>Обучение: Управление городом</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CITY_MANAGEMENT" Language="ru_RU">
+      <Text>Управление городом</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SCANNER" Language="ru_RU">
+      <Text>Категория Управление городом в Сканере мира группирует клетки по их текущему статусу. Например, закрепленный район отображается в разделе Закрепленные клетки. Категория Доходы перечисляет клетку в списке каждого вида дохода, который она приносит, начиная с наибольшего значения. Чтобы найти лучшую клетку с пищей, проверьте первый элемент в разделе Пища.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_CITIZENS" Language="ru_RU">
+      <Text>Перемещайте курсор карты как обычно, чтобы слышать статус каждой клетки. На пригодной для обработки клетке нажмите Enter, чтобы закрепить там горожанина. Если клетка не обрабатывалась, город назначит на нее горожанина. Нажмите Enter еще раз, чтобы снять закрепление и позволить городу перераспределить этого горожанина.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SPECIALISTS" Language="ru_RU">
+      <Text>На районе с ячейками специалистов озвучивается число назначенных специалистов и общее число ячеек. Нажмите Enter, чтобы изменить назначение, и прослушайте обновленное количество.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_PURCHASE" Language="ru_RU">
+      <Text>На клетке, доступной для покупки, озвучивается стоимость в золоте и хватает ли у вас средств. Нажмите Enter, чтобы купить ее немедленно.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_MANAGEMENT_SWAP" Language="ru_RU">
+      <Text>На передаваемой клетке нажмите Ctrl плюс Enter, чтобы передать ее из другого вашего города в этот. Нажмите Escape, чтобы выйти из управления городом.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_TITLE" Language="ru_RU">
+      <Text>Обучение: обзор города</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_TITLE" Language="ru_RU">
+      <Text>Обучение: Города-государства</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_CHOOSER_TITLE" Language="ru_RU">
+      <Text>Обучение: выбор социального института</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_TITLE" Language="ru_RU">
+      <Text>Обучение: Дерево социальных институтов</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA_TITLE" Language="ru_RU">
+      <Text>Обучение: Цивилопедия</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE_SCREEN_TITLE" Language="ru_RU">
+      <Text>Обучение: Климат</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_VIEW_TITLE" Language="ru_RU">
+      <Text>Обучение: Дипломатия</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_DEAL_VIEW_TITLE" Language="ru_RU">
+      <Text>Обучение: заключение сделки</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME_TITLE" Language="ru_RU">
+      <Text>Обучение: итоги игры</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ERA_PROGRESS_TITLE" Language="ru_RU">
+      <Text>Обучение: Ход эпохи</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_TITLE" Language="ru_RU">
+      <Text>Обучение: выбор шпионского задания</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_OVERVIEW_TITLE" Language="ru_RU">
+      <Text>Обучение: Обзор шпионажа</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES_TITLE" Language="ru_RU">
+      <Text>Обучение: глобальные ресурсы</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_SCREEN_TITLE" Language="ru_RU">
+      <Text>Обучение: Правительство</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNOR_PANEL_TITLE" Language="ru_RU">
+      <Text>Обучение: Губернаторы</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNOR_ASSIGNMENT_TITLE" Language="ru_RU">
+      <Text>Обучение: назначение губернатора</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_TITLE" Language="ru_RU">
+      <Text>Обучение: Великие люди</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS_OVERVIEW_TITLE" Language="ru_RU">
+      <Text>Обучение: Шедевры</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORK_SHOWCASE_TITLE" Language="ru_RU">
+      <Text>Обучение: просмотр шедевра</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_HISTORIC_MOMENTS_TITLE" Language="ru_RU">
+      <Text>Обучение: Исторические моменты</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_LIST_TITLE" Language="ru_RU">
+      <Text>Обучение: список меток на карте</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_EDITOR_TITLE" Language="ru_RU">
+      <Text>Обучение: редактор метки на карте</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NOTIFICATION_CENTER_TITLE" Language="ru_RU">
+      <Text>Обучение: уведомления</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_PANEL_TITLE" Language="ru_RU">
+      <Text>Обучение: Производство</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SCREEN_TITLE" Language="ru_RU">
+      <Text>Обучение: Религия</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_SCREEN_TITLE" Language="ru_RU">
+      <Text>Обучение: Доклады</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESEARCH_CHOOSER_TITLE" Language="ru_RU">
+      <Text>Обучение: выбор исследования</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_TITLE" Language="ru_RU">
+      <Text>Обучение: Дерево технологий</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW_TITLE" Language="ru_RU">
+      <Text>Обучение: Обзор торговли</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ROUTE_CHOOSER_TITLE" Language="ru_RU">
+      <Text>Обучение: выбор торгового пути</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ORIGIN_CHOOSER_TITLE" Language="ru_RU">
+      <Text>Обучение: выбор города отправления</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS_TITLE" Language="ru_RU">
+      <Text>Обучение: повышения юнита</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_RANKINGS_TITLE" Language="ru_RU">
+      <Text>Обучение: Всемирный рейтинг</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAV_LIST" Language="ru_RU">
+      <Text>В списке используйте Стрелка вверх и Стрелка вниз для перехода на один элемент, Home и End для первого и последнего элемента, а Page Up и Page Down для перехода по страницам. Enter или Пробел активирует кнопки и пункты меню. Начните вводить текст для поиска элемента или нажмите Ctrl плюс F для открытия панели поиска, если список поддерживает поиск.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAV_TREE" Language="ru_RU">
+      <Text>В дереве Стрелка вверх и Стрелка вниз перемещают по видимым строкам. Стрелка вправо разворачивает или входит в дочерние элементы; Стрелка влево сворачивает или возвращается к родителю. Home и End перемещают в пределах текущей глубины; Ctrl плюс Home и Ctrl плюс End переходят к началу или концу всего дерева. Enter активирует конечный элемент или переключает раскрытие ветви. Page Up и Page Down перемещают по страницам. Начните вводить текст для поиска элемента или нажмите Ctrl плюс F для поиска.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAV_TABS" Language="ru_RU">
+      <Text>Используйте Tab и Shift плюс Tab для перехода по страницам вкладок. Стрелка влево и Стрелка вправо переключают вкладки, пока фокус находится на панели вкладок. Ctrl плюс Tab и Ctrl плюс Shift плюс Tab переключают вкладки из любого места внутри области вкладок.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GRID_NAVIGATION" Language="ru_RU">
+      <Text>В сетке Стрелка вверх и Стрелка вниз перемещают внутри текущего уровня. Стрелка влево и Стрелка вправо переходят к соседнему уровню, сохраняя близкую позицию строки. Home и End переходят к первому и последнему элементу уровня. Ctrl плюс Home и Ctrl плюс End переходят к первому и последнему элементу сетки. Ctrl плюс Стрелка влево и Ctrl плюс Стрелка вправо переходят к предыдущей или следующей эпохе или столбцу. Начните вводить текст для поиска по каждой ячейке.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GRAPH_NAVIGATION" Language="ru_RU">
+      <Text>В режиме графа Стрелка вправо переходит к первому социальному институту или технологии, открываемой элементом в фокусе, а Стрелка влево переходит к первому требованию. После любого из этих переходов Стрелка вверх и Стрелка вниз переключают другие варианты от той же связи. Когда Стрелка влево попадает на элемент без требований, Стрелка вверх и Стрелка вниз переключают все такие корневые элементы. Home и End переходят к первому и последнему текущему варианту. Ctrl плюс Home и Ctrl плюс End переходят к первому и последнему корню. Начните вводить текст для поиска по каждому узлу графа.</Text>
+    </Replace>
+
+    <!-- Front-end screens -->
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GAME_SUMMARIES" Language="ru_RU">
+      <Text>Зал славы</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GAME_SUMMARY_DETAILS" Language="ru_RU">
+      <Text>Подробности игры в Зале славы</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_MODS" Language="ru_RU">
+      <Text>Дополнительный контент</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARIES_LAYOUT" Language="ru_RU">
+      <Text>Первый элемент управления - раскрывающийся список Набор правил. Он фильтрует все отображаемые записи. За ним следует область вкладок с двумя страницами: Обзор и История.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARIES_OVERVIEW" Language="ru_RU">
+      <Text>Обзор представляет собой дерево. Путь к победе разворачивается в типы побед и число достижений. Успехи лидера разворачиваются в лидеров с числом побед и сыгранных партий. Далее следуют дополнительные категории статистики в виде разворачиваемых групп.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARIES_HISTORY" Language="ru_RU">
+      <Text>История содержит список завершенных игр и раскрывающийся список Сортировка. Для каждой игры указываются очки, лидер, цивилизация, результат и число ходов. Клавиша Enter открывает экран подробностей этой игры.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARY_DETAILS_OVERVIEW" Language="ru_RU">
+      <Text>Вкладка Обзор начинается с ветви Общее, содержащей общую статистику игры и режимы игры. Затем идет по одной ветви на каждого игрока с лидером, цивилизацией, очками, результатом и категориями статистики этого игрока.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARY_DETAILS_REPORTS" Language="ru_RU">
+      <Text>Вкладка Отчеты представляет собой дерево. Когда существует несколько контекстов отчетов, ветви контекстов содержат типы отчетов. Типы отчетов содержат строки; короткие строки зачитываются целиком, а строки с более чем тремя столбцами разворачиваются в отдельные ячейки.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GAME_SUMMARY_DETAILS_GRAPHS" Language="ru_RU">
+      <Text>Вкладка Графики преобразует данные графиков в дерево изменений. Разверните игрока, чтобы увидеть только те ходы, на которых изменилось хотя бы одно записанное значение, а затем разверните ход для чтения изменившихся значений. Повторяющиеся значения опускаются до следующего изменения. Значения городов и религий включают название соответствующего города или религии.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_OVERVIEW" Language="ru_RU">
+      <Text>На этом экране есть вкладка Установлено и, когда доступен Steam, вкладка Подписки. Escape закрывает экран и применяет состояние включенных модов текущей группы к конфигурации игры.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_INSTALLED" Language="ru_RU">
+      <Text>Страница Установлено содержит по порядку: дерево установленных модов, раскрывающийся список Сортировка, флажок Официальный контент, флажок Контент сообщества, условный флажок Игнорировать предупреждение о совместимости, раскрывающийся список Группа модификаций, кнопки Создать группу модификаций, Удалить группу модификаций, Включить все и Отключить все.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_ROWS" Language="ru_RU">
+      <Text>Каждый мод - это одна строка дерева. Его подпись указывает название, состояние включения, тип контента и любые предупреждения о владении или совместимости. Enter включает или отключает этот мод. Стрелка вправо разворачивает сведения только для чтения, такие как описание, автор, поддержка сохранений и сетевой игры, а также зависимости; Стрелка влево сворачивает их.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_GROUPS" Language="ru_RU">
+      <Text>Группы модификаций - это отдельные сохраненные наборы включенных модов. Переключение Группы модификаций в раскрывающемся списке меняет редактируемую конфигурацию. "Создать группу модификаций" запрашивает название и копирует состояние включенных модов текущей группы. "Удалить группу модификаций" сразу удаляет выбранную группу, если ее можно удалить; подтверждения нет.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_BULK" Language="ru_RU">
+      <Text>Сортировка предлагает варианты Название и Включено. Флажки Официальный контент и Контент сообщества фильтруют дерево. Ctrl плюс F ищет по локализованным названиям и описаниям модов. "Включить все" и "Отключить все" действуют только на текущий отфильтрованный список с учетом поиска и фильтров контента.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_SUBSCRIPTIONS" Language="ru_RU">
+      <Text>Страница Подписки представляет собой список названий и кнопку Обзор Мастерской. Подсказка строки содержит статус и дату последнего обновления. Прогресс загрузки обновляется автоматически без перехвата фокуса.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MODS_BINDINGS" Language="ru_RU">
+      <Text>На подписке Enter запускает обновление, если оно доступно; иначе открывает страницу в Мастерской, если она доступна. Ctrl плюс Enter всегда пытается открыть страницу в Мастерской. Delete отменяет подписку и удаляет строку. Escape закрывает диалог создания группы или экран модов.</Text>
+    </Replace>
+
+    <!-- In-game screen names -->
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CITY_OVERVIEW" Language="ru_RU">
+      <Text>Обзор города</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CITY_STATES" Language="ru_RU">
+      <Text>Города-государства</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CIVICS_CHOOSER" Language="ru_RU">
+      <Text>Выбор социального института</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CIVICS_TREE" Language="ru_RU">
+      <Text>Дерево социальных институтов</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CIVILOPEDIA" Language="ru_RU">
+      <Text>Цивилопедия</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_CLIMATE" Language="ru_RU">
+      <Text>Климат</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_DIPLOMACY" Language="ru_RU">
+      <Text>Дипломатия</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_DEAL" Language="ru_RU">
+      <Text>Заключение сделки</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_END_GAME" Language="ru_RU">
+      <Text>Итоги игры</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_ERA_PROGRESS" Language="ru_RU">
+      <Text>Ход эпохи</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_ESPIONAGE_CHOOSER" Language="ru_RU">
+      <Text>Выбор шпионского задания</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_ESPIONAGE_OVERVIEW" Language="ru_RU">
+      <Text>Обзор шпионажа</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GLOBAL_RESOURCES" Language="ru_RU">
+      <Text>Глобальные ресурсы</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GOVERNMENT" Language="ru_RU">
+      <Text>Правительство</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GOVERNORS" Language="ru_RU">
+      <Text>Губернаторы</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GOVERNOR_ASSIGNMENT" Language="ru_RU">
+      <Text>Назначение губернатора</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GREAT_PEOPLE" Language="ru_RU">
+      <Text>Великие люди</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GREAT_WORKS" Language="ru_RU">
+      <Text>Шедевры</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_GREAT_WORK_SHOWCASE" Language="ru_RU">
+      <Text>Просмотр шедевра</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_HISTORIC_MOMENTS" Language="ru_RU">
+      <Text>Исторические моменты</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_MAP_PINS" Language="ru_RU">
+      <Text>Список меток на карте</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_MAP_PIN_EDITOR" Language="ru_RU">
+      <Text>Редактор метки на карте</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_NOTIFICATIONS" Language="ru_RU">
+      <Text>Уведомления</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_PRODUCTION" Language="ru_RU">
+      <Text>Производство</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_RELIGION" Language="ru_RU">
+      <Text>Религия</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_REPORTS" Language="ru_RU">
+      <Text>Доклады</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_RESEARCH" Language="ru_RU">
+      <Text>Выбор исследования</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_TECH_TREE" Language="ru_RU">
+      <Text>Дерево технологий</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_TRADE_OVERVIEW" Language="ru_RU">
+      <Text>Обзор торговли</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_TRADE_ROUTE" Language="ru_RU">
+      <Text>Выбор торгового пути</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_TRADE_ORIGIN" Language="ru_RU">
+      <Text>Город отправления торгового пути</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_UNIT_PROMOTIONS" Language="ru_RU">
+      <Text>Повышения юнита</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WORLD_RANKINGS" Language="ru_RU">
+      <Text>Всемирный рейтинг</Text>
+    </Replace>
+
+    <!-- In-game screen tutorials -->
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW" Language="ru_RU">
+      <Text>Этот экран представляет собой дерево сведений о городе, за которым следует кнопка переименования города, если переименование разрешено.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_LAYOUT" Language="ru_RU">
+      <Text>Разделы верхнего уровня дерева: Горожане, Здания, Религия, Лояльность при наличии и Энергия при наличии. Раздел Горожане содержит пищу, рост, жилье, довольство, обрабатываемые клетки и подробности доходов. Раздел Здания содержит районы, их здания и чудеса света. Остальные разделы содержат свои полные актуальные расшифровки.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_OVERVIEW_ACTIONS" Language="ru_RU">
+      <Text>Разворачивайте разделы и строки для чтения подробностей. Нажмите Tab после дерева, чтобы перейти к переименованию города. Поле ввода имени использует Enter для подтверждения и Escape для отмены. Escape вне поля ввода закрывает обзор города.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES" Language="ru_RU">
+      <Text>Табличный вид по умолчанию содержит по одной строке для каждого встреченного города-государства. Его столбцы сравнивают тип, ваши отношения, ваших послов и бонусы, текущего сюзерена, активные задания, отношения с другими державами и иностранное влияние. Фокус на любой ячейке выбирает этот город-государство и обновляет элементы управления после таблицы.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_SECTIONS" Language="ru_RU">
+      <Text>Используйте заголовки таблицы для сортировки городов-государств. Ячейка Послы сообщает число ваших послов и расшифровку бонусов за 1, 3, 6 послов и статус Сюзерена. Активные задания указывают количество и описание каждого задания. Отношения с другими державами объединяют отношения со всеми встреченными цивилизациями и городами-государствами, сначала перечисляя тех, кто в состоянии войны с городом-государством, и упорядочивая каждую группу по алфавиту. У каждой известной иностранной цивилизации с послами есть отдельный столбец влияния, а невстреченные цивилизации объединены анонимно в одном столбце.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_ENVOYS" Language="ru_RU">
+      <Text>На любой ячейке данных таблицы Shift плюс Стрелка влево убирает одного назначенного посла, а Shift плюс Стрелка вправо добавляет одного. Ctrl плюс Enter подтверждает все ожидающие изменения послов. Ползунок послов и кнопка подтверждения послов после таблицы выполняют те же действия.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CITY_STATES_ACTIONS" Language="ru_RU">
+      <Text>После элементов управления послами следуют кнопки просмотра города-государства, Объявить войну или Заключить мир, Провести мобилизацию при доступности и кнопка переключения вида. Вид дерева начинается с раскрывающегося списка сортировки городов-государств, а затем содержит по одной разворачиваемой строке на каждый город-государство с разделами статуса отношений и бонусов, влияния, заданий и отношений с другими державами. Список предлагает исходный порядок и по два явно описанных варианта для каждого столбца таблицы, например от А до Я, сначала в состоянии войны или сначала больше всего. Заголовки таблицы используют те же описания, и оба вида разделяют выбранную сортировку. Alt плюс 1 выбирает табличный вид, а Alt плюс 2 - вид дерева; выбранный вид запоминается. Enter активирует кнопку в фокусе. Escape закрывает экран.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_CHOOSER" Language="ru_RU">
+      <Text>Первое дерево содержит доступные социальные институты. Второе дерево содержит текущий и стоящие в очереди социальные институты, когда очередь не пуста. Каждый социальный институт разворачивается в свои открытия. Третий элемент открывает полное Дерево социальных институтов.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_CHOOSER_ACTIONS" Language="ru_RU">
+      <Text>Enter на доступном социальном институте делает его текущим. Текущая и поставленные в очередь строки доступны только для чтения и просмотра; эта панель выбора намеренно не добавляет клавишу постановки в очередь.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_CHOOSER_BINDINGS" Language="ru_RU">
+      <Text>Shift плюс Enter на открытом социальном институте открывает его статью в Цивилопедии. Используйте Tab для перехода от доступных социальных институтов к дереву очереди, а затем к кнопке "Открыть Дерево социальных институтов".</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_LAYOUT" Language="ru_RU">
+      <Text>Элементы управления идут в следующем порядке: активный вид социальных институтов (Сетка, Граф или Дерево), список Открывает в видах Сетка и Граф, список фильтров, список текущих и запланированных социальных институтов при непустой очереди, дерево правительства и назначенных политических курсов и раскрывающийся список Вид.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_VIEWS" Language="ru_RU">
+      <Text>Раскрывающийся список Вид содержит варианты Сетка, Граф и Дерево в этом порядке. Сетка располагает эпохи столбцами, уровни требований слева направо, а социальные институты вертикально внутри каждого уровня. Граф следует непосредственно по связям требований. Дерево представляет иерархию эпоха, уровень, социальный институт. Alt плюс 1 выбирает Сетка, Alt плюс 2 выбирает Граф, а Alt плюс 3 выбирает Дерево. Переключение видов сохраняет фокус на том же социальном институте, когда это возможно, и выбранный вид запоминается для следующего открытия Дерева социальных институтов.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_TREE_VIEW" Language="ru_RU">
+      <Text>В виде Дерево разверните эпоху, чтобы увидеть ее уже развернутые уровни, а затем социальные институты. Дочерние элементы социального института содержат разделы Открывает, Требуемые социальные институты, Ведет к и рассчитанный путь к этому институту. Активируйте ссылку, чтобы перейти к ней. Backspace возвращает назад по предыдущим переходам.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_ACTIONS" Language="ru_RU">
+      <Text>Enter на доступном для изучения социальном институте делает его текущим. Ctrl плюс Enter добавляет его в очередь социальных институтов. Shift плюс Enter открывает его статью в Цивилопедии. Те же три сочетания работают в видах Сетка и Граф и в результатах фильтра. Enter на строке очереди переходит к этому социальному институту; Shift плюс Enter открывает его статью.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_FILTERS" Language="ru_RU">
+      <Text>Enter на фильтре открывает временный список результатов. В результатах Enter закрывает список и переходит к социальному институту, Ctrl плюс Enter ставит его в очередь, Shift плюс Enter открывает Цивилопедию, а Escape закрывает результаты и сбрасывает фильтр. Ctrl плюс F ищет социальные институты по игровому поисковому индексу из любого основного вида.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVICS_TREE_GOVERNMENT" Language="ru_RU">
+      <Text>В видах Сетка или Граф фокус на социальном институте обновляет соседний список Открывает для него. Подпись дерева правительства кратко сообщает текущее правительство и число ячеек. Разверните его строки Военный, Экономический, Дипломатический и Универсальный, чтобы просмотреть каждую ячейку и назначенный политический курс.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA" Language="ru_RU">
+      <Text>В Цивилопедии есть три основных элемента на одном уровне: дерево разделов, дерево статьи и список истории. Tab перемещает фокус между ними.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA_LAYOUT" Language="ru_RU">
+      <Text>Дерево разделов содержит категории и страницы. Фокус на странице загружает ее. Дерево статьи содержит заголовки, абзацы, группы характеристик, цитаты и ссылки на связанные страницы. Активация связанной страницы или записи истории загружает эту статью.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA_SEARCH" Language="ru_RU">
+      <Text>Ctrl плюс F на дереве разделов выполняет полнотекстовый поиск по Цивилопедии с использованием всего запроса, включая текст статей. Результаты поиска открывают найденную страницу. Список истории сохраняет посещенные страницы.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CIVILOPEDIA_BINDINGS" Language="ru_RU">
+      <Text>Alt плюс Стрелка влево переходит назад, а Alt плюс Стрелка вправо переходит вперед по истории статей. Escape закрывает Цивилопедию.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE" Language="ru_RU">
+      <Text>На экране Климата есть вкладки Обзор, Уровень CO2 и История событий.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE_OVERVIEW" Language="ru_RU">
+      <Text>Обзор представляет собой дерево, содержащее текущую фазу климата и ее эффекты, уровень CO2 и температуры, настройки интенсивности бедствий, прогнозы по каждому типу бедствий, состояние полярных льдов и уровня моря.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE_CO2" Language="ru_RU">
+      <Text>Уровень CO2 - это дерево, сгруппированное сначала по цивилизациям, а затем по ресурсам. Оно включает ваш вклад от ресурсов и известных мировых источников выбросов с актуальными итогами.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_CLIMATE_HISTORY" Language="ru_RU">
+      <Text>История событий представляет собой хронологическое дерево. Используйте Стрелка вправо, чтобы развернуть строку бедствия и увидеть подробности о том, что именно было добавлено, повреждено, удалено, изменено или потеряно. Нажмите Enter на строке бедствия, чтобы переместить курсор навигации к начальной клетке события, даже если у строки есть разворачиваемые подробности. Нажмите Enter на затронутой записи, чтобы переместить курсор к клетке этой записи. Эти переходы не закрывают экран. Открытые события с известным местоположением включают направление от курсора. Стрелка влево сворачивает строку, а Escape закрывает экран Климата.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_OVERVIEW" Language="ru_RU">
+      <Text>Обычный обзор содержит дерево Лидеры и список Действия за ним. Фокус на другом лидере выбирает этого лидера в игре и обновляет следующие далее действия.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_FLOW" Language="ru_RU">
+      <Text>Разверните лидера, чтобы просмотреть все известные разделы разведки, включая отношения, уровень доступа, программы, договоры, слухи, союзы, кризисы, претензии, правительство и сведения о тайных обществах при наличии. У некоторых разделов есть дополнительные разворачиваемые подробности и строки ссылок.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_CONVERSATION" Language="ru_RU">
+      <Text>Когда дипломатия переходит в режим разговора, обзор скрывается и заменяется списком разговора. Он содержит реплику лидера, причину и ваши доступные ответы. Enter или Пробел активирует ответ. Во время заставки с лидером интерфейс молча ожидает, пока не станут доступны элементы управления разговором.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DIPLOMACY_ACTION_NAVIGATION" Language="ru_RU">
+      <Text>Используйте полную навигацию по дереву в списке Лидеры, а затем Tab для перехода к Действиям. Действие может быть кнопкой или подменю; Стрелка вправо или Enter открывает подменю, Стрелка влево закрывает его, а Стрелка вверх или Стрелка вниз перемещает внутри него. Escape следует обычному для игры выходу из дипломатии или разговора.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_LAYOUT" Language="ru_RU">
+      <Text>У сделки есть вкладки Мое предложение и Их предложение. Каждая страница содержит по порядку: дерево предложений, дерево предметов и список действий. Две страницы показывают противоположные стороны одной и той же текущей сделки.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_EDITING" Language="ru_RU">
+      <Text>Предметы сгруппированы по типу предмета сделки, например золото, ресурсы, договоры, города, шедевры или пленные при наличии. Enter на предмете добавляет его в сделку. Предметы, требующие количества, длительности, города или другого выбора, открывают редактор или список выбора; Enter подтверждает, а Escape отменяет этот временный редактор.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_BINDINGS" Language="ru_RU">
+      <Text>В предложениях клавиша Delete удаляет выбранный предложенный предмет. Shift плюс Delete прекращает предлагать предмет, который запросил у вас другой лидер. Стрелка вправо разворачивает предложенные предметы, содержащие город или другие вложенные детали; Стрелка влево сворачивает их. Ctrl плюс Tab переключает между Моим предложением и Их предложением.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_ACTIONS" Language="ru_RU">
+      <Text>Перейдите по Tab после Предметов к Действиям. Первая недоступная строка зачитывает текущую реакцию лидера. Следующие активные кнопки могут включать: Принять сделку, Потребовать сделку, Сделать договор более равным, Отклонить сделку и Продолжить игру.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_DEAL_NAVIGATION" Language="ru_RU">
+      <Text>Используйте навигацию по дереву в Предложениях и Предметах, навигацию по списку в Действиях и Tab для перехода между этими тремя группами. Enter или Пробел активирует доступные элементы управления. Escape сначала закрывает временный редактор; иначе следует обычному выходу из окна сделки.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME" Language="ru_RU">
+      <Text>Панель завершения игры содержит вкладки Результаты, Рейтинг при поддержке, Графики и сетевой Чат при наличии, за которыми следуют доступные кнопки действий окончания игры.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME_RESULTS" Language="ru_RU">
+      <Text>Результаты - это список, содержащий сообщение о победе или поражении, сведения о победителе и цивилизации, описание победы и другой текст результата. Рейтинг - это список, содержащий пороги очков, ваш счет с цитатой и соответствующую характеристику исторического лидера.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME_REPLAY" Language="ru_RU">
+      <Text>Графики представляют собой трехуровневое дерево: игрок, ход, а затем каждый записанный показатель и значение за этот ход. Игроки и ходы без данных пропускаются. Используйте полную навигацию по дереву для просмотра всей записи игры.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_END_GAME_CHAT_ACTIONS" Language="ru_RU">
+      <Text>Чат содержит поле ввода сообщения, раскрывающийся список получателей и список истории; Enter в поле ввода отправляет сообщение. После вкладок доступные действия могут включать: Повтор ролика, Исторические моменты, Экспорт истории, Наблюдать, Главное меню, Следующий игрок и Еще хотя бы один ход.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ERA_PROGRESS" Language="ru_RU">
+      <Text>Этот экран представляет собой одно дерево. Escape закрывает его.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ERA_PROGRESS_LAYOUT" Language="ru_RU">
+      <Text>Дерево начинается со сводки счета эпохи и сведений о предыдущем устремлении или веке. Затем оно содержит разделы порогов и устремлений для Темного, Обычного и Золотого века, если применимо, а далее - сведения о состоянии эпохи известных цивилизаций.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_MODES" Language="ru_RU">
+      <Text>Панель выбора шпионского задания имеет два отдельных режима, и для навигации доступен только текущий режим. Режим назначения - это дерево для отправки шпиона в город. Режим задания - это список для выбора действия шпиона, уже обосновавшегося в городе. Панель озвучивает текущий режим и перемещает фокус к нужному дереву или списку при смене режима.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_DESTINATIONS" Language="ru_RU">
+      <Text>В режиме назначения каждая строка дерева называет город и его цивилизацию, а также отмечает столицы. Ее подсказка сообщает время пути и закрепления, количество возможных заданий и построенные в городе районы, не являющиеся чудесами света. Доступные города подчиняются актуальным правилам игры, включая видимость, дипломатические ограничения и поддержку Вольных городов в дополнениях.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_PREVIEWS" Language="ru_RU">
+      <Text>Нажмите Стрелка вправо на строке назначения, чтобы развернуть доступные только для чтения дочерние строки возможных заданий. Эти предпросмотры указывают операцию и, если применимо, целевой район, длительность, вероятность успеха, подробности эффекта или причины недоступности. Они служат только для справки; выбор назначения выполняется на самой строке города.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_PLACEMENT" Language="ru_RU">
+      <Text>Активируйте строку города, чтобы выбрать этот пункт назначения, перевести туда камеру игры и открыть подтверждение отправки шпиона. Просмотрите сводку города и времени, затем выберите подтверждение или повторный выбор цели. Подтверждение отправляет шпиона в путь и на закрепление в другом городе. Если вы подтверждаете ваш собственный город, в котором шпион уже находится, панель переключается в режим задания, чтобы вы могли выбрать район для контрразведки. Повторный выбор цели или Escape возвращает в дерево назначений без подтверждения.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_MISSIONS" Language="ru_RU">
+      <Text>Режим задания содержит один список кнопок доступных заданий для текущего города шпиона; дерево назначений скрыто. Панель также сообщает, активно ли задание "Найти источники", и если активно, сколько ходов осталось. В иностранном городе каждое задание указывает операцию, целевой район при наличии, длительность и вероятность успеха, а полные подробности находятся в подсказке. Недоступные задания остаются читаемыми, а их подсказки объясняют, почему их нельзя начать.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_MISSION_ACTIONS" Language="ru_RU">
+      <Text>Активируйте доступное наступательное задание, чтобы открыть отдельное стандартное окно подтверждения задания; выбор строки списка сам по себе не запускает задание. Изучите сводку задания, длительность, возможные результаты и шансы успеха, затем нажмите "Принять задание" или "Отмена". В одном из ваших собственных городов режим задания вместо этого перечисляет "Контрразведка" для каждого подходящего района. Активация строки контрразведки сразу назначает этот район и не открывает окно подтверждения.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_CHOOSER_CLOSE" Language="ru_RU">
+      <Text>Нажмите Escape в основном дереве назначений или списке заданий, чтобы закрыть панель выбора шпионского задания без выбора.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_OVERVIEW" Language="ru_RU">
+      <Text>Вкладка Сотрудники и вкладка История заданий содержат по одному дереву. На вкладке Сотрудники в дополнении Gathering Storm также есть кнопка просмотра информации о городе.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_OVERVIEW_OPERATIVES" Language="ru_RU">
+      <Text>Сотрудники группируют шпионов в пути, захваченных ваших шпионов и города. Строки городов содержат назначенных шпионов и сведения об их задании, повышениях и статусе. История заданий группирует завершенные операции по захваченным вражеским агентам и месту проведения задания.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_ESPIONAGE_OVERVIEW_BINDINGS" Language="ru_RU">
+      <Text>На поддерживаемых строках города или шпиона Ctrl плюс Enter открывает сведения об этом городе. Кнопка просмотра информации о городе выполняет то же действие для выбранного места. На строке захваченного шпиона Enter начинает сделку по обмену пленного агента. Escape закрывает экран.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES" Language="ru_RU">
+      <Text>Этот экран по умолчанию открывается в виде сортируемой таблицы сравнения. Нажмите Alt плюс 2 для вида дерева или Alt плюс 1 для возврата к таблице. Выбранный вид запоминается.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES_LAYOUT" Language="ru_RU">
+      <Text>Каждая строка таблицы - это ресурс. Первые столбцы содержат его название, класс и общее количество, за ними следует по одному столбцу количества для каждой известной цивилизации. Дерево группирует те же ресурсы по классу и сохраняет сведения о владельцах.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES_ACTIONS" Language="ru_RU">
+      <Text>В таблице нажмите Enter или Пробел в столбце цивилизации, чтобы закрыть Глобальные ресурсы и открыть Дипломатию с этим лидером. В дереве нажмите Enter на строке лидера для того же действия.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GLOBAL_RESOURCES_SORT" Language="ru_RU">
+      <Text>Активируйте сортируемый заголовок таблицы для переключения порядка. В виде дерева есть раскрывающийся список сортировки ресурсов с исходным порядком, обоими направлениями по названию, обоими по общему количеству и обоими по количеству для каждой известной цивилизации. Escape закрывает экран.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT" Language="ru_RU">
+      <Text>Вне сценария "Пираты" на этом экране есть вкладки Правительства и Политические курсы. В сценарии "Пираты" разметка политических курсов используется для трех ячеек реликвий.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_GOVERNMENTS" Language="ru_RU">
+      <Text>Правительства - это простой список. Каждая строка сообщает уровень, набор ячеек курсов, бонусы, сведения о наследии, требования открытия и текущий статус. Enter принимает доступное правительство. Shift плюс Enter открывает его статью в Цивилопедии.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_POLICIES" Language="ru_RU">
+      <Text>Политические курсы - это дерево строк курсов и ячеек. Enter на ячейке открывает временное дерево выбора политических курсов, сгруппированное по категориям Военный, Экономический, Дипломатический и Универсальный при их наличии. Enter на курсе назначает его и закрывает окно выбора; Escape отменяет выбор.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_POLICY_ACTIONS" Language="ru_RU">
+      <Text>На заполненной ячейке Delete удаляет политический курс, а Shift плюс Enter открывает его статью в Цивилопедии. Записи в окне выбора курсов также поддерживают Shift плюс Enter для Цивилопедии. Ячейки остаются читаемыми, когда изменения заблокированы, но активация объясняет или соблюдает текущую блокировку.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNMENT_BOTTOM_ACTIONS" Language="ru_RU">
+      <Text>После дерева курсов расположены кнопки "Подтвердить политические курсы", "Посмотреть все политические курсы" и действия разблокировки при наличии. "Посмотреть все политические курсы" открывает еще одно категоризированное дерево; Escape закрывает его. Подтверждение применяет всю расстановку ячеек и объясняет причину при недоступности, например пустые ячейки или отсутствие изменений.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS" Language="ru_RU">
+      <Text>Этот экран начинается с сортируемой таблицы Губернаторы, за которой следует сетка повышений или список повышений тайного губернатора. Alt плюс 2 выбирает вид дерева, а Alt плюс 1 возвращает табличный вид. Отображается только вид повышений, соответствующий губернатору в фокусе.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS_TREE" Language="ru_RU">
+      <Text>Таблица сравнивает имя, статус, стандартный показатель скорости закрепления, стандартный показатель влияния на лояльность и полученные повышения. Подсказка ячейки имени содержит титул, описание и базовую способность губернатора; другие столбцы их не повторяют. Альтернативное дерево начинается с раскрывающегося списка сортировки губернаторов и позволяет развернуть назначенного губернатора для просмотра полученных повышений. Отсортированные заголовки таблицы и варианты списка описывают фактический порядок, например сначала активные, сначала быстрые или сначала больше всего. Оба вида используют общую сортировку. Фокус на губернаторе в любом виде обновляет соседний вид повышений.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS_PROMOTION_GRID" Language="ru_RU">
+      <Text>Для обычных губернаторов повышения используют сетку. Первый столбец - базовая способность, а следующие столбцы - уровни повышений. Используйте навигацию по сетке для перехода по уровням. Доступные ячейки открывают диалог подтверждения; полученные, заблокированные, базовые и ячейки только для чтения остаются читаемыми, но не активируются.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS_SECRET_VIEW" Language="ru_RU">
+      <Text>Тайные губернаторы используют простой список повышений, так как их титулы могут быть скрыты вместо видимого дерева развития. Скрытые записи остаются читаемыми как неоткрытые с актуальным игровым объяснением условий открытия.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNORS_ACTIONS" Language="ru_RU">
+      <Text>Enter на любой ячейке таблицы или строке дерева губернатора выполняет его доступное действие, например назначение, отправку или переназначение. То же самое на доступном тайном обществе присоединяет вас к нему. Tab переходит от списка губернаторов к видимой сейчас сетке или списку повышений. Enter на доступном повышении открывает диалог подтверждения.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNOR_ASSIGNMENT" Language="ru_RU">
+      <Text>Эта панель выбора представляет собой список городов для назначаемого или переназначаемого губернатора. Каждая строка указывает город, текущий статус губернатора, сведения о закреплении и ограничения назначения.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GOVERNOR_ASSIGNMENT_CONFIRM" Language="ru_RU">
+      <Text>Enter выбирает город и открывает сводный диалог с кнопками подтверждения и повторного выбора. Подтверждение завершает назначение; повторный выбор возвращает к списку городов; Escape отменяет диалог или панель выбора.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE" Language="ru_RU">
+      <Text>На этом экране есть вкладки Великие люди, Ранее нанятые и, когда активен режим "Герои и легенды", вкладка Герои.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_CURRENT" Language="ru_RU">
+      <Text>Вкладка Великие люди по умолчанию открывается как таблица сравнения. Цивилизации - это строки, а текущие великие люди - столбцы. Каждый столбец великого человека указывает имя, класс, эпоху, способности, заряды, требования активации и ограничения найма. Каждая ячейка данных сообщает текущие очки цивилизации, стоимость найма и прирост очков за ход. Alt плюс 2 переключает на вид дерева, где сортировка цивилизаций предлагает исходный порядок, название цивилизации от А до Я или от Я до А, а также каждый класс великих людей с наименьшим или наибольшим прогрессом в начале. Отсортированные заголовки таблицы используют те же описания. Alt плюс 1 возвращает к таблице. Оба вида используют общую сортировку. Фокус на столбце великого человека обновляет поле биографии только для чтения и кнопки действий после текущего вида.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_ACTIONS" Language="ru_RU">
+      <Text>В любом виде Enter или Пробел на доступном для найма великом человеке нанимает его; иначе озвучивает ваш прогресс. Delete отказывается от него, когда отказ доступен. В таблице эти команды относятся к выбранному столбцу великого человека независимо от выбранной строки цивилизации. После текущего вида следуют контекстные действия Нанять, Отказаться, Меценатство за золото и Меценатство за веру, а затем поле биографии и кнопка переключения вида. Недоступные контекстные действия скрываются.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_PAST" Language="ru_RU">
+      <Text>Ранее нанятые - это простой список полученных великих людей, их класса, нанимателя и статуса. Он предназначен только для просмотра.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_PEOPLE_HEROES" Language="ru_RU">
+      <Text>Герои по умолчанию открываются в виде сортируемой таблицы со столбцами: Название, Статус, Срок жизни, Перемещение, Мощь, Дальнобойная мощь, Дальность атаки, Заряды, Пассивные способности и Команды. Alt плюс 2 переключает на подробный список, за которым следует раскрывающийся список Сортировка героев; Alt плюс 1 возвращает к таблице, и выбранный вид запоминается. Фильтра героев нет. Оба вида используют общую сортировку. Enter или Пробел выполняет доступное действие героя, Shift плюс Enter открывает статью выбранного героя в Цивилопедии, а кнопка "Призвать с помощью веры" следует за текущим видом при доступности.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS" Language="ru_RU">
+      <Text>Обзор содержит дерево шедевров, за которым следуют кнопки "Показать шедевр", просмотра галереи и флажок группировки по зданиям.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS_GROUPING" Language="ru_RU">
+      <Text>Когда группировка по зданиям выключена, дерево строится как Город, Здание, затем Ячейки. Когда она включена, дерево строится как Тип здания, Экземпляр в городе, затем Ячейки. Экземпляры зданий сообщают доходы, туризм, прогресс тематического бонуса и направление от курсора навигации.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS_SLOTS" Language="ru_RU">
+      <Text>Каждая ячейка называет свой тип и содержащийся шедевр. Ее подсказка включает сведения о шедевре, соответствие теме и блокировку перемещения. Enter открывает временное дерево выбора совместимых шедевров, сгруппированных по обратной иерархии городов или зданий; Enter на шедевре перемещает его, а Escape отменяет.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORKS_ACTIONS" Language="ru_RU">
+      <Text>Ctrl плюс Enter на заполненной ячейке открывает просмотр этого шедевра. "Показать шедевр" открывает последнюю выбранную заполненную ячейку, просмотр галереи открывает игровую галерею, а флажок перестраивает иерархию. Enter на экземпляре здания перемещает к нему курсор карты без закрытия обзора.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORK_SHOWCASE" Language="ru_RU">
+      <Text>Просмотр шедевра содержит одну строку полных сведений, за которой следуют кнопки Предыдущий, Далее и Назад при доступности этих действий.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_GREAT_WORK_SHOWCASE_BINDINGS" Language="ru_RU">
+      <Text>Стрелка влево или Стрелка вверх выбирает предыдущий шедевр. Стрелка вправо или Стрелка вниз выбирает следующий. Кнопки выполняют те же действия. Кнопка Назад возвращает к обзору и останавливает звук просмотра, как обычно в игре.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_HISTORIC_MOMENTS" Language="ru_RU">
+      <Text>Этот экран представляет собой одно хронологическое дерево. Escape закрывает его.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_HISTORIC_MOMENTS_LAYOUT" Language="ru_RU">
+      <Text>Строки верхнего уровня - это эпохи. Каждая эпоха содержит группы важных и малых моментов, если они есть. Их дочерние элементы - записи только для чтения с названием, описанием, датой, счетом эпохи и другими подробностями.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PINS" Language="ru_RU">
+      <Text>Это список всех видимых вам меток на карте, включая метки других игроков, когда это разрешает общая видимость.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PINS_ACTIONS" Language="ru_RU">
+      <Text>Enter перемещает курсор навигации к выбранной метке. На вашей собственной метке Ctrl плюс Enter открывает редактор, а Delete открывает подтверждение удаления "Да" или "Нет". Метки других игроков нельзя изменять или удалять.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PINS_BINDINGS" Language="ru_RU">
+      <Text>Escape закрывает список меток. В диалоге удаления Enter активирует выбранный ответ, а Escape выбирает Нет.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_EDITOR" Language="ru_RU">
+      <Text>Редактор создает или изменяет одну метку на карте. Набор полей и кнопок зависит от того, является ли метка новой, существующей, вашей или общей.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_EDITOR_LAYOUT" Language="ru_RU">
+      <Text>Элементы управления идут по порядку: поле ввода названия при доступности редактирования, раскрывающийся список значка, раскрывающийся список видимости в сетевой игре при наличии, подтверждение, отправка в чат при наличии и удаление для существующей вашей метки.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MAP_PIN_EDITOR_BINDINGS" Language="ru_RU">
+      <Text>Enter подтверждает поле ввода или активирует выбранный элемент. Ctrl плюс Enter подтверждает всю метку из любого места редактора. Escape отменяет и закрывает окно. Раскрывающиеся списки открываются клавишей Enter, выбор делается стрелками, Enter подтверждает выбор, а Escape закрывает список без изменений.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NOTIFICATIONS" Language="ru_RU">
+      <Text>Вкладка Уведомления представляет собой дерево. Одиночные уведомления отображаются напрямую; несколько уведомлений одного типа объединяются в разворачиваемую группу.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NOTIFICATIONS_ACTIONS" Language="ru_RU">
+      <Text>Enter или Пробел активирует уведомление, выполняя его обычное игровое действие. Delete закрывает выбранное уведомление, если это разрешено. Delete на группе закрывает все допускающие закрытие уведомления в этой группе. Подсказки указывают тип, возможность закрытия, ход истечения и сведения о позиции, если она известна.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MESSAGES" Language="ru_RU">
+      <Text>Вкладка Сообщения представляет собой список истории, за которым следуют раскрывающийся список фильтра типа и кнопка "Копировать буфер". Строки сообщений могут быть текстом только для чтения или ссылками на позицию на карте; Enter на сообщении с позицией перемещает к ней курсор.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_MESSAGES_ACTIONS" Language="ru_RU">
+      <Text>Измените фильтр, чтобы показать нужные типы сообщений. "Копировать буфер" копирует отфильтрованную историю в буфер обмена. Escape закрывает Центр уведомлений.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_OVERVIEW" Language="ru_RU">
+      <Text>Эта панель управляет производством и покупками выбранного города. Ее вкладки: Производство, Купить за золото, Купить за веру при доступности и Очередь.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_LAYOUT" Language="ru_RU">
+      <Text>Каждая страница представляет собой дерево категорий и элементов. Разворачивание элемента показывает бонусы и открытия при наличии. После области вкладок идут список городов и раскрывающийся список сортировки.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_BINDINGS" Language="ru_RU">
+      <Text>Enter на элементе начинает его производство или покупает его. На элементах вкладки Производство Ctrl плюс Enter добавляет элемент в очередь. Shift плюс Enter открывает его статью в Цивилопедии. Alt плюс Стрелка влево и Alt плюс Стрелка вправо выбирают предыдущий или следующий город. Фокус на строке города выбирает этот город и обновляет панель.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION" Language="ru_RU">
+      <Text>Этот экран переключается между деревом обзора религий и панелью настройки основания или дополнения религии. Отображается только вид, соответствующий текущему состоянию религии.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_OVERVIEW" Language="ru_RU">
+      <Text>Обзор начинается с вашей религии, если она основана, за которой следуют другие известные религии. Каждая строка религии содержит разделы Верования, Города и Религиозные юниты с актуальными сведениями о последователях, влиянии, большинстве, юнитах и верованиях.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_CITY_FILTERS" Language="ru_RU">
+      <Text>Внутри раздела Города находятся ветви фильтров для городов с этой преобладающей религией и городов, где эта религия присутствует. Строки городов разворачиваются в полную религиозную сводку по городу.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_OPEN" Language="ru_RU">
+      <Text>Настройка религии появляется после того, как вы получаете право основать религию или добавить верования к существующей. Выберите вашу религию в дереве обзора, чтобы открыть ее. Пантеоны выбираются в отдельном окне выбора, а не на этом экране.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_IDENTITY" Language="ru_RU">
+      <Text>При основании религии отображается панель настройки. Ее первый элемент - список параметров. Он содержит раскрывающийся список значка религии. Откройте его, выберите доступный символ религии и подтвердите выбор.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_BELIEFS" Language="ru_RU">
+      <Text>После значка идут строки верований. Ваш существующий пантеон и уже добавленные верования религии отображаются как строки только для чтения. Каждую пустую обязательную строку нужно заполнить. Первое новое верование при основании - это верование почитателей; последующие строки предлагают только те классы верований, которые еще не используются в религии.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_PICKER" Language="ru_RU">
+      <Text>Активируйте пустую или заполненную строку верования, чтобы открыть дерево категорий верований. Разверните категорию, прочтите эффект каждого верования в подсказке и активируйте нужное верование; окно выбора закроется, а строка настройки озвучит выбор. Нажмите Delete на ожидающей строке верования, чтобы очистить ее, или Escape в окне выбора, чтобы вернуться без изменений.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_ENHANCE" Language="ru_RU">
+      <Text>При дополнении существующей религии ее значок, название, пантеон и уже выбранные верования остаются доступными только для чтения. Работайте только с новыми пустыми строками верований. Класс верований, уже представленный выбранным или ожидающим верованием, недоступен в других окнах выбора, поэтому каждый новый выбор должен использовать подходящий класс.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RELIGION_SETUP_CONFIRM" Language="ru_RU">
+      <Text>После списка параметров расположено поле ввода названия. Если выбранный значок религии допускает свое название, это поле становится доступным для редактирования. Последний элемент - кнопка "Основать религию" или "Подтвердить изменения". Она остается недоступной, пока не выбраны обязательный значок, корректное название и все новые верования; ее подсказка перечисляет то, чего еще не хватает. Активируйте ее, чтобы открыть диалог сводки, проверьте значок, название и верования, затем выберите "Да" для подтверждения или "Нет" для возврата без основания или дополнения.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS" Language="ru_RU">
+      <Text>Экран Доклады содержит вкладки Прибыль, Ресурсы, Статус города и, при поддержке, Слухи. Прибыль и Ресурсы - это деревья, Статус города имеет табличный вид и подробный список, а Слухи - это список.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_YIELDS" Language="ru_RU">
+      <Text>Прибыль содержит разделы доходов городов и экономики империи. Ветви городов содержат расшифровку доходов от районов, зданий, шедевров, торговых путей, чудес света и других источников. Экономика империи содержит общие итоги и подробные источники; в разделе Золото доходы и расходы по сделкам разворачиваются в отдельные сделки.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_RESOURCES" Language="ru_RU">
+      <Text>Ресурсы содержат по одной разворачиваемой строке на каждый ресурс. Она раскрывает запас или общее количество, источники накопления и добычи, поставки от городов-государств, потребление, импорт и экспорт по дипломатическим сделкам и дополнительные сведения для текущего набора правил.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_CITY_STATUS" Language="ru_RU">
+      <Text>Статус города по умолчанию открывается как сортируемая таблица со столбцами: название города, направление и расстояние от курсора навигации, население, жилье, рост, довольство, счастье, усталость от войны, оборона, повреждения, каждый доступный доход и лояльность в дополнениях. Подпись строки города также отмечает особый статус и назначенного губернатора при наличии. Активируйте сортируемый заголовок для переключения порядка; выбранный заголовок сообщает порядок сортировки, например от А до Я, сначала ближайшие, сначала сильные или сначала большие. Enter или Пробел на любой ячейке данных выбирает город и закрывает Доклады. Alt плюс 2 переключает на подробный список городов, варианты сортировки которого также точно описывают порядок для расстояния, параметров города или доходов; Alt плюс 1 возвращает к таблице. Выбранный вид запоминается.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_REPORTS_GOSSIP" Language="ru_RU">
+      <Text>Слухи содержат простой хронологический список всех подходящих видимых записей слухов, за которым следуют раскрывающиеся списки фильтров по игроку и типу. Изменение любого из этих списков перестраивает список слухов. Escape закрывает Доклады.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESEARCH" Language="ru_RU">
+      <Text>Первое дерево содержит доступные технологии. Второе дерево содержит текущую и поставленные в очередь технологии, когда очередь не пуста. Каждая технология разворачивается в свои открытия. Третий элемент открывает полное Дерево технологий.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESEARCH_ACTIONS" Language="ru_RU">
+      <Text>Enter на доступной технологии делает ее текущей. Текущая и поставленные в очередь строки доступны только для чтения и просмотра; эта панель выбора намеренно не добавляет клавишу постановки в очередь.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_RESEARCH_BINDINGS" Language="ru_RU">
+      <Text>Shift плюс Enter на открытой технологии открывает ее статью в Цивилопедии. Используйте Tab для перехода от доступных технологий к дереву очереди, а затем к кнопке "Открыть Дерево технологий".</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_LAYOUT" Language="ru_RU">
+      <Text>Элементы управления идут в следующем порядке: активный вид технологий (Сетка, Граф или Дерево), список Открывает в видах Сетка и Граф, список фильтров, список текущих и запланированных технологий при непустой очереди и раскрывающийся список Вид.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_VIEWS" Language="ru_RU">
+      <Text>Раскрывающийся список Вид содержит варианты Сетка, Граф и Дерево в этом порядке. Сетка располагает эпохи столбцами, уровни требований слева направо, а технологии вертикально внутри каждого уровня. Граф следует непосредственно по связям требований. Дерево представляет иерархию эпоха, уровень, технология. Alt плюс 1 выбирает Сетка, Alt плюс 2 выбирает Граф, а Alt плюс 3 выбирает Дерево. Переключение видов сохраняет фокус на той же технологии, когда это возможно, и выбранный вид запоминается для следующего открытия Дерева технологий.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_TREE_VIEW" Language="ru_RU">
+      <Text>В виде Дерево разверните эпоху, чтобы увидеть ее уже развернутые уровни, а затем технологии. Дочерние элементы технологии содержат разделы Открывает, Требуемые технологии, Ведет к и рассчитанный путь к этой технологии. Активируйте ссылку, чтобы перейти к ней. Backspace возвращает назад по предыдущим переходам.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_ACTIONS" Language="ru_RU">
+      <Text>Enter на доступной для исследования технологии делает ее текущей. Ctrl плюс Enter добавляет ее в очередь исследований. Shift плюс Enter открывает ее статью в Цивилопедии. Те же три сочетания работают в видах Сетка и Граф и в результатах фильтра. Enter на строке очереди переходит к этой технологии; Shift плюс Enter открывает ее статью.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_FILTERS" Language="ru_RU">
+      <Text>Enter на фильтре открывает временный список результатов. В результатах Enter закрывает список и переходит к технологии, Ctrl плюс Enter ставит ее в очередь, Shift плюс Enter открывает Цивилопедию, а Escape закрывает результаты и сбрасывает фильтр. Ctrl плюс F ищет по игровому индексу технологий из любого основного вида.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TECH_TREE_UNLOCKS" Language="ru_RU">
+      <Text>В видах Сетка или Граф фокус на технологии обновляет соседний список Открывает для нее. Tab переходит к нему сразу после активного вида, затем следуют фильтры, непустая очередь и раскрывающийся список Вид.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW" Language="ru_RU">
+      <Text>В Обзоре торговли есть вкладки Мои пути, Пути в мои города и Доступные пути. Каждая страница представляет собой дерево, сгруппированное по цивилизациям, городам-государствам или другим категориям маршрутов.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW_ACTIVE" Language="ru_RU">
+      <Text>Мои пути указывают занятый и доступный лимит торговых путей. Строки путей содержат город отправления, пункт назначения, длительность или ходы, сведения о торговом посте и доходах. Разверните путь для просмотра отдельных доходов города отправления и назначения.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW_AVAILABLE" Language="ru_RU">
+      <Text>Пути в мои города показывают входящих торговцев других цивилизаций. Доступные пути показывают торговцев и пункты назначения, которые можно выбрать. Некоторые строки являются действиями выбора маршрута; строки создания торговца носят информационный характер, когда нет свободного торговца.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_OVERVIEW_ACTIONS" Language="ru_RU">
+      <Text>Enter на активном пути выбирает его торговца и может переместить к нему курсор. Enter на выборе маршрута выбирает этого торговца и открывает выбор торгового пути. Escape закрывает обзор.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ROUTE" Language="ru_RU">
+      <Text>Эта панель выбора состоит из дерева пунктов назначения и раскрывающегося списка фильтра путей.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ROUTE_LAYOUT" Language="ru_RU">
+      <Text>Пункты назначения сгруппированы в Ваши города, Другие цивилизации и Города-государства. Каждая строка пути указывает пункт назначения и суммарные доходы; ее разворачивание показывает раздельные доходы для отправления и назначения. Раскрывающийся список фильтра меняет приоритет или состав отображаемых доходов пути.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ROUTE_ACTIONS" Language="ru_RU">
+      <Text>Enter на маршруте открывает сводный диалог с кнопками подтверждения и отмены. Подтверждение прокладывает путь; Отмена или Escape возвращает к панели выбора. Escape на панели выбора следует обычному закрытию в игре.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ORIGIN" Language="ru_RU">
+      <Text>Этот экран представляет собой простой список городов, которые могут служить пунктом отправления выбранного торговца.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_TRADE_ORIGIN_ACTIONS" Language="ru_RU">
+      <Text>Каждая строка называет город и соответствующие сведения о лимите путей или торговцах. Enter переводит пункт отправления торговца в этот город через обычное игровое действие и закрывает панель выбора.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS" Language="ru_RU">
+      <Text>У этого экрана есть альтернативные виды Сетка и Дерево, а также кнопка переключения вида. По умолчанию он открывается в виде Сетка.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS_VIEWS" Language="ru_RU">
+      <Text>Вид Сетка использует по одному столбцу на каждый уровень повышений и размещает альтернативные повышения вертикально внутри этого уровня. Переключение в вид Дерево сохраняет фокус на том же повышении, когда это возможно.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS_TREE" Language="ru_RU">
+      <Text>Вид Дерево группирует повышения по уже развернутым уровням. Разверните повышение, чтобы просмотреть ветви Открывается после и Открывает; активация ссылки переходит к связанному повышению.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_UNIT_PROMOTIONS_ACTIONS" Language="ru_RU">
+      <Text>Enter или Пробел применяет доступное повышение через обычный игровой запрос. Заблокированные повышения остаются читаемыми, но не активируются. Используйте кнопку переключения вида для смены представления.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_RANKINGS" Language="ru_RU">
+      <Text>Всемирный рейтинг создает по одной вкладке для каждой страницы рейтинга, доступной в текущем наборе правил. По умолчанию используется табличный вид, и один общий выбор вида запоминается для всего экрана. Кнопка переключения вида, Alt плюс 1 для таблиц и Alt плюс 2 для деревьев переключают все поддерживаемые вкладки одновременно.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_RANKINGS_LAYOUT" Language="ru_RU">
+      <Text>Общее, Победа по очкам, Научная победа, Культурная победа, Военная победа, Религиозная победа и Дипломатическая победа используют сортируемые таблицы, когда доступны их структурированные данные. Сюжетные страницы сценариев и произвольные пользовательские победы остаются деревьями; выбор табличного вида на такой вкладке сообщает, что вместо таблицы показывается дерево.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_RANKINGS_CONTENT" Language="ru_RU">
+      <Text>Каждая таблица содержит по одной строке на участника: отдельную цивилизацию или команду, если несколько цивилизаций соревнуются вместе. Подсказка участника перечисляет членов команды. Ячейки показателей отображают результат команды, а их подсказки дают разбивку по каждой цивилизации. Деревья сохраняют разворачиваемые сведения о команде, цивилизации, цели и советнике. Escape закрывает экран.</Text>
+    </Replace>
+
+    <!-- Production queue -->
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_QUEUE_TITLE" Language="ru_RU">
+      <Text>Обучение: очередь производства</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_QUEUE_LAYOUT" Language="ru_RU">
+      <Text>Очередь представляет собой упорядоченный список. Текущее производство идет первым, если город уже что-то создает, за ним следуют элементы очереди в том порядке, в котором город начнет их.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_QUEUE_ADD" Language="ru_RU">
+      <Text>Чтобы добавить элемент, вернитесь на вкладку Производство и нажмите Ctrl плюс Enter на выбранном варианте. Обычное нажатие Enter заменяет или запускает обычное производство вместо добавления в очередь.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_PRODUCTION_QUEUE_BINDINGS" Language="ru_RU">
+      <Text>В очереди нажмите Shift плюс Стрелка вверх или Shift плюс Стрелка вниз, чтобы переместить выбранный элемент, или Delete, чтобы удалить его. Текущий элемент также можно удалить, после чего следующим текущим станет следующий элемент очереди.</Text>
+    </Replace>
+
+    <!-- World Congress action stages -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_TITLE" Language="ru_RU">
+      <Text>Голосование по резолюциям</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_LAYOUT" Language="ru_RU">
+      <Text>Бюллетень начинается с оставшегося у вас Мирового влияния, за которым следует по одной разворачиваемой строке для каждой резолюции. Прочтите описание строки и сведения о предыдущей сессии, затем разверните ее. Ее дочерние элементы: раскрывающийся список результата, Добавить голос, Убрать голос и раскрывающийся список цели.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_OUTCOME" Language="ru_RU">
+      <Text>Откройте раскрывающийся список результата и выберите вариант А или вариант Б после прочтения обоих эффектов. Подтверждение любого варианта автоматически дает этой резолюции ее первый бесплатный голос. Если вы переключите вариант, голос перенесется на новый вариант без списания за дополнительный голос.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_TARGET" Language="ru_RU">
+      <Text>Откройте раскрывающийся список цели и выберите цивилизацию, лидера, класс юнитов, район, ресурс или иной объект, к которому должен применяться выбранный эффект. Вы можете выбрать цель до или после выбора варианта, и она сохранится, если вы переключитесь между вариантом А и вариантом Б.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_FAVOR" Language="ru_RU">
+      <Text>После выбора результата активируйте "Добавить голос", чтобы усилить его сверх бесплатного голоса. Каждый дополнительный голос тратит Мировое влияние и становится все дороже. "Убрать голос" возвращает Мировое влияние за снимаемый голос. Подсказки кнопок сообщают текущее число голосов и стоимость, а первый элемент бюллетеня сообщает оставшееся Мировое влияние.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_RESOLUTION_COMPLETE" Language="ru_RU">
+      <Text>Повторите выбор результата и цели для каждой резолюции; дополнительные платные голоса необязательны. Кнопка "Далее" остается недоступной, пока хотя бы у одной резолюции не выбран один из параметров. Наведите фокус на "Далее", чтобы прослушать список всех незавершенных резолюций с указанием, не хватает ли результата или цели.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SUBMIT" Language="ru_RU">
+      <Text>Активируйте "Далее", когда бюллетень заполнен. Диалог подтверждения перечисляет каждый выбранный результат, цель, число голосов и стоимость. Выберите "Назад", чтобы вернуться к редактированию бюллетеня, или "Подать", чтобы подтвердить все голоса и завершить ход на Конгрессе. После подачи экран ожидания сообщает, какие участники уже проголосовали; итоги голосования позже появятся в обзоре Всемирного конгресса.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_TITLE" Language="ru_RU">
+      <Text>Голосование по предложению внеочередной сессии</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_LAYOUT" Language="ru_RU">
+      <Text>Бюллетень начинается с оставшегося Мирового влияния, а затем содержит разворачиваемую строку для каждого предложения. Подсказка строки описывает кризис, цель, участников, награды и исход. Разверните ее, чтобы перейти к кнопкам "Поддержать", "Выступить против" и сведениям об оставшихся ходах.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_DIRECTION" Language="ru_RU">
+      <Text>Активируйте "Поддержать" или "Выступить против", чтобы явно отдать первый голос в выбранную сторону. Чтобы сменить сторону, используйте противоположную кнопку: пока голоса остаются, она озвучивается как "Убрать голос". Уберите текущие голоса до нуля, а затем активируйте ставшую доступной кнопку "Поддержать" или "Выступить против", чтобы начать голосовать в другую сторону.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_FAVOR" Language="ru_RU">
+      <Text>Активируйте выбранную сторону повторно, чтобы добавить больше голосов. Дополнительные голоса расходуют все больше Мирового влияния; противоположная кнопка убирает голоса и возвращает их стоимость. Подсказки сообщают активную сторону, текущее число голосов и стоимость, а первый элемент бюллетеня сообщает оставшееся Мировое влияние.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_PROPOSAL_COMPLETE" Language="ru_RU">
+      <Text>В отличие от обычной резолюции, каждое активное предложение требует явно добавить голос. Повторите это для всех строк предложений. Кнопка "Далее" остается недоступной, пока каждое обязательное предложение не получит хотя бы один голос "за" или "против"; наведите фокус на "Далее", чтобы узнать, какое предложение не заполнено.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_TITLE" Language="ru_RU">
+      <Text>Подача предложения на внеочередную сессию</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_LAYOUT" Language="ru_RU">
+      <Text>Доступные предложения - это страница экрана обзора Всемирного конгресса. На ней перечислены кризисы, которые вы сейчас можете вынести на будущую внеочередную сессию. На этой странице выбирается тема предложения; это еще не последующее голосование "за" или "против".</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_DETAILS" Language="ru_RU">
+      <Text>Перемещайтесь по списку предложений и читайте подсказку каждого флажка. Она включает описание предложения, подробности кризиса, награды и любые ограничения или стоимость, сообщаемые игрой. Названия категорий озвучиваются перед заголовком предложения, когда страница группирует несколько типов кризисов.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_SELECT" Language="ru_RU">
+      <Text>Активируйте флажок предложения, чтобы выбрать его или снять выбор. Пройдите по списку и проверьте отметку на предложении, которое хотите подать. Отключенные или недоступные предложения остаются читаемыми, но их нельзя выбрать.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WC_SPECIAL_SUBMIT" Language="ru_RU">
+      <Text>После списка предложений расположены кнопки подачи предложения и "Отказаться". Активируйте кнопку подачи, чтобы отправить отмеченное предложение. Активируйте "Отказаться" только в том случае, если не хотите подавать ни одного предложения. Если начнется внеочередная сессия, ее отдельный бюллетень позже потребует от каждого участника проголосовать "за" или "против".</Text>
+    </Replace>
+
+    <!-- World Builder screen names -->
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WORLD_BUILDER" Language="ru_RU">
+      <Text>Создание мира</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WORLD_BUILDER_TOOLS" Language="ru_RU">
+      <Text>Инструменты создания мира</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WB_MAP_EDITOR" Language="ru_RU">
+      <Text>Редактор карты</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WB_PLAYER_EDITOR" Language="ru_RU">
+      <Text>Редактор игрока</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_NAME_WB_PLOT_EDITOR" Language="ru_RU">
+      <Text>Редактор клетки</Text>
+    </Replace>
+
+    <!-- World Builder screen titles -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_TITLE" Language="ru_RU">
+      <Text>Обучение: Создание мира</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_TOOLS_TITLE" Language="ru_RU">
+      <Text>Обучение: инструменты создания мира</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_MAP_EDITOR_TITLE" Language="ru_RU">
+      <Text>Обучение: Редактор карты</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLAYER_EDITOR_TITLE" Language="ru_RU">
+      <Text>Обучение: Редактор игрока</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLOT_EDITOR_TITLE" Language="ru_RU">
+      <Text>Обучение: Редактор клетки</Text>
+    </Replace>
+
+    <!-- World Builder main interface -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_OVERVIEW" Language="ru_RU">
+      <Text>Создание мира позволяет редактировать карту напрямую. Вы находитесь на самой карте; перемещайте курсор карты как обычно, и правки будут применяться к клетке под курсором.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLACE" Language="ru_RU">
+      <Text>Нажмите Enter, чтобы разместить объект выбранного инструмента на клетке под курсором. Нажмите Delete, чтобы удалить его.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_LOCK" Language="ru_RU">
+      <Text>Нажмите M, чтобы закрепить размещение за текущей клеткой; тогда курсор сможет перемещаться и осматривать другие клетки, а правки продолжат применяться к закрепленной клетке. Нажмите M еще раз, чтобы снять закрепление.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLOT_EDITOR" Language="ru_RU">
+      <Text>Нажмите F3, чтобы открыть Редактор клетки для клетки под курсором или закрепленной клетки, если она задана, и изменить любые параметры этой клетки.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_UNDO" Language="ru_RU">
+      <Text>Нажмите Ctrl плюс Z, чтобы отменить последнюю правку, и Ctrl плюс Y, чтобы вернуть ее.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_GOTO" Language="ru_RU">
+      <Text>Нажмите Ctrl плюс G, чтобы открыть окно перехода курсора по введенным координатам, абсолютным или относительным от курсора.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_EDITORS" Language="ru_RU">
+      <Text>Нажмите F1, чтобы открыть Редактор карты, и F2, чтобы открыть Редактор игрока.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_TOOLS_PANEL" Language="ru_RU">
+      <Text>Чтобы переключить инструмент, нажмите Tab для открытия панели инструментов, где можно просмотреть каждый инструмент и его настройки.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_TOOL_NUMBERS" Language="ru_RU">
+      <Text>Вы также можете выбрать инструмент напрямую, не открывая панель. Цифровые клавиши с 1 по 0 выбирают первые десять инструментов, а Shift плюс 1 до Shift плюс 6 - оставшиеся шесть.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_PLACEMENT" Language="ru_RU">
+      <Text>Размещение работает через выбор инструмента, типа объекта и настроек, таких как размер кисти, с последующим нажатием Enter для применения к клетке под курсором. Большая кисть охватывает кольцо клеток вокруг курсора вместо одной клетки.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_QUICKNAV" Language="ru_RU">
+      <Text>Вы можете менять выбранный инструмент и настраивать его параметры прямо с карты, не открывая панель. Стрелка влево и Стрелка вправо переключают между параметрами; первый параметр - сам инструмент, а остальные - настройки выбранного инструмента. Стрелка вверх и Стрелка вниз меняют значение выбранного параметра, поэтому на первом параметре они переключают сам инструмент. Удерживание Shift с этими клавишами переходит к первому или последнему параметру либо к первому или последнему значению.</Text>
+    </Replace>
+
+    <!-- World Builder tools panel -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_OVERVIEW" Language="ru_RU">
+      <Text>На панели инструментов выбирается активный инструмент и задаются его параметры. Она открывается с фокусом на текущем активном инструменте.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_LIST" Language="ru_RU">
+      <Text>Первый элемент управления - список шестнадцати инструментов размещения, таких как ландшафт, особенности, чудеса, реки, утесы, ресурсы, города, районы и улучшения. Переход на инструмент делает его активным. Нажмите Enter на инструменте, чтобы закрыть панель и вернуться на карту.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_SETTINGS" Language="ru_RU">
+      <Text>После списка инструментов идет область настроек, которая меняется в зависимости от выбранного инструмента. Она всегда начинается с выбора типа объекта, за которым следуют дополнительные параметры инструмента, включая размер кисти, направление особенности, количество ресурса, владельца, игрока, континент или флажок "Разграблено".</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_DROPDOWNS" Language="ru_RU">
+      <Text>Каждый параметр представлен раскрывающимся списком или полем, поэтому перемещение по списку ничего случайно не меняет. Изменение применяется только после открытия раскрывающегося списка и активации варианта или подтверждения поля.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_TOOLS_SCANNER" Language="ru_RU">
+      <Text>Пока активно Создание мира, в Сканере мира появляется категория Создание мира. Она содержит раздел Стартовые позиции со списком всех размещенных стартовых позиций по типам и раздел Принадлежность со списком занятых клеток по владельцам.</Text>
+    </Replace>
+
+    <!-- World Builder Map Editor -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_MAP_EDITOR_OVERVIEW" Language="ru_RU">
+      <Text>Редактор карты хранит общие настройки карты и тексты в области вкладок с двумя страницами: Общее и Текст.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_MAP_EDITOR_GENERAL" Language="ru_RU">
+      <Text>Вкладка Общее начинается со списка метаданных карты. Его строки: идентификатор карты, ширина и высота; строка идентификатора является кнопкой, создающей новый идентификатор при нажатии, а ширина и высота доступны только для чтения. После списка идут флажок "Это мод" и поля ввода для набора правил, скрипта карты, эталонной карты и эталонной прозрачности.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_MAP_EDITOR_TEXT" Language="ru_RU">
+      <Text>Вкладка Текст - это редактор локализации карты. Она начинается с раскрывающегося списка языка, затем идет список текстовых записей и кнопка Добавить под списком.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_MAP_EDITOR_TEXT_ACTIONS" Language="ru_RU">
+      <Text>В списке записей Enter открывает редактор с тегом и строкой, а кнопка ОК сохраняет изменения. Delete удаляет выбранную запись, кроме первых четырех системных записей, которые нельзя удалить. Кнопка Добавить открывает тот же редактор для новой записи.</Text>
+    </Replace>
+
+    <!-- World Builder Player Editor -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_OVERVIEW" Language="ru_RU">
+      <Text>Редактор игрока управляет игроками в игре. Он содержит список игроков и область вкладок с четырьмя страницами, причем вкладки всегда действуют на игрока, выбранного в списке.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_LIST" Language="ru_RU">
+      <Text>В списке игроков по одной строке на каждого игрока. Переход на игрока выбирает его и обновляет вкладки. В нижней части списка находятся строки добавления игрока и добавления ИИ, а Delete удаляет выбранного игрока. Tab переводит фокус из списка во вкладки.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_GENERAL" Language="ru_RU">
+      <Text>Вкладка Общее задает раскрывающиеся списки Цивилизация, Лидер, Уровень цивилизации и Эпоха, а также числовые поля Золото и Вера выбранного игрока. Некоторые поля остаются недоступными, пока игрок не инициализирован или когда они не применимы, например золото и вера для игрока Варвары.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_TECHS" Language="ru_RU">
+      <Text>Вкладка Технологии представляет собой список флажков для каждой технологии. Отметка флажка дает игроку эту технологию, а снятие отметки удаляет ее.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_CIVICS" Language="ru_RU">
+      <Text>Вкладка Социальные институты представляет собой список флажков для каждого социального института, работающий так же, как вкладка Технологии.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_CITIES" Language="ru_RU">
+      <Text>Вкладка Города представляет собой дерево городов выбранного игрока. Каждый город разворачивается в значение Население и поддеревья Районы и Здания.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_CITIES_DETAIL" Language="ru_RU">
+      <Text>Enter на Населении открывает встроенное поле редактирования размера города. В разделах Районы и Здания каждый элемент озвучивает текущее состояние: добавлено, не добавлено или разграблено. Enter на недобавленном элементе добавляет его, а Delete удаляет.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLAYER_EDITOR_CITIES_PLACEMENT" Language="ru_RU">
+      <Text>Добавление города или района, которому нужна клетка, передает управление карте: редактор закрывается и выбирает соответствующий инструмент, чтобы вы могли разместить объект на клетке. Зданиям не нужна клетка, и они добавляются напрямую. Кнопка "Добавить город" находится под деревом городов.</Text>
+    </Replace>
+
+    <!-- World Builder Plot Editor -->
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLOT_EDITOR_OVERVIEW" Language="ru_RU">
+      <Text>Редактор клетки изменяет все параметры на одной клетке: клетке под курсором или закрепленной клетке, на которой вы его открыли. Это единый список, и Escape закрывает его и возвращает на карту.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLOT_EDITOR_ROWS" Language="ru_RU">
+      <Text>Список содержит по порядку: Ландшафт, Особенности, Ресурсы, Улучшения, Районы, Пути, Стартовые позиции, Владелец и, в Gathering Storm, Прибрежная низменность.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLOT_EDITOR_SUBMENUS" Language="ru_RU">
+      <Text>Ландшафт и Владелец - это отдельные раскрывающиеся списки. Остальные строки разворачиваются, а их подпись кратко описывает клетку: Особенности добавляют особенность и ее направление; Ресурсы добавляют ресурс и, для стратегических ресурсов, количество; Улучшения, Районы и Пути добавляют свой тип с флажком Разграблено; Стартовые позиции задают тип старта и игрока, лидера или цивилизацию.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WB_PLOT_EDITOR_COMMIT" Language="ru_RU">
+      <Text>Выбор значения сразу записывает его на клетку, поэтому срабатывают все игровые правила, например смена ландшафта удаляет неподходящую особенность или корректирует побережье. Отмените правку с помощью Ctrl плюс Z, если изменение привело к нежелательным последствиям.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_TUTORIAL_WORLD_BUILDER_BRUSH_LOCK" Language="ru_RU">
+      <Text>Нажмите L, чтобы переключить фиксацию кисти. Пока она включена, каждое перемещение курсора сразу применяет выбранный инструмент на новых координатах с текущими настройками и размером кисти, даже если клавишей M закреплена другая клетка. Нажмите L еще раз, чтобы остановить автоматическое размещение.</Text>
+    </Replace>
+  </LocalizedText>
+</GameData>
