@@ -2,6 +2,12 @@
 
 ## 2026-12-15
 
+### Czech registration in the user folder
+
+The player confirmed that startup SQL in the Documents game folder exposes Čeština after the modinfo load-order attempt failed. Restored the earlier installer UI and removed the game database replacement. The release ZIP now puts `Mods` and `Text` side by side. Both installer modes use those paths and track the SQL they add for removal.
+
+Full repository verification, local Windows installer publishing and Steam and Epic temporary-folder tests against a locally built ZIP passed. SQLite loaded the packaged SQL twice against the installed game schema and data without duplicates. The player tested the user-folder method manually. The new installer has not been tested in game.
+
 ### Player color descriptions
 
 Advanced Setup and multiplayer staging now name the emblem and background for each numbered color choice in all 13 languages. Both screens share the option builder. Full repository verification passed, including staging tests for color order, approximate shade matching, missing alternates and selection values. In-game speech confirmation is pending.

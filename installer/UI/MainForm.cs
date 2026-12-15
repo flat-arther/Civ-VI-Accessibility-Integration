@@ -137,15 +137,6 @@ internal sealed class MainForm : Form
         };
         donate.Click += DonateClicked;
 
-        var languages = new Button
-        {
-            Text = "&Register unofficial languages",
-            AccessibleDescription = "Adds Czech to the game's display languages for all users.",
-            Location = new Point(122, 565),
-            Size = new Size(292, 30),
-        };
-        languages.Click += RegisterLanguagesClicked;
-
         _install = new Button
         {
             Text = "Install",
@@ -175,7 +166,7 @@ internal sealed class MainForm : Form
         {
             heading, intro, gameLabel, _gameDirectory, browse, modeGroup,
             _installedStatus, _availableStatus, changesLabel, _changes,
-            _desktopShortcut, _install, languages, _uninstall, donate, close,
+            _desktopShortcut, _install, _uninstall, donate, close,
         });
 
         AcceptButton = _install;
@@ -185,11 +176,11 @@ internal sealed class MainForm : Form
         Shown += async (_, _) => await RefreshReleaseInformationAsync();
     }
 
-    private void LoadExistingState(string? selectedDirectory = null)
+    private void LoadExistingState()
     {
         var manifest = InstallManifest.Load();
-        var detected = selectedDirectory ?? manifest?.GameDirectory;
-        if (selectedDirectory == null && !GameDetector.LooksLikeSupportedInstall(detected))
+        var detected = manifest?.GameDirectory;
+        if (string.IsNullOrWhiteSpace(detected) || !GameDetector.LooksLikeSupportedInstall(detected))
         {
             detected = GameDetector.AutoDetect();
         }
@@ -202,8 +193,8 @@ internal sealed class MainForm : Form
             _sighted.Checked = manifest.Mode == InstallMode.SightedOnly;
         }
 
-        var layout = GameDetector.LooksLikeSupportedInstall(detected)
-            ? new GameLayout(detected!)
+        var layout = !string.IsNullOrWhiteSpace(detected)
+            ? new GameLayout(detected)
             : null;
 
         var modInfoPath = layout == null
@@ -313,7 +304,8 @@ internal sealed class MainForm : Form
 
         if (dialog.ShowDialog(this) == DialogResult.OK)
         {
-            LoadExistingState(dialog.SelectedPath);
+            _gameDirectory.Text = dialog.SelectedPath;
+            LoadExistingState();
             _ = RefreshReleaseInformationAsync();
         }
     }
@@ -414,36 +406,6 @@ internal sealed class MainForm : Form
         }
     }
 
-    private void RegisterLanguagesClicked(object? sender, EventArgs e)
-    {
-        if (WarnIfGameIsRunning()) return;
-
-        try
-        {
-            var layout = new GameLayout(_gameDirectory.Text.Trim());
-            if (!File.Exists(Path.Combine(layout.ModDirectory, "Text", "cs_CZ", "cai_text_ui.xml")))
-                throw new InvalidOperationException("Install a version of the mod with Czech translations first.");
-
-            if (MessageBox.Show(this,
-                $"Register Czech for all users of Civilization VI in {layout.Root}?\n\n" +
-                "The installer backs up LocalizationDatabase_Data.sql before editing it. " +
-                "Uninstall removes this registration.",
-                "Register unofficial languages", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
-                != DialogResult.Yes) return;
-
-            if (WarnIfGameIsRunning()) return;
-            var changed = UnofficialLanguages.Register(layout);
-            MessageBox.Show(this,
-                (changed ? "Czech registered." : "Czech is already registered.") +
-                " Start Civilization VI and select Čeština under Display Language.",
-                Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show(this, ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
-    }
-
     private void UninstallClicked(object? sender, EventArgs e)
     {
         if (WarnIfGameIsRunning()) return;
@@ -462,8 +424,7 @@ internal sealed class MainForm : Form
         }
         if (MessageBox.Show(
                 this,
-                "Remove the accessibility mod and its unofficial language registration for all users, " +
-                "and restore the original LightFX DLL if it was backed up?",
+                "Remove the accessibility mod and restore the original LightFX DLL if it was backed up?",
                 Text,
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question) != DialogResult.Yes)
@@ -514,7 +475,7 @@ internal sealed class MainForm : Form
 
         MessageBox.Show(
             this,
-            "Civilization VI is running. Close the game before making changes.",
+            "Civilization VI is currently running. Close the game before installing, updating, or uninstalling the mod.",
             Text,
             MessageBoxButtons.OK,
             MessageBoxIcon.Warning);

@@ -59,9 +59,10 @@ internal sealed class Installer
             ExtractZipSafely(zipPath, extractPath);
             cancellationToken.ThrowIfCancellationRequested();
 
-            var packageMod = Path.Combine(extractPath, GameLayout.ModFolderName);
+            var packageMod = Path.Combine(extractPath, "Mods", GameLayout.ModFolderName);
             var packageBinaries = Path.Combine(extractPath, "Base", "Binaries", "Win64Steam");
             ValidatePackage(packageMod, packageBinaries);
+            var languageSql = UserText.ReadPackage(extractPath);
 
             var packagedVersion = ModInfoVersion.ReadFromFile(
                 Path.Combine(packageMod, "CivViAccess.modinfo"))
@@ -93,8 +94,11 @@ internal sealed class Installer
                 PresetSuspendedFlag();
             }
 
+            var installedSql = UserText.Install(layout.LanguagePath, languageSql, InstallManifest.LanguageSqlFor(layout));
             new InstallManifest
             {
+                LanguagePath = layout.LanguagePath,
+                InstalledLanguageSql = installedSql,
                 Version = packagedVersion,
                 Mode = mode,
                 GameDirectory = layout.Root,
@@ -132,14 +136,12 @@ internal sealed class Installer
 
         var layout = new GameLayout(gameDirectory);
 
-        progress.Report(new ProgressInfo("Removing unofficial language registration...", 100));
-        UnofficialLanguages.Unregister(layout);
-
         progress.Report(new ProgressInfo("Removing the mod...", 250));
         if (Directory.Exists(layout.ModDirectory)) Directory.Delete(layout.ModDirectory, recursive: true);
 
         progress.Report(new ProgressInfo("Removing screen-reader integration...", 650));
         RemoveRuntime(layout);
+        UserText.Remove(layout.LanguagePath, InstallManifest.LanguageSqlFor(layout));
 
         if (removeConfiguration)
         {
@@ -186,7 +188,7 @@ internal sealed class Installer
             !File.Exists(Path.Combine(packageMod, "CivViAccess.modinfo")))
         {
             throw new InvalidDataException(
-                $"The release archive does not contain {GameLayout.ModFolderName}/CivViAccess.modinfo.");
+                $"The release archive does not contain Mods/{GameLayout.ModFolderName}/CivViAccess.modinfo.");
         }
 
         // Both the full and sighted-only versions ship the runtime DLL.

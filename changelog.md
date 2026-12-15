@@ -4,7 +4,7 @@
 
 - Added emblem and background color descriptions to player color choices in Advanced Setup and the multiplayer lobby.
 - Added English audio descriptions to opening, tutorial, victory and defeat cinematics
-- Added Czech translations and a **Register unofficial languages** button in the installer. **Uninstall** removes the Czech registration. The release ZIP includes an optional Czech language file for manual installation.
+- Added Czech translations. The installer registers Čeština automatically in the Civilization VI user folder.
 - The mod is now fully localized.
 - Added a city management tutorial covering the World Scanner, buying and swapping tiles, locking citizens and assigning specialists.
 - You can now request pause in a multiplayer game (control shift P by default). The online pause dialog shows who paused and lets you request or cancel your own pause. Can't believe I kept forgetting about this one. 
@@ -14,6 +14,7 @@
 
 ### Changed
 
+- Reorganized the release ZIP so you can copy `Mods` and `Text` together into your Civilization VI user folder. `Base` still goes in the game installation folder.
 - Civilopedia now remembers your reading position for each visit. Alt+Left and Alt+Right return to the last focused item in the article.
 - Replaced repeated screen titles with labels that describe each control. For example, the pause menu now announces Actions for its list. The Production panel says "Manage production for" followed by the city name. The City Details tree and Options lists and tree no longer repeat their parent titles.
 - Removed redundant role announcements for the game view and interface modes. You still hear their labels.

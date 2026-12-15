@@ -7,8 +7,17 @@ internal sealed class InstallManifest
     public string Version { get; set; } = "";
     public InstallMode Mode { get; set; }
     public string GameDirectory { get; set; } = "";
+    public string? InstalledLanguageSql { get; set; }
+    public string? LanguagePath { get; set; }
     public bool BackedUpOriginalLightFx { get; set; }
     public DateTime InstalledAtUtc { get; set; }
+
+    public static string? LanguageSqlFor(GameLayout layout)
+    {
+        var manifest = Load();
+        return manifest != null && string.Equals(manifest.LanguagePath, layout.LanguagePath, StringComparison.OrdinalIgnoreCase)
+            ? manifest.InstalledLanguageSql : null;
+    }
 
     private static string DirectoryPath => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),

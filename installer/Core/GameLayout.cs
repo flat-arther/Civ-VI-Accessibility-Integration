@@ -25,17 +25,18 @@ internal sealed class GameLayout
         ? "Sid Meier's Civilization VI (Epic)"
         : "Sid Meier's Civilization VI";
 
-    public string ModsDirectory => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-        "My Games", UserDataFolderName, "Mods");
+    public string UserDirectory { get; }
+    public string ModDirectory => Path.Combine(UserDirectory, "Mods", ModFolderName);
+    public const string LanguageFile = "LocalizationDatabase_Data.sql";
+    public string LanguagePath => Path.Combine(UserDirectory, "Text", LanguageFile);
 
-    public string ModDirectory => Path.Combine(ModsDirectory, ModFolderName);
-
-    public GameLayout(string root)
+    public GameLayout(string root, string? documents = null)
     {
         Root = Path.GetFullPath(root);
         BinaryDirectory = FindBinaryDirectory(Root, out var platform);
         Platform = platform;
+        UserDirectory = Path.Combine(documents ?? Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+            "My Games", UserDataFolderName);
     }
 
     private static string FindBinaryDirectory(string root, out GamePlatform platform)

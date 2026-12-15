@@ -347,7 +347,8 @@ jobs:
           DLL_OUTPUT: ${{ steps.dll_output.outputs.directory }}
         run: |
           $stagingRoot = Join-Path $env:RUNNER_TEMP "civ6-accessibility-package"
-          $modDestination = Join-Path $stagingRoot $env:MOD_FOLDER_NAME
+          $modsRoot = Join-Path $stagingRoot "Mods"
+          $modDestination = Join-Path $modsRoot $env:MOD_FOLDER_NAME
           $binaryDestination = Join-Path $stagingRoot "Base/Binaries/Win64Steam"
           $releaseDirectory = Join-Path $env:GITHUB_WORKSPACE "release"
           $archivePath = Join-Path $releaseDirectory $env:ARCHIVE_NAME
@@ -355,7 +356,7 @@ jobs:
           Remove-Item $stagingRoot -Recurse -Force -ErrorAction SilentlyContinue
           Remove-Item $releaseDirectory -Recurse -Force -ErrorAction SilentlyContinue
 
-          New-Item -ItemType Directory -Force $stagingRoot | Out-Null
+          New-Item -ItemType Directory -Force $modsRoot | Out-Null
           New-Item -ItemType Directory -Force $binaryDestination | Out-Null
           New-Item -ItemType Directory -Force $releaseDirectory | Out-Null
 
@@ -392,7 +393,7 @@ jobs:
                   -Force
           }
 
-          ./scripts/Add-ManualLanguages.ps1 -StagingRoot $stagingRoot
+          Copy-Item -LiteralPath Text -Destination $stagingRoot -Recurse
           Copy-Item -LiteralPath readme.md -Destination $stagingRoot
 
           Compress-Archive `
@@ -414,6 +415,10 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "8.0.x"
+
+      - name: Check packaged user folders and installer
+        shell: pwsh
+        run: dotnet run --project scripts/InstallerTests -- "${{ steps.package.outputs.archive_path }}"
 
       - name: Publish installer
         id: installer

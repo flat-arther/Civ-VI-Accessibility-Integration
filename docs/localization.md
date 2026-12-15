@@ -195,41 +195,30 @@ is already registered for all 12 languages) in three blocks:
 
 ## Unofficial language registration (Czech `cs_CZ`)
 
-The mod loads Czech strings through the usual text actions. Front-end
-`UpdateDatabase` targets the configuration database, which has no `Languages`
-table. Moving the SQL to `UpdateText` loaded it too late for the display list.
-The player confirmed that registration during game startup works.
+The player confirmed that Civ VI reads `Text/LocalizationDatabase_Data.sql`
+from the user folder on startup. The mod's `UpdateText` actions ran too late
+for the display language list even at load order -100. Keep registration
+outside the mod and its modinfo.
 
-With the game closed, **Register unofficial languages** (Alt+R) in the installer
-adds a marked block to `Base/Assets/Text/LocalizationDatabase_Data.sql` in the
-selected installation. The installer keeps a first-use `.cai-backup` and skips
-an identical block. **Uninstall** removes only that block, preserving subsequent
-edits outside it. A third-party Czech registration stays untouched. Modified or
-incomplete CAI blocks require manual review.
+The release ZIP places the [registration SQL](../Text/LocalizationDatabase_Data.sql)
+beside `Mods` in its own `Text` folder. Both go into the platform's Documents
+game folder. Only the native runtime goes into the game installation.
+The installer reads the SQL from the ZIP, skips an existing Czech registration
+and records its own addition and path in the install manifest. Updates replace
+the exact recorded text in place. Uninstall removes it only if unchanged.
 
-During packaging, `scripts/Add-ManualLanguages.ps1` combines the original PC
-language rows in `installer/Core/LocalizationDatabase_Base.sql` with the installer's
-marked Czech block. The release ZIP keeps `Optional/Czech/LocalizationDatabase_Data.sql`
-outside `Base` so ordinary manual installations leave the language list alone.
-When game data changes, compare the baseline with the unmodified game file
-and verify the generated SQL against the current localization schema.
-
-Run `dotnet run --project scripts/InstallerTests` from the repository root for
-temporary-file tests. To check in game, restart after registration, select
-Čeština under Display Language and check Czech speech and English fallback.
-Switch back to a built-in language before uninstalling and check that the
-entry disappears on restart.
+Run `dotnet run --project scripts/InstallerTests` for temporary Steam and Epic
+folder tests. Append `-- path/to/release.zip` to check the actual archive as
+the release workflow does. In game, select Čeština under Display Language
+and check Czech speech and English fallback.
 
 Because Civ VI ships no base `cs_CZ` rows in `LocalizedText`, `src/Text/cs_CZ/hotkey_symbol_names.sql`
 and `src/Text/cs_CZ/tutorial_advisor_text_CAI.sql` use `INSERT OR REPLACE INTO LocalizedText`
 instead of `UPDATE` so all 116 strings are inserted even without a separate
 `cs_CZ` base-game pack.
 
-The embedded `installer/Core/languages.sql` follows `pl_PL` structurally, sets Czech's 3-form
-plural rule (`PluralRule = 9`: `1?`, `2?`, `other?`), uses `en_US` as the
-fallback language (`LanguagePriorities`: `cs_CZ` at 100, `en_US` at 50) and
-default audio language (`English(US)`), and uses `Civ6_FontStyles_EFIGS.xml`
-with `MinionPro-Medium.otf`.
+Czech uses plural rule 9, priority 100, English fallback priority 90,
+English audio and the EFIGS font stylesheet with MinionPro-Medium.otf.
 
 ## Locale
 

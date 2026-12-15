@@ -1,3 +1,4 @@
+﻿using System.IO.Compression;
 using CivVIAccessInstaller.Core;
 
 static void Check(bool ok, string message)
@@ -5,55 +6,57 @@ static void Check(bool ok, string message)
     if (!ok) throw new Exception(message);
 }
 
-var root = Directory.CreateTempSubdirectory("CAI-languages-");
+var root = Directory.CreateTempSubdirectory("CAI-package-");
 try
 {
-    var binary = root.CreateSubdirectory("Base/Binaries/Win64Steam");
-    File.WriteAllText(Path.Combine(binary.FullName, "CivilizationVI.exe"), "");
-    var layout = new GameLayout(root.FullName);
-    var text = root.CreateSubdirectory("Base/Assets/Text");
-    var path = Path.Combine(text.FullName, "LocalizationDatabase_Data.sql");
-    var backup = path + ".cai-backup";
-    const string sql = "INSERT INTO \"Languages\" VALUES('en_US','English',null,2,1);";
-    UnofficialLanguages.Unregister(layout);
-    foreach (var original in new[] { sql, "\uFEFF" + sql + "\r\n", sql + "\n-- Français\n" })
+    var sql = UserText.ReadPackage(AppContext.BaseDirectory);
+    Check(sql.Contains("Čeština") && sql.Contains("'cs_CZ','en_US',90"), "Invalid Czech registration");
+    if (args.Length > 0)
     {
+        var extracted = Path.Combine(root.FullName, "release");
+        ZipFile.ExtractToDirectory(args[0], extracted);
+        Check(UserText.ReadPackage(extracted) == sql, "Packaged language SQL differs");
+        Check(File.Exists(Path.Combine(extracted, "Mods", GameLayout.ModFolderName, "CivViAccess.modinfo")), "Missing mod");
+        Check(File.Exists(Path.Combine(extracted, "Base", "Binaries", "Win64Steam", "LightFX.dll")), "Missing runtime");
+        Check(!Directory.Exists(Path.Combine(extracted, "Optional")), "Obsolete optional payload");
+    }
+
+    foreach (var epic in new[] { false, true })
+    {
+        var game = root.CreateSubdirectory(epic ? "Epic" : "Steam");
+        var binary = game.CreateSubdirectory(epic ? "Base/Binaries/Win64EOS" : "Base/Binaries/Win64Steam");
+        File.WriteAllText(Path.Combine(binary.FullName, "CivilizationVI.exe"), "");
+        var documents = root.CreateSubdirectory("OneDrive/Documents").FullName;
+        var layout = new GameLayout(game.FullName, documents);
+        var user = Path.Combine(documents, "My Games", "Sid Meier's Civilization VI" + (epic ? " (Epic)" : ""));
+        Check(layout.ModDirectory == Path.Combine(user, "Mods", GameLayout.ModFolderName), "Wrong Mods path");
+        var path = layout.LanguagePath;
+        Check(path == Path.Combine(user, "Text", GameLayout.LanguageFile), "Wrong Text path");
+        var owned = UserText.Install(path, sql, null);
+        Check(File.ReadAllText(path) == sql, "Fresh install failed");
+        owned = UserText.Install(path, sql, owned);
+        Check(File.ReadAllText(path) == sql, "Duplicate registration");
+        UserText.Remove(path, owned);
+        Check(!File.Exists(path), "Owned file remained");
+
+        const string original = "\uFEFF-- Français\r\n-- Existing translation";
         File.WriteAllText(path, original);
-        var bytes = File.ReadAllBytes(path);
-        Check(UnofficialLanguages.Register(layout), "First registration failed");
-        Check(File.ReadAllBytes(backup).SequenceEqual(bytes), "Backup differs");
-        var registered = File.ReadAllBytes(path);
-        Check(File.ReadAllText(path).Contains("Čeština"), "Missing Czech label");
-        Check(!UnofficialLanguages.Register(layout), "Repeated registration changed the file");
-        Check(registered.SequenceEqual(File.ReadAllBytes(path)), "Registration duplicated");
-        UnofficialLanguages.Unregister(layout);
-        Check(bytes.SequenceEqual(File.ReadAllBytes(path)), "Uninstall changed original bytes");
-        UnofficialLanguages.Register(layout);
-        File.AppendAllText(path, "\n-- later edit");
-        UnofficialLanguages.Unregister(layout);
-        Check(File.ReadAllText(path).EndsWith("-- later edit"), "Later edit lost");
-        File.Delete(backup);
-    }
+        var before = File.ReadAllBytes(path);
+        owned = UserText.Install(path, sql, null);
+        Check(File.ReadAllText(path).Contains(sql), "Missing appended SQL");
+        File.AppendAllText(path, "\r\n-- Later change");
+        owned = UserText.Install(path, sql + "-- Updated\n", owned);
+        Check(File.ReadAllText(path).Contains("-- Updated"), "Update failed");
+        UserText.Remove(path, owned);
+        Check(File.ReadAllBytes(path).SequenceEqual(before.Concat("\r\n-- Later change"u8.ToArray())), "Other SQL changed");
 
-    foreach (var conflict in new[] { "-- other cs_CZ", "-- BEGIN CAI cs_CZ registration", "-- END CAI cs_CZ registration" })
-    {
-        File.WriteAllText(path, sql + "\n" + conflict);
-        try { UnofficialLanguages.Register(layout); throw new Exception("Accepted conflict"); }
-        catch (InvalidDataException) { }
-        try { UnofficialLanguages.Unregister(layout); }
-        catch (InvalidDataException) when (!conflict.Contains("other")) { }
-        Check(File.ReadAllText(path) == sql + "\n" + conflict, "Changed conflicting file");
+        File.WriteAllText(path, sql);
+        Check(UserText.Install(path, sql, null) == null, "Claimed a manual installation");
+        File.WriteAllText(path, sql.Replace("Čeština", "Custom"));
+        UserText.Remove(path, sql);
+        Check(File.ReadAllText(path).Contains("Custom"), "Edited registration lost");
     }
-
-    if (args.Length == 1)
-    {
-        File.Copy(args[0], path, true);
-        Check(!UnofficialLanguages.Register(layout), "Existing test block unrecognized");
-        UnofficialLanguages.Unregister(layout);
-        Check(File.ReadAllBytes(path).SequenceEqual(File.ReadAllBytes(args[0] + ".cai-backup")),
-            "Test installation did not match original backup");
-    }
-    Console.WriteLine("Unofficial language registration checks passed.");
+    Console.WriteLine("Steam and Epic user folder checks passed.");
 }
 finally
 {

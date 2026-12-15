@@ -7,7 +7,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../installer/Core/GameLayout.cs" />
-    <Compile Include="../../installer/Core/UnofficialLanguages.cs" />
-    <EmbeddedResource Include="../../installer/Core/languages.sql" LogicalName="languages.sql" />
+    <Compile Include="../../installer/Core/UserText.cs" />
+    <None Include="../../Text/LocalizationDatabase_Data.sql" Link="Text/LocalizationDatabase_Data.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
