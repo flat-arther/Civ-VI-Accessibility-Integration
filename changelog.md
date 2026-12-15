@@ -2,6 +2,7 @@
 
 ### Added
 
+- Added a main menu warning when an unofficial translation appears to replace English text. It explains how to select a matching display language for the mod and includes a “Do not show this again” checkbox.
 - Added emblem and background color descriptions to player color choices in Advanced Setup and the multiplayer lobby.
 - Added English audio descriptions to opening, tutorial, victory and defeat cinematics
 - Added a Czech localization.

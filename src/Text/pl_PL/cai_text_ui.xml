@@ -289,6 +289,12 @@
     </Replace>
 
     <!-- Main menu -->
+    <Replace Tag="LOC_CAI_LANGUAGE_WARNING_TITLE" Language="pl_PL">
+      <Text>Nieoficjalne tłumaczenie</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_LANGUAGE_WARNING" Language="pl_PL">
+      <Text>Wygląda na to, że używasz nieoficjalnego tłumaczenia, które zastępuje angielski tekst gry. Aby używać tego samego języka w modyfikacji ułatwiającej dostęp, otwórz {1_Options} i przejdź do karty {2_Language}. W sekcji {3_Display} wybierz swój język, jeśli jest na liście.</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_UPDATE_AVAILABLE_TITLE" Language="pl_PL">
       <Text>Aktualizacja moda ułatwień dostępu</Text>
     </Replace>

@@ -2,6 +2,12 @@
 
 ## 2026-12-15
 
+### Main menu language warning
+
+Added a dismissible warning when the English locale has at least two changed menu labels. The instructions use live option names. Confirming the checkbox saves the preference in the mod configuration.
+
+Full repository verification passed, including 230 UI layering assertions. The tests simulate replacement text and saved preferences. In-game speech and persistence still need player confirmation.
+
 ### Manual installation instructions
 
 Checked the README against the release workflow and separated the Steam and Epic runtime instructions from the shared user-folder steps. The unofficial languages section now explains registration for all supported languages, lists Czech with its translation link and omits uninstall instructions.

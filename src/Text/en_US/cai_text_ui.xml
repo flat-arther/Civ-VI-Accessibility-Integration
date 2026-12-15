@@ -289,6 +289,12 @@
     </Row>
 
     <!-- Main menu -->
+    <Row Tag="LOC_CAI_LANGUAGE_WARNING_TITLE" Language="en_US">
+      <Text>Unofficial translation</Text>
+    </Row>
+    <Row Tag="LOC_CAI_LANGUAGE_WARNING" Language="en_US">
+      <Text>You appear to be using an unofficial translation that replaces the game’s English text. To use the same language for the accessibility mod, open {1_Options}, go to the {2_Language} tab and look for your language under {3_Display}. Select it if it’s listed.</Text>
+    </Row>
     <Row Tag="LOC_CAI_UPDATE_AVAILABLE_TITLE" Language="en_US">
       <Text>Accessibility Mod Update</Text>
     </Row>

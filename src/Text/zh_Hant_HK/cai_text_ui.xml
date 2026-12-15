@@ -289,6 +289,12 @@
     </Replace>
 
     <!-- Main menu -->
+    <Replace Tag="LOC_CAI_LANGUAGE_WARNING_TITLE" Language="zh_Hant_HK">
+      <Text>非官方翻譯</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_LANGUAGE_WARNING" Language="zh_Hant_HK">
+      <Text>你似乎正在使用取代遊戲英文文字的非官方翻譯。若要讓無障礙模組使用相同的語言，請開啟「{1_Options}」，前往「{2_Language}」分頁。如果「{3_Display}」清單中有你的語言，請選取該語言。</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_UPDATE_AVAILABLE_TITLE" Language="zh_Hant_HK">
       <Text>無障礙模組更新</Text>
     </Replace>

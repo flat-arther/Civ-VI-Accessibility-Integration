@@ -289,6 +289,12 @@
     </Replace>
 
     <!-- Main menu -->
+    <Replace Tag="LOC_CAI_LANGUAGE_WARNING_TITLE" Language="ru_RU">
+      <Text>Неофициальный перевод</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_LANGUAGE_WARNING" Language="ru_RU">
+      <Text>Похоже, вы используете неофициальный перевод, который заменяет английский текст игры. Чтобы выбрать тот же язык для мода специальных возможностей, откройте {1_Options} и перейдите на вкладку {2_Language}. Выберите свой язык в разделе {3_Display}, если он есть в списке.</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_UPDATE_AVAILABLE_TITLE" Language="ru_RU">
       <Text>Обновление мода доступности</Text>
     </Replace>

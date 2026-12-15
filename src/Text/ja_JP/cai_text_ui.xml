@@ -289,6 +289,12 @@
     </Replace>
 
     <!-- Main menu -->
+    <Replace Tag="LOC_CAI_LANGUAGE_WARNING_TITLE" Language="ja_JP">
+      <Text>非公式の翻訳</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_LANGUAGE_WARNING" Language="ja_JP">
+      <Text>ゲームの英語テキストを置き換える非公式の翻訳を使用しているようです。アクセシビリティMODでも同じ言語を使用するには、「{1_Options}」の「{2_Language}」タブを開き、「{3_Display}」の一覧にその言語があれば選択してください。</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_UPDATE_AVAILABLE_TITLE" Language="ja_JP">
       <Text>アクセシビリティMODの更新</Text>
     </Replace>

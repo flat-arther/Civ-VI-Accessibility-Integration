@@ -289,6 +289,12 @@
     </Replace>
 
     <!-- Main menu -->
+    <Replace Tag="LOC_CAI_LANGUAGE_WARNING_TITLE" Language="cs_CZ">
+      <Text>Neoficiální překlad</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_LANGUAGE_WARNING" Language="cs_CZ">
+      <Text>Zdá se, že používáte neoficiální překlad, který nahrazuje anglické texty hry. Chcete-li stejný jazyk používat i v modu zpřístupnění, otevřete {1_Options}, přejděte na kartu {2_Language} a v nabídce {3_Display} vyberte svůj jazyk, pokud je k dispozici.</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_UPDATE_AVAILABLE_TITLE" Language="cs_CZ">
       <Text>Aktualizace modu zpřístupnění</Text>
     </Replace>

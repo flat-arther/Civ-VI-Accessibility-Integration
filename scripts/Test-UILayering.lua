@@ -856,6 +856,57 @@ do
     local menuPath = "src/UI/frontEnd/MainMenu.lua"
     file = assert(io.open(menuPath, "rb"))
     local menuSource = file:read("a"):gsub("\r\n", "\n"); file:close()
+    local warningSource = assert(menuSource:match("(local languageWarningShown.-)\n%-%- Vanilla highlight reuse"))
+    local labels = {
+        LOC_SINGLE_PLAYER = "Single Player", LOC_MAIN_MENU_OPTIONS = "Game Options",
+        LOC_MAIN_MENU_ADDITIONAL_CONTENT = "Additional Content", LOC_MAIN_MENU_EXIT_TO_DESKTOP = "Exit to Desktop",
+    }
+    local language, hidden = "en_US", false
+    local menuManager = mgr:New()
+    CAI.UIManager = menuManager
+    Harness.Run("src/UI/uiManager/helpers/CAIWidgetHelpers_DialogBuilder.lua")
+    CAIWidgetHelpers_DialogBuilder.Install(menuManager)
+    local warningEnv = setmetatable({
+        mgr = menuManager,
+        Locale = {
+            GetCurrentLanguage = function() return { Type = language } end,
+            Lookup = function(tag) return labels[tag] or tag end,
+        },
+        CAISettings = {
+            ReadConfigBool = function() return hidden end,
+            WriteConfigBool = function(_, _, value) hidden = value end,
+        },
+    }, { __index = _G })
+    local newMenu = assert(load(warningSource .. " return ShowLanguageWarning", "@" .. menuPath, "t", warningEnv))
+    local show = newMenu()
+    show()
+    check(not menuManager:GetTop(), "original English needs no warning")
+    labels.LOC_SINGLE_PLAYER = "Hra jednoho hráče"
+    labels.LOC_MAIN_MENU_OPTIONS = nil
+    show()
+    check(not menuManager:GetTop(), "one edit and one missing tag are insufficient")
+    labels.LOC_MAIN_MENU_OPTIONS = "Možnosti hry"
+    language = "cs_CZ"
+    show()
+    check(not menuManager:GetTop(), "registered display languages skip the warning")
+    language = "en_US"
+    show()
+    local warning = assert(menuManager:GetTop())
+    show()
+    check(menuManager:GetTop() == warning, "menu rebuild keeps the same warning")
+    menuManager:GetWidgetById("CAIHideLanguageWarning", true):Toggle()
+    check(menuManager:HandleInput(Harness.Key(Keys.VK_ESCAPE)), "Escape dismisses the warning")
+    show()
+    check(not hidden and not menuManager:GetTop(), "dismissal skips this menu without saving")
+    newMenu()()
+    menuManager:GetWidgetById("CAILanguageOK", true):Emit("activate")
+    check(not hidden and not menuManager:GetTop(), "unchecked OK closes without saving")
+    newMenu()()
+    menuManager:GetWidgetById("CAIHideLanguageWarning", true):Toggle()
+    menuManager:GetWidgetById("CAILanguageOK", true):Emit("activate")
+    newMenu()()
+    check(hidden and not menuManager:GetTop(), "checked OK suppresses future warnings")
+
     local shutdownSource = assert(menuSource:match("(OnShutdown = WrapFunc%(OnShutdown, function%(orig, %.%.%.%)\n.-\nend%))"))
     local menuEnv = setmetatable({ mgr = mgr, OnShutdown = noop }, { __index = _G })
     assert(load(shutdownSource, "@" .. menuPath, "t", menuEnv))()

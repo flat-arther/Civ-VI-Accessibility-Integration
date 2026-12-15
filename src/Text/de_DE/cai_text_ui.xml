@@ -289,6 +289,12 @@
     </Replace>
 
     <!-- Main menu -->
+    <Replace Tag="LOC_CAI_LANGUAGE_WARNING_TITLE" Language="de_DE">
+      <Text>Inoffizielle Übersetzung</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_LANGUAGE_WARNING" Language="de_DE">
+      <Text>Du verwendest offenbar eine inoffizielle Übersetzung, die den englischen Spieltext ersetzt. Um dieselbe Sprache für die Barrierefreiheitsmod zu verwenden, öffne {1_Options} und wechsle zum Reiter {2_Language}. Wähle unter {3_Display} deine Sprache aus, falls sie aufgeführt ist.</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_UPDATE_AVAILABLE_TITLE" Language="de_DE">
       <Text>Update der Barrierefreiheits-Mod</Text>
     </Replace>

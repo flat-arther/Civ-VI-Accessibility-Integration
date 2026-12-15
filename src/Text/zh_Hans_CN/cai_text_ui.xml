@@ -289,6 +289,12 @@
     </Replace>
 
     <!-- 主菜单 -->
+    <Replace Tag="LOC_CAI_LANGUAGE_WARNING_TITLE" Language="zh_Hans_CN">
+      <Text>非官方翻译</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_LANGUAGE_WARNING" Language="zh_Hans_CN">
+      <Text>你似乎正在使用替换游戏英文文本的非官方翻译。要让无障碍模组使用相同的语言，请打开“{1_Options}”，进入“{2_Language}”选项卡。如果“{3_Display}”列表中有你的语言，请选择它。</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_UPDATE_AVAILABLE_TITLE" Language="zh_Hans_CN">
       <Text>无障碍模组更新</Text>
     </Replace>

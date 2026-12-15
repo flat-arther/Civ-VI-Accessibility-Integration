@@ -2,6 +2,14 @@
 
 [Documentation index](index.md)
 
+## Unofficial translation warning
+
+When the display locale is `en_US`, Main Menu compares four live labels with the original English wording for Single Player, Game Options, Additional Content and Exit to Desktop. Two or more differences suggest an unofficial translation. Missing tags, empty strings and capitalization changes do not count. A partial translation can go undetected, and other mods that rename several items can trigger the warning.
+
+The dialog uses the game's own names for Game Options, the Language Options tab and Display Language. Tab to Do not show this again, press Space to toggle it, then choose OK to save the preference in `MainMenu.HideLanguageWarning`. Escape leaves the preference unchanged. The warning appears at most once per Main Menu context.
+
+[Test-UILayering.lua](../scripts/Test-UILayering.lua) covers detection, menu rebuilds, dismissal and persistence with a simulated config store. In game, check speech with a replacement translation, including when the tutorial or update dialog is pending. Restart with and without the checkbox selected, then verify that selecting a registered language stops the warning.
+
 ## Exit confirmation
 
 The main menu's Exit to Desktop confirmation interrupts current speech. FrontEndPopup wraps OnUserRequestClose before Initialize registers the event, matching the in-game top options menu's call to CAI.Silence(). The accessible input handler is installed after native initialization.

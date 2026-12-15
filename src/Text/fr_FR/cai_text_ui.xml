@@ -289,6 +289,12 @@
     </Replace>
 
     <!-- Main menu -->
+    <Replace Tag="LOC_CAI_LANGUAGE_WARNING_TITLE" Language="fr_FR">
+      <Text>Traduction non officielle</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_LANGUAGE_WARNING" Language="fr_FR">
+      <Text>Vous semblez utiliser une traduction non officielle qui remplace le texte anglais du jeu. Pour utiliser la même langue dans le mod d’accessibilité, ouvrez {1_Options}, puis l’onglet {2_Language}. Sélectionnez votre langue dans {3_Display} si elle figure dans la liste.</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_UPDATE_AVAILABLE_TITLE" Language="fr_FR">
       <Text>Mise à jour du mod d'accessibilité</Text>
     </Replace>

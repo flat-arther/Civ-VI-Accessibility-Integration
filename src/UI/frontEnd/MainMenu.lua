@@ -1989,6 +1989,63 @@ local function ShowCAIUpdateDialog()
 		end
 end
 
+local languageWarningShown = false
+local function ShowLanguageWarning()
+    if languageWarningShown then return end
+    local language = Locale.GetCurrentLanguage()
+    if not language or language.Type ~= "en_US" then return end
+    if CAISettings.ReadConfigBool("MainMenu", "HideLanguageWarning") then return end
+
+    -- Community packs can replace English text without changing the locale.
+    -- Ignore unresolved tags and isolated edits to a single menu option.
+    local changed = 0
+    for tag, english in pairs({
+        LOC_SINGLE_PLAYER = "Single Player",
+        LOC_MAIN_MENU_OPTIONS = "Game Options",
+        LOC_MAIN_MENU_ADDITIONAL_CONTENT = "Additional Content",
+        LOC_MAIN_MENU_EXIT_TO_DESKTOP = "Exit to Desktop",
+    }) do
+        local label = Locale.Lookup(tag)
+        if label and label ~= "" and label ~= tag and label:lower() ~= english:lower() then
+            changed = changed + 1
+        end
+    end
+    if changed < 2 then return end
+
+    local message = mgr:CreateWidget("CAILanguageMessage", "StaticText", {
+        Label = function()
+            local display = Locale.Lookup("LOC_OPTIONS_DISPLAY_LANGUAGE"):gsub(":%s*$", "")
+            return Locale.Lookup("LOC_CAI_LANGUAGE_WARNING", Locale.Lookup("LOC_MAIN_MENU_OPTIONS"),
+                Locale.Lookup("LOC_OPTIONS_LANGUAGE_OPTIONS"), display)
+        end,
+    })
+    local hide = mgr:CreateWidget("CAIHideLanguageWarning", "Checkbox", {
+        Label = function() return Locale.Lookup("LOC_DO_NOT_REMIND") end,
+    })
+    local ok = mgr:CreateWidget("CAILanguageOK", "Button", {
+        Label = function() return Locale.Lookup("LOC_OK_BUTTON") end,
+    })
+    local dialog = mgr.WidgetHelpers.MakeGeneralDialog(function()
+        return Locale.Lookup("LOC_CAI_LANGUAGE_WARNING_TITLE")
+    end, { ok }, { message, hide })
+    if not dialog then return end
+    local function close()
+        mgr:RemoveFromStack(dialog:GetId())
+    end
+    ok:On("activate", function()
+        if hide:IsChecked() then CAISettings.WriteConfigBool("MainMenu", "HideLanguageWarning", true) end
+        close()
+    end)
+    dialog:On("dismiss", close)
+    dialog:AddInputBinding({
+        Key = Keys.VK_ESCAPE,
+        Description = "LOC_CAI_KB_CLOSE",
+        Action = function() close(); return true end,
+    })
+    languageWarningShown = true
+    mgr:Push(dialog)
+end
+
 -- Vanilla highlight reuse: mirrors the select/deselect visual vanilla runs in
 -- ToggleOption/DeselectOption so the sighted-mirror UI tracks the focused row.
 -- A root option layers two labels (ButtonLabel at rest, SelectedLabel in the
@@ -2203,6 +2260,7 @@ BuildMenu = WrapFunc(BuildMenu, function(orig, menuOptions)
 		if isUpdateAvailable then
 			ShowCAIUpdateDialog()
 		end
+    ShowLanguageWarning()
 end)
 
 -- ToggleOption is vanilla's single entry point for selecting/deselecting a
