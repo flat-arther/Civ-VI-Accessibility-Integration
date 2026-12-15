@@ -10,7 +10,6 @@
     <CompatibleVersions>2.0</CompatibleVersions>
   </Properties>
   <Files>
-    <File>Text/languages.sql</File>
     <File>Gameplay/CAIPillageRewards.lua</File>
     <File>UI/shared/CAIModSupport.lua</File>
     <File>UI/shared/CAIControl.lua</File>
@@ -480,12 +479,6 @@
   </ActionCriteria>
   <!-- FRONTEND -->
   <FrontEndActions>
-    <UpdateText id="CAI_Languages_FrontEnd">
-      <Properties>
-        <LoadOrder>-100</LoadOrder>
-      </Properties>
-      <File>Text/languages.sql</File>
-    </UpdateText>
     <UpdateText id="CAI_LOC_FrontEnd">
       <File>Text/en_US/cai_text_ui.xml</File>
       <File>Text/en_US/AccessibilityPediaText_CAI.xml</File>
@@ -717,12 +710,6 @@
   </FrontEndActions>
 
   <InGameActions>
-    <UpdateText id="CAI_Languages_InGame">
-      <Properties>
-        <LoadOrder>-100</LoadOrder>
-      </Properties>
-      <File>Text/languages.sql</File>
-    </UpdateText>
     <AddGameplayScripts id="CAI_PillageRewards">
       <File>Gameplay/CAIPillageRewards.lua</File>
     </AddGameplayScripts>

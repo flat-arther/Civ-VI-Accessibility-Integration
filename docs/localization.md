@@ -195,14 +195,10 @@ is already registered for all 12 languages) in three blocks:
 
 ## Unofficial language registration (Czech `cs_CZ`)
 
-Front-end and in-game `UpdateText` actions load `src/Text/languages.sql` at
-order `-100` before the mod's strings. The SQL fills missing Czech settings
-and preserves existing rows. Front-end `UpdateDatabase` targets the configuration
-database, which has no `Languages` table.
-
-Earlier testing found that `UpdateText` ran after the game built its display
-language list. The effect of order `-100` on that list still needs an in-game
-check. The player confirmed that registration during game startup works.
+The mod loads Czech strings through the usual text actions. Front-end
+`UpdateDatabase` targets the configuration database, which has no `Languages`
+table. Moving the SQL to `UpdateText` loaded it too late for the display list.
+The player confirmed that registration during game startup works.
 
 With the game closed, **Register unofficial languages** (Alt+R) in the installer
 adds a marked block to `Base/Assets/Text/LocalizationDatabase_Data.sql` in the

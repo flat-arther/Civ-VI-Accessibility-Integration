@@ -4,7 +4,7 @@
 
 - Added emblem and background color descriptions to player color choices in Advanced Setup and the multiplayer lobby.
 - Added English audio descriptions to opening, tutorial, victory and defeat cinematics
-- Added Czech translations and automatic Czech registration in the mod's localization databases. If Čeština is missing from the display language list, use **Register unofficial languages** in the installer or the optional Czech file in the release ZIP. **Uninstall** removes the installer's registration.
+- Added Czech translations and a **Register unofficial languages** button in the installer. **Uninstall** removes the Czech registration. The release ZIP includes an optional Czech language file for manual installation.
 - The mod is now fully localized.
 - Added a city management tutorial covering the World Scanner, buying and swapping tiles, locking citizens and assigning specialists.
 - You can now request pause in a multiplayer game (control shift P by default). The online pause dialog shows who paused and lets you request or cancel your own pause. Can't believe I kept forgetting about this one. 
