@@ -82,6 +82,7 @@ add_library(cai SHARED
   speechRouter.cpp
   audio.cpp
   speech.mm
+  keyboard.mm
   platform.mm
 )
 set_target_properties(cai PROPERTIES OUTPUT_NAME cai)
@@ -98,10 +99,11 @@ target_compile_options(cai PRIVATE
 target_link_options(cai PRIVATE
   "LINKER:-force_load,${PRISM_STATIC_LIB}"
 )
-# IOKit: Prism's power notifier.
+# IOKit: Prism's power notifier. Carbon: the keyboard input source check.
 target_link_libraries(cai PRIVATE
   miniaudio
   "-framework AppKit" "-framework Foundation" "-framework AVFoundation" "-framework IOKit"
+  "-framework Carbon"
 )
 
 # --- steam_launch: native launcher for the Steam launch option ---------------

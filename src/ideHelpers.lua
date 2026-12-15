@@ -86,6 +86,15 @@ function CAI.GetTime() end
 ---@param value string
 function CAI.SetConfigValue(section, key, value) end
 
+---Mac build only. The next character typed into the game window and the
+---GetMonotonicTime() reading at its key-down, or nil when none is queued.
+---The Mac native layer cannot call into Lua, so it queues typed characters
+---and UIScreenManager:PollCharInput drains them; on Windows the registered
+---handler is called directly and this function does not exist.
+---@return string|nil char
+---@return number|nil time
+function CAI.PollCharInput() end
+
 ---@param filePath string
 ---@return SoundHandle|nil
 function CAI.LoadSound(filePath) end
@@ -1684,8 +1693,17 @@ function UIScreenManager:CancelEnterKeyOwnershipOutsidePath(path) end
 function UIScreenManager:HandleInput(input) end
 
 ---@param char string
+---@param time? number Mac: GetMonotonicTime() reading at the character's key-down.
 ---@return boolean
-function UIScreenManager:HandleCharInput(char) end
+function UIScreenManager:HandleCharInput(char, time) end
+
+---Mac: record the moment a screen or text field takes focus; queued
+---characters typed before it are dropped. No-op on Windows.
+function UIScreenManager:MarkCharInputBarrier() end
+
+---Mac: drain the native typed-character queue into HandleCharInput. No-op on
+---Windows.
+function UIScreenManager:PollCharInput() end
 
 ---@return boolean -- true when the accessibility mod is active (not suspended)
 function UIScreenManager:IsCAIActive() end

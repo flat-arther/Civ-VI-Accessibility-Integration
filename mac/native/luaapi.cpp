@@ -80,6 +80,24 @@ int l_SetConfigValue(lua_State* L) {
     hks::PushBoolean(L, ok);
     return 1;
 }
+// --- Typed characters (keyboard.mm) ------------------------------------------
+// True while an input method holds marked text in the game window, sampled by
+// the key monitor around each key.
+int l_IsImeComposing(lua_State* L) { hks::PushBoolean(L, KeyboardIsComposing()); return 1; }
+// The native layer cannot call into Lua, so the handler function is not
+// stored: registering turns the character queue on, and Lua drains it
+// through PollCharInput.
+int l_RegisterGlobalCharInputHandler(lua_State* L) { CharInputEnable(true); return 0; }
+int l_UnregisterGlobalCharInputHandler(lua_State* L) { CharInputEnable(false); return 0; }
+// The next typed character and the CAI.GetTime() reading at its key-down, or nil.
+int l_PollCharInput(lua_State* L) {
+    std::string s;
+    double time = 0;
+    if (!CharInputPoll(s, time)) { hks::PushNil(L); return 1; }
+    hks::PushString(L, s);
+    hks::PushNumber(L, time);
+    return 2;
+}
 // --- Misc -------------------------------------------------------------------
 int l_ResetInputBindings(lua_State* L) {
     std::string p = PlatformUserDataDir() + "/Firaxis Games/Sid Meier's Civilization VI/InputSettings.json";
@@ -175,6 +193,10 @@ const Entry kApi[] = {
     { "GetConfigValue", l_GetConfigValue },
     { "SetConfigValue", l_SetConfigValue },
     { "IsGameWindowFocused", l_IsGameWindowFocused },
+    { "IsImeComposing", l_IsImeComposing },
+    { "RegisterGlobalCharInputHandler", l_RegisterGlobalCharInputHandler },
+    { "UnregisterGlobalCharInputHandler", l_UnregisterGlobalCharInputHandler },
+    { "PollCharInput", l_PollCharInput },
     { "Output", l_Output }, { "Speak", l_Speak }, { "Braille", l_Braille }, { "Silence", l_Silence },
     { "PreferSapi", l_PreferSapi }, { "DetectScreenReader", l_DetectScreenReader },
     { "IsSpeaking", l_IsSpeaking }, { "IsLoaded", l_IsLoaded },

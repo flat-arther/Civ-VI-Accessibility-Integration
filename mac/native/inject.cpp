@@ -46,6 +46,7 @@ void CaiInject(lua_State* L) {
     hks::Top(L) = saved;
     g_injected = true;
     Log("inject: ExposedMembers.CAI installed from L=%p globals=%p", (void*)L, (void*)globals.v);
+    KeyboardInstall();
     // The first safe moment for network activity: well past the dylib
     // constructor, on an ordinary game thread.
     PlatformStartUpdateCheck();

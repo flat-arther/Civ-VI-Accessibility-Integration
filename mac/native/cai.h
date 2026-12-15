@@ -39,6 +39,19 @@ void PlatformBundleVersion(std::string& shortVersion, std::string& build);
 void PlatformStartUpdateCheck();
 std::string PlatformLatestVersion();
 
+// ---- keyboard.mm --------------------------------------------------------------
+// Install the NSEvent monitor that stops the system voice on every key press
+// and queues typed characters. Once per process; safe from any thread.
+void KeyboardInstall();
+// Whether typed characters are queued for CharInputPoll.
+void CharInputEnable(bool enable);
+// Next typed character and the steady-clock time (seconds, the clock of
+// CAI.GetTime()) at which its key went down.
+bool CharInputPoll(std::string& out, double& time);
+// True while an input method (not a keyboard layout's dead key) holds
+// uncommitted (marked) text in the game window.
+bool KeyboardIsComposing();
+
 // ---- dyld interposing -------------------------------------------------------
 // One entry in the __DATA,__interpose section: dyld rebinds every cross-image
 // call to `original` so that it lands in `replacement`. The pair is named

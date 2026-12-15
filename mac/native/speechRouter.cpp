@@ -272,6 +272,18 @@ void Stop() {
     else if (g_backend && (g_features & PRISM_BACKEND_SUPPORTS_STOP)) (void)prism_backend_stop(g_backend);
 }
 
+bool KeyPressed(bool wait) {
+    std::unique_lock<std::mutex> lock(g_mutex, std::defer_lock);
+    if (wait) lock.lock();
+    else if (!lock.try_lock()) return false;
+    if (!g_systemVoice) return true;
+    if (wait) {
+        cai_speech_stop();
+        return true;
+    }
+    return cai_speech_try_stop();
+}
+
 bool IsSpeaking() {
     std::lock_guard<std::mutex> lock(g_mutex);
     if (g_systemVoice) return cai_speech_is_speaking();
