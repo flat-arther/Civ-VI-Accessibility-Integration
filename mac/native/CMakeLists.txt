@@ -1,6 +1,7 @@
 # CAI native layer for the macOS (Aspyr, Steam) build of Civilization VI.
-# Produces libcai.dylib, injected into Civ6_Exe_Child through
-# DYLD_INSERT_LIBRARIES. Apple Silicon only. Design and internals:
+# Produces libcai.dylib, injected into Civ6_Exe_Child by steam_launch.sh
+# through DYLD_INSERT_LIBRARIES, and steam_launch, the native launcher Steam
+# starts in front of that script. Apple Silicon only. Design and internals:
 # mac/README.md. Build from the repo: mac/dev/build.sh.
 #
 # The default preset sets CMAKE_OSX_SYSROOT to "macosx", the SDK of the
@@ -67,3 +68,10 @@ target_compile_options(cai PRIVATE
 target_link_libraries(cai PRIVATE
   "-framework AppKit" "-framework Foundation"
 )
+
+# --- steam_launch: native launcher for the Steam launch option ---------------
+# arm64-only on purpose (CMAKE_OSX_ARCHITECTURES above): Steam spawns the
+# launch command preferring x86_64, and only a binary without that slice runs
+# natively without Rosetta. See steam_launch.c.
+add_executable(steam_launch steam_launch.c)
+target_compile_options(steam_launch PRIVATE -Wall -Wextra)

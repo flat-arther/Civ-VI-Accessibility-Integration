@@ -1,13 +1,14 @@
 # macOS
 
-The `mac/` folder is the native layer of the mod for the macOS build of Civilization VI (the Aspyr port sold on Steam). On Windows the mod's Lua talks to a replacement `LightFX.dll`, built from the `extern/civ6-accessibility-lua-integration` submodule, for speech, sounds, configuration, text input and the update check. On the Mac the same Lua talks to `libcai.dylib`, built from `mac/native/`, which is injected into the game at launch. The mod's Lua is shared between the two platforms; the Mac-specific Lua paths are listed under "The Lua side" below.
+The `mac/` folder is the native layer of the mod for the macOS build of Civilization VI (the Aspyr port sold on Steam). On Windows the mod's Lua talks to a replacement `LightFX.dll`, built from the `extern/civ6-accessibility-lua-integration` submodule, for speech, sounds, configuration, text input and the update check. On the Mac the same Lua talks to `libcai.dylib`, built from `mac/native/`, which Steam loads into the game through a small launch wrapper. The mod's Lua is shared between the two platforms; the Mac-specific Lua paths are listed under "The Lua side" below.
 
-Supported: Apple Silicon, macOS 13 or later, Civilization VI 1.4.6 build 376653.178. The dylib reads the bundle version at startup and stays idle on any other build, and also if any game export it relies on is missing, so a game update degrades to "no accessibility layer" rather than a crash.
+Supported: Apple Silicon, macOS 13 or later, Civilization VI 1.4.6 build 376653.178. The dylib reads the bundle version at startup and stays idle on any other build, and also if any game export it relies on is missing, so a game update degrades to "no accessibility layer" rather than a crash. On an Intel Mac the wrapper starts the game without the mod.
 
 ## Layout
 
-- `mac/native/`: the dylib sources and the CMake build. `cai.h` declares what the units share; `entry.cpp` holds logging, the build guard and the capture of Lua errors; `handshake.cpp` captures the Lua state; `inject.cpp` creates `ExposedMembers.CAI`; `hks.h` and `hks.cpp` are the Havok Script binding; `luaapi.cpp` implements the `CAI.*` functions and the INI configuration; `platform.mm` is clipboard, window focus, paths and the release check.
-- `mac/dev/`: `build.sh`, `link.sh`, `run.sh` and `kill.sh` for development.
+- `mac/native/`: the dylib sources and the CMake build. `cai.h` declares what the units share; `entry.cpp` holds logging, the build guard and the capture of Lua errors; `handshake.cpp` captures the Lua state; `inject.cpp` creates `ExposedMembers.CAI`; `hks.h` and `hks.cpp` are the Havok Script binding; `luaapi.cpp` implements the `CAI.*` functions and the INI configuration; `platform.mm` is clipboard, window focus, paths and the release check; `steam_launch.c` is the native launcher for Steam's launch option.
+- `mac/steam_launch.sh`: the launch wrapper the native launcher runs.
+- `mac/dev/`: `build.sh`, `deploy.sh`, `link.sh`, `run.sh` and `kill.sh` for development.
 
 ## How the mod gets into the game
 
@@ -43,6 +44,20 @@ Layout of `lua_State`, offsets from the state pointer, arm64, build 1.4.6:
 
 The dylib constructor runs under dyld's lock before any static initializer of the game, so speech, audio and the release check start from the first Lua call that needs them, never in the constructor.
 
+## Steam launch
+
+The launch option is `"<path>/steam_launch" %command%`: a small arm64-only executable that runs `steam_launch.sh` next to it through `/bin/sh`. Each piece exists because a launch fails without it:
+
+- Steam on macOS does not run launch options through a shell, so `DYLD_INSERT_LIBRARIES=... %command%` makes Steam try to spawn a program of that name. A wrapper script is the only way to set the variable.
+- Steam is a universal binary and runs natively on Apple Silicon, but it spawns the launch command with the CPU preference x86_64 first, arm64 second (`posix_spawnattr_setbinpref_np` in `steamclient.dylib`). A `#!/bin/sh` script is therefore run by the x86_64 slice of `/bin/sh`, which needs Rosetta; without Rosetta the spawn fails with `EBADARCH`, and Steam's `console_log.txt` shows "Failed to spawn process" with "OS Error 0" (Steam prints `errno`, which `posix_spawn` does not set). macOS 27 removed Rosetta on upgrade, and a new Mac never has it. The kernel does not fall back to the arm64 slice of a fat binary, but a binary with only an arm64 slice takes Steam's second preference and runs natively, hence the native launcher; the shell it execs is native too. With Rosetta installed, `"<path>/steam_launch.sh" %command%` also works, with the shell translated.
+- `%command%` expands to the app bundle path, not to an executable. The wrapper resolves the executable itself.
+- The bundle's own executable, `Civ6_Exe`, is Aspyr's launcher, which spawns the real game, `Civ6_Exe_Child`. Started from a wrapper the launcher idles in its event loop and never spawns the game, so the wrapper starts the child directly, with the working directory set to `Contents/MacOS` and the `SteamAppId` and `SteamGameId` Steam already put in the environment. Steam tracks the process; the Steam overlay is not loaded this way.
+- The game is universal and `arch -arm64` starts its native slice, which the arm64-only dylib needs, whether the wrapper's shell is native (started by the launcher) or translated (script used directly under Rosetta).
+- `arch` and `sh` are protected system binaries, and dyld strips every `DYLD_` variable from their environment when they start. So the wrapper runs `arch -arm64 /bin/sh -c 'export DYLD_INSERT_LIBRARIES=...; exec game'`: the arm64 shell sets the variable itself right before it starts the game, which is entitled to receive it.
+- Steam has no macOS privacy grant for Documents, Desktop or Downloads, so a wrapper placed there never starts and the launch hangs at "CreatingProcess". The native files therefore live in `~/Library/Application Support/Sid Meier's Civilization VI/CAI/`.
+
+Whatever goes wrong, the wrapper starts the game, without the mod when the dylib is missing or the Mac is not Apple Silicon. It logs each launch to `~/Library/Logs/CAI/steam_launch.log`, keeping the previous launch as `steam_launch.log.1`.
+
 ## The Lua side
 
 Everything Mac-specific in `src/`:
@@ -54,12 +69,13 @@ Everything Mac-specific in `src/`:
 - Game: `~/Library/Application Support/Steam/steamapps/common/Sid Meier's Civilization VI/Civ6.app`, Steam app id 289070. Assets under `Contents/Assets/Base/Assets/UI/` and `Contents/Assets/DLC/`, the same layout as Windows.
 - Mods: `~/Library/Application Support/Sid Meier's Civilization VI/Sid Meier's Civilization VI/Mods/`. The game follows a symlink there, and APFS is case-insensitive by default, like Windows.
 - Game options and logs: `~/Library/Application Support/Sid Meier's Civilization VI/Firaxis Games/Sid Meier's Civilization VI/`, with `AppOptions.txt`, `UserOptions.txt`, `Mods.sqlite` and `Logs/`.
+- Native layer: `~/Library/Application Support/Sid Meier's Civilization VI/CAI/` holding `libcai.dylib`, `steam_launch` and `steam_launch.sh`.
 - Configuration: `~/Library/Application Support/Sid Meier's Civilization VI/civ6-accessibility-integration.ini`.
-- Log: `~/Library/Logs/CAI/cai_native.log`, previous run in `cai_native.log.1`.
+- Log: `~/Library/Logs/CAI/cai_native.log`, previous run in `cai_native.log.1`, wrapper log in `steam_launch.log`.
 
 ## Building and developing
 
-Requirements: Xcode or the Xcode command line tools (clang with C++17), CMake 3.24 or later and Ninja, both from Homebrew. `mac/dev/build.sh` configures with the `default` preset (Ninja, RelWithDebInfo, build tree in `mac/native/build/`, which is gitignored) and builds `libcai.dylib`, which the linker ad-hoc signs. The preset pins `CMAKE_OSX_SYSROOT` to `macosx`, the SDK of the toolchain `xcode-select` points at: with both Xcode and the command line tools installed, clang otherwise resolves the SDK on its own and can take the other toolchain's, and an SDK newer than the linker fails every link with `tapi error: malformed file ... unknown architecture` (Xcode 26.6 with the macOS 27 SDK of the command line tools). Select the toolchain that matches the running macOS, so the SDK the dylib is built against is the one the game runs on. The first configure downloads SimpleIni 4.26, pinned by URL and SHA-256 in `CMakeLists.txt`. No binary or vendored header is committed, and the build does not use the Windows submodule.
+Requirements: Xcode or the Xcode command line tools (clang with C++17), CMake 3.24 or later and Ninja, both from Homebrew. `mac/dev/build.sh` configures with the `default` preset (Ninja, RelWithDebInfo, build tree in `mac/native/build/`, which is gitignored), builds `libcai.dylib` and `steam_launch`, which the linker ad-hoc signs, and runs `mac/dev/deploy.sh` to copy the dylib, the launcher and the wrapper into the CAI folder. The preset pins `CMAKE_OSX_SYSROOT` to `macosx`, the SDK of the toolchain `xcode-select` points at: with both Xcode and the command line tools installed, clang otherwise resolves the SDK on its own and can take the other toolchain's, and an SDK newer than the linker fails every link with `tapi error: malformed file ... unknown architecture` (Xcode 26.6 with the macOS 27 SDK of the command line tools). Select the toolchain that matches the running macOS, so the SDK the dylib is built against is the one the game runs on. The first configure downloads SimpleIni 4.26, pinned by URL and SHA-256 in `CMakeLists.txt`. No binary or vendored header is committed, and the build does not use the Windows submodule.
 
 `mac/dev/link.sh` links the repo's `src/` into the Mods folder as `CivVi-Accessibility-Integration`, as on Windows; edits under `src/` are live. If the repo lives under `~/Documents`, Steam needs the Documents privacy grant in System Settings, because a Steam-launched game is attributed to Steam for privacy checks; without it mod discovery blocks on a permission prompt.
 
