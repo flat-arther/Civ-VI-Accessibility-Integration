@@ -71,14 +71,15 @@ target_link_libraries(miniaudio PUBLIC
 
 # --- libcai.dylib ------------------------------------------------------------
 # The game's Lua exports are resolved with dlsym at run time (hks.cpp), so the
-# dylib links against nothing but the system frameworks, and the linker checks
-# every remaining reference. ld64 ad-hoc signs arm64 output on its own.
+# dylib links against nothing but the system frameworks, the system SQLite and
+# the static Prism, and the linker checks every remaining reference. ld64 ad-hoc signs arm64 output on its own.
 add_library(cai SHARED
   entry.cpp
   handshake.cpp
   inject.cpp
   hks.cpp
   luaapi.cpp
+  database.cpp
   speechRouter.cpp
   audio.cpp
   speech.mm
@@ -100,11 +101,13 @@ target_link_options(cai PRIVATE
   "LINKER:-force_load,${PRISM_STATIC_LIB}"
 )
 # IOKit: Prism's power notifier. Carbon: the keyboard input source check.
-# CoreGraphics: the Command key state.
+# CoreGraphics: the Command key state. sqlite3: the system SQLite
+# (database.cpp).
 target_link_libraries(cai PRIVATE
   miniaudio
   "-framework AppKit" "-framework Foundation" "-framework AVFoundation" "-framework IOKit"
   "-framework Carbon" "-framework CoreGraphics"
+  sqlite3
 )
 
 # --- steam_launch: native launcher for the Steam launch option ---------------

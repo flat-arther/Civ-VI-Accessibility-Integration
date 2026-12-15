@@ -6,7 +6,7 @@ Supported: Apple Silicon, macOS 13 or later, Civilization VI 1.4.6 build 376653.
 
 ## Layout
 
-- `mac/native/`: the dylib sources and the CMake build. `cai.h` declares what the units share; `entry.cpp` holds logging, the build guard and the capture of Lua errors; `handshake.cpp` captures the Lua state; `inject.cpp` creates `ExposedMembers.CAI`; `hks.h` and `hks.cpp` are the Havok Script binding; `luaapi.cpp` implements the `CAI.*` functions and the INI configuration; `audio.cpp` with `miniaudio_impl.c` is the sound engine; `speechRouter.cpp` chooses what speaks, and `speech.mm` with `speech_samples.h` is the system voice; `keyboard.mm` is the key monitor and the typed-character queue; `platform.mm` is clipboard, window focus, paths and the release check; `steam_launch.c` is the native launcher for Steam's launch option.
+- `mac/native/`: the dylib sources and the CMake build. `cai.h` declares what the units share; `entry.cpp` holds logging, the build guard and the capture of Lua errors; `handshake.cpp` captures the Lua state; `inject.cpp` creates `ExposedMembers.CAI`; `hks.h` and `hks.cpp` are the Havok Script binding; `luaapi.cpp` implements the `CAI.*` functions and the INI configuration; `database.cpp` is the SQLite bridge; `audio.cpp` with `miniaudio_impl.c` is the sound engine; `speechRouter.cpp` chooses what speaks, and `speech.mm` with `speech_samples.h` is the system voice; `keyboard.mm` is the key monitor and the typed-character queue; `platform.mm` is clipboard, window focus, paths and the release check; `steam_launch.c` is the native launcher for Steam's launch option.
 - `mac/steam_launch.sh`: the launch wrapper the native launcher runs.
 - `mac/dev/`: `build.sh`, `deploy.sh`, `link.sh`, `run.sh` and `kill.sh` for development.
 
@@ -63,6 +63,10 @@ The system voice (`speech.mm`) is the voice and rate chosen under Spoken Content
 A line's audio is complete when the synthesizer's delegate reports the utterance finished or cancelled, or when a nil buffer arrives. It is not complete at the first empty buffer: AVSpeech splits a text longer than about 200 characters at sentence ends and sends an empty buffer after each piece, so ending there would drop every sentence after the first. A render that delivers nothing for 5 seconds is abandoned. Abandoned synthesizers are released on the main queue once AVSpeech can send them nothing more; releasing one elsewhere while AVSpeech was still inside its completion crashed the game. If the audio engine cannot start, lines go to AVSpeech's own queue instead, gaps included.
 
 Two stand-alone targets test this outside the game: `cmake --build --preset default --target samplestest` checks the trim and fades, and `--target speechtest` builds a driver that speaks a set of lines, interruptions and a long paragraph aloud and logs the timing (`build/speechtest --runloop`).
+
+## SQLite
+
+`CAI.OpenDatabase`, `CAI.Query` and `CAI.CloseDatabase` mirror the Windows DLL's SQLite bridge on the system `libsqlite3`, with the same return shapes: a handle, or nil and a message; a result table with the rows, the columns, `changed` and `lastInsertRowId`. The World Builder load flow uses them to add the mod to a `.Civ6Map`'s `ModDependencies`, so loading a World Builder map keeps the mod enabled. Parameters are read with `hks_obj_rawgeti`, which fills an out-parameter and allocates nothing, and array slots are written through `hks_obj_settable` with number keys.
 
 ## Keyboard and text input
 
