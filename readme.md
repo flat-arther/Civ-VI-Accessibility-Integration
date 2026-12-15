@@ -21,19 +21,19 @@ Epic Games' default installation folder is: `C:\Program Files\Epic Games\SidMeie
 
 ### Czech language support (unofficial)
 
-After installing the mod, close Civilization VI and choose one of these methods to add Czech for everyone using that game installation.
+The mod supports the unofficial Czech translation, found at https://hernipreklady.cz/seznam-prekladu/civilization-vi.
 
-**With the installer**, check the game folder, choose **Register unofficial languages** (Alt+R) and confirm.
+**With the installer**, simply choose **Register unofficial languages** and confirm.
 
-**For a manual installation**, use the optional file in the release ZIP. If another language pack has already changed this file, use the installer to preserve those changes.
+**For a manual installation**, use the optional file in the release ZIP.
 
 1. Open `Base\Assets\Text` in the Civilization VI installation folder.
 2. Back up `LocalizationDatabase_Data.sql` somewhere safe.
 3. Copy `Optional\Czech\LocalizationDatabase_Data.sql` from the ZIP into `Base\Assets\Text`, replacing the original.
 
-Start Civilization VI and select **Čeština** under Display Language. The mod provides Czech text. Other text falls back to English, and audio defaults to English.
+You can now start Civilization VI and select it under Display Language.
 
-If an update or file verification removes Czech, register it again. Before uninstalling, switch back to a built-in language and close the game. **Uninstall** removes the registration even if you keep your settings. For manual removal, restore your backup.
+If an update or file verification removes Czech, register it again. Before uninstalling, switch back to a built-in language and close the game. **Uninstall** removes the registration even if you keep your settings. For manual removal, restore your backup or run a file verification from steam.
 
 ## Supported mods
 
