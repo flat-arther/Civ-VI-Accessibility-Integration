@@ -2,6 +2,12 @@
 
 [Documentation index](index.md)
 
+## Exit confirmation
+
+The main menu's Exit to Desktop confirmation interrupts current speech. FrontEndPopup wraps OnUserRequestClose before Initialize registers the event, matching the in-game top options menu's call to CAI.Silence(). The accessible input handler is installed after native initialization.
+
+Test-UILayering.lua checks the registered exit callback, ordinary popup speech and input handler order. To verify in game, request Exit to Desktop while the menu is speaking and listen for the confirmation immediately, then cancel.
+
 ## My2K
 
 - `FiraxisLive/My2K.lua` is a front-end popup context hosted under `/FrontEnd/MainMenu/My2K`:

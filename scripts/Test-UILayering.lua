@@ -48,6 +48,36 @@ end
 
 local Harness = dofile("scripts/test-support/WidgetHarness.lua")
 do
+    local noop = function() end
+    local calls, requestClose, accessibleInput = {}, nil, false
+    local dialog = {
+        Close = noop, AddTitle = noop, AddText = noop, AddButton = noop,
+        Open = function() calls[#calls + 1] = "open" end,
+    }
+    local event = { Add = noop }
+    local env = setmetatable({
+        include = noop, PopupDialog = { new = function() return dialog end, KeepWidgetThroughButtonActions = noop },
+        ContextPtr = { SetInputHandler = function(_, _, enabled) accessibleInput = enabled end },
+        UIManager = { QueuePopup = noop }, Events = { FrontEndPopup = event },
+        LuaEvents = { MultiplayerPopup = event, MainMenu_LaunchError = event,
+            MainMenu_UserRequestClose = { Add = function(fn) requestClose = fn end } },
+        CAI = { GetUIManager = noop, Silence = function() calls[#calls + 1] = "silence" end },
+        Locale = { Lookup = tostring, ToUpper = string.upper },
+        WrapFunc = function(orig, fn) return function(...) return fn(orig, ...) end end,
+    }, { __index = _G })
+    local path = "src/UI/frontEnd/FrontEndPopup.lua"
+    local file = assert(io.open(path, "r"))
+    local source = file:read("a"):gsub(":string", "")
+    file:close()
+    assert(load(source, "@" .. path, "t", env))()
+    check(accessibleInput, "frontend popup keeps the accessible input handler after initialization")
+    requestClose()
+    check(table.concat(calls, ",") == "silence,open", "exit interrupts speech before opening confirmation")
+    env.OnFrontEndPopup("Message", "Title")
+    check(table.concat(calls, ",") == "silence,open,open", "ordinary frontend popups keep queued speech")
+end
+
+do
     local mgr = Harness.CreateManager()
     local panel = mgr:CreateWidget("pedia", "Panel", { Label = "Civilopedia" })
     local sections = mgr:CreateWidget("sections", "Button", { Label = "Sections" })

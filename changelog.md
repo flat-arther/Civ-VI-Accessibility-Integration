@@ -22,6 +22,7 @@
 
 ### Fixed
 
+- Fixed the main menu exit confirmation so it interrupts speech as soon as it opens.
 - Fixed focus briefly returning to Main Menu when starting a tutorial.
 - Fixed quick save and quick load bypassing the tutorial restrictions. F5 and F6 now announce that the action is unavailable.
 - Confirming a WMD strike now returns focus directly to the map, including when the game asks you to declare war.

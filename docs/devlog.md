@@ -2,6 +2,10 @@
 
 ## 2026-12-15
 
+### Front-end exit confirmation
+
+The main menu now stops current speech before opening the exit confirmation, matching the in-game top options menu. Full repository verification passed, including 182 UI layering assertions. In-game confirmation is pending.
+
 ### Civilopedia history focus
 
 Alt+Left and Alt+Right now restore the last focused article item for each history entry. Added regression tests for nested rows, leaving the body for sections and separate visits to the same page. Full repository verification passed, including 179 UI layering assertions. In-game confirmation is pending.

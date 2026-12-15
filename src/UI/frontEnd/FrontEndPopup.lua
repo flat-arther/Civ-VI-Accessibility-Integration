@@ -89,12 +89,19 @@ function Initialize()
 	LuaEvents.MainMenu_LaunchError.Add( OnLaunchError );
 	LuaEvents.MainMenu_UserRequestClose.Add( OnUserRequestClose );
 end
-Initialize();
 --#Accessibility integration
 include ("caiUtils")
 PopupDialog.KeepWidgetThroughButtonActions()
 local mgr = CAI:GetUIManager()
----Mainly here to set the input handler for frontend popups, since popup dialogs don't necessarily have their own context. 
+
+OnUserRequestClose = WrapFunc(OnUserRequestClose, function(orig)
+	CAI.Silence()
+	orig()
+end)
+
+Initialize = WrapFunc(Initialize, function(orig)
+	orig()
+	-- Install the accessible handler after vanilla registers its own.
 	ContextPtr:SetInputHandler(function(input)
 		local handled = mgr:HandleInput(input)
 		if handled then
@@ -109,4 +116,6 @@ local mgr = CAI:GetUIManager()
 		end
 		return false
 	end, true)
+end)
 --#End of accessibility integration
+Initialize();
