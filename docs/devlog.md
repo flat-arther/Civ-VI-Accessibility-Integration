@@ -2,6 +2,10 @@
 
 ## 2026-12-15
 
+### City center movement costs
+
+Move To previews now use the connecting road for a city center without a route row. The new test reproduced a 2-point charge for a simulated 0.5-point city entry before the fix. Full repository verification passed with ten movement cases covering both directions, mixed roads, bridges, pillaging and unconnected tiles. Live city route data and spoken costs still need player confirmation.
+
 ### Main menu language warning
 
 Added a dismissible warning when the English locale has at least two changed menu labels. The instructions use live option names. Confirming the checkbox saves the preference in the mod configuration.

@@ -154,13 +154,17 @@ local function HasRiverCrossing(fromPlot, toPlot)
 end
 
 local function GetRoute(plot)
-    if not plot:IsRoute() or plot:IsRoutePillaged() then return nil end
+    if not plot:IsRoute() then return nil end
     return GameInfo.Routes[plot:GetRouteType()]
 end
 
 local function GetRoadCost(fromPlot, toPlot, crossesRiver)
+    if fromPlot:IsRoutePillaged() or toPlot:IsRoutePillaged() then return nil end
     local fromRoute = GetRoute(fromPlot)
     local toRoute = GetRoute(toPlot)
+    -- A city without its own route continues the connecting road for this step only.
+    if fromRoute == nil and fromPlot:IsCity() then fromRoute = toRoute end
+    if toRoute == nil and toPlot:IsCity() then toRoute = fromRoute end
     if fromRoute == nil or toRoute == nil then return nil end
     if crossesRiver and not (fromRoute.SupportsBridges and toRoute.SupportsBridges) then return nil end
     return math.max(tonumber(fromRoute.MovementCost) or NORMAL_TILE_COST,

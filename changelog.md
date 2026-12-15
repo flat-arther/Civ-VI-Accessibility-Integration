@@ -25,6 +25,7 @@
 
 ### Fixed
 
+- Fixed movement previews that overstated the cost of entering or leaving a city center by road.
 - Fixed Alt+F4 in the front end so the exit confirmation interrupts speech without reading the main menu first. Cancelling returns focus to the previous control in Options, Mods, Tutorial, Scenarios, Load Game and Save Game.
 - Fixed focus briefly returning to Main Menu when starting a tutorial.
 - Fixed quick save and quick load bypassing the tutorial restrictions. F5 and F6 now announce that the action is unavailable.
