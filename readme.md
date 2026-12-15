@@ -21,11 +21,7 @@ Epic Games' default installation folder is: `C:\Program Files\Epic Games\SidMeie
 
 ### Czech language support (unofficial)
 
-Civilization VI does not include Czech (`cs_CZ`) in its built-in language list. CAI ships a complete Czech translation under `src/Text/cs_CZ/` and a reversible PowerShell script in the repository (`scripts/Register-CzechLanguage.ps1`) to register `cs_CZ` in the game's `Base\Assets\Text\LocalizationDatabase_Data.sql`:
-
-- Run `.\scripts\Register-CzechLanguage.ps1` from PowerShell to register Czech (use an elevated Administrator PowerShell if Civilization VI is installed under `Program Files`).
-- Run `.\scripts\Register-CzechLanguage.ps1 -Action Unregister` to cleanly remove the registration block.
-- Steam game updates or file integrity verification will overwrite `LocalizationDatabase_Data.sql`; re-run the script afterward if Czech disappears from the language menu.
+Civilization VI does not include Czech (`cs_CZ`) in its built-in language list. CAI ships a complete Czech translation under `src/Text/cs_CZ/` and registers `cs_CZ` in the localization tables via `src/data/languages.sql` (with English fallback and default English audio).
 
 ## Supported mods
 

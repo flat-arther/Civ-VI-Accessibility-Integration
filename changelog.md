@@ -2,7 +2,7 @@
 
 ### Added
 
-- Added Czech (`cs_CZ`) localization across UI strings, Civilopedia, screen tutorials, advisor callouts, symbol key names, and visual descriptions, along with a reversible game-level registration script (`scripts/Register-CzechLanguage.ps1`).
+- Added Czech (`cs_CZ`) localization across UI strings, Civilopedia, screen tutorials, advisor callouts, symbol key names, and visual descriptions, along with language registration in `src/data/languages.sql`.
 - Completed Japanese, Korean, Russian, and Traditional Chinese translations across UI strings, Civilopedia, screen tutorials, advisor callouts, symbol key names, and visual descriptions.
 - Added a city management tutorial covering the World Scanner, buying and swapping tiles, locking citizens and assigning specialists.
 - You can now request pause in a multiplayer game (control shift P by default). The online pause dialog shows who paused and lets you request or cancel your own pause. Can't believe I kept forgetting about this one. 

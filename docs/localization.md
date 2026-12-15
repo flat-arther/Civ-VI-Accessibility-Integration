@@ -197,35 +197,19 @@ is already registered for all 12 languages) in three blocks:
 
 Civilization VI does not include Czech in its base localization database. CAI
 treats `cs_CZ` identically to official languages inside `src/Text/cs_CZ/` and
-`src/CivViAccess.modinfo`, and provides a reversible PowerShell script to
-register `cs_CZ` in the game's `Base\Assets\Text\LocalizationDatabase_Data.sql`:
-
-```powershell
-# Register Czech (creates a one-time .cai-backup and adds a marker-delimited cs_CZ block)
-.\scripts\Register-CzechLanguage.ps1
-
-# Check registration status
-.\scripts\Register-CzechLanguage.ps1 -Action Status
-
-# Revert the game file cleanly
-.\scripts\Register-CzechLanguage.ps1 -Action Unregister
-```
-
-Run PowerShell as Administrator when Civilization VI is installed under
-`Program Files`. Steam updates or verifying game files will overwrite
-`LocalizationDatabase_Data.sql`, in which case re-run the script to restore
-the `cs_CZ` registration.
+`src/CivViAccess.modinfo`, and registers `cs_CZ` via `src/data/languages.sql`
+under `FrontEndActions` -> `UpdateDatabase id="FRONTEND_CAI_CONFIG"`.
 
 Because Civ VI ships no base `cs_CZ` rows in `LocalizedText`, `src/Text/cs_CZ/hotkey_symbol_names.sql`
 and `src/Text/cs_CZ/tutorial_advisor_text_CAI.sql` use `INSERT OR REPLACE INTO LocalizedText`
 instead of `UPDATE` so all 116 strings are inserted even without a separate
 `cs_CZ` base-game pack.
 
-The registration block follows `pl_PL` structurally, sets Czech's 3-form plural
-rule (`PluralRule = 9`: `1?`, `2?`, `other?`), uses `en_US` as the fallback
-language (`LanguagePriorities`: `cs_CZ` at 100, `en_US` at 50) and default
-audio language (`English(US)`), and uses `Civ6_FontStyles_EFIGS.xml` with
-`MinionPro-Medium.otf`.
+`src/data/languages.sql` follows `pl_PL` structurally, sets Czech's 3-form
+plural rule (`PluralRule = 9`: `1?`, `2?`, `other?`), uses `en_US` as the
+fallback language (`LanguagePriorities`: `cs_CZ` at 100, `en_US` at 50) and
+default audio language (`English(US)`), and uses `Civ6_FontStyles_EFIGS.xml`
+with `MinionPro-Medium.otf`.
 
 ## Locale
 
