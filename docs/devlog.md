@@ -2,6 +2,10 @@
 
 ## 2026-12-15
 
+### Tutorial quick save and quick load
+
+Blocked both CAI and native quick actions during the on-rails tutorial using Civ6Common's IsTutorialRunning(). The shortcuts announce the existing localized failure messages. Added regression tests for tutorial restrictions, normal dispatch and native permission failures. Full repository verification passed. In-game confirmation is pending.
+
 ### Czech registration in the installer
 
 Added an optional Czech replacement file and the README to the release ZIP. Documented both manual replacement and the installer shortcut (Alt+R). Verified the optional file in a local test ZIP matched the working game file byte for byte. SQLite loaded all 13 languages with no foreign key errors. Repository static checks passed.

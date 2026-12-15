@@ -656,12 +656,13 @@ local function ShowQuickLoadDialog()
 end
 
 local function OnCAIInputActionStarted(actionId)
-	if actionId == m_CAIQuickloadId then
-		if not CanLocalPlayerLoadGame() then
+	if actionId == m_CAIQuickloadId or actionId == m_QuickloadId then
+		if IsTutorialRunning() or (actionId == m_CAIQuickloadId and not CanLocalPlayerLoadGame()) then
 			Speak(Locale.Lookup("LOC_CAI_QUICK_LOAD_FAILED"))
 			return true
 		end
-
+	end
+	if actionId == m_CAIQuickloadId then
 		ShowQuickLoadDialog()
 		return true
 	end

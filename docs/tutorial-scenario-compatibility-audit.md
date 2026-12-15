@@ -1,5 +1,9 @@
 # Tutorial Scenario Compatibility Audit
 
+## Quick save and quick load
+
+The scenario calls `SetSimpleInGameMenu(true)`, but the native save and load permission checks can still pass. Both input handlers check `IsTutorialRunning()` from Civ6Common before forwarding quick actions. In the tutorial, F5 and F6 should announce that the action is unavailable without overwriting the quick save or opening a confirmation. In an ordinary single-player turn, F5 should save and F6 should ask for confirmation. Test-StagingLifecycle exercises these dispatch paths with mocked permissions.
+
 ## Scope
 
 This audit traces the base on-rails tutorial from:

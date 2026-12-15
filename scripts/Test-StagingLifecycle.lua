@@ -74,6 +74,46 @@ local env, state = cloud()
 -- The real load path leaves the old session AFTER setting the recovery marker.
 -- Exercise both production functions, not just the eventual join callback.
 local loadSource = read("src/UI/shared/LoadGameMenu.lua"):gsub("\r", "")
+-- Exercise both shortcut handlers with native permissions independent of tutorial state.
+do
+    local tutorial, allowed, spoken, dispatched = true, true
+    local function dispatch(action) dispatched = action end
+    local function permitted() return allowed end
+    local shortcuts = {
+        IsTutorialRunning = function() return tutorial end,
+        CanLocalPlayerSaveGame = permitted, CanLocalPlayerLoadGame = permitted,
+        Locale = { Lookup = function(key) return key end },
+        Speak = function(key) spoken = key end,
+        OnInputActionTriggered = dispatch,
+        ShowQuickLoadDialog = function() dispatch("confirm") end,
+        m_CAISaveGameId = "save", m_QuicksaveId = "QuickSave",
+        m_CAIQuickloadId = "load", m_QuickloadId = "QuickLoad",
+    }
+    local function handler(source)
+        local body = assert(source:match("local function OnCAIInputActionStarted.-\nend"))
+        return assert(load(body:gsub(":number", "") .. "\nreturn OnCAIInputActionStarted", "shortcut", "t", shortcuts))()
+    end
+    local save = handler(read("src/UI/inGame/InGame.lua"):gsub("\r", ""))
+    local reload = handler(loadSource)
+    local function blocked(callback, action, message)
+        spoken, dispatched = nil, nil
+        check(callback(action) and spoken == message and not dispatched, "blocked " .. action)
+    end
+    blocked(save, "save", "LOC_CAI_QUICK_SAVE_FAILED")
+    blocked(save, "QuickSave", "LOC_CAI_QUICK_SAVE_FAILED")
+    blocked(reload, "load", "LOC_CAI_QUICK_LOAD_FAILED")
+    blocked(reload, "QuickLoad", "LOC_CAI_QUICK_LOAD_FAILED")
+    save("pause")
+    check(dispatched == "pause", "tutorial still forwards pause")
+    tutorial, allowed = false, false
+    blocked(save, "save", "LOC_CAI_QUICK_SAVE_FAILED")
+    blocked(reload, "load", "LOC_CAI_QUICK_LOAD_FAILED")
+    allowed = true
+    save("save")
+    check(dispatched == "QuickSave" and spoken == "LOC_CAI_QUICK_SAVE_COMPLETE", "normal save")
+    reload("load")
+    check(dispatched == "confirm", "normal load asks first")
+end
 env.UITutorialManager = { EnableOverlay=function() end, HideAll=function() end }
 env.m_kPopupDialog = { Close=function() end }
 env.SaveFileTypes = { GAME_STATE=1, GAME_CONFIGURATION=2 }

@@ -394,17 +394,19 @@ function Initialize()
 end
 
 --#Accessibility integration
+include("Civ6Common")
 include("caiUtils")
 
 local m_CAISaveGameId:number = Input.GetActionId("SaveGame_CAI");
 
 local function OnCAIInputActionStarted(actionId:number)
-	if actionId == m_CAISaveGameId then
-		if not CanLocalPlayerSaveGame() then
+	if actionId == m_CAISaveGameId or actionId == m_QuicksaveId then
+		if IsTutorialRunning() or (actionId == m_CAISaveGameId and not CanLocalPlayerSaveGame()) then
 			Speak(Locale.Lookup("LOC_CAI_QUICK_SAVE_FAILED"));
 			return true;
 		end
-
+	end
+	if actionId == m_CAISaveGameId then
 		OnInputActionTriggered(m_QuicksaveId);
 		Speak(Locale.Lookup("LOC_CAI_QUICK_SAVE_COMPLETE"));
 		return true;
