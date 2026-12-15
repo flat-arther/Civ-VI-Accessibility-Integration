@@ -68,7 +68,9 @@ add_library(cai SHARED
   inject.cpp
   hks.cpp
   luaapi.cpp
+  speechRouter.cpp
   audio.cpp
+  speech.mm
   platform.mm
 )
 set_target_properties(cai PROPERTIES OUTPUT_NAME cai)
@@ -83,7 +85,7 @@ target_compile_options(cai PRIVATE
 )
 target_link_libraries(cai PRIVATE
   miniaudio
-  "-framework AppKit" "-framework Foundation"
+  "-framework AppKit" "-framework Foundation" "-framework AVFoundation"
 )
 
 # --- steam_launch: native launcher for the Steam launch option ---------------
@@ -92,3 +94,17 @@ target_link_libraries(cai PRIVATE
 # natively without Rosetta. See steam_launch.c.
 add_executable(steam_launch steam_launch.c)
 target_compile_options(steam_launch PRIVATE -Wall -Wextra)
+
+# --- speechtest: stand-alone driver for the system-voice stream --------------
+# Not part of the default build. Speaks a few lines, a long paragraph and
+# interruptions, and measures the queue timing; see speechtest.cpp.
+add_executable(speechtest EXCLUDE_FROM_ALL speech.mm speechtest.cpp)
+target_compile_options(speechtest PRIVATE -Wall -Wextra -Wno-unused-parameter
+  $<$<COMPILE_LANGUAGE:OBJCXX>:-fobjc-arc>)
+target_link_libraries(speechtest PRIVATE
+  "-framework AVFoundation" "-framework Foundation" "-framework AppKit")
+
+# --- samplestest: host test for speech_samples.h -----------------------------
+# Not part of the default build; exits non-zero on a failed check.
+add_executable(samplestest EXCLUDE_FROM_ALL speech_samples_test.cpp)
+target_compile_options(samplestest PRIVATE -Wall -Wextra)

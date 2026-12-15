@@ -1,11 +1,12 @@
 // ExposedMembers.CAI implementation for macOS, mirroring the Windows DLL's API
-// (extern/civ6-accessibility-lua-integration: luaMethods, luaAudio,
-// luaUpdateManager).
+// (extern/civ6-accessibility-lua-integration: luaMethods, luaSpeech,
+// luaAudio, luaUpdateManager).
 // Every function uses only the hks binding layer.
 #include "cai.h"
 #include "hks.h"
 #include "audio.h"
 #include "SimpleIni.h"
+#include "speechRouter.h"
 #include <chrono>
 #include <cstdlib>
 #include <cstring>
@@ -44,6 +45,24 @@ std::string CaiConfigGet(const char* section, const char* key, const char* def) 
 bool CaiConfigSet(const char* section, const char* key, const char* value) { return Cfg().Set(section, key, value); }
 
 namespace {
+// --- Speech (speechRouter.cpp) ------------------------------------------------
+int l_Output(lua_State* L) {
+    const char* text = hks::CheckString(L, 1);
+    bool interrupt = hks::ToBoolean(L, 2);
+    speech::EnsureActive();
+    LogDebug("[say%s] %s", interrupt ? " interrupt" : "", text);
+    speech::Say(text, interrupt);
+    return 0;
+}
+int l_Speak(lua_State* L) { return l_Output(L); }
+int l_Silence(lua_State* L) { speech::Stop(); return 0; }
+// Braille and PreferSapi are Windows screen-reader features with no Mac
+// counterpart; they exist so Lua sees the same API surface on both platforms.
+int l_Braille(lua_State* L) { hks::CheckString(L, 1); return 0; }
+int l_PreferSapi(lua_State* L) { return 0; }
+int l_DetectScreenReader(lua_State* L) { speech::EnsureActive(); hks::PushString(L, speech::ActiveName()); return 1; }
+int l_IsSpeaking(lua_State* L) { hks::PushBoolean(L, speech::IsSpeaking()); return 1; }
+
 // --- Config -----------------------------------------------------------------
 int l_GetConfigValue(lua_State* L) {
     const char* section = hks::CheckString(L, 1);
@@ -154,7 +173,9 @@ const Entry kApi[] = {
     { "GetConfigValue", l_GetConfigValue },
     { "SetConfigValue", l_SetConfigValue },
     { "IsGameWindowFocused", l_IsGameWindowFocused },
-    { "IsLoaded", l_IsLoaded },
+    { "Output", l_Output }, { "Speak", l_Speak }, { "Braille", l_Braille }, { "Silence", l_Silence },
+    { "PreferSapi", l_PreferSapi }, { "DetectScreenReader", l_DetectScreenReader },
+    { "IsSpeaking", l_IsSpeaking }, { "IsLoaded", l_IsLoaded },
     { "GetLatestVersion", l_GetLatestVersion },
     { "LoadSound", l_LoadSound }, { "DestroySound", l_DestroySound },
     { "PlaySound", l_PlaySound }, { "PlaySoundDelayed", l_PlaySoundDelayed }, { "PauseSound", l_PauseSound }, { "StopSound", l_StopSound },

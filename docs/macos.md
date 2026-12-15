@@ -6,7 +6,7 @@ Supported: Apple Silicon, macOS 13 or later, Civilization VI 1.4.6 build 376653.
 
 ## Layout
 
-- `mac/native/`: the dylib sources and the CMake build. `cai.h` declares what the units share; `entry.cpp` holds logging, the build guard and the capture of Lua errors; `handshake.cpp` captures the Lua state; `inject.cpp` creates `ExposedMembers.CAI`; `hks.h` and `hks.cpp` are the Havok Script binding; `luaapi.cpp` implements the `CAI.*` functions and the INI configuration; `audio.cpp` with `miniaudio_impl.c` is the sound engine; `platform.mm` is clipboard, window focus, paths and the release check; `steam_launch.c` is the native launcher for Steam's launch option.
+- `mac/native/`: the dylib sources and the CMake build. `cai.h` declares what the units share; `entry.cpp` holds logging, the build guard and the capture of Lua errors; `handshake.cpp` captures the Lua state; `inject.cpp` creates `ExposedMembers.CAI`; `hks.h` and `hks.cpp` are the Havok Script binding; `luaapi.cpp` implements the `CAI.*` functions and the INI configuration; `audio.cpp` with `miniaudio_impl.c` is the sound engine; `speechRouter.cpp` chooses what speaks, and `speech.mm` with `speech_samples.h` is the system voice; `platform.mm` is clipboard, window focus, paths and the release check; `steam_launch.c` is the native launcher for Steam's launch option.
 - `mac/steam_launch.sh`: the launch wrapper the native launcher runs.
 - `mac/dev/`: `build.sh`, `deploy.sh`, `link.sh`, `run.sh` and `kill.sh` for development.
 
@@ -47,6 +47,16 @@ The dylib constructor runs under dyld's lock before any static initializer of th
 ## Sound
 
 `audio.cpp` ports the Windows `AudioManager` and `Sound` classes onto miniaudio (CoreAudio backend, WAV decoder only, `MA_NO_RUNTIME_LINKING`, compiled once as C in `miniaudio_impl.c`). The per-sound and listener state is cached so the engine can be torn down and rebuilt without the Lua side noticing when the device stops or fails to restart; a rebuild that fails is retried a few times, seconds apart, before sounds are given up. A change of the default output device is handled by miniaudio itself, which moves its audio unit before it reports the reroute. `CAI.PlaySoundDelayed`, which the Windows DLL lacks, schedules a start on the engine's own clock, so a delayed sound does not wait for the next Lua frame.
+
+## Speech
+
+`CAI.Output` and `CAI.Speak` go through `speechRouter.cpp`, which picks what speaks the first time a line arrives and names it for `CAI.DetectScreenReader`. `CAI.Silence` stops it and `CAI.IsSpeaking` reports it. `CAI.Braille` and `CAI.PreferSapi` are accepted and do nothing.
+
+The system voice (`speech.mm`) is the voice and rate chosen under Spoken Content in System Settings, read once at startup, at full volume. It speaks the way a screen reader does: lines queued without interrupt follow each other with a 50 ms pause, and an interrupt cuts the current line at once. `AVSpeechSynthesizer` on its own cannot do either: its queue leaves a long gap between utterances, and stopping it waits for a word boundary. So the synthesizer never plays audio. Each line is rendered to PCM buffers with `writeUtterance:toBufferCallback:`, much faster than it plays. The silence around the line is trimmed and the edges are faded in over 2 ms and out over 4 ms, so a line cut mid-waveform does not click (`speech_samples.h`). The result is scheduled on an `AVAudioPlayerNode` of the dylib's own `AVAudioEngine`, which plays scheduled buffers back to back. An interrupt stops the player node, which drops what it holds. A render cannot be aborted, so an interrupt abandons the synthesizer together with its render, and a fresh synthesizer takes the next line at once.
+
+A line's audio is complete when the synthesizer's delegate reports the utterance finished or cancelled, or when a nil buffer arrives. It is not complete at the first empty buffer: AVSpeech splits a text longer than about 200 characters at sentence ends and sends an empty buffer after each piece, so ending there would drop every sentence after the first. A render that delivers nothing for 5 seconds is abandoned. Abandoned synthesizers are released on the main queue once AVSpeech can send them nothing more; releasing one elsewhere while AVSpeech was still inside its completion crashed the game. If the audio engine cannot start, lines go to AVSpeech's own queue instead, gaps included.
+
+Two stand-alone targets test this outside the game: `cmake --build --preset default --target samplestest` checks the trim and fades, and `--target speechtest` builds a driver that speaks a set of lines, interruptions and a long paragraph aloud and logs the timing (`build/speechtest --runloop`).
 
 ## Steam launch
 
