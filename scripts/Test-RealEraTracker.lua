@@ -183,7 +183,13 @@ local function control(label)
     }
 end
 Controls = {}
-for id in read("decompiled/mods/RealEraTracker/RealEraTracker.xml"):gmatch('ID="([^"]+)"') do Controls[id] = control(id) end
+local retXml = io.open("decompiled/mods/RealEraTracker/RealEraTracker.xml", "rb")
+if retXml then
+    local xml = retXml:read("a"); retXml:close()
+    for id in xml:gmatch('ID="([^"]+)"') do Controls[id] = control(id) end
+else
+    setmetatable(Controls, { __index = function(t, id) local c = control(id); rawset(t, id, c); return c end })
+end
 Controls.SearchEditBox.text = "Search..."
 TruncateString = function(instance, _, value) instance:SetText(value); return false end
 InstanceManager = { new = function()
