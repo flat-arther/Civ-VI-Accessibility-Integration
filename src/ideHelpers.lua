@@ -289,6 +289,11 @@ function LoadCAISuspendedFlag() end
 ---@param suspended boolean
 function SaveCAISuspendedFlag(suspended) end
 
+---True on the Aspyr macOS build of the game, where the native layer is the
+---injected dylib instead of the DLL.
+---@return boolean
+function IsMacBuild() end
+
 ---Speak each line in turn. When interrupt is true only the first line cuts
 ---ongoing speech; the rest queue so per-widget lines don't trample each other.
 ---@param lines string[]
