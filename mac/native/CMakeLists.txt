@@ -33,6 +33,14 @@ endif()
 # --- Dependencies, all pinned downloads --------------------------------------
 include(FetchContent)
 
+# miniaudio (sound engine, MIT-0 / public domain): the single header at the
+# pinned tag.
+FetchContent_Declare(miniaudio
+  URL https://raw.githubusercontent.com/mackron/miniaudio/0.11.25/miniaudio.h
+  URL_HASH SHA256=ac7af4de748b7e26b777f37e01cee313a308a7296a3eb080e2906b320cc55c89
+  DOWNLOAD_NO_EXTRACT TRUE
+)
+
 # SimpleIni (INI config, MIT): the single header at the pinned tag. The same
 # library the Windows integration uses for its config file.
 FetchContent_Declare(simpleini
@@ -41,7 +49,14 @@ FetchContent_Declare(simpleini
   DOWNLOAD_NO_EXTRACT TRUE
 )
 
-FetchContent_MakeAvailable(simpleini)
+FetchContent_MakeAvailable(miniaudio simpleini)
+
+# --- miniaudio implementation unit (C) ---------------------------------------
+add_library(miniaudio STATIC miniaudio_impl.c)
+target_include_directories(miniaudio PUBLIC "${miniaudio_SOURCE_DIR}")
+target_compile_options(miniaudio PRIVATE -fvisibility=hidden)
+target_link_libraries(miniaudio PUBLIC
+  "-framework CoreAudio" "-framework AudioToolbox" "-framework CoreFoundation")
 
 # --- libcai.dylib ------------------------------------------------------------
 # The game's Lua exports are resolved with dlsym at run time (hks.cpp), so the
@@ -53,6 +68,7 @@ add_library(cai SHARED
   inject.cpp
   hks.cpp
   luaapi.cpp
+  audio.cpp
   platform.mm
 )
 set_target_properties(cai PROPERTIES OUTPUT_NAME cai)
@@ -66,6 +82,7 @@ target_compile_options(cai PRIVATE
   $<$<COMPILE_LANGUAGE:OBJCXX>:-fobjc-arc>
 )
 target_link_libraries(cai PRIVATE
+  miniaudio
   "-framework AppKit" "-framework Foundation"
 )
 

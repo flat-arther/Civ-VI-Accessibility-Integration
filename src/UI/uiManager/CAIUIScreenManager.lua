@@ -713,6 +713,15 @@ function UIScreenManager:HandleInput(input)
     local msg = input:GetMessageType()
     local key = input:GetKey()
 
+    -- Service the audio manager on every key-up as well as per frame.
+    -- Front-end update callbacks stop while a popup (game setup, the leader
+    -- picker) sits above their context, but key events still arrive; without
+    -- this, device recovery and delayed sounds would wait until the popup
+    -- closes.
+    if msg == KeyEvents.KeyUp then
+        self:UpdateAudioManager()
+    end
+
     -- Suspended: the manager is inert. Only global bindings (the mod-toggle)
     -- are evaluated; everything else returns false so vanilla input proceeds.
     if not self:IsCAIActive() then

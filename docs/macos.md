@@ -6,7 +6,7 @@ Supported: Apple Silicon, macOS 13 or later, Civilization VI 1.4.6 build 376653.
 
 ## Layout
 
-- `mac/native/`: the dylib sources and the CMake build. `cai.h` declares what the units share; `entry.cpp` holds logging, the build guard and the capture of Lua errors; `handshake.cpp` captures the Lua state; `inject.cpp` creates `ExposedMembers.CAI`; `hks.h` and `hks.cpp` are the Havok Script binding; `luaapi.cpp` implements the `CAI.*` functions and the INI configuration; `platform.mm` is clipboard, window focus, paths and the release check; `steam_launch.c` is the native launcher for Steam's launch option.
+- `mac/native/`: the dylib sources and the CMake build. `cai.h` declares what the units share; `entry.cpp` holds logging, the build guard and the capture of Lua errors; `handshake.cpp` captures the Lua state; `inject.cpp` creates `ExposedMembers.CAI`; `hks.h` and `hks.cpp` are the Havok Script binding; `luaapi.cpp` implements the `CAI.*` functions and the INI configuration; `audio.cpp` with `miniaudio_impl.c` is the sound engine; `platform.mm` is clipboard, window focus, paths and the release check; `steam_launch.c` is the native launcher for Steam's launch option.
 - `mac/steam_launch.sh`: the launch wrapper the native launcher runs.
 - `mac/dev/`: `build.sh`, `deploy.sh`, `link.sh`, `run.sh` and `kill.sh` for development.
 
@@ -44,6 +44,10 @@ Layout of `lua_State`, offsets from the state pointer, arm64, build 1.4.6:
 
 The dylib constructor runs under dyld's lock before any static initializer of the game, so speech, audio and the release check start from the first Lua call that needs them, never in the constructor.
 
+## Sound
+
+`audio.cpp` ports the Windows `AudioManager` and `Sound` classes onto miniaudio (CoreAudio backend, WAV decoder only, `MA_NO_RUNTIME_LINKING`, compiled once as C in `miniaudio_impl.c`). The per-sound and listener state is cached so the engine can be torn down and rebuilt without the Lua side noticing when the device stops or fails to restart; a rebuild that fails is retried a few times, seconds apart, before sounds are given up. A change of the default output device is handled by miniaudio itself, which moves its audio unit before it reports the reroute. `CAI.PlaySoundDelayed`, which the Windows DLL lacks, schedules a start on the engine's own clock, so a delayed sound does not wait for the next Lua frame.
+
 ## Steam launch
 
 The launch option is `"<path>/steam_launch" %command%`: a small arm64-only executable that runs `steam_launch.sh` next to it through `/bin/sh`. Each piece exists because a launch fails without it:
@@ -62,8 +66,10 @@ Whatever goes wrong, the wrapper starts the game, without the mod when the dylib
 
 Everything Mac-specific in `src/`:
 
-- `src/UI/shared/caiUtils.lua`: the handshake, `IsMacBuild()` and the clock `GetMonotonicTime()`. `Automation.GetTime()` advances only once per second on the Aspyr build (the native log showed every delayed cursor sound starting at the same fraction of a second, up to a second late), so every CAI timer reads `CAI.GetTime()`, a `steady_clock` reading from the dylib, and `Automation.GetTime()` only on Windows. Timers count seconds, never frames, because the frame rate differs between machines; the map search debounce is 0.33 seconds.
-- The native API has functions the Windows DLL lacks, listed in `src/ideHelpers.lua`; Lua checks for them with `CAI.X ~= nil`. So far: `GetTime`.
+- `src/UI/shared/caiUtils.lua`: the handshake, `IsMacBuild()` and the clock `GetMonotonicTime()`. `Automation.GetTime()` advances only once per second on the Aspyr build (the native log showed every delayed cursor sound starting at the same fraction of a second, up to a second late), so every CAI timer and the audio manager's delayed playback read `CAI.GetTime()`, a `steady_clock` reading from the dylib, and `Automation.GetTime()` only on Windows. Timers count seconds, never frames, because the frame rate differs between machines; the map search debounce is 0.33 seconds.
+- `src/UI/shared/audioManager_CAI.lua`: a delayed sound is handed to `CAI.PlaySoundDelayed`, which starts it on the engine's own clock, so layered cursor sounds keep exact gaps instead of waiting for the next frame.
+- `src/UI/uiManager/CAIUIScreenManager.lua`: the audio manager is also serviced on every key-up, because a context's update callback stops while a popup such as game setup or the leader picker sits above it, while key events still reach the manager. A stopped or changed output device is then recovered, and a delayed sound played, under such a popup too.
+- The native API has functions the Windows DLL lacks, listed in `src/ideHelpers.lua`; Lua checks for them with `CAI.X ~= nil`. So far: `GetTime` and `PlaySoundDelayed`.
 
 ## Files on the Mac
 
@@ -76,7 +82,7 @@ Everything Mac-specific in `src/`:
 
 ## Building and developing
 
-Requirements: Xcode or the Xcode command line tools (clang with C++17), CMake 3.24 or later and Ninja, both from Homebrew. `mac/dev/build.sh` configures with the `default` preset (Ninja, RelWithDebInfo, build tree in `mac/native/build/`, which is gitignored), builds `libcai.dylib` and `steam_launch`, which the linker ad-hoc signs, and runs `mac/dev/deploy.sh` to copy the dylib, the launcher and the wrapper into the CAI folder. The preset pins `CMAKE_OSX_SYSROOT` to `macosx`, the SDK of the toolchain `xcode-select` points at: with both Xcode and the command line tools installed, clang otherwise resolves the SDK on its own and can take the other toolchain's, and an SDK newer than the linker fails every link with `tapi error: malformed file ... unknown architecture` (Xcode 26.6 with the macOS 27 SDK of the command line tools). Select the toolchain that matches the running macOS, so the SDK the dylib is built against is the one the game runs on. The first configure downloads SimpleIni 4.26, pinned by URL and SHA-256 in `CMakeLists.txt`. No binary or vendored header is committed, and the build does not use the Windows submodule.
+Requirements: Xcode or the Xcode command line tools (clang with C++17), CMake 3.24 or later and Ninja, both from Homebrew. `mac/dev/build.sh` configures with the `default` preset (Ninja, RelWithDebInfo, build tree in `mac/native/build/`, which is gitignored), builds `libcai.dylib` and `steam_launch`, which the linker ad-hoc signs, and runs `mac/dev/deploy.sh` to copy the dylib, the launcher and the wrapper into the CAI folder. The preset pins `CMAKE_OSX_SYSROOT` to `macosx`, the SDK of the toolchain `xcode-select` points at: with both Xcode and the command line tools installed, clang otherwise resolves the SDK on its own and can take the other toolchain's, and an SDK newer than the linker fails every link with `tapi error: malformed file ... unknown architecture` (Xcode 26.6 with the macOS 27 SDK of the command line tools). Select the toolchain that matches the running macOS, so the SDK the dylib is built against is the one the game runs on. The first configure downloads miniaudio 0.11.25 and SimpleIni 4.26, each pinned by URL and SHA-256 in `CMakeLists.txt`. No binary or vendored header is committed, and the build does not use the Windows submodule.
 
 `mac/dev/link.sh` links the repo's `src/` into the Mods folder as `CivVi-Accessibility-Integration`, as on Windows; edits under `src/` are live. If the repo lives under `~/Documents`, Steam needs the Documents privacy grant in System Settings, because a Steam-launched game is attributed to Steam for privacy checks; without it mod discovery blocks on a permission prompt.
 
@@ -84,4 +90,5 @@ Requirements: Xcode or the Xcode command line tools (clang with C++17), CMake 3.
 
 ## Third-party code
 
+- miniaudio by David Reid, MIT-0 or public domain, compiled in.
 - SimpleIni by Brodie Thiesfield, MIT, header only. The same library the Windows integration uses for its INI file.
