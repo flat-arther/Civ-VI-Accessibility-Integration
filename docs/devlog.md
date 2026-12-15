@@ -2,6 +2,10 @@
 
 ## 2026-12-15
 
+### Manual installation instructions
+
+Checked the README against the release workflow and separated the Steam and Epic runtime instructions from the shared user-folder steps. The unofficial languages section now explains automatic and manual Czech registration.
+
 ### Czech registration in the user folder
 
 The player confirmed that startup SQL in the Documents game folder exposes Čeština after the modinfo load-order attempt failed. Restored the earlier installer UI and removed the game database replacement. The release ZIP now puts `Mods` and `Text` side by side. Both installer modes use those paths and track the SQL they add for removal.

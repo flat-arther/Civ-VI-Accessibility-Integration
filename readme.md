@@ -9,20 +9,29 @@ It is recommended that you launch the game on dx 11. Normally the game asks you 
 
 ## Installing the mod
 
-Close Civilization VI and run the installer from the latest release. It installs the mod, the screen-reader integration and Czech language support.
+Close Civilization VI and run the installer from the latest release. If you have an older installer, download the new one. Older installers cannot read the new ZIP layout.
 
-For a manual installation, extract the release ZIP and follow these steps.
+### Manual installation
 
-1. Copy `Base` into your Civilization VI installation folder. For Epic Games, copy `Base\Binaries\Win64Steam\LightFX.dll` into the game's `Base\Binaries\Win64EOS` folder instead.
-   - Steam normally installs the game in `C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization VI`.
-   - Epic Games normally installs it in `C:\Program Files\Epic Games\SidMeiersCivilizationVI`.
-2. Open Documents, then `My Games`. Open `Sid Meier's Civilization VI` for Steam or `Sid Meier's Civilization VI (Epic)` for Epic Games. Documents may be in OneDrive. If the game folder is missing, launch Civilization VI once and close it.
-3. Copy both `Mods` and `Text` from the ZIP into that game folder. Merge the folders. If you already have a custom `Text\LocalizationDatabase_Data.sql`, keep it and use the installer to add Czech without overwriting other languages.
+Close Civilization VI and extract the release ZIP. It contains three folders. `Base` provides the screen-reader integration. `Mods` and `Text` go together in your Civilization VI user folder.
+
+#### Step 1. Install the screen-reader integration
+
+- **Steam** — Copy the extracted `Base` folder into the Civilization VI installation folder, usually `C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization VI`. Merge it with the existing `Base` folder.
+- **Epic Games** — Copy `LightFX.dll` from the extracted `Base\Binaries\Win64Steam` folder into the game's `Base\Binaries\Win64EOS` folder. The game is usually installed in `C:\Program Files\Epic Games\SidMeiersCivilizationVI`.
+
+#### Step 2. Copy Mods and Text into your user folder
+
+1. Open **Documents**, then **My Games**. Documents may be in OneDrive.
+2. Open `Sid Meier's Civilization VI` for Steam or `Sid Meier's Civilization VI (Epic)` for Epic Games. If the folder is missing, launch the game once and close it.
+3. Copy the extracted `Mods` and `Text` folders together and paste them directly into this user folder. Merge any existing folders. If you already have a custom `Text\LocalizationDatabase_Data.sql`, keep it and use the installer to preserve your other languages.
 4. Launch Civilization VI. The mod is enabled automatically.
 
-### Czech language support (unofficial)
+### Unofficial languages
 
-Select **Čeština** under Display Language. The [unofficial Czech translation](https://hernipreklady.cz/seznam-prekladu/civilization-vi) provides the base game's translated text.
+Czech is currently the only unofficial language the mod supports. The installer registers Czech automatically. For a manual installation, copy the `Text` folder along with the `Mods` folder into your Civilization VI user folder.
+
+Select **Čeština** under **Display Language**. For the base game's translated text, install the [unofficial Czech translation](https://hernipreklady.cz/seznam-prekladu/civilization-vi).
 
 Before uninstalling Czech support, switch to a built-in language and close the game. The installer removes the unchanged registration it added. For a manual installation, remove only the Czech registration from the user folder's `Text\LocalizationDatabase_Data.sql`. If the file contains only the registration from the ZIP, you can delete it.
 
