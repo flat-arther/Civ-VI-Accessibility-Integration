@@ -1,0 +1,3 @@
+# Shell scripts run on macOS: keep them LF in every checkout, including a
+# Windows one such as the release runner's, which packages the macOS zip.
+*.sh text eol=lf
