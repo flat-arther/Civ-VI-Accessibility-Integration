@@ -22,7 +22,9 @@ CREATE TABLE IF NOT EXISTS CAI_Settings (
 
     EditMode        TEXT,
     ActionValue     TEXT,
-    DisplayContext  TEXT NOT NULL DEFAULT 'Any'
+    DisplayContext  TEXT NOT NULL DEFAULT 'Any',
+    -- 'Any', 'Windows' or 'Mac': which build lists the setting.
+    Platform        TEXT NOT NULL DEFAULT 'Any'
 );
 
 CREATE TABLE IF NOT EXISTS CAI_SettingOptions (
@@ -278,3 +280,11 @@ VALUES
     ('AnnounceUnitMovesBarbarian', 'civilian', 'LOC_CAI_SETTING_UNIT_MOVE_FILTER_CIVILIAN', 'LOC_CAI_SETTING_UNIT_MOVE_FILTER_CIVILIAN_TOOLTIP', 20),
     ('AnnounceUnitMovesBarbarian', 'both', 'LOC_CAI_SETTING_UNIT_MOVE_FILTER_BOTH', 'LOC_CAI_SETTING_UNIT_MOVE_FILTER_BOTH_TOOLTIP', 30),
     ('AnnounceUnitMovesBarbarian', 'none', 'LOC_CAI_SETTING_UNIT_MOVE_FILTER_NONE', 'LOC_CAI_SETTING_UNIT_MOVE_FILTER_NONE_TOOLTIP', 40);
+
+-- Speech on the macOS build. The Windows DLL speaks through the running
+-- screen reader and has no choice to offer.
+INSERT OR REPLACE INTO CAI_Settings
+    (SettingId, Section, SortIndex, ValueType, UIType, DefaultValue, Label, Tooltip, Platform)
+VALUES
+    ('SpeakThroughVoiceOver', 'Speech', 10, 'bool', 'checkbox', 'false',
+     'LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER', 'LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER_TOOLTIP', 'Mac');

@@ -6786,6 +6786,15 @@
     <Replace Tag="LOC_CAI_SETTING_SECTION_GAMEPLAY" Language="fr_FR">
       <Text>Jeu</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SECTION_SPEECH" Language="fr_FR">
+      <Text>Parole</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER" Language="fr_FR">
+      <Text>Parler via VoiceOver</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER_TOOLTIP" Language="fr_FR">
+      <Text>Parle via VoiceOver lorsqu'il est actif. VoiceOver ne peut pas mettre la parole en file d'attente, une ligne peut donc couper la suivante.</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_SETTING_WRAP_UNIT_CYCLING" Language="fr_FR">
       <Text>Boucler le défilement des unités</Text>
     </Replace>

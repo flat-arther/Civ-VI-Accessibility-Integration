@@ -6848,6 +6848,15 @@
     <Replace Tag="LOC_CAI_SETTING_SECTION_GAMEPLAY" Language="zh_Hant_HK">
       <Text>遊戲玩法</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SECTION_SPEECH" Language="zh_Hant_HK">
+      <Text>語音</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER" Language="zh_Hant_HK">
+      <Text>透過 VoiceOver 朗讀</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER_TOOLTIP" Language="zh_Hant_HK">
+      <Text>VoiceOver 執行時透過它朗讀。VoiceOver 無法將語音排隊，因此一行可能會打斷下一行。</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_SETTING_WRAP_UNIT_CYCLING" Language="zh_Hant_HK">
       <Text>循環切換單位</Text>
     </Replace>

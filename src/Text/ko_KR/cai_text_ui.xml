@@ -6848,6 +6848,15 @@
     <Replace Tag="LOC_CAI_SETTING_SECTION_GAMEPLAY" Language="ko_KR">
       <Text>게임플레이</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SECTION_SPEECH" Language="ko_KR">
+      <Text>음성</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER" Language="ko_KR">
+      <Text>VoiceOver로 말하기</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER_TOOLTIP" Language="ko_KR">
+      <Text>VoiceOver가 실행 중일 때 VoiceOver로 말합니다. VoiceOver는 음성을 대기열에 넣을 수 없으므로 한 줄이 다음 줄을 끊을 수 있습니다.</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_SETTING_WRAP_UNIT_CYCLING" Language="ko_KR">
       <Text>유닛 순환 래핑</Text>
     </Replace>

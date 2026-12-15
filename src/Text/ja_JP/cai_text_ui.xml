@@ -6848,6 +6848,15 @@
     <Replace Tag="LOC_CAI_SETTING_SECTION_GAMEPLAY" Language="ja_JP">
       <Text>ゲームプレイ</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SECTION_SPEECH" Language="ja_JP">
+      <Text>音声</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER" Language="ja_JP">
+      <Text>VoiceOver で読み上げる</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER_TOOLTIP" Language="ja_JP">
+      <Text>VoiceOver の実行中は VoiceOver で読み上げます。VoiceOver は読み上げをキューに入れられないため、ある行が次の行に途中で遮られることがあります。</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_SETTING_WRAP_UNIT_CYCLING" Language="ja_JP">
       <Text>ユニット巡回を折り返す</Text>
     </Replace>

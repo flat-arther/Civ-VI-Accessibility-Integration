@@ -6850,6 +6850,15 @@
     <Replace Tag="LOC_CAI_SETTING_SECTION_GAMEPLAY" Language="cs_CZ">
       <Text>Hratelnost</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SECTION_SPEECH" Language="cs_CZ">
+      <Text>Řeč</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER" Language="cs_CZ">
+      <Text>Mluvit přes VoiceOver</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER_TOOLTIP" Language="cs_CZ">
+      <Text>Mluví přes VoiceOver, pokud běží. VoiceOver neumí řadit řeč do fronty, takže jeden řádek může přerušit další.</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_SETTING_WRAP_UNIT_CYCLING" Language="cs_CZ">
       <Text>Cyklické přepínání jednotek</Text>
     </Replace>

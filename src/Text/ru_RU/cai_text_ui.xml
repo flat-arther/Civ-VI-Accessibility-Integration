@@ -6848,6 +6848,15 @@
     <Replace Tag="LOC_CAI_SETTING_SECTION_GAMEPLAY" Language="ru_RU">
       <Text>Игровой процесс</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SECTION_SPEECH" Language="ru_RU">
+      <Text>Речь</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER" Language="ru_RU">
+      <Text>Говорить через VoiceOver</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER_TOOLTIP" Language="ru_RU">
+      <Text>Говорит через VoiceOver, пока он запущен. VoiceOver не умеет ставить речь в очередь, поэтому одна строка может оборвать следующую.</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_SETTING_WRAP_UNIT_CYCLING" Language="ru_RU">
       <Text>Зацикливать переключение юнитов</Text>
     </Replace>

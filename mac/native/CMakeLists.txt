@@ -2,7 +2,7 @@
 # Produces libcai.dylib, injected into Civ6_Exe_Child by steam_launch.sh
 # through DYLD_INSERT_LIBRARIES, and steam_launch, the native launcher Steam
 # starts in front of that script. Apple Silicon only. Design and internals:
-# mac/README.md. Build from the repo: mac/dev/build.sh.
+# docs/macos.md. Build from the repo: mac/dev/build.sh.
 #
 # The default preset sets CMAKE_OSX_SYSROOT to "macosx", the SDK of the
 # toolchain xcode-select points at. Without it, with both Xcode and the
@@ -49,7 +49,18 @@ FetchContent_Declare(simpleini
   DOWNLOAD_NO_EXTRACT TRUE
 )
 
-FetchContent_MakeAvailable(miniaudio simpleini)
+# Prism (speech backends, MPL-2.0): the prebuilt universal static library
+# from its GitHub release. Its built-in backends register through static
+# initializers, so the archive is force-loaded below.
+FetchContent_Declare(prism
+  URL https://github.com/ethindp/prism/releases/download/v0.18.2/prism-macos-universal.zip
+  URL_HASH SHA256=268cd7aa14e201f3281a35a0e39bd8b7f9085b9e044c2aa49e51ee1556f44062
+)
+
+FetchContent_MakeAvailable(miniaudio simpleini prism)
+
+set(PRISM_INCLUDE_DIR "${prism_SOURCE_DIR}/include")
+set(PRISM_STATIC_LIB "${prism_SOURCE_DIR}/static/release/lib/libprism.a")
 
 # --- miniaudio implementation unit (C) ---------------------------------------
 add_library(miniaudio STATIC miniaudio_impl.c)
@@ -77,15 +88,20 @@ set_target_properties(cai PROPERTIES OUTPUT_NAME cai)
 target_include_directories(cai PRIVATE
   "${CMAKE_CURRENT_SOURCE_DIR}"
   "${simpleini_SOURCE_DIR}"
+  "${PRISM_INCLUDE_DIR}"
 )
 target_compile_options(cai PRIVATE
   -fvisibility=hidden
   -Wall -Wextra -Wno-unused-parameter
   $<$<COMPILE_LANGUAGE:OBJCXX>:-fobjc-arc>
 )
+target_link_options(cai PRIVATE
+  "LINKER:-force_load,${PRISM_STATIC_LIB}"
+)
+# IOKit: Prism's power notifier.
 target_link_libraries(cai PRIVATE
   miniaudio
-  "-framework AppKit" "-framework Foundation" "-framework AVFoundation"
+  "-framework AppKit" "-framework Foundation" "-framework AVFoundation" "-framework IOKit"
 )
 
 # --- steam_launch: native launcher for the Steam launch option ---------------

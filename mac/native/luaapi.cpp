@@ -75,7 +75,9 @@ int l_SetConfigValue(lua_State* L) {
     const char* section = hks::CheckString(L, 1);
     const char* key = hks::CheckString(L, 2);
     const char* value = hks::CheckString(L, 3);
-    hks::PushBoolean(L, Cfg().Set(section, key, value));
+    bool ok = Cfg().Set(section, key, value);
+    if (ok) speech::SettingChanged(section, key);
+    hks::PushBoolean(L, ok);
     return 1;
 }
 // --- Misc -------------------------------------------------------------------

@@ -50,7 +50,13 @@ The dylib constructor runs under dyld's lock before any static initializer of th
 
 ## Speech
 
-`CAI.Output` and `CAI.Speak` go through `speechRouter.cpp`, which picks what speaks the first time a line arrives and names it for `CAI.DetectScreenReader`. `CAI.Silence` stops it and `CAI.IsSpeaking` reports it. `CAI.Braille` and `CAI.PreferSapi` are accepted and do nothing.
+`CAI.Output` and `CAI.Speak` go through `speechRouter.cpp`, which picks what speaks the first time a line arrives and names it for `CAI.DetectScreenReader`. `CAI.Silence` stops it and `CAI.IsSpeaking` reports it. `CAI.Braille` and `CAI.PreferSapi` are accepted and do nothing. The choice, in order:
+
+1. VoiceOver, through Prism, when the Mac-only setting "Speak through VoiceOver" (`[Speech] SpeakThroughVoiceOver`, off by default) is on and the VoiceOver process runs. VoiceOver's announcement API cannot queue, so one line can cut off the next, which is why it is opt-in.
+2. A Prism plugin backend: every `*.dylib` under `~/Library/Application Support/*/prism/` is added to Prism's built-in backends, and the plugin backend with the highest priority that initializes speaks. Prism's built-in backends are not candidates here.
+3. The system voice, below.
+
+Prism's own "best backend" choice is never used. Its VoiceOver backend speaks through an AppleScript command that starts VoiceOver when it is off, and reports itself supported whether VoiceOver runs or not, so VoiceOver is picked by name and only while its process runs; the mod never starts VoiceOver. The choice is made once and again only when the VoiceOver setting changes (`CAI.SetConfigValue` tells the router). With a Prism backend, an interrupting line first stops the backend, so nothing it had queued is spoken after it, as on Windows.
 
 The system voice (`speech.mm`) is the voice and rate chosen under Spoken Content in System Settings, read once at startup, at full volume. It speaks the way a screen reader does: lines queued without interrupt follow each other with a 50 ms pause, and an interrupt cuts the current line at once. `AVSpeechSynthesizer` on its own cannot do either: its queue leaves a long gap between utterances, and stopping it waits for a word boundary. So the synthesizer never plays audio. Each line is rendered to PCM buffers with `writeUtterance:toBufferCallback:`, much faster than it plays. The silence around the line is trimmed and the edges are faded in over 2 ms and out over 4 ms, so a line cut mid-waveform does not click (`speech_samples.h`). The result is scheduled on an `AVAudioPlayerNode` of the dylib's own `AVAudioEngine`, which plays scheduled buffers back to back. An interrupt stops the player node, which drops what it holds. A render cannot be aborted, so an interrupt abandons the synthesizer together with its render, and a fresh synthesizer takes the next line at once.
 
@@ -80,6 +86,7 @@ Everything Mac-specific in `src/`:
 - `src/UI/shared/audioManager_CAI.lua`: a delayed sound is handed to `CAI.PlaySoundDelayed`, which starts it on the engine's own clock, so layered cursor sounds keep exact gaps instead of waiting for the next frame.
 - `src/UI/uiManager/CAIUIScreenManager.lua`: the audio manager is also serviced on every key-up, because a context's update callback stops while a popup such as game setup or the leader picker sits above it, while key events still reach the manager. A stopped or changed output device is then recovered, and a delayed sound played, under such a popup too.
 - The native API has functions the Windows DLL lacks, listed in `src/ideHelpers.lua`; Lua checks for them with `CAI.X ~= nil`. So far: `GetTime` and `PlaySoundDelayed`.
+- `src/data/settings_CAI.sql`: `CAI_Settings.Platform` (`Any`, `Windows` or `Mac`) limits a setting to one build; `CAISettings.GetDefinitions()` lists only the rows for the running build. The Mac-only "Speak through VoiceOver" setting lives in the Speech section.
 
 ## Files on the Mac
 
@@ -92,7 +99,7 @@ Everything Mac-specific in `src/`:
 
 ## Building and developing
 
-Requirements: Xcode or the Xcode command line tools (clang with C++17), CMake 3.24 or later and Ninja, both from Homebrew. `mac/dev/build.sh` configures with the `default` preset (Ninja, RelWithDebInfo, build tree in `mac/native/build/`, which is gitignored), builds `libcai.dylib` and `steam_launch`, which the linker ad-hoc signs, and runs `mac/dev/deploy.sh` to copy the dylib, the launcher and the wrapper into the CAI folder. The preset pins `CMAKE_OSX_SYSROOT` to `macosx`, the SDK of the toolchain `xcode-select` points at: with both Xcode and the command line tools installed, clang otherwise resolves the SDK on its own and can take the other toolchain's, and an SDK newer than the linker fails every link with `tapi error: malformed file ... unknown architecture` (Xcode 26.6 with the macOS 27 SDK of the command line tools). Select the toolchain that matches the running macOS, so the SDK the dylib is built against is the one the game runs on. The first configure downloads miniaudio 0.11.25 and SimpleIni 4.26, each pinned by URL and SHA-256 in `CMakeLists.txt`. No binary or vendored header is committed, and the build does not use the Windows submodule.
+Requirements: Xcode or the Xcode command line tools (clang with C++17), CMake 3.24 or later and Ninja, both from Homebrew. `mac/dev/build.sh` configures with the `default` preset (Ninja, RelWithDebInfo, build tree in `mac/native/build/`, which is gitignored), builds `libcai.dylib` and `steam_launch`, which the linker ad-hoc signs, and runs `mac/dev/deploy.sh` to copy the dylib, the launcher and the wrapper into the CAI folder. The preset pins `CMAKE_OSX_SYSROOT` to `macosx`, the SDK of the toolchain `xcode-select` points at: with both Xcode and the command line tools installed, clang otherwise resolves the SDK on its own and can take the other toolchain's, and an SDK newer than the linker fails every link with `tapi error: malformed file ... unknown architecture` (Xcode 26.6 with the macOS 27 SDK of the command line tools). Select the toolchain that matches the running macOS, so the SDK the dylib is built against is the one the game runs on. The first configure downloads miniaudio 0.11.25, SimpleIni 4.26 and Prism 0.18.2, each pinned by URL and SHA-256 in `CMakeLists.txt`. No binary or vendored header is committed, and the build does not use the Windows submodule.
 
 `mac/dev/link.sh` links the repo's `src/` into the Mods folder as `CivVi-Accessibility-Integration`, as on Windows; edits under `src/` are live. If the repo lives under `~/Documents`, Steam needs the Documents privacy grant in System Settings, because a Steam-launched game is attributed to Steam for privacy checks; without it mod discovery blocks on a permission prompt.
 
@@ -102,3 +109,4 @@ Requirements: Xcode or the Xcode command line tools (clang with C++17), CMake 3.
 
 - miniaudio by David Reid, MIT-0 or public domain, compiled in.
 - SimpleIni by Brodie Thiesfield, MIT, header only. The same library the Windows integration uses for its INI file.
+- Prism by Ethin Probst, MPL-2.0, the prebuilt static library of release 0.18.2, linked in unmodified.

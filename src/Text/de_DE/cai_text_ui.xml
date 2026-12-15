@@ -6847,6 +6847,15 @@
     <Replace Tag="LOC_CAI_SETTING_SECTION_GAMEPLAY" Language="de_DE">
       <Text>Spielablauf</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SECTION_SPEECH" Language="de_DE">
+      <Text>Sprachausgabe</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER" Language="de_DE">
+      <Text>Über VoiceOver sprechen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER_TOOLTIP" Language="de_DE">
+      <Text>Spricht über VoiceOver, solange es läuft. VoiceOver kann keine Sprachausgaben einreihen, daher kann eine Zeile die nächste abschneiden.</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_SETTING_WRAP_UNIT_CYCLING" Language="de_DE">
       <Text>Einheitenwechsel am Listenende fortsetzen</Text>
     </Replace>

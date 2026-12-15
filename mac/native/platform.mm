@@ -29,6 +29,13 @@ bool PlatformIsGameWindowFocused() {
     }
 }
 
+// VoiceOver's process runs exactly while VoiceOver is on.
+bool PlatformIsVoiceOverRunning() {
+    @autoreleasepool {
+        return [NSRunningApplication runningApplicationsWithBundleIdentifier:@"com.apple.VoiceOver"].count > 0;
+    }
+}
+
 std::string PlatformUserDataDir() {
     @autoreleasepool {
         NSString* home = NSHomeDirectory();
