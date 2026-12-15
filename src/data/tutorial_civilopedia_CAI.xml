@@ -10,6 +10,7 @@
   </CivilopediaPageGroups>
   <CivilopediaPageLayouts>
     <Row PageLayoutId="CAIKeyBindings" ScriptTemplate="Simple" />
+    <Row PageLayoutId="CAIPlayingOnAMac" ScriptTemplate="Simple" />
     <Row PageLayoutId="CAIGameplayNavigationCursor" ScriptTemplate="Simple" />
     <Row PageLayoutId="CAIGameplaySurveyor" ScriptTemplate="Simple" />
     <Row PageLayoutId="CAIGameplayWorldScanner" ScriptTemplate="Simple" />
@@ -39,6 +40,10 @@
     <Row PageLayoutId="CAIKeyBindings" ChapterId="GLOBAL" SortIndex="110" />
     <Row PageLayoutId="CAIKeyBindings" ChapterId="ONLINE" SortIndex="120" />
     <Row PageLayoutId="CAIKeyBindings" ChapterId="LENSES" SortIndex="130" />
+    <Row PageLayoutId="CAIPlayingOnAMac" ChapterId="KEYS" SortIndex="10" />
+    <Row PageLayoutId="CAIPlayingOnAMac" ChapterId="EDITING" SortIndex="20" />
+    <Row PageLayoutId="CAIPlayingOnAMac" ChapterId="SHORTCUTS" SortIndex="30" />
+    <Row PageLayoutId="CAIPlayingOnAMac" ChapterId="SPEECH" SortIndex="40" />
     <Row PageLayoutId="CAIGameplayNavigationCursor" ChapterId="OVERVIEW" SortIndex="10" />
     <Row PageLayoutId="CAIGameplayNavigationCursor" ChapterId="MOVING" SortIndex="20" />
     <Row PageLayoutId="CAIGameplayNavigationCursor" ChapterId="READING" SortIndex="30" />
@@ -122,6 +127,7 @@
     <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="INTRO" PageLayoutId="Simple" Name="LOC_CAI_TUTORIAL_MAIN_MENU_TITLE" Tooltip="" SortIndex="0" />
     <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="SEARCH_TYPEAHEAD" PageLayoutId="Simple" Name="LOC_CAI_PEDIA_SEARCH_TITLE" Tooltip="" SortIndex="20" />
     <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="KEY_BINDINGS" PageLayoutId="CAIKeyBindings" Name="LOC_CAI_PEDIA_KEY_BINDINGS_TITLE" Tooltip="" SortIndex="10" />
+    <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_PLAYING_ON_A_MAC" PageLayoutId="CAIPlayingOnAMac" Name="LOC_CAI_PEDIA_MAC_TITLE" Tooltip="" SortIndex="15" />
     <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_TUTORIAL_GAME_SUMMARIES" PageGroupId="CAI_SCREEN_TUTORIALS" PageLayoutId="Simple" Name="LOC_CAI_TUTORIAL_GAME_SUMMARIES_TITLE" Tooltip="" SortIndex="10" />
     <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_TUTORIAL_GAME_SUMMARY_DETAILS" PageGroupId="CAI_SCREEN_TUTORIALS" PageLayoutId="Simple" Name="LOC_CAI_TUTORIAL_GAME_SUMMARY_DETAILS_TITLE" Tooltip="" SortIndex="20" />
     <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_TUTORIAL_MODS_SCREEN" PageGroupId="CAI_SCREEN_TUTORIALS" PageLayoutId="Simple" Name="LOC_CAI_TUTORIAL_MODS_SCREEN_TITLE" Tooltip="" SortIndex="30" />
@@ -197,6 +203,10 @@
     <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="KEY_BINDINGS" ChapterId="GLOBAL" Header="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_GLOBAL_TITLE" />
     <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="KEY_BINDINGS" ChapterId="ONLINE" Header="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_ONLINE_TITLE" />
     <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="KEY_BINDINGS" ChapterId="LENSES" Header="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_LENSES_TITLE" />
+    <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_PLAYING_ON_A_MAC" ChapterId="KEYS" Header="LOC_CAI_PEDIA_MAC_KEYS_TITLE" />
+    <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_PLAYING_ON_A_MAC" ChapterId="EDITING" Header="LOC_CAI_PEDIA_MAC_EDITING_TITLE" />
+    <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_PLAYING_ON_A_MAC" ChapterId="SHORTCUTS" Header="LOC_CAI_PEDIA_MAC_SHORTCUTS_TITLE" />
+    <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_PLAYING_ON_A_MAC" ChapterId="SPEECH" Header="LOC_CAI_PEDIA_MAC_SPEECH_TITLE" />
     <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_GAMEPLAY_NAVIGATION_CURSOR" ChapterId="OVERVIEW" Header="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_OVERVIEW_TITLE" />
     <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_GAMEPLAY_NAVIGATION_CURSOR" ChapterId="MOVING" Header="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_MOVING_TITLE" />
     <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_GAMEPLAY_NAVIGATION_CURSOR" ChapterId="READING" Header="LOC_CAI_PEDIA_GAMEPLAY_NAVIGATION_CURSOR_READING_TITLE" />
@@ -326,6 +336,17 @@
     <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="KEY_BINDINGS" ChapterId="GLOBAL" Paragraph="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_GLOBAL_WORLD" SortIndex="20" />
     <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="KEY_BINDINGS" ChapterId="ONLINE" Paragraph="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_ONLINE" SortIndex="10" />
     <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="KEY_BINDINGS" ChapterId="LENSES" Paragraph="LOC_CAI_PEDIA_KEY_BINDINGS_CATEGORY_LENSES" SortIndex="10" />
+    <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_PLAYING_ON_A_MAC" ChapterId="KEYS" Paragraph="LOC_CAI_PEDIA_MAC_KEYS_OPTION" SortIndex="10" />
+    <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_PLAYING_ON_A_MAC" ChapterId="KEYS" Paragraph="LOC_CAI_PEDIA_MAC_KEYS_COMMAND" SortIndex="20" />
+    <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_PLAYING_ON_A_MAC" ChapterId="KEYS" Paragraph="LOC_CAI_PEDIA_MAC_KEYS_ACCENTS" SortIndex="30" />
+    <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_PLAYING_ON_A_MAC" ChapterId="EDITING" Paragraph="LOC_CAI_PEDIA_MAC_EDITING_MOVING" SortIndex="10" />
+    <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_PLAYING_ON_A_MAC" ChapterId="EDITING" Paragraph="LOC_CAI_PEDIA_MAC_EDITING_CHANGING" SortIndex="20" />
+    <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_PLAYING_ON_A_MAC" ChapterId="EDITING" Paragraph="LOC_CAI_PEDIA_MAC_EDITING_UNDO" SortIndex="30" />
+    <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_PLAYING_ON_A_MAC" ChapterId="SHORTCUTS" Paragraph="LOC_CAI_PEDIA_MAC_SHORTCUTS_INTRO" SortIndex="10" />
+    <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_PLAYING_ON_A_MAC" ChapterId="SHORTCUTS" Paragraph="LOC_CAI_PEDIA_MAC_SHORTCUTS_LIST" SortIndex="20" />
+    <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_PLAYING_ON_A_MAC" ChapterId="SHORTCUTS" Paragraph="LOC_CAI_PEDIA_MAC_SHORTCUTS_FUNCTION" SortIndex="30" />
+    <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_PLAYING_ON_A_MAC" ChapterId="SPEECH" Paragraph="LOC_CAI_PEDIA_MAC_SPEECH_VOICE" SortIndex="10" />
+    <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_PLAYING_ON_A_MAC" ChapterId="SPEECH" Paragraph="LOC_CAI_PEDIA_MAC_SPEECH_VOICEOVER" SortIndex="20" />
     <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_TUTORIAL_GAME_SUMMARIES" ChapterId="CONTENT" Paragraph="LOC_CAI_TUTORIAL_GAME_SUMMARIES_LAYOUT" SortIndex="10" />
     <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_TUTORIAL_GAME_SUMMARIES" ChapterId="CONTENT" Paragraph="LOC_CAI_TUTORIAL_GAME_SUMMARIES_OVERVIEW" SortIndex="20" />
     <Row SectionId="CAI_ACCESSIBILITY_MOD" PageId="CAI_TUTORIAL_GAME_SUMMARIES" ChapterId="CONTENT" Paragraph="LOC_CAI_TUTORIAL_GAME_SUMMARIES_HISTORY" SortIndex="30" />

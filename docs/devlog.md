@@ -2,6 +2,13 @@
 
 ## 2026-12-15
 
+### macOS support
+
+Added support for the Aspyr macOS build. A native library under `mac/` replaces the Windows DLL for speech, sounds, settings, typed text, the clipboard and SQLite, and Steam loads it through a launch option. Speech uses VoiceOver when the new Mac-only setting is on, then any installed speech plugin, then the system voice. Option works as Alt, Ctrl+arrow commands use Command, and edit boxes use the Mac editing keys. A Mac-only Civilopedia page lists these differences in every language. The described cinematic audio ships in the Mac game's format. Releases include a macOS zip with signed, notarized binaries that are committed in `mac/bin`. `docs/macos.md` has the details.
+
+The main menu and intro screen now run the UI manager's per-frame update, which a nil `mgr` reference had prevented on both platforms.
+
+Full repository verification passed. The Mac page's Windows removal and the Mac edit-box keys passed one-off Lua checks. The package script built a working zip, and install and uninstall worked against a test home folder. The native code has been in daily play on the Mac for months. An in-game check of this branch's build is pending.
 ### City center movement costs
 
 Move To previews now use the connecting road for a city center without a route row. The new test reproduced a 2-point charge for a simulated 0.5-point city entry before the fix. Full repository verification passed with ten movement cases covering both directions, mixed roads, bridges, pillaging and unconnected tiles. Live city route data and spoken costs still need player confirmation.

@@ -12,6 +12,7 @@ The user closed all outstanding game tests on 2026-12-11. Earlier requests in in
 - [Development log](devlog.md)
 - [Open work](todo.md)
 - [Compatibility](compatibility.md)
+- [macOS](macos.md)
 - [Installed Lua audit, November 2026](game-lua-update-2026-11-07.md)
 
 ## Input, speech and UI

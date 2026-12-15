@@ -39,12 +39,13 @@ UIWidget.__index = UIWidget
 ---@field IsShift? boolean
 ---@field IsControl? boolean
 ---@field IsAlt? boolean
+---@field IsCommand? boolean -- Mac only: the Command key, for bindings on keys other than the arrows
 ---@field MSG? KeyEvents
 ---@field Description? string
 ---@field Common? boolean
 ---@field Global? boolean -- honored even while the mod is suspended (mod-toggle only)
 ---@field BubbleWhenDisabled? boolean
-local baseInputBinding = { IsShift = false, IsControl = false, IsAlt = false, MSG = KeyEvents.KeyUp }
+local baseInputBinding = { IsShift = false, IsControl = false, IsAlt = false, IsCommand = false, MSG = KeyEvents.KeyUp }
 
 ---Constructs a new widget instance bound to its class metatable.
 ---Concrete classes call this and chain their own __index.
@@ -499,9 +500,19 @@ function UIWidget:OnHandleInput(input, globalOnly)
     local isShift = input:IsShiftDown()
     local isControl = input:IsControlDown()
     local isAlt = input:IsAltDown()
+    -- Mac: Command sets no modifier flag. On an arrow key it stands in for
+    -- Control (the Mac key rule); on any other key it matches only bindings
+    -- marked IsCommand, so Command+C never runs a plain C binding. Always
+    -- false on Windows.
+    local isCommand = IsCommandDown()
+    if isCommand and IsMacCommandKey(key) then
+        isControl = true
+        isCommand = false
+    end
     for _, b in ipairs(self.InputMap) do
         if b.Action and b.Key == key and b.MSG == msg
             and isShift == b.IsShift and isControl == b.IsControl and isAlt == b.IsAlt
+            and isCommand == b.IsCommand
             and (not globalOnly or b.Global) then
             if b.Action ~= nil then
                 if CAI then CAI.Silence() end

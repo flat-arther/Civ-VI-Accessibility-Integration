@@ -4,6 +4,7 @@
 - The user is a blind programmer who uses a screen reader. Be concise and avoid pipe tables.
 - Start with [architecture](docs/architecture.md) and the relevant [topic](docs/index.md). For ongoing work, check [open work](docs/todo.md) and the latest [devlog](docs/devlog.md) entry.
 - Use Windows PowerShell or cmd and full command names. Keep `decompiled/` read-only. Write UTF-8 and check for garbled text.
+- The mod also runs on the Aspyr macOS build through the native layer in `mac/`; see [macOS](docs/macos.md). Keep the Windows path unchanged and put Mac behavior behind `IsMacBuild()` or `CAI.X ~= nil` checks.
 
 ## Development
 

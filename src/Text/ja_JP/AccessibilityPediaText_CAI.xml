@@ -917,5 +917,54 @@
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_ACTION" Language="ja_JP">
       <Text>画面側で定義されたアクションを持つツリー項目上で Enter を押すと、そのアクションを実行します。そうでない場合、Enter はツリーへ渡されて分岐の展開状態を切り替えます。つまり、アクションを持つ分岐は Enter で実行し、右矢印と左矢印で展開・折りたたみを行います。無効なアクション付き項目は実行されません。</Text>
     </Replace>
+    <!-- Playing on a Mac (shown on the Mac build only) -->
+    <Replace Tag="LOC_CAI_PEDIA_MAC_TITLE" Language="ja_JP">
+      <Text>Mac でのプレイ</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_TITLE" Language="ja_JP">
+      <Text>Option と Command</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_OPTION" Language="ja_JP">
+      <Text>Option キーは Alt に相当します。このMODの Alt を使うコマンドはすべて Option で動作し、入力ヘルプでも Alt ではなく Option と案内されます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_COMMAND" Language="ja_JP">
+      <Text>macOS は Ctrl プラス矢印キーを Mission Control 用に確保しているため、Ctrl と矢印キーを組み合わせるコマンドは代わりに Command を使います。テーブルやグリッドで列間をジャンプするコマンドなどが該当します。Shift はこれまでどおり組み合わせられます。その他の Ctrl コマンドは Ctrl のままで、入力ヘルプは常に押すべきキーを案内します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_ACCENTS" Language="ja_JP">
+      <Text>Option プラス E、U、I、N は、アクセント付き文字の入力を始めるのではなく、それぞれのコマンドを実行します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_TITLE" Language="ja_JP">
+      <Text>テキストの編集</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_MOVING" Language="ja_JP">
+      <Text>テキスト欄では、エディットボックスの説明にある Ctrl キーの操作ではなく、Mac の編集キーを使います。Option プラス 左矢印または右矢印で単語単位に移動します。Command プラス 左矢印または右矢印で行の先頭または末尾へ移動し、Home と End も同じ動作をします。Command プラス 上矢印または下矢印でテキストの先頭または末尾へ移動します。これらのいずれかで Shift を押したままにすると選択します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_CHANGING" Language="ja_JP">
+      <Text>Option プラス Delete でカーソルの前の単語を削除し、Option プラス Forward Delete でカーソルの後ろの単語を削除します。Forward Delete キーのないキーボードでは、代わりに Fn プラス Delete を押します。Command プラス C でコピー、Command プラス V で貼り付け、Command プラス A で全選択します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_UNDO" Language="ja_JP">
+      <Text>ワールドビルダーでは、Ctrl プラス Z と Ctrl プラス Y に加えて、Command プラス Z で元に戻し、Command プラス Shift プラス Z でやり直します。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_TITLE" Language="ja_JP">
+      <Text>macOS に取られる可能性のあるキー</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_INTRO" Language="ja_JP">
+      <Text>一部のコマンドは macOS のショートカットとキーが重なっています。そのショートカットがオンの間は macOS がキーを受け取り、ゲームには届きません。そのコマンドを使うには、システム設定の「キーボード」、「キーボードショートカット」でそのショートカットをオフにしてください。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_LIST" Language="ja_JP">
+      <Text>F11 は歴史的瞬間を開きますが、Mission Control のショートカット「デスクトップを表示」もこのキーを使います。Ctrl プラス Space は次のアクションを実行しますが、入力ソースのショートカット「前の入力ソースを選択」もこのキーを使います。Ctrl プラス 1 から 9 はブックマークへジャンプしますが、Mission Control のショートカット「デスクトップ1へ切り替え」から「デスクトップ9へ切り替え」もこれらのキーを使います。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_FUNCTION" Language="ja_JP">
+      <Text>ファンクションキーが F1 から F12 としてゲームに届くのは、「キーボードショートカット」の「ファンクションキー」で「F1、F2などのキーを標準のファンクションキーとして使用」がオンの場合のみです。オフの場合は Fn を押しながら押してください。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_TITLE" Language="ja_JP">
+      <Text>音声</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICE" Language="ja_JP">
+      <Text>このMODが VoiceOver、またはこのMOD用の音声プラグインをインストールした他のスクリーンリーダーを通じて読み上げていない場合は、システム設定の「アクセシビリティ」、「読み上げコンテンツ」で選択した声と読み上げ速度で読み上げます。スクリーンリーダーが自身の読み上げを止めるのと同様に、いずれかのキーを押すとこの音声は止まります。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICEOVER" Language="ja_JP">
+      <Text>VoiceOver の実行中に VoiceOver でこのMODの読み上げを聞くには、アクセシビリティMOD設定の「音声」セクションで「VoiceOver で読み上げる」をオンにしてください。VoiceOver は読み上げをキューに入れられず、ある行が次の行を遮ることがあるため、デフォルトではオフになっています。</Text>
+    </Replace>
   </LocalizedText>
 </GameData>

@@ -539,6 +539,33 @@ function CAIWorldBuilderInput.Create(mgr, adapter)
 		})
 
 		m_caiWorldBuilderWidget:AddInputBindings(BuildToolSelectBindings())
+		-- Mac: Command+Z and Command+Shift+Z, the macOS undo and redo keys,
+		-- beside Ctrl+Z and Ctrl+Y.
+		if IsMacBuild() then
+			m_caiWorldBuilderWidget:AddInputBindings({
+				{
+					Key = Keys.Z,
+					MSG = KeyEvents.KeyDown,
+					IsCommand = true,
+					Description = "LOC_CAI_WB_UNDO",
+					Action = function()
+						WBUndoRedo(false)
+						return true
+					end,
+				},
+				{
+					Key = Keys.Z,
+					MSG = KeyEvents.KeyDown,
+					IsCommand = true,
+					IsShift = true,
+					Description = "LOC_CAI_WB_REDO",
+					Action = function()
+						WBUndoRedo(true)
+						return true
+					end,
+				},
+			})
+		end
 
 		return m_caiWorldBuilderWidget
 	end

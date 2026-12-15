@@ -42,8 +42,11 @@ end
 
 -- ===========================================================================
 function OnUpdateDelay(fDTime)
-	if mgr ~= nil then
-		mgr:OnUpdate()
+	-- Resolve the manager at call time: this function precedes the
+	-- accessibility section's `local mgr`, so that local is not in scope here.
+	local uiManager = CAI:GetUIManager()
+	if uiManager ~= nil then
+		uiManager:OnUpdate()
 	end
 
 	if(m_acceptDelayTimer ~= NO_ACCEPT_TIMER) then
@@ -144,14 +147,14 @@ end
 
 local m_LastShownTimer
 OnShow = WrapFunc(OnShow, function(orig)
-	m_LastShownTimer = Automation.GetTime()
+	m_LastShownTimer = GetMonotonicTime()
 	orig()
 	BuildEulaPanel()
 	mgr:Push(m_eulaPanel, { priority = 99 })
 end)
 
 function OnHandleInput(pInputStruct)
-	if Automation.GetTime() - m_LastShownTimer < 0.25 then return true end
+	if GetMonotonicTime() - m_LastShownTimer < 0.25 then return true end
 	if mgr then
 		return mgr:HandleInput(pInputStruct)
 	end

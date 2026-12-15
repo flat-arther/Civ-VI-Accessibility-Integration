@@ -916,5 +916,54 @@
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_ACTION" Language="zh_Hant_HK">
       <Text>在具有畫面定義行動的樹狀項目上按 Enter鍵 可執行該行動；否則 Enter鍵 會向上傳遞給樹狀檢視以切換分支的展開或摺疊。這代表帶有行動的分支可用 Enter鍵 啟動，並用右方向鍵與左方向鍵展開或摺疊。停用的可執行項目不會運作。</Text>
     </Replace>
+    <!-- Playing on a Mac (shown on the Mac build only) -->
+    <Replace Tag="LOC_CAI_PEDIA_MAC_TITLE" Language="zh_Hant_HK">
+      <Text>在 Mac 上遊玩</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_TITLE" Language="zh_Hant_HK">
+      <Text>Option 與 Command</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_OPTION" Language="zh_Hant_HK">
+      <Text>Option 鍵即 Alt 鍵。本模組所有使用 Alt 的指令都可改用 Option，輸入說明亦會以 Option 取代 Alt。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_COMMAND" Language="zh_Hant_HK">
+      <Text>macOS 將 Ctrl 加方向鍵保留給「指揮中心」，因此使用 Ctrl 加方向鍵的指令會改用 Command，例如在表格與網格中跨欄跳轉。Shift 仍可照常搭配使用。其他 Ctrl 指令維持使用 Ctrl，而輸入說明一律會說明應按哪個鍵。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_ACCENTS" Language="zh_Hant_HK">
+      <Text>Option 加 E、U、I 與 N 會執行各自的指令，而不會開始輸入帶重音符號的字母。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_TITLE" Language="zh_Hant_HK">
+      <Text>編輯文字</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_MOVING" Language="zh_Hant_HK">
+      <Text>文字欄位使用 Mac 的編輯按鍵，而非編輯框說明中的 Ctrl 按鍵。Option 加左方向鍵或右方向鍵以字詞為單位移動。Command 加左方向鍵或右方向鍵移至行首或行尾，Home鍵 與 End鍵 亦同。Command 加上方向鍵或下方向鍵移至文字開頭或結尾。按住 Shift 再使用上述任一按鍵即可選取。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_CHANGING" Language="zh_Hant_HK">
+      <Text>Option 加 Delete鍵 刪除游標前的字詞，Option 加往前 Delete鍵 刪除游標後的字詞。如鍵盤沒有往前 Delete鍵，請改按 Fn 加 Delete鍵。Command 加 C 複製，Command 加 V 貼上，Command 加 A 全選。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_UNDO" Language="zh_Hant_HK">
+      <Text>在地圖創建器中，除了 Ctrl 加 Z 與 Ctrl 加 Y 之外，亦可按 Command 加 Z 還原，按 Command 加 Shift 加 Z 重做。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_TITLE" Language="zh_Hant_HK">
+      <Text>可能被 macOS 佔用的按鍵</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_INTRO" Language="zh_Hant_HK">
+      <Text>部分指令與 macOS 快捷鍵使用相同按鍵。當該快捷鍵開啟時，macOS 會接收該按鍵，遊戲將無法收到。如要使用該指令，請在「系統設定」的「鍵盤」、「鍵盤快捷鍵」中關閉該快捷鍵。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_LIST" Language="zh_Hant_HK">
+      <Text>F11 開啟歷史性時刻，而「指揮中心」快捷鍵「顯示桌面」也使用此鍵。Ctrl 加空白鍵 執行下一個必要行動，而「輸入方式」快捷鍵「選擇上次的輸入方式」也使用此鍵。Ctrl 加 1 到 9 跳至書籤，而「指揮中心」快捷鍵「切換至桌面1」到「切換至桌面9」也使用這些鍵。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_FUNCTION" Language="zh_Hant_HK">
+      <Text>只有在「鍵盤快捷鍵」的「功能鍵」中開啟「使用F1、F2等按鍵作為標準功能鍵」時，功能鍵才會以 F1 到 F12 傳送至遊戲。否則請按住 Fn 再按這些鍵。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_TITLE" Language="zh_Hant_HK">
+      <Text>語音</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICE" Language="zh_Hant_HK">
+      <Text>除非本模組透過 VoiceOver，或透過已為本模組安裝語音外掛程式的其他螢幕閱讀器朗讀，否則它會使用「系統設定」中「輔助使用」、「語音內容」所選的語音與說話速率朗讀。按下任何按鍵都會停止此語音，就像螢幕閱讀器停止自身朗讀一樣。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICEOVER" Language="zh_Hant_HK">
+      <Text>若要在 VoiceOver 執行時透過 VoiceOver 收聽本模組，請在無障礙模組設定的「語音」部分開啟「透過 VoiceOver 朗讀」。此設定預設為關閉，因為 VoiceOver 無法將語音排入佇列，一行可能會截斷下一行。</Text>
+    </Replace>
   </LocalizedText>
 </GameData>

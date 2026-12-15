@@ -2,6 +2,8 @@
 # Build output
 bin/
 obj/
+# The signed macOS binaries are committed: the release runner cannot build them.
+!mac/bin/
 
 # Decompiled game code (large, user-specific)
 decompiled/

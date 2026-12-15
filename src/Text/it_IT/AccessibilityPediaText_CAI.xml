@@ -917,5 +917,54 @@
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_ACTION" Language="it_IT">
       <Text>Premi Invio su un elemento albero con un'azione definita dalla schermata per eseguire quell'azione. Altrimenti Invio risale all'albero e alterna l'espansione del ramo. Ciò significa che un ramo con azione si attiva con Invio e si espande o comprime con Freccia destra e Freccia sinistra. Gli elementi con azione disabilitati non vengono eseguiti.</Text>
     </Replace>
+    <!-- Playing on a Mac (shown on the Mac build only) -->
+    <Replace Tag="LOC_CAI_PEDIA_MAC_TITLE" Language="it_IT">
+      <Text>Giocare su Mac</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_TITLE" Language="it_IT">
+      <Text>Opzione e Comando</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_OPTION" Language="it_IT">
+      <Text>Il tasto Opzione corrisponde ad Alt. Ogni comando con Alt di questa mod funziona con Opzione, e la Guida ai comandi indica Opzione invece di Alt.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_COMMAND" Language="it_IT">
+      <Text>macOS riserva Ctrl più i tasti freccia a Mission Control, quindi i comandi che usano Ctrl con un tasto freccia usano invece Comando, ad esempio il salto tra le colonne in tabelle e griglie. Maiusc si combina con essi come di consueto. Tutti gli altri comandi con Ctrl restano su Ctrl, e la Guida ai comandi indica sempre il tasto da premere.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_ACCENTS" Language="it_IT">
+      <Text>Opzione più E, U, I e N eseguono i loro comandi invece di avviare una lettera accentata.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_TITLE" Language="it_IT">
+      <Text>Modificare il testo</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_MOVING" Language="it_IT">
+      <Text>I campi di testo usano i tasti di modifica del Mac invece dei tasti con Ctrl descritti per i campi di modifica. Opzione più Freccia sinistra o Freccia destra si sposta per parola. Comando più Freccia sinistra o Freccia destra si sposta all'inizio o alla fine della riga, come Inizio e Fine. Comando più Freccia su o Freccia giù si sposta all'inizio o alla fine del testo. Tieni premuto Maiusc con uno qualsiasi di questi tasti per selezionare.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_CHANGING" Language="it_IT">
+      <Text>Opzione più Cancella elimina la parola prima del cursore, e Opzione più Cancella avanti elimina la parola dopo. Su una tastiera senza Cancella avanti, premi invece Fn più Cancella. Comando più C copia, Comando più V incolla e Comando più A seleziona tutto.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_UNDO" Language="it_IT">
+      <Text>Nel Generatore del mondo, Comando più Z annulla e Comando più Maiusc più Z ripristina, oltre a Ctrl più Z e Ctrl più Y.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_TITLE" Language="it_IT">
+      <Text>Tasti che macOS può intercettare</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_INTRO" Language="it_IT">
+      <Text>Alcuni comandi condividono i tasti con scorciatoie di macOS. Finché una di queste scorciatoie è attiva, macOS intercetta il tasto e il gioco non lo riceve mai. Per usare il comando, disattiva la scorciatoia in Impostazioni di Sistema, in Tastiera, Scorciatoie da tastiera.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_LIST" Language="it_IT">
+      <Text>F11 apre Momenti storici, e la scorciatoia Mostra scrivania di Mission Control lo usa. Ctrl più Spazio esegue la prossima azione, e la scorciatoia Seleziona la sorgente di input precedente di Sorgenti di input la usa. Ctrl più da 1 a 9 saltano ai segnalibri, e le scorciatoie Passa alla scrivania da 1 a 9 di Mission Control le usano.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_FUNCTION" Language="it_IT">
+      <Text>I tasti funzione arrivano al gioco come tasti da F1 a F12 solo finché Utilizza i tasti F1, F2, ecc. come tasti funzione standard è attivo, in Scorciatoie da tastiera, Tasti funzione. Altrimenti tieni premuto Fn mentre li premi.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_TITLE" Language="it_IT">
+      <Text>Sintesi vocale</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICE" Language="it_IT">
+      <Text>A meno che la mod non parli tramite VoiceOver o tramite un altro screen reader che ha installato un plugin vocale per essa, parla con la voce e la velocità di riproduzione vocale scelte in Impostazioni di Sistema, in Accessibilità, Contenuto letto ad alta voce. Qualsiasi pressione di tasto interrompe questa voce, come uno screen reader interrompe la propria sintesi vocale.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICEOVER" Language="it_IT">
+      <Text>Attiva Parla tramite VoiceOver nella sezione Sintesi vocale delle impostazioni della mod per sentire la mod tramite VoiceOver mentre VoiceOver è in esecuzione. È disattivata per impostazione predefinita perché VoiceOver non può mettere in coda la voce, quindi una riga può interrompere la successiva.</Text>
+    </Replace>
   </LocalizedText>
 </GameData>

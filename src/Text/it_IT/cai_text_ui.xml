@@ -6826,6 +6826,12 @@
     </Replace>
 
     <!-- Mod settings -->
+    <Replace Tag="LOC_CAI_KEY_OPTION" Language="it_IT">
+      <Text>Opzione</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_KEY_COMMAND" Language="it_IT">
+      <Text>Comando</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_SETTINGS_TITLE" Language="it_IT">
       <Text>Impostazioni della Mod di accessibilità</Text>
     </Replace>
@@ -6846,6 +6852,15 @@
     </Replace>
     <Replace Tag="LOC_CAI_SETTING_SECTION_GAMEPLAY" Language="it_IT">
       <Text>Dinamiche di gioco</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SECTION_SPEECH" Language="it_IT">
+      <Text>Sintesi vocale</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER" Language="it_IT">
+      <Text>Parla tramite VoiceOver</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER_TOOLTIP" Language="it_IT">
+      <Text>Parla tramite VoiceOver mentre è attivo. VoiceOver non può mettere in coda il parlato, quindi una riga può interrompere la successiva.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_SETTING_WRAP_UNIT_CYCLING" Language="it_IT">
       <Text>Scorrimento ciclico unità</Text>

@@ -6827,6 +6827,12 @@
     </Row>
 
     <!-- Mod settings -->
+    <Row Tag="LOC_CAI_KEY_OPTION" Language="en_US">
+      <Text>Option</Text>
+    </Row>
+    <Row Tag="LOC_CAI_KEY_COMMAND" Language="en_US">
+      <Text>Command</Text>
+    </Row>
     <Row Tag="LOC_CAI_SETTINGS_TITLE" Language="en_US">
       <Text>Accessibility mod settings</Text>
     </Row>
@@ -6847,6 +6853,15 @@
     </Row>
     <Row Tag="LOC_CAI_SETTING_SECTION_GAMEPLAY" Language="en_US">
       <Text>Gameplay</Text>
+    </Row>
+    <Row Tag="LOC_CAI_SETTING_SECTION_SPEECH" Language="en_US">
+      <Text>Speech</Text>
+    </Row>
+    <Row Tag="LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER" Language="en_US">
+      <Text>Speak through VoiceOver</Text>
+    </Row>
+    <Row Tag="LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER_TOOLTIP" Language="en_US">
+      <Text>Speaks through VoiceOver while it is running. VoiceOver cannot queue speech, so one line can cut off the next.</Text>
     </Row>
     <Row Tag="LOC_CAI_SETTING_WRAP_UNIT_CYCLING" Language="en_US">
       <Text>Wrap unit cycling</Text>

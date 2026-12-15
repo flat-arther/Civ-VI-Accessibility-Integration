@@ -234,8 +234,11 @@ function EditBoxWidget:SetEditMode(mode) self._editMode = mode or EditModes.Norm
 ---and SetAlwaysEdit so the normal focus announcement isn't doubled up.
 ---@param silent? boolean
 function EditBoxWidget:BeginEdit(silent)
-    if not silent and self.Manager then
-        self.Manager:ClearSearchBuffer(false)
+    if self.Manager then
+        if not silent then self.Manager:ClearSearchBuffer(false) end
+        -- Mac: a character typed before editing began belongs to whatever
+        -- was focused then, not to this field.
+        self.Manager:MarkCharInputBarrier()
     end
     local text = self._value or ""
     self._buffer = text
@@ -327,7 +330,35 @@ end
 function EditBoxWidget._BuildBindings()
     local kd = KeyEvents.KeyDown
     local function active(self) return self._active end
-    return {
+    -- Mac text editing follows macOS: Option moves and deletes by word,
+    -- Command+Left/Right goes to the line edges, Command+Up/Down to the edges
+    -- of the text, and Command+C, V and A are the clipboard keys. The Windows
+    -- Ctrl forms do not work there (Ctrl+arrow belongs to Mission Control),
+    -- so the Mac gets its own keys only. A Control binding on an arrow key
+    -- reads and matches as Command on the Mac (IsMacCommandKey).
+    local mac = IsMacBuild()
+    local wordCtrl, wordAlt = not mac, mac
+    -- Option+arrow key-down events occasionally never reach Lua on the Mac,
+    -- while the key-up always does, so word movement fires on the key-up.
+    local wordMoveMsg = mac and KeyEvents.KeyUp or kd
+    local clipCtrl, clipCommand = not mac, mac
+    local textStartKey = mac and Keys.VK_UP or Keys.VK_HOME
+    local textEndKey = mac and Keys.VK_DOWN or Keys.VK_END
+    local function lineStart(select)
+        return function(self)
+            if not active(self) then return false end
+            local buf = self._buffer or ""
+            E.MoveToEdge(self, E.LineStart(buf, self._cursor or 0), select); return true
+        end
+    end
+    local function lineEnd(select)
+        return function(self)
+            if not active(self) then return false end
+            local buf = self._buffer or ""
+            E.MoveToEdge(self, E.LineEnd(buf, self._cursor or 0), select); return true
+        end
+    end
+    local bindings = {
         {
             Key = Keys.VK_RETURN,
             Description = "LOC_CAI_KB_EDIT_ENTER",
@@ -376,7 +407,8 @@ function EditBoxWidget._BuildBindings()
         {
             Key = Keys.VK_BACK,
             MSG = kd,
-            IsControl = true,
+            IsControl = wordCtrl,
+            IsAlt = wordAlt,
             Description = "LOC_CAI_KB_DELETE_WORD_BACK",
             Action = function(self)
                 if not active(self) or self._readOnly then return false end
@@ -415,7 +447,8 @@ function EditBoxWidget._BuildBindings()
         {
             Key = Keys.VK_DELETE,
             MSG = kd,
-            IsControl = true,
+            IsControl = wordCtrl,
+            IsAlt = wordAlt,
             Description = "LOC_CAI_KB_DELETE_WORD_FORWARD",
             Action = function(self)
                 if not active(self) or self._readOnly then return false end
@@ -455,8 +488,9 @@ function EditBoxWidget._BuildBindings()
         },
         {
             Key = Keys.VK_LEFT,
-            MSG = kd,
-            IsControl = true,
+            MSG = wordMoveMsg,
+            IsControl = wordCtrl,
+            IsAlt = wordAlt,
             Description = "LOC_CAI_KB_WORD_LEFT",
             Action = function(
                 self)
@@ -466,8 +500,9 @@ function EditBoxWidget._BuildBindings()
         },
         {
             Key = Keys.VK_LEFT,
-            MSG = kd,
-            IsControl = true,
+            MSG = wordMoveMsg,
+            IsControl = wordCtrl,
+            IsAlt = wordAlt,
             IsShift = true,
             Description = "LOC_CAI_KB_SELECT_WORD_LEFT",
             Action = function(
@@ -498,8 +533,9 @@ function EditBoxWidget._BuildBindings()
         },
         {
             Key = Keys.VK_RIGHT,
-            MSG = kd,
-            IsControl = true,
+            MSG = wordMoveMsg,
+            IsControl = wordCtrl,
+            IsAlt = wordAlt,
             Description = "LOC_CAI_KB_WORD_RIGHT",
             Action = function(
                 self)
@@ -509,8 +545,9 @@ function EditBoxWidget._BuildBindings()
         },
         {
             Key = Keys.VK_RIGHT,
-            MSG = kd,
-            IsControl = true,
+            MSG = wordMoveMsg,
+            IsControl = wordCtrl,
+            IsAlt = wordAlt,
             IsShift = true,
             Description = "LOC_CAI_KB_SELECT_WORD_RIGHT",
             Action = function(
@@ -525,47 +562,31 @@ function EditBoxWidget._BuildBindings()
             MSG = kd,
             BubbleWhenDisabled = true,
             Description = "LOC_CAI_KB_LINE_START",
-            Action = function(self)
-                if not active(self) then return false end
-                local buf = self._buffer or ""
-                E.MoveToEdge(self, E.LineStart(buf, self._cursor or 0), false); return true
-            end,
+            Action = lineStart(false),
         },
         {
             Key = Keys.VK_HOME,
             MSG = kd,
             IsShift = true,
             Description = "LOC_CAI_KB_SELECT_TO_LINE_START",
-            Action = function(self)
-                if not active(self) then return false end
-                local buf = self._buffer or ""
-                E.MoveToEdge(self, E.LineStart(buf, self._cursor or 0), true); return true
-            end,
+            Action = lineStart(true),
         },
         {
             Key = Keys.VK_END,
             MSG = kd,
             BubbleWhenDisabled = true,
             Description = "LOC_CAI_KB_LINE_END",
-            Action = function(self)
-                if not active(self) then return false end
-                local buf = self._buffer or ""
-                E.MoveToEdge(self, E.LineEnd(buf, self._cursor or 0), false); return true
-            end,
+            Action = lineEnd(false),
         },
         {
             Key = Keys.VK_END,
             MSG = kd,
             IsShift = true,
             Description = "LOC_CAI_KB_SELECT_TO_LINE_END",
-            Action = function(self)
-                if not active(self) then return false end
-                local buf = self._buffer or ""
-                E.MoveToEdge(self, E.LineEnd(buf, self._cursor or 0), true); return true
-            end,
+            Action = lineEnd(true),
         },
         {
-            Key = Keys.VK_HOME,
+            Key = textStartKey,
             MSG = kd,
             IsControl = true,
             Description = "LOC_CAI_KB_DOCUMENT_START",
@@ -579,7 +600,7 @@ function EditBoxWidget._BuildBindings()
             end,
         },
         {
-            Key = Keys.VK_END,
+            Key = textEndKey,
             MSG = kd,
             IsControl = true,
             Description = "LOC_CAI_KB_DOCUMENT_END",
@@ -593,7 +614,7 @@ function EditBoxWidget._BuildBindings()
             end,
         },
         {
-            Key = Keys.VK_HOME,
+            Key = textStartKey,
             MSG = kd,
             IsControl = true,
             IsShift = true,
@@ -604,7 +625,7 @@ function EditBoxWidget._BuildBindings()
             end
         },
         {
-            Key = Keys.VK_END,
+            Key = textEndKey,
             MSG = kd,
             IsControl = true,
             IsShift = true,
@@ -685,7 +706,8 @@ function EditBoxWidget._BuildBindings()
         {
             Key = Keys.C,
             MSG = kd,
-            IsControl = true,
+            IsControl = clipCtrl,
+            IsCommand = clipCommand,
             Description = "LOC_CAI_KB_COPY",
             Action = function(self)
                 if not active(self) then return false end
@@ -708,7 +730,8 @@ function EditBoxWidget._BuildBindings()
         {
             Key = Keys.V,
             MSG = kd,
-            IsControl = true,
+            IsControl = clipCtrl,
+            IsCommand = clipCommand,
             Description = "LOC_CAI_KB_PASTE",
             Action = function(self)
                 if not active(self) or self._readOnly then return false end
@@ -725,7 +748,8 @@ function EditBoxWidget._BuildBindings()
         {
             Key = Keys.A,
             MSG = kd,
-            IsControl = true,
+            IsControl = clipCtrl,
+            IsCommand = clipCommand,
             Description = "LOC_CAI_KB_SELECT_ALL",
             Action = function(self)
                 if not active(self) then return false end
@@ -733,6 +757,28 @@ function EditBoxWidget._BuildBindings()
             end,
         },
     }
+    if mac then
+        -- Command+Left/Right: line start and end, beside Home and End.
+        local edges = {
+            { Keys.VK_LEFT, false, "LOC_CAI_KB_LINE_START", lineStart(false) },
+            { Keys.VK_LEFT, true, "LOC_CAI_KB_SELECT_TO_LINE_START", lineStart(true) },
+            { Keys.VK_RIGHT, false, "LOC_CAI_KB_LINE_END", lineEnd(false) },
+            { Keys.VK_RIGHT, true, "LOC_CAI_KB_SELECT_TO_LINE_END", lineEnd(true) },
+        }
+        for _, e in ipairs(edges) do
+            bindings[#bindings + 1] = {
+                Key = e[1], MSG = kd, IsControl = true, IsShift = e[2], Description = e[3], Action = e[4],
+            }
+        end
+        -- Word movement fires on the key-up; the key-down, when it arrives,
+        -- belongs to the active field and must not reach an ancestor.
+        for _, key in ipairs({ Keys.VK_LEFT, Keys.VK_RIGHT }) do
+            for _, shift in ipairs({ false, true }) do
+                bindings[#bindings + 1] = { Key = key, MSG = kd, IsAlt = true, IsShift = shift, Action = active }
+            end
+        end
+    end
+    return bindings
 end
 
 --#endregion

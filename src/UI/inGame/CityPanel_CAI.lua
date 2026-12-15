@@ -591,8 +591,8 @@ function GetActionBindingText(actionId)
     end
 
     local bindings = {}
-    local g1 = Input.GetGestureDisplayString(actionId, 0)
-    local g2 = Input.GetGestureDisplayString(actionId, 1)
+    local g1 = GetGestureDisplayText(actionId, 0)
+    local g2 = GetGestureDisplayText(actionId, 1)
     CAIText.AppendIfNonEmpty(bindings, g1)
     CAIText.AppendIfNonEmpty(bindings, g2)
 

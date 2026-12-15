@@ -6780,6 +6780,12 @@
     </Replace>
 
     <!-- 模组设置 -->
+    <Replace Tag="LOC_CAI_KEY_OPTION" Language="zh_Hans_CN">
+      <Text>Option</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_KEY_COMMAND" Language="zh_Hans_CN">
+      <Text>Command</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_SETTINGS_TITLE" Language="zh_Hans_CN">
       <Text>无障碍模组设置</Text>
     </Replace>
@@ -6800,6 +6806,15 @@
     </Replace>
     <Replace Tag="LOC_CAI_SETTING_SECTION_GAMEPLAY" Language="zh_Hans_CN">
       <Text>游戏</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SECTION_SPEECH" Language="zh_Hans_CN">
+      <Text>语音</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER" Language="zh_Hans_CN">
+      <Text>通过 VoiceOver 朗读</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER_TOOLTIP" Language="zh_Hans_CN">
+      <Text>VoiceOver 运行时通过它朗读。VoiceOver 无法将语音排队，因此一行可能会打断下一行。</Text>
     </Replace>
     <Replace Tag="LOC_CAI_SETTING_WRAP_UNIT_CYCLING" Language="zh_Hans_CN">
       <Text>循环切换单位</Text>

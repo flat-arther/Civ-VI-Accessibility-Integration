@@ -1,6 +1,34 @@
 include("caiUtils")
 include("CivilopediaScreen")
 
+-- Pages about the Mac build only. The database cannot tell the builds apart,
+-- so these pages are defined for both and dropped here on Windows, after the
+-- include above has run vanilla CacheData() and PopulateSearchData().
+local MAC_ONLY_PAGES = {
+    ["CAI_ACCESSIBILITY_MOD::CAI_PLAYING_ON_A_MAC"] = true,
+}
+
+local function RemoveMacOnlyPages()
+    if IsMacBuild() then return end
+    local removed = false
+    for sectionId, pages in pairs(_PagesBySection) do
+        for i = #pages, 1, -1 do
+            local key = sectionId .. "::" .. pages[i].PageId
+            if MAC_ONLY_PAGES[key] then
+                table.remove(pages, i)
+                _PagesById[key] = nil
+                removed = true
+            end
+        end
+    end
+    if removed then
+        -- Rebuild vanilla's title search so it cannot offer a dropped page.
+        Search.DestroyContext("Civilopedia")
+        PopulateSearchData()
+    end
+end
+RemoveMacOnlyPages()
+
 local mgr                 = CAI:GetUIManager()
 
 local PANEL_ID            = "CAIPediaPanel"

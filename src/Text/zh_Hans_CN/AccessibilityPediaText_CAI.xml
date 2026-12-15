@@ -916,5 +916,54 @@
     <Replace Tag="LOC_CAI_PEDIA_WIDGET_TREEITEM_ACTION" Language="zh_Hans_CN">
       <Text>在带有界面定义行动的树项目上按 Enter，会运行该行动。否则，Enter 会向上传递到树视图并切换分支。也就是说，可操作分支使用 Enter 激活，使用右方向键和左方向键展开或折叠。已禁用的可操作项目不会运行。</Text>
     </Replace>
+    <!-- Playing on a Mac (shown on the Mac build only) -->
+    <Replace Tag="LOC_CAI_PEDIA_MAC_TITLE" Language="zh_Hans_CN">
+      <Text>在 Mac 上游戏</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_TITLE" Language="zh_Hans_CN">
+      <Text>Option 与 Command</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_OPTION" Language="zh_Hans_CN">
+      <Text>Option 键即 Alt 键。本模组中所有使用 Alt 的命令都可以用 Option 执行，快捷键参考中也会以 Option 代替 Alt。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_COMMAND" Language="zh_Hans_CN">
+      <Text>macOS 将 Control 加方向键保留给调度中心，因此使用 Control 加方向键的命令改用 Command，例如在表格和网格中跨列跳转。Shift 仍可照常组合使用。其他 Control 命令仍使用 Control，快捷键参考始终会说明要按哪个键。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_KEYS_ACCENTS" Language="zh_Hans_CN">
+      <Text>Option 加 E、U、I 和 N 会执行各自的命令，而不会开始输入带重音的字母。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_TITLE" Language="zh_Hans_CN">
+      <Text>编辑文本</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_MOVING" Language="zh_Hans_CN">
+      <Text>文本字段使用 Mac 的编辑键，而不是编辑框说明中的 Control 键。Option 加左方向键或右方向键按词语移动。Command 加左方向键或右方向键移到行首或行尾，Home 和 End 也是如此。Command 加上方向键或下方向键移到文本开头或末尾。按住 Shift 再使用以上任一按键即可选择。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_CHANGING" Language="zh_Hans_CN">
+      <Text>Option 加 Delete 删除光标前的词语，Option 加向前 Delete 删除光标后的词语。键盘上没有向前 Delete 键时，请按 Fn 加 Delete 代替。Command 加 C 复制，Command 加 V 粘贴，Command 加 A 全选。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_EDITING_UNDO" Language="zh_Hans_CN">
+      <Text>在地图生成器中，除了 Control 加 Z 和 Control 加 Y 之外，也可以按 Command 加 Z 撤销，按 Command 加 Shift 加 Z 重做。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_TITLE" Language="zh_Hans_CN">
+      <Text>可能被 macOS 占用的按键</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_INTRO" Language="zh_Hans_CN">
+      <Text>部分命令与 macOS 快捷键使用相同的按键。这类快捷键开启时，macOS 会接收该按键，游戏不会收到。要使用该命令，请在系统设置的键盘、键盘快捷键中关闭该快捷键。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_LIST" Language="zh_Hans_CN">
+      <Text>F11 打开历史时刻，调度中心的快捷键显示桌面也使用该键。Control 加空格执行下一项行动，输入法的快捷键选择上一个输入法也使用该键。Control 加 1 至 9 跳转到书签，调度中心的快捷键切换到桌面1至切换到桌面9也使用这些键。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SHORTCUTS_FUNCTION" Language="zh_Hans_CN">
+      <Text>只有在键盘快捷键的功能键中打开将F1、F2等键用作标准功能键时，功能键才会以 F1 至 F12 传给游戏。否则请按住 Fn 再按这些键。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_TITLE" Language="zh_Hans_CN">
+      <Text>语音</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICE" Language="zh_Hans_CN">
+      <Text>除非本模组通过 VoiceOver，或通过已为本模组安装语音插件的其他屏幕阅读器朗读，否则它会使用系统设置中无障碍、朗读内容里选定的嗓音和朗读速率朗读。按任意键都会停止此语音，就像屏幕阅读器停止自己的朗读一样。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PEDIA_MAC_SPEECH_VOICEOVER" Language="zh_Hans_CN">
+      <Text>要在 VoiceOver 运行时通过 VoiceOver 收听本模组，请在无障碍模组设置的语音部分中打开通过 VoiceOver 朗读。此设置默认关闭，因为 VoiceOver 无法将语音排队，一行可能会打断下一行。</Text>
+    </Replace>
   </LocalizedText>
 </GameData>

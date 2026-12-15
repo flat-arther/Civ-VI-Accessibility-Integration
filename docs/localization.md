@@ -202,7 +202,9 @@ outside the mod and its modinfo.
 
 The release ZIP places the [registration SQL](../Text/LocalizationDatabase_Data.sql)
 beside `Mods` in its own `Text` folder. Both go into the platform's Documents
-game folder. Only the native runtime goes into the game installation.
+game folder; on the Mac that is
+`~/Library/Application Support/Sid Meier's Civilization VI/Sid Meier's Civilization VI/`,
+where `mac/install.sh` places it. Only the native runtime goes into the game installation.
 The installer reads the SQL from the ZIP, skips an existing Czech registration
 and records its own addition and path in the install manifest. Updates replace
 the exact recorded text in place. Uninstall removes it only if unchanged.

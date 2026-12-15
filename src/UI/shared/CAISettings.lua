@@ -89,12 +89,15 @@ function CAISettings.WriteConfigBool(section, key, value)
     end
 end
 
+---Settings for this build only: Platform 'Any' plus 'Mac' or 'Windows'.
 function CAISettings.GetDefinitions()
+    local platform = IsMacBuild() and "Mac" or "Windows"
     return DB.ConfigurationQuery([[
         SELECT *
         FROM CAI_Settings
+        WHERE Platform = 'Any' OR Platform = ?
         ORDER BY Section, SortIndex, SettingId
-    ]]) or {}
+    ]], platform) or {}
 end
 
 function CAISettings.GetOptions(settingId)

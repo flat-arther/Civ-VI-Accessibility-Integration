@@ -75,10 +75,30 @@ function CAI:GetPillageRewards() end
 ---@return string|nil
 function CAI.GetConfigValue(section, key, defaultValue) end
 
+---Mac build only. Seconds from a monotonic clock; the Windows DLL has no
+---such function because Automation.GetTime() is fine there. Read it through
+---GetMonotonicTime() in caiUtils.lua.
+---@return number
+function CAI.GetTime() end
+
 ---@param section string
 ---@param key string
 ---@param value string
 function CAI.SetConfigValue(section, key, value) end
+
+---Mac build only. Live Command key state. Prefer the global IsCommandDown(),
+---which falls back to VK_LWIN tracking.
+---@return boolean
+function CAI.IsCommandDown() end
+
+---Mac build only. The next character typed into the game window and the
+---GetMonotonicTime() reading at its key-down, or nil when none is queued.
+---The Mac native layer cannot call into Lua, so it queues typed characters
+---and UIScreenManager:PollCharInput drains them; on Windows the registered
+---handler is called directly and this function does not exist.
+---@return string|nil char
+---@return number|nil time
+function CAI.PollCharInput() end
 
 ---@param filePath string
 ---@return SoundHandle|nil
@@ -90,6 +110,12 @@ function CAI.DestroySound(handle) end
 
 ---@param handle SoundHandle
 function CAI.PlaySound(handle) end
+
+---macOS only: restart the sound from the beginning delayMs from now, on the
+---audio engine's clock. nil on Windows.
+---@param handle SoundHandle
+---@param delayMs integer
+function CAI.PlaySoundDelayed(handle, delayMs) end
 
 ---@param handle SoundHandle
 function CAI.PauseSound(handle) end
@@ -289,6 +315,42 @@ function LoadCAISuspendedFlag() end
 ---@param suspended boolean
 function SaveCAISuspendedFlag(suspended) end
 
+---True on the Aspyr macOS build of the game, where the native layer is the
+---injected dylib instead of the DLL.
+---@return boolean
+function IsMacBuild() end
+
+---Seconds from a monotonic clock for CAI timers and delays: CAI.GetTime()
+---on the Mac build, Automation.GetTime() on Windows. Only compare values
+---from this function with each other.
+---@return number
+function GetMonotonicTime() end
+
+---Mac key rule: true when a Control binding on this key (the four arrow keys)
+---reads and matches as Command on the Mac build. Always false on Windows.
+---@param key Keys
+---@return boolean
+function IsMacCommandKey(key) end
+
+---Records Command (VK_LWIN) key-down and key-up events as the fallback for
+---IsCommandDown() when the native layer is not loaded. The UI manager calls
+---this for every key event.
+---@param input InputStruct
+function TrackCommandKey(input) end
+
+---Live Command key state on the Mac build (CAI.IsCommandDown when available,
+---else the tracked VK_LWIN state). Always false on Windows.
+---@return boolean
+function IsCommandDown() end
+
+---Input.GetGestureDisplayString for speech: on the Mac build the Alt modifier
+---is renamed Option, since the engine still names the Option key Alt.
+---Unchanged on Windows.
+---@param actionId number
+---@param slot integer
+---@return string|nil
+function GetGestureDisplayText(actionId, slot) end
+
 ---Speak each line in turn. When interrupt is true only the first line cuts
 ---ongoing speech; the rest queue so per-widget lines don't trample each other.
 ---@param lines string[]
@@ -337,6 +399,7 @@ EditModes = {}
 ---@field IsShift? boolean
 ---@field IsControl? boolean
 ---@field IsAlt? boolean
+---@field IsCommand? boolean  Mac only: the Command key, for bindings on keys other than the four arrows (those use IsControl, see IsMacCommandKey)
 ---@field Description? string  LOC tag describing the binding for the input help overlay
 ---@field Common? boolean  Runs even when the widget is disabled
 ---@field Global? boolean  Honored even while the mod is suspended (mod-toggle binding only)
@@ -1661,8 +1724,17 @@ function UIScreenManager:CancelEnterKeyOwnershipOutsidePath(path) end
 function UIScreenManager:HandleInput(input) end
 
 ---@param char string
+---@param time? number Mac: GetMonotonicTime() reading at the character's key-down.
 ---@return boolean
-function UIScreenManager:HandleCharInput(char) end
+function UIScreenManager:HandleCharInput(char, time) end
+
+---Mac: record the moment a screen or text field takes focus; queued
+---characters typed before it are dropped. No-op on Windows.
+function UIScreenManager:MarkCharInputBarrier() end
+
+---Mac: drain the native typed-character queue into HandleCharInput. No-op on
+---Windows.
+function UIScreenManager:PollCharInput() end
 
 ---@return boolean -- true when the accessibility mod is active (not suspended)
 function UIScreenManager:IsCAIActive() end

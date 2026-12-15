@@ -411,6 +411,29 @@ jobs:
           Get-ChildItem $stagingRoot -Recurse |
               Select-Object FullName
 
+      - name: Create macOS package
+        id: mac_package
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          # Nothing is built here: the signed, notarized binaries are committed
+          # in mac/bin (mac/dev/sign-binaries.sh), and the packager refuses
+          # them if they were built from a different mac/native.
+          python mac/package.py --version $env:VERSION --output release
+
+          if ($LASTEXITCODE -ne 0) {
+              throw "macOS package failed with exit code $LASTEXITCODE."
+          }
+
+          $archivePath = Join-Path $env:GITHUB_WORKSPACE "release/$env:PACKAGE_PREFIX-$env:VERSION-macos.zip"
+
+          if (-not (Test-Path $archivePath)) {
+              throw "macOS release archive was not created."
+          }
+
+          "archive_path=$archivePath" >> $env:GITHUB_OUTPUT
+
       - name: Set up .NET
         uses: actions/setup-dotnet@v4
         with:
@@ -467,6 +490,7 @@ jobs:
           name: Civ-VI-Accessibility-Integration-${{ steps.version.outputs.version }}
           path: |
             ${{ steps.package.outputs.archive_path }}
+            ${{ steps.mac_package.outputs.archive_path }}
             ${{ steps.installer.outputs.exe_path }}
           if-no-files-found: error
 
@@ -529,6 +553,7 @@ jobs:
           RELEASE_TAG: ${{ steps.version.outputs.tag }}
           VERSION: ${{ steps.version.outputs.version }}
           ARCHIVE_PATH: ${{ steps.package.outputs.archive_path }}
+          MAC_ARCHIVE_PATH: ${{ steps.mac_package.outputs.archive_path }}
           INSTALLER_PATH: ${{ steps.installer.outputs.exe_path }}
         run: |
           $arguments = @(
@@ -536,6 +561,7 @@ jobs:
               "create",
               $env:RELEASE_TAG,
               $env:ARCHIVE_PATH,
+              $env:MAC_ARCHIVE_PATH,
               $env:INSTALLER_PATH,
               "--verify-tag",
               "--title",

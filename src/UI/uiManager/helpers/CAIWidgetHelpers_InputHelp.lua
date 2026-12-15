@@ -196,11 +196,23 @@ local function GetKeyDisplayName(keyCode)
     return Locale.Lookup(name)
 end
 
+-- The Alt modifier is the Option key on the Mac build; the game's own key
+-- name still says Alt there.
+local function GetAltKeyName()
+    if IsMacBuild() then return Locale.Lookup("LOC_CAI_KEY_OPTION") end
+    return Locale.Lookup(KEY_NAMES[Keys.VK_ALT])
+end
+
 local function FormatBinding(binding)
     local parts = {}
-    if binding.IsControl then parts[#parts + 1] = Locale.Lookup(KEY_NAMES[Keys.VK_CONTROL]) end
+    if binding.IsCommand then parts[#parts + 1] = Locale.Lookup("LOC_CAI_KEY_COMMAND") end
+    if binding.IsControl then
+        -- Mac key rule: Control on an arrow key is spoken as Command.
+        local tag = IsMacCommandKey(binding.Key) and "LOC_CAI_KEY_COMMAND" or KEY_NAMES[Keys.VK_CONTROL]
+        parts[#parts + 1] = Locale.Lookup(tag)
+    end
     if binding.IsShift then parts[#parts + 1] = Locale.Lookup(KEY_NAMES[Keys.VK_SHIFT]) end
-    if binding.IsAlt then parts[#parts + 1] = Locale.Lookup(KEY_NAMES[Keys.VK_ALT]) end
+    if binding.IsAlt then parts[#parts + 1] = GetAltKeyName() end
     parts[#parts + 1] = GetKeyDisplayName(binding.Key)
     return table.concat(parts, "+")
 end
@@ -267,8 +279,8 @@ local function CollectInputActions()
     for i = 0, count - 1 do
         local action = Input.GetActionId(i)
         if Input.ShouldShowActionKeybinding(action) and not VANILLA_CATEGORIES[Input.GetActionCategory(action)] then
-            local g1 = Input.GetGestureDisplayString(action, 0)
-            local g2 = Input.GetGestureDisplayString(action, 1)
+            local g1 = GetGestureDisplayText(action, 0)
+            local g2 = GetGestureDisplayText(action, 1)
             local keys = {}
             if g1 and g1 ~= "" then keys[#keys + 1] = g1 end
             if g2 and g2 ~= "" then keys[#keys + 1] = g2 end

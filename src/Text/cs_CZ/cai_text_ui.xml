@@ -6829,6 +6829,12 @@
     </Replace>
 
     <!-- Mod settings -->
+    <Replace Tag="LOC_CAI_KEY_OPTION" Language="cs_CZ">
+      <Text>Option</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_KEY_COMMAND" Language="cs_CZ">
+      <Text>Command</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_SETTINGS_TITLE" Language="cs_CZ">
       <Text>Nastavení modu pro přístupnost</Text>
     </Replace>
@@ -6849,6 +6855,15 @@
     </Replace>
     <Replace Tag="LOC_CAI_SETTING_SECTION_GAMEPLAY" Language="cs_CZ">
       <Text>Hratelnost</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SECTION_SPEECH" Language="cs_CZ">
+      <Text>Řeč</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER" Language="cs_CZ">
+      <Text>Mluvit přes VoiceOver</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_SPEAK_THROUGH_VOICEOVER_TOOLTIP" Language="cs_CZ">
+      <Text>Mluví přes VoiceOver, pokud běží. VoiceOver neumí řadit řeč do fronty, takže jeden řádek může přerušit další.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_SETTING_WRAP_UNIT_CYCLING" Language="cs_CZ">
       <Text>Cyklické přepínání jednotek</Text>

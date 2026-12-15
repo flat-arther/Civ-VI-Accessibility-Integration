@@ -59,6 +59,7 @@ local function setup()
     CAIText = { NormalizeFormattedText=function(text) return (text:gsub('%s+', ' ')) end }
     ExposedMembers = { CAI = CAI }
     Automation = { GetTime = function() return now end }
+    GetMonotonicTime = function() return Automation.GetTime() end
     Game = { GetLocalPlayer = function() return localID end, GetCurrentGameTurn = function() return turn end }
     GameConfiguration = { GetValue = function(key) assert(key == 'GAMEMODE_BARBARIAN_CLANS'); return clans end }
     PlayerTypes = { NONE = -1 }; RevealedState = { VISIBLE = 2, REVEALED = 1 }

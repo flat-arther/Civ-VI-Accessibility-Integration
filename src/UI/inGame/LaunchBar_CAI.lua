@@ -171,8 +171,8 @@ local function BindingText(actionName)
     local actionId = Input.GetActionId(actionName)
     if actionId == nil then return nil end
     local parts = {}
-    local g1 = Input.GetGestureDisplayString(actionId, 0)
-    local g2 = Input.GetGestureDisplayString(actionId, 1)
+    local g1 = GetGestureDisplayText(actionId, 0)
+    local g2 = GetGestureDisplayText(actionId, 1)
     CAIText.AppendIfNonEmpty(parts, g1)
     CAIText.AppendIfNonEmpty(parts, g2)
     if #parts == 0 then return nil end
