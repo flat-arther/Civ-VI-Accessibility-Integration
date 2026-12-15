@@ -254,7 +254,11 @@ local stagingEnv = {
     GetPlayerIcons=function() return {PlayerColor="TEST"} end,
     GetTeamCounts=function() end,
     CachedQuery=function() if failQuery then error("injected query failure") end; return missingColor and {} or {{PlayerColor="TEST"}} end,
-    UI={GetPlayerColorValues=function() return 1,2 end},
+    UI={GetPlayerColorValues=function() return 1,2 end,
+        GetColorChannels=function(value)
+            if value == 1 then return 1,42,108,255 end
+            return 248,216,1,255 -- custom shade near gold
+        end},
     Network={GetLocalPlayerID=function() return 0 end, IsGameHost=function() return false end},
     GameConfiguration={GetMultiplayerPlayerIDs=function() return ids end, IsHotseat=function() return false end,
         IsPlayByCloud=function() return cloudMode end, IsMatchMaking=function() return false end,
@@ -270,6 +274,7 @@ local stagingEnv = {
     g_PlayerReady={},
     UpdatePlayerEntry=function() error("original vanilla failure") end,
 }
+UI = stagingEnv.UI
 local api = block(arg[1] or "src/UI/frontEnd/Multiplayer/StagingRoom.lua", stagingEnv, [[
     return {
         setRoots=function(panel, list) CAI_Panel=panel; CAI_PlayerList=list end,
@@ -339,6 +344,10 @@ check(#api.color(0)==0 and logs==1, "missing optional colour row must be logged 
 api.color(0); check(logs==1, "repeated missing colour must not flood log")
 api.rebuild(); check(#list.Children==6, "missing colour must not remove slots")
 missingColor=false; check(#api.color(0)==4, "colour must recover from live data")
+local colors, selected = api.color(0)
+check(selected == 1 and colors[2].value == 1 and
+    colors[2].label == "LOC_CAI_COLOR_PAIR 2 LOC_CAI_SWATCH_GOLD LOC_CAI_SWATCH_DARK_BLUE",
+    "color label must describe emblem then background and preserve the native alternate")
 local oldRow=list.Children[1]
 mgr:SetFocus(oldRow); failQuery=true
 local oldFocus=mgr:GetFocusedWidget()

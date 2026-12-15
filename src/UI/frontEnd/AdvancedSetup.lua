@@ -2295,7 +2295,7 @@ local function BuildAdvPlayerSection()
 			local backColor, frontColor = UI.GetPlayerColorValues(icons.PlayerColor, j)
 			if backColor and frontColor and backColor ~= 0 and frontColor ~= 0 then
 				table.insert(colorOpts, {
-					label = Locale.Lookup("LOC_CAI_COLOR") .. " " .. (j + 1),
+					label = CAISetupParameters.ColorLabel(j, backColor, frontColor),
 					value = j,
 				})
 				if j == currentVal then selIdx = #colorOpts end

@@ -2312,6 +2312,36 @@
     </Replace>
 
     <!-- Create Game (Advanced Setup) -->
+    <Replace Tag="LOC_CAI_COLOR_PAIR" Language="ko_KR"><Text>색상 {1_Number}, {3_Background} 배경에 {2_Emblem} 문양</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_SALMON" Language="ko_KR"><Text>연어색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_RED" Language="ko_KR"><Text>빨간색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_RED" Language="ko_KR"><Text>짙은 빨간색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_ORANGE" Language="ko_KR"><Text>연한 주황색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_ORANGE" Language="ko_KR"><Text>주황색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_BROWN" Language="ko_KR"><Text>갈색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_PALE_YELLOW" Language="ko_KR"><Text>연한 노란색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_GOLD" Language="ko_KR"><Text>금색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_OLIVE" Language="ko_KR"><Text>올리브색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_GREEN" Language="ko_KR"><Text>연두색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_GREEN" Language="ko_KR"><Text>녹색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_GREEN" Language="ko_KR"><Text>짙은 녹색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_TURQUOISE" Language="ko_KR"><Text>연한 청록색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_TURQUOISE" Language="ko_KR"><Text>청록색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_TEAL" Language="ko_KR"><Text>짙은 청록색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_BLUE" Language="ko_KR"><Text>하늘색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_BLUE" Language="ko_KR"><Text>파란색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_BLUE" Language="ko_KR"><Text>짙은 파란색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LILAC" Language="ko_KR"><Text>연보라색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_PURPLE" Language="ko_KR"><Text>보라색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_PURPLE" Language="ko_KR"><Text>짙은 보라색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_PINK" Language="ko_KR"><Text>분홍색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_MAGENTA" Language="ko_KR"><Text>자홍색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_MAGENTA" Language="ko_KR"><Text>짙은 자홍색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_WHITE" Language="ko_KR"><Text>흰색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_GRAY" Language="ko_KR"><Text>짙은 회색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_GRAY" Language="ko_KR"><Text>연한 회색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_BLACK" Language="ko_KR"><Text>검은색</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_GRAY" Language="ko_KR"><Text>회색</Text></Replace>
     <Replace Tag="LOC_CAI_COLOR" Language="ko_KR">
       <Text>색상</Text>
     </Replace>

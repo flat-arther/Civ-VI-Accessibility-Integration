@@ -2312,6 +2312,36 @@
     </Row>
 
     <!-- Create Game (Advanced Setup) -->
+    <Row Tag="LOC_CAI_COLOR_PAIR" Language="en_US"><Text>Color {1_Number}, {2_Emblem} emblem on {3_Background}</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_SALMON" Language="en_US"><Text>salmon</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_RED" Language="en_US"><Text>red</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_DARK_RED" Language="en_US"><Text>dark red</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_LIGHT_ORANGE" Language="en_US"><Text>light orange</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_ORANGE" Language="en_US"><Text>orange</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_BROWN" Language="en_US"><Text>brown</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_PALE_YELLOW" Language="en_US"><Text>pale yellow</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_GOLD" Language="en_US"><Text>gold</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_OLIVE" Language="en_US"><Text>olive</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_LIGHT_GREEN" Language="en_US"><Text>light green</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_GREEN" Language="en_US"><Text>green</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_DARK_GREEN" Language="en_US"><Text>dark green</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_LIGHT_TURQUOISE" Language="en_US"><Text>light turquoise</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_TURQUOISE" Language="en_US"><Text>turquoise</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_TEAL" Language="en_US"><Text>dark teal</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_LIGHT_BLUE" Language="en_US"><Text>light blue</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_BLUE" Language="en_US"><Text>blue</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_DARK_BLUE" Language="en_US"><Text>dark blue</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_LILAC" Language="en_US"><Text>lilac</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_PURPLE" Language="en_US"><Text>purple</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_DARK_PURPLE" Language="en_US"><Text>dark purple</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_PINK" Language="en_US"><Text>pink</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_MAGENTA" Language="en_US"><Text>magenta</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_DARK_MAGENTA" Language="en_US"><Text>dark magenta</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_WHITE" Language="en_US"><Text>white</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_DARK_GRAY" Language="en_US"><Text>dark gray</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_LIGHT_GRAY" Language="en_US"><Text>light gray</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_BLACK" Language="en_US"><Text>black</Text></Row>
+    <Row Tag="LOC_CAI_SWATCH_GRAY" Language="en_US"><Text>gray</Text></Row>
     <Row Tag="LOC_CAI_COLOR" Language="en_US">
       <Text>Color</Text>
     </Row>

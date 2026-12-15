@@ -2,6 +2,7 @@
 
 ### Added
 
+- Added emblem and background color descriptions to player color choices in Advanced Setup and the multiplayer lobby.
 - Added English audio descriptions to opening, tutorial, victory and defeat cinematics
 - Added Czech translations and a **Register unofficial languages** button in the installer. **Uninstall** removes the Czech registration. The release ZIP includes an optional Czech language file for manual installation.
 - The mod is now fully localized.

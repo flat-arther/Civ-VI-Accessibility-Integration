@@ -3742,7 +3742,7 @@ local function CAI_BuildColorOptions(playerID)
 		local backColor, frontColor = UI.GetPlayerColorValues(colorType, j)
 		if backColor and frontColor and backColor ~= 0 and frontColor ~= 0 then
 			table.insert(options, {
-				label = Locale.Lookup("LOC_CAI_COLOR") .. " " .. tostring(j + 1),
+				label = CAISetupParameters.ColorLabel(j, backColor, frontColor),
 				tooltip = CAI_GetColorOptionTooltip(playerID, j),
 				value = j,
 			})

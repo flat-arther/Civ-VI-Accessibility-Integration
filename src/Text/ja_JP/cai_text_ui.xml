@@ -2312,6 +2312,36 @@
     </Replace>
 
     <!-- Create Game (Advanced Setup) -->
+    <Replace Tag="LOC_CAI_COLOR_PAIR" Language="ja_JP"><Text>配色{1_Number}、{3_Background}の背景に{2_Emblem}の紋章</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_SALMON" Language="ja_JP"><Text>サーモンピンク</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_RED" Language="ja_JP"><Text>赤</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_RED" Language="ja_JP"><Text>暗い赤</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_ORANGE" Language="ja_JP"><Text>薄いオレンジ</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_ORANGE" Language="ja_JP"><Text>オレンジ</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_BROWN" Language="ja_JP"><Text>茶色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_PALE_YELLOW" Language="ja_JP"><Text>薄い黄色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_GOLD" Language="ja_JP"><Text>金色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_OLIVE" Language="ja_JP"><Text>オリーブ色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_GREEN" Language="ja_JP"><Text>黄緑</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_GREEN" Language="ja_JP"><Text>緑</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_GREEN" Language="ja_JP"><Text>深緑</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_TURQUOISE" Language="ja_JP"><Text>薄い青緑</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_TURQUOISE" Language="ja_JP"><Text>ターコイズ</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_TEAL" Language="ja_JP"><Text>濃い青緑</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_BLUE" Language="ja_JP"><Text>水色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_BLUE" Language="ja_JP"><Text>青</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_BLUE" Language="ja_JP"><Text>紺色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LILAC" Language="ja_JP"><Text>薄紫</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_PURPLE" Language="ja_JP"><Text>紫</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_PURPLE" Language="ja_JP"><Text>濃い紫</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_PINK" Language="ja_JP"><Text>ピンク</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_MAGENTA" Language="ja_JP"><Text>マゼンタ</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_MAGENTA" Language="ja_JP"><Text>濃いマゼンタ</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_WHITE" Language="ja_JP"><Text>白</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_GRAY" Language="ja_JP"><Text>濃い灰色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_GRAY" Language="ja_JP"><Text>薄い灰色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_BLACK" Language="ja_JP"><Text>黒</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_GRAY" Language="ja_JP"><Text>灰色</Text></Replace>
     <Replace Tag="LOC_CAI_COLOR" Language="ja_JP">
       <Text>色</Text>
     </Replace>

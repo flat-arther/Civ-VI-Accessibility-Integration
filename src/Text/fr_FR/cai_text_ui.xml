@@ -2261,6 +2261,36 @@
     </Replace>
 
     <!-- Create Game (Advanced Setup) -->
+    <Replace Tag="LOC_CAI_COLOR_PAIR" Language="fr_FR"><Text>Couleur {1_Number}, emblème {2_Emblem} sur fond {3_Background}</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_SALMON" Language="fr_FR"><Text>saumon</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_RED" Language="fr_FR"><Text>rouge</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_RED" Language="fr_FR"><Text>rouge foncé</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_ORANGE" Language="fr_FR"><Text>orange clair</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_ORANGE" Language="fr_FR"><Text>orange</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_BROWN" Language="fr_FR"><Text>marron</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_PALE_YELLOW" Language="fr_FR"><Text>jaune pâle</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_GOLD" Language="fr_FR"><Text>doré</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_OLIVE" Language="fr_FR"><Text>vert olive</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_GREEN" Language="fr_FR"><Text>vert clair</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_GREEN" Language="fr_FR"><Text>vert</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_GREEN" Language="fr_FR"><Text>vert foncé</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_TURQUOISE" Language="fr_FR"><Text>turquoise clair</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_TURQUOISE" Language="fr_FR"><Text>turquoise</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_TEAL" Language="fr_FR"><Text>turquoise foncé</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_BLUE" Language="fr_FR"><Text>bleu clair</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_BLUE" Language="fr_FR"><Text>bleu</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_BLUE" Language="fr_FR"><Text>bleu foncé</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LILAC" Language="fr_FR"><Text>lilas</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_PURPLE" Language="fr_FR"><Text>violet</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_PURPLE" Language="fr_FR"><Text>violet foncé</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_PINK" Language="fr_FR"><Text>rose</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_MAGENTA" Language="fr_FR"><Text>magenta</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_MAGENTA" Language="fr_FR"><Text>magenta foncé</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_WHITE" Language="fr_FR"><Text>blanc</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_GRAY" Language="fr_FR"><Text>gris foncé</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_GRAY" Language="fr_FR"><Text>gris clair</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_BLACK" Language="fr_FR"><Text>noir</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_GRAY" Language="fr_FR"><Text>gris</Text></Replace>
     <Replace Tag="LOC_CAI_COLOR" Language="fr_FR">
       <Text>Couleur</Text>
     </Replace>

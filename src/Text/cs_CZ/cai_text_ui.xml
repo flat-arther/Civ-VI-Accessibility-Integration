@@ -2312,6 +2312,36 @@
     </Replace>
 
     <!-- Create Game (Advanced Setup) -->
+    <Replace Tag="LOC_CAI_COLOR_PAIR" Language="cs_CZ"><Text>Barva {1_Number}, znak {2_Emblem}, pozadí {3_Background}</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_SALMON" Language="cs_CZ"><Text>lososová</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_RED" Language="cs_CZ"><Text>červená</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_RED" Language="cs_CZ"><Text>tmavě červená</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_ORANGE" Language="cs_CZ"><Text>světle oranžová</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_ORANGE" Language="cs_CZ"><Text>oranžová</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_BROWN" Language="cs_CZ"><Text>hnědá</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_PALE_YELLOW" Language="cs_CZ"><Text>světle žlutá</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_GOLD" Language="cs_CZ"><Text>zlatá</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_OLIVE" Language="cs_CZ"><Text>olivová</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_GREEN" Language="cs_CZ"><Text>světle zelená</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_GREEN" Language="cs_CZ"><Text>zelená</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_GREEN" Language="cs_CZ"><Text>tmavě zelená</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_TURQUOISE" Language="cs_CZ"><Text>světle tyrkysová</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_TURQUOISE" Language="cs_CZ"><Text>tyrkysová</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_TEAL" Language="cs_CZ"><Text>tmavě tyrkysová</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_BLUE" Language="cs_CZ"><Text>světle modrá</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_BLUE" Language="cs_CZ"><Text>modrá</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_BLUE" Language="cs_CZ"><Text>tmavě modrá</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LILAC" Language="cs_CZ"><Text>šeříková</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_PURPLE" Language="cs_CZ"><Text>fialová</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_PURPLE" Language="cs_CZ"><Text>tmavě fialová</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_PINK" Language="cs_CZ"><Text>růžová</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_MAGENTA" Language="cs_CZ"><Text>purpurová</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_MAGENTA" Language="cs_CZ"><Text>tmavě purpurová</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_WHITE" Language="cs_CZ"><Text>bílá</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_GRAY" Language="cs_CZ"><Text>tmavě šedá</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_GRAY" Language="cs_CZ"><Text>světle šedá</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_BLACK" Language="cs_CZ"><Text>černá</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_GRAY" Language="cs_CZ"><Text>šedá</Text></Replace>
     <Replace Tag="LOC_CAI_COLOR" Language="cs_CZ">
       <Text>Barva</Text>
     </Replace>

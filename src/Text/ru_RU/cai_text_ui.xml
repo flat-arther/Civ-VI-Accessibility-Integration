@@ -2312,6 +2312,36 @@
     </Replace>
 
     <!-- Create Game (Advanced Setup) -->
+    <Replace Tag="LOC_CAI_COLOR_PAIR" Language="ru_RU"><Text>Цвет {1_Number}, цвет эмблемы {2_Emblem}, цвет фона {3_Background}</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_SALMON" Language="ru_RU"><Text>лососевый</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_RED" Language="ru_RU"><Text>красный</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_RED" Language="ru_RU"><Text>тёмно-красный</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_ORANGE" Language="ru_RU"><Text>светло-оранжевый</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_ORANGE" Language="ru_RU"><Text>оранжевый</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_BROWN" Language="ru_RU"><Text>коричневый</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_PALE_YELLOW" Language="ru_RU"><Text>бледно-жёлтый</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_GOLD" Language="ru_RU"><Text>золотой</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_OLIVE" Language="ru_RU"><Text>оливковый</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_GREEN" Language="ru_RU"><Text>светло-зелёный</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_GREEN" Language="ru_RU"><Text>зелёный</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_GREEN" Language="ru_RU"><Text>тёмно-зелёный</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_TURQUOISE" Language="ru_RU"><Text>светло-бирюзовый</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_TURQUOISE" Language="ru_RU"><Text>бирюзовый</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_TEAL" Language="ru_RU"><Text>тёмно-бирюзовый</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_BLUE" Language="ru_RU"><Text>голубой</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_BLUE" Language="ru_RU"><Text>синий</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_BLUE" Language="ru_RU"><Text>тёмно-синий</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LILAC" Language="ru_RU"><Text>сиреневый</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_PURPLE" Language="ru_RU"><Text>фиолетовый</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_PURPLE" Language="ru_RU"><Text>тёмно-фиолетовый</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_PINK" Language="ru_RU"><Text>розовый</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_MAGENTA" Language="ru_RU"><Text>пурпурный</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_MAGENTA" Language="ru_RU"><Text>тёмно-пурпурный</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_WHITE" Language="ru_RU"><Text>белый</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_GRAY" Language="ru_RU"><Text>тёмно-серый</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_GRAY" Language="ru_RU"><Text>светло-серый</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_BLACK" Language="ru_RU"><Text>чёрный</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_GRAY" Language="ru_RU"><Text>серый</Text></Replace>
     <Replace Tag="LOC_CAI_COLOR" Language="ru_RU">
       <Text>Цвет</Text>
     </Replace>

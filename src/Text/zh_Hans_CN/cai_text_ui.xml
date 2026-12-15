@@ -2265,6 +2265,36 @@
     </Replace>
 
     <!-- 创建游戏（高级设置） -->
+    <Replace Tag="LOC_CAI_COLOR_PAIR" Language="zh_Hans_CN"><Text>配色{1_Number}，{3_Background}背景，{2_Emblem}徽章</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_SALMON" Language="zh_Hans_CN"><Text>鲑红色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_RED" Language="zh_Hans_CN"><Text>红色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_RED" Language="zh_Hans_CN"><Text>深红色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_ORANGE" Language="zh_Hans_CN"><Text>浅橙色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_ORANGE" Language="zh_Hans_CN"><Text>橙色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_BROWN" Language="zh_Hans_CN"><Text>棕色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_PALE_YELLOW" Language="zh_Hans_CN"><Text>淡黄色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_GOLD" Language="zh_Hans_CN"><Text>金色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_OLIVE" Language="zh_Hans_CN"><Text>橄榄绿</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_GREEN" Language="zh_Hans_CN"><Text>浅绿色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_GREEN" Language="zh_Hans_CN"><Text>绿色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_GREEN" Language="zh_Hans_CN"><Text>深绿色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_TURQUOISE" Language="zh_Hans_CN"><Text>浅青色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_TURQUOISE" Language="zh_Hans_CN"><Text>青色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_TEAL" Language="zh_Hans_CN"><Text>深青色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_BLUE" Language="zh_Hans_CN"><Text>浅蓝色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_BLUE" Language="zh_Hans_CN"><Text>蓝色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_BLUE" Language="zh_Hans_CN"><Text>深蓝色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LILAC" Language="zh_Hans_CN"><Text>淡紫色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_PURPLE" Language="zh_Hans_CN"><Text>紫色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_PURPLE" Language="zh_Hans_CN"><Text>深紫色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_PINK" Language="zh_Hans_CN"><Text>粉色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_MAGENTA" Language="zh_Hans_CN"><Text>品红色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_MAGENTA" Language="zh_Hans_CN"><Text>深品红色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_WHITE" Language="zh_Hans_CN"><Text>白色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_DARK_GRAY" Language="zh_Hans_CN"><Text>深灰色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_LIGHT_GRAY" Language="zh_Hans_CN"><Text>浅灰色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_BLACK" Language="zh_Hans_CN"><Text>黑色</Text></Replace>
+    <Replace Tag="LOC_CAI_SWATCH_GRAY" Language="zh_Hans_CN"><Text>灰色</Text></Replace>
     <Replace Tag="LOC_CAI_COLOR" Language="zh_Hans_CN">
       <Text>颜色</Text>
     </Replace>

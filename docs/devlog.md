@@ -2,6 +2,10 @@
 
 ## 2026-12-15
 
+### Player color descriptions
+
+Advanced Setup and multiplayer staging now name the emblem and background for each numbered color choice in all 13 languages. Full repository verification passed, including the staging test for color order, approximate shade matching and selection values. In-game speech confirmation is pending.
+
 ### National parks and barbarian outposts
 
 The scanner groups revealed national park tiles into named zones under Improvements. First-reveal speech includes barbarian outposts regardless of ownership and still reports cleared camps on revisit. Full repository verification passed, including the new map improvement tests. In-game confirmation is pending.
