@@ -245,10 +245,6 @@ local function IsTrackedGoneImprovementType(improvementTypeName)
         or improvementTypeName == "IMPROVEMENT_GOODY_HUT"
 end
 
-local function IsSpecialImprovement(row)
-    return row.BarbarianCamp or row.Goody
-end
-
 local function ShouldSpeakRevealFlush(reason)
     if reason == REVEAL_FLUSH_TURN_START then
         return CAISettings.GetBool("AnnounceVisibilityChangesTurnStart")
@@ -279,7 +275,7 @@ local function ShouldSkipRevealPayload(plot)
     end
 
     local improvementTypeName = GetImprovementTypeName(plot:GetImprovementType())
-    return IsTrackedGoneImprovementType(improvementTypeName)
+    return improvementTypeName == "IMPROVEMENT_GOODY_HUT"
 end
 
 local function GetForeignCityLabel(localPlayerID, plot)
@@ -331,14 +327,14 @@ local function GetForeignDistrictLabel(localPlayerID, plot)
     return Locale.Lookup(row.Name)
 end
 
-local function GetForeignImprovementLabel(localPlayerID, plot)
+local function GetRevealImprovementLabel(localPlayerID, plot)
     local improvementType = plot:GetImprovementType()
     local row = GetInfoRow(GameInfo.Improvements, improvementType, "improvement")
-    if row == nil or IsSpecialImprovement(row) then
+    if row == nil or row.Goody then
         return nil
     end
 
-    if ClassifyForeignOwner(localPlayerID, plot:GetImprovementOwner()) == nil then
+    if not row.BarbarianCamp and ClassifyForeignOwner(localPlayerID, plot:GetImprovementOwner()) == nil then
         return nil
     end
 
@@ -552,7 +548,7 @@ local function CollectRevealPayload(localPlayerID, state)
                 CAIText.AppendIfNonEmpty(cities, GetForeignCityLabel(localPlayerID, plot))
                 CAIText.AppendIfNonEmpty(resources, GetVisibleResourceLabel(localPlayerID, plot))
                 CAIText.AppendIfNonEmpty(districts, GetForeignDistrictLabel(localPlayerID, plot))
-                CAIText.AppendIfNonEmpty(improvements, GetForeignImprovementLabel(localPlayerID, plot))
+                CAIText.AppendIfNonEmpty(improvements, GetRevealImprovementLabel(localPlayerID, plot))
             end
         end
     end

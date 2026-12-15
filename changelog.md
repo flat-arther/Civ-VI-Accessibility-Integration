@@ -22,6 +22,8 @@
 
 ### Fixed
 
+- The World Scanner now lists national parks as named zones under Improvements.
+- Reveal announcements now include barbarian outposts on newly explored tiles.
 - Fixed the main menu exit confirmation so it interrupts speech as soon as it opens.
 - Fixed focus briefly returning to Main Menu when starting a tutorial.
 - Fixed quick save and quick load bypassing the tutorial restrictions. F5 and F6 now announce that the action is unavailable.

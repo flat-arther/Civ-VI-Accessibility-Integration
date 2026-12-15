@@ -29,7 +29,8 @@
   - city-center districts are skipped because they are redundant with city announcements
 - Reveal-payload skip rules mirror the older mod logic:
   - natural wonders are excluded from the reveal payload
-  - barbarian outposts and tribal villages are excluded from the reveal payload
+  - tribal villages are excluded from the reveal payload
+  - barbarian outposts appear under Improvements on first reveal even without a known owner. `scripts/Test-MapImprovements.lua` checks discovery, revisit, disappearance and village exclusion.
   - own units, own cities, own districts, own improvements, teammates, and unmet foreign players are filtered out
   - foreign districts use live `plot:GetDistrictType()` / `GameInfo.Districts[...]` and skip `DISTRICT_CITY_CENTER` plus internal-only districts when detectable
   - foreign improvements use live `plot:GetImprovementType()` / `GameInfo.Improvements[...]`; ownership comes from `plot:GetImprovementOwner()`
@@ -48,4 +49,4 @@
 
 ## Exploration announcements
 
-- Reveal announcements batch newly explored tiles and newly visible foreign cities, resources, districts, improvements, and units. They distinguish units becoming hidden from objects known to be gone, avoid duplicating natural-wonder and special-improvement discoveries, append to the `reveal` message-buffer category, and respect the turn-start, while-moving, and outside-turn settings. Hotseat outside-turn announcements wait for the affected player's turn.
+- Reveal announcements batch newly explored tiles and newly visible foreign cities, resources, districts, improvements, and units. They distinguish units becoming hidden from objects known to be gone, avoid duplicating natural-wonder and tribal village discoveries, append to the `reveal` message-buffer category, and respect the turn-start, while-moving, and outside-turn settings. Hotseat outside-turn announcements wait for the affected player's turn.

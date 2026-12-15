@@ -27,6 +27,12 @@ local function GetPlotStanceKey(context, plot)
     return stance
 end
 
+local parks = {}
+
+function CAIWorldScannerCategory_Improvements.BeginExtract()
+    parks = {}
+end
+
 function CAIWorldScannerCategory_Improvements.PlotExtract(plotIndex, plot, context, collect)
     local stanceKey = GetPlotStanceKey(context, plot)
 
@@ -57,6 +63,18 @@ function CAIWorldScannerCategory_Improvements.PlotExtract(plotIndex, plot, conte
         })
     end
 
+    if plot:IsNationalPark() then
+        local name = plot:GetNationalParkName() or ""
+        local owner = plot:GetOwner()
+        local key = tostring(owner) .. ":" .. name
+        local park = parks[key]
+        if park == nil then
+            park = { Name = name, Owner = owner, PlotIndices = {} }
+            parks[key] = park
+        end
+        table.insert(park.PlotIndices, plotIndex)
+    end
+
     if plot:IsRoute() then
         local routeType = plot:GetRouteType()
         local routeInfo = routeType ~= nil and GameInfo.Routes[routeType] or nil
@@ -78,6 +96,30 @@ function CAIWorldScannerCategory_Improvements.PlotExtract(plotIndex, plot, conte
                         and validatePlot:GetRouteType() == routeType
                         and GetPlotStanceKey(validateContext, validatePlot) == item.SubCategoryId
                 end,
+            })
+        end
+    end
+end
+
+function CAIWorldScannerCategory_Improvements.EndExtract(context, collect)
+    local parkLabel = "LOC_HUD_MAP_SEARCH_TERMS_NATIONAL_PARK"
+    for _, park in pairs(parks) do
+        for _, zone in ipairs(CAIWorldScannerZoneUtils.PartitionPlotIndices(park.PlotIndices)) do
+            collect({
+                Id = "nationalPark:" .. tostring(zone.MinPlotIndex),
+                PlotIndex = zone.MinPlotIndex,
+                ZonePlotIndices = zone.PlotIndices,
+                ZoneValidatePlot = function(item, plot, validateContext)
+                    return Utils.IsPlotRevealed(validateContext, plot)
+                        and plot:IsNationalPark()
+                        and plot:GetOwner() == park.Owner
+                        and (plot:GetNationalParkName() or "") == park.Name
+                        and Utils.GetTeamStance(validateContext, park.Owner) == item.SubCategoryId
+                end,
+                LabelKey = park.Name ~= "" and park.Name or parkLabel,
+                SubCategoryId = Utils.GetTeamStance(context, park.Owner),
+                GroupId = "nationalPark",
+                GroupLabelKey = parkLabel,
             })
         end
     end

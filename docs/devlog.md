@@ -2,6 +2,10 @@
 
 ## 2026-12-15
 
+### National parks and barbarian outposts
+
+The scanner groups revealed national park tiles into named zones under Improvements. First-reveal speech includes barbarian outposts regardless of ownership and still reports cleared camps on revisit. Full repository verification passed, including the new map improvement tests. In-game confirmation is pending.
+
 ### Front-end exit confirmation
 
 The main menu now stops current speech before opening the exit confirmation, matching the in-game top options menu. Full repository verification passed, including 182 UI layering assertions. In-game confirmation is pending.
