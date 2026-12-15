@@ -47,6 +47,59 @@ for _, bts in ipairs({ false, true }) do
 end
 
 local Harness = dofile("scripts/test-support/WidgetHarness.lua")
+do
+    local mgr = Harness.CreateManager()
+    local panel = mgr:CreateWidget("pedia", "Panel", { Label = "Civilopedia" })
+    local sections = mgr:CreateWidget("sections", "Button", { Label = "Sections" })
+    local tree = mgr:CreateWidget("body", "Tree", { Label = "Article" })
+    panel:AddChild(sections)
+    panel:AddChild(tree)
+    mgr:Push(panel, { focus = sections })
+    local current, trail = nil, {}
+    local env = setmetatable({
+        mgr = mgr, m_ui = { panel = panel, articleTree = tree, pageNodes = {} },
+        m_state = { history = { pageIndex = 0, pages = {} } }, MAX_HISTORY_CRUMBS = 10,
+        GetCurrentPage = function() return "section", current end,
+        GetPageTitle = function(_, id) return id end,
+        PageKey = function(_, id) return id end,
+        ResetCapturedArticleState = function() end,
+        NavigateTo = function(_, id) current = id; table.insert(trail, id) end,
+        NavigateToPageTrailIndex = function(index) current = trail[index] end,
+        WrapFunc = function(orig, fn) return function(...) return fn(orig, ...) end end,
+        RebuildArticleTree = function()
+            tree:ClearChildren()
+            local chapter = mgr:CreateWidget("chapter", "TreeItem", { Label = "Chapter" })
+            tree:AddChild(chapter)
+            for i = 1, 2 do
+                chapter:AddChild(mgr:CreateWidget("row" .. i, "Button", { Label = current .. i }))
+            end
+            chapter:Expand(true)
+        end,
+    }, { __index = _G })
+    local file = assert(io.open("src/UI/inGame/CivilopediaScreen_CAI.lua", "r"))
+    local source = file:read("a")
+    file:close()
+    local history = assert(source:match("(local function RememberArticleFocus.-)local function EnsureRootBuilt"))
+    local leave = assert(source:match('(m_ui.articleTree:On%("focus_leave".-end%))'))
+    local navigation = assert(source:match("(NavigateTo = WrapFunc.-)OnNavBackward = WrapFunc"))
+    assert(load(history .. leave .. "\n" .. navigation, "pedia", "t", env))()
+    local function row(i) return tree.Children[1].Children[i] end
+    env.NavigateTo("section", "A")
+    mgr:SetFocus(row(2))
+    env.NavigateTo("section", "B")
+    check(mgr:GetFocusedWidget() == tree.Children[1], "fresh article starts at its heading")
+    mgr:SetFocus(row(1))
+    mgr:SetFocus(sections)
+    env.NavigateTo("section", "A")
+    mgr:SetFocus(row(1))
+    env.NavigateToPageTrailIndex(2)
+    check(mgr:GetFocusedWidget() == row(1), "history remembers body focus after leaving for sections")
+    env.NavigateToPageTrailIndex(1)
+    check(mgr:GetFocusedWidget() == row(2), "back restores the first visit's nested row")
+    env.NavigateToPageTrailIndex(3)
+    check(mgr:GetFocusedWidget() == row(1), "forward restores a separate visit to the same article")
+end
+
 for _, spec in ipairs({
     { "MapSelect", "setup:map-picker" },
     { "LeaderPicker", "setup:leader-picker" },

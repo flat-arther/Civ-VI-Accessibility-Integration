@@ -2,6 +2,14 @@
 
 [Documentation index](index.md)
 
+## History focus
+
+Alt+Left and Alt+Right restore the last focused body item for each visit, including nested paragraphs and related links. A new visit starts at the beginning. Leaving the body with Shift+Tab also saves the position.
+
+The navigation wrappers save the child index path before rebuilding the article. The tree's focus_leave handler uses the previous path when focus moves to sections first. Each mirrored history entry owns its path, so repeated visits are independent and dropping the oldest entry also drops its position. The manager restores and speaks the destination after sections sync. If the body changes, RestoreFocus clamps missing indices to available rows.
+
+Test-UILayering.lua covers new visits, nested rows, leaving for sections and repeated visits. In game, follow a related link, move to a paragraph, then check that Alt+Left announces the link and Alt+Right announces the paragraph.
+
 ## Civilopedia initial focus
 
 - Direct opens must also seed the sections tree before pushing article-body focus: page nodes carry `PageKey(sectionId, pageId)` as their `FocusKey`, and `mgr:PrepareFocus(sectionsTree, node.FocusKey)` caches the matching path and silently expands its ancestors without firing page-navigation focus handlers. Shift+Tab from the body then restores the matching article instead of the first section/page. Initial navigation skips `ApplyNavigationFocus` while the panel is not the manager's top, so that routine's existing synchronization does not cover direct opens.

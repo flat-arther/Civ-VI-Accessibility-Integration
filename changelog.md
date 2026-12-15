@@ -13,6 +13,7 @@
 
 ### Changed
 
+- Civilopedia now remembers your reading position for each visit. Alt+Left and Alt+Right return to the last focused item in the article.
 - Audited and refined German, Italian, Japanese, Korean, Russian, and Traditional Chinese translations against official Civilization VI game text, fixing terminology, spoken key names, placeholder formatting, and plural rules.
 - Updated German, Italian, and Japanese translations for recent UI and city management tutorial additions, and refined Italian and Japanese Civ VI terminology and spoken key names.
 - Replaced repeated screen titles with labels that describe each control. For example, the pause menu now announces Actions for its list. The Production panel says "Manage production for" followed by the city name. The City Details tree and Options lists and tree no longer repeat their parent titles.

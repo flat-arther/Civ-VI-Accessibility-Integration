@@ -776,6 +776,24 @@ end
 -- History / crumbs
 -- ===========================================================================
 
+-- Article widgets are regenerated on every visit. Keep only their child
+-- indices, including nested paragraphs and links, on the outgoing crumb.
+local function RememberArticleFocus(path)
+    local history = m_state.history
+    local entry = history.pages[history.pageIndex]
+    if not entry or not m_ui.articleTree then return end
+    for i, widget in ipairs(path) do
+        if widget == m_ui.articleTree and path[i + 1] then
+            local indices = {}
+            for j = i + 1, #path do
+                indices[#indices + 1] = path[j - 1]:GetChildIndex(path[j])
+            end
+            entry.articleFocus = { path = indices }
+            return
+        end
+    end
+end
+
 local function MirrorHistoryNavigate(sectionId, pageId)
     local title = GetPageTitle(sectionId, pageId)
     if title == "" then return end
@@ -823,7 +841,7 @@ end
 -- navigation (related links, history, ref jumps) announces "Jumping to X",
 -- syncs the sections-tree remembered position, then drops focus into the
 -- freshly built article. Initial-open navigation defers entirely to PushPanel.
-local function ApplyNavigationFocus()
+local function ApplyNavigationFocus(articleFocus)
     if not (m_ui.panel and mgr:GetTop() == m_ui.panel) then
         m_state.userSwitchedFocus = false
         return
@@ -842,7 +860,9 @@ local function ApplyNavigationFocus()
 
     if ArticleHasContent() then
         FocusCurrentPageNode(true) -- silent: keep sections tree aligned
-        mgr:SetFocus(m_ui.articleTree)
+        if not mgr:RestoreFocus(m_ui.articleTree, articleFocus) then
+            mgr:SetFocus(m_ui.articleTree)
+        end
     else
         FocusCurrentPageNode(false)
     end
@@ -973,6 +993,10 @@ local function EnsureRootBuilt()
         HiddenPredicate = function(w) return not w.Children or #w.Children == 0 end,
     })
 
+    -- Shift+Tab can leave the body before the sections tree navigates.
+    m_ui.articleTree:On("focus_leave", function(_, oldPath)
+        RememberArticleFocus(oldPath)
+    end)
     m_ui.panel:AddChild(m_ui.sectionsTree)
     m_ui.panel:AddChild(m_ui.articleTree)
 
@@ -1155,6 +1179,7 @@ end)
 -- Navigation / lifecycle
 -- ===========================================================================
 NavigateTo = WrapFunc(NavigateTo, function(orig, sectionId, pageId)
+    RememberArticleFocus(mgr.CurrentPath)
     local prevSid, prevPid = GetCurrentPage()
     local pageChanged = sectionId ~= prevSid or pageId ~= prevPid
     if pageChanged then
@@ -1169,6 +1194,7 @@ NavigateTo = WrapFunc(NavigateTo, function(orig, sectionId, pageId)
 end)
 
 NavigateToPageTrailIndex = WrapFunc(NavigateToPageTrailIndex, function(orig, index, bUpdateScroll)
+    RememberArticleFocus(mgr.CurrentPath)
     local prevSid, prevPid = GetCurrentPage()
     local entry = m_state.history.pages[index]
     local targetSid = entry and entry.sectionId or nil
@@ -1180,7 +1206,7 @@ NavigateToPageTrailIndex = WrapFunc(NavigateToPageTrailIndex, function(orig, ind
     orig(index, bUpdateScroll)
     MirrorHistoryJump(index)
     RebuildArticleTree()
-    ApplyNavigationFocus()
+    ApplyNavigationFocus(entry and entry.articleFocus)
 end)
 
 OnNavBackward = WrapFunc(OnNavBackward, function(orig)

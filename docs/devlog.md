@@ -2,6 +2,10 @@
 
 ## 2026-12-15
 
+### Civilopedia history focus
+
+Alt+Left and Alt+Right now restore the last focused article item for each history entry. Added regression tests for nested rows, leaving the body for sections and separate visits to the same page. Full repository verification passed, including 179 UI layering assertions. In-game confirmation is pending.
+
 ### Tutorial Setup focus
 
 Both leader choices now shut down the frontend manager when Tutorial Setup hides for launch. Added UI layering tests for both leaders, duplicate starts, failed launches and focus speech. Full repository verification passed, including 175 UI layering assertions. In-game confirmation is pending.
