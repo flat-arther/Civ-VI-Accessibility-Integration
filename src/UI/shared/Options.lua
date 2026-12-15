@@ -2992,9 +2992,9 @@ end
 -- ---------------------------------------------------------------------------
 
 OnShow = WrapFunc(OnShow, function(orig)
+    -- A covered front-end session still owns its unsaved settings and checkpoint.
+    if rootPushed then return end
     orig() -- vanilla populates Controls + m_ctrlData via the Populate* wraps
-    -- Rebuild on every show so widget state reflects current option values.
-    CloseOptions()
     BuildOptionsRoot()
     RebuildKeyBindingsTree()
     optionsRoot:On("dismiss", function() OnCancel() end)
@@ -3055,7 +3055,14 @@ InputHandler = WrapFunc(InputHandler, function(orig, inputStruct)
     return orig(inputStruct)
 end)
 
-ContextPtr:SetHideHandler(function() CloseOptions() end)
+OnCancel = WrapFunc(OnCancel, function(orig)
+    if not IsInGame() then CloseOptions() end
+    return orig()
+end)
+
+ContextPtr:SetHideHandler(function()
+    if IsInGame() then CloseOptions() end
+end)
 ContextPtr:SetUpdate(CAI_OnUpdate)
 --#End of accessibility integration
 Initialize();

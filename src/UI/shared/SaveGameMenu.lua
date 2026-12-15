@@ -805,44 +805,35 @@ SetupFileList = WrapFunc(SetupFileList, function(orig)
     orig()
 end)
 
-OnFileListQueryResults = WrapFunc(OnFileListQueryResults, function(orig, list, id)
-    CAI_LoadingFiles = false
-    orig(list, id)
-	if CAI_Panel and not mgr:GetWidgetById(CAI_Panel:GetId(), false) then
-		CAI_Panel:On("dismiss", function() OnBack() end)
-		mgr:Push(CAI_Panel, { priority = PopupPriority.Current})
-	end
-end)
-
 RebuildFileList = WrapFunc(RebuildFileList, function(orig)
     orig()
     RebuildFileListAccessibility()
 end)
 
--- ---------------------------------------------------------------------------
--- Wrapped show/hide
--- ---------------------------------------------------------------------------
-OnShow = WrapFunc(OnShow, function(orig, ...)
-    orig(...)
-
-    if CAI_Panel then
-        mgr:RemoveFromStack(CAI_Panel:GetId())
-    end
-    CAI_Panel = nil
-    CAI_SaveTree = nil
-    CAI_DirList = nil
-    CAI_DirDropdown = nil
-    CAI_SortDropdown = nil
-    CAI_FileNameEdit = nil
-    CAI_DirHistory = CreateDirectoryHistory()
-    BuildPanel()
-Controls.FileName:DropFocus();
+OnFileListQueryResults = WrapFunc(OnFileListQueryResults, function(orig, list, id)
+	CAI_LoadingFiles = false
+	orig(list, id)
 end)
 
-OnHide = WrapFunc(OnHide, function(orig, ...)
-ClosePanel()
-    orig(...)
-end)
+local function ShowFileResults()
+	if CAI_Panel and not mgr:GetWidgetById(CAI_Panel:GetId(), false) then
+		CAI_Panel:On("dismiss", function() OnBack() end)
+		mgr:Push(CAI_Panel, { priority = PopupPriority.Current })
+	end
+end
+
+local function OpenSavePanel()
+	BuildPanel()
+	Controls.FileName:DropFocus()
+end
+
+local function CloseSavePanel()
+	ClosePanel()
+	RemoveCAIDialog()
+	CAI_FileNameEdit = nil
+end
+
+InstallFileMenuLifecycle(OpenSavePanel, CloseSavePanel, ShowFileResults)
 
 OnInputHandler = WrapFunc(OnInputHandler, function(orig, input)
 	if IsDirectoryBrowser() and mgr:GetTop() == CAI_Panel then

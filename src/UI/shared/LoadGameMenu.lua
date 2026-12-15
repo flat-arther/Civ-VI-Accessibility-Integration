@@ -1002,10 +1002,8 @@ OnActionButton = WrapFunc(OnActionButton, function(orig)
 end)
 
 RebuildFileList = WrapFunc(RebuildFileList, function(orig)
-    orig()
-	if ContextPtr:IsVisible() then
-    RebuildFileListAccessibility()
-	end
+	orig()
+	if CAI_Panel then RebuildFileListAccessibility() end
 end)
 
 SetupFileList = WrapFunc(SetupFileList, function(orig)
@@ -1014,38 +1012,34 @@ SetupFileList = WrapFunc(SetupFileList, function(orig)
 end)
 
 OnFileListQueryResults = WrapFunc(OnFileListQueryResults, function(orig, list, id)
-    CAI_LoadingFiles = false
-    orig(list, id)
+	CAI_LoadingFiles = false
+	orig(list, id)
+end)
+
+local function ShowFileResults()
 	if CAI_Panel and not mgr:GetWidgetById(CAI_Panel:GetId(), false) then
 		CAI_Panel:On("dismiss", function() OnBack() end)
-		mgr:Push(CAI_Panel, { priority = PopupPriority.Current})
+		mgr:Push(CAI_Panel, { priority = PopupPriority.Current })
 	end
-end)
+end
 
--- ---------------------------------------------------------------------------
--- Wrapped show/hide
--- ---------------------------------------------------------------------------
-OnShow = WrapFunc(OnShow, function(orig, ...)
-	orig(...)
-
-	if CAI_Panel then
-		mgr:RemoveFromStack(CAI_Panel:GetId())
-	end
-
-	CAI_Panel = nil
-	CAI_SaveTree = nil
-	CAI_DirList = nil
-	CAI_DirDropdown = nil
-	CAI_SortDropdown = nil
-	CAI_DirHistory = CreateDirectoryHistory()
+local function OpenLoadPanel()
 	BuildPanel()
 	UITutorialManager:AddControlToAlwaysReceiveInput(ContextPtr)
-end)
+end
 
-OnHide = WrapFunc(OnHide, function(orig, ...)
+local function CloseLoadPanel()
 	ClosePanel()
-	orig(...)
 	UITutorialManager:RemoveControlToAlwaysReceiveInput(ContextPtr)
+end
+
+local CloseFileMenu = InstallFileMenuLifecycle(OpenLoadPanel, CloseLoadPanel, ShowFileResults)
+OnJoiningRoom_Showing = WrapFunc(OnJoiningRoom_Showing, CloseFileMenu)
+OnLoadComplete = WrapFunc(OnLoadComplete, function(orig, result, kind, options, fileType)
+	if fileType == SaveFileTypes.GAME_CONFIGURATION and ContextPtr:IsVisible() then
+		return CloseFileMenu(orig, result, kind, options, fileType)
+	end
+	return orig(result, kind, options, fileType)
 end)
 
 OnInputHandler = WrapFunc(OnInputHandler, function(orig, input)

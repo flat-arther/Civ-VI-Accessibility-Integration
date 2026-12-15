@@ -8,6 +8,8 @@ The scanner groups revealed national park tiles into named zones under Improveme
 
 ### Front-end exit confirmation
 
+Options, Mods, Tutorial, Scenarios, Load Game and Save Game now keep their panels and native state while covered. Actual exits still release the panels. File menus delay initial focus if results arrive under the dialog. Full repository verification passed, including 222 UI layering assertions. In-game confirmation is pending.
+
 The main menu now stops current speech before opening the exit confirmation, matching the in-game top options menu. Full repository verification passed, including 182 UI layering assertions. In-game confirmation is pending.
 
 ### Civilopedia history focus

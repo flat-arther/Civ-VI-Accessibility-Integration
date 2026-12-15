@@ -334,10 +334,6 @@ Controls.Leader1Start:RegisterCallback(Mouse.eLClick, OnLeader1)
 Events.MultiplayerGameLaunchFailed.Add(ResetLaunch)
 LuaEvents.MainMenu_LaunchError.Add(ResetLaunch)
 
-OnBackButton = WrapFunc(OnBackButton, function(orig, ...)
-	if not CAI_Launching then return orig(...) end
-end)
-
 EnsureTutorialIsEnabled = WrapFunc(EnsureTutorialIsEnabled, function(orig)
 	orig()
 	local caiHandle = Modding.GetModHandle(caiId)
@@ -386,10 +382,25 @@ local function RemoveMoviePanel()
 	end
 end
 
+local function CloseSetup()
+	if CAI_Dialog then
+		mgr:RemoveFromStack(CAI_Dialog:GetId())
+		CAI_Dialog = nil
+	end
+	RemoveMoviePanel()
+end
+
+OnBackButton = WrapFunc(OnBackButton, function(orig, ...)
+	if CAI_Launching then return end
+	CloseSetup()
+	return orig(...)
+end)
+
 OnShow = WrapFunc(OnShow, function(orig)
+	-- The native exit-cancel event resumes a paused intro. Do not restart it.
+	if CAI_Dialog then return end
 	ResetLaunch()
 	orig()
-	if CAI_Dialog then return end
 	local content = {
 		mgr:CreateWidget(mgr:GenerateWidgetId("CAITutorialSetupStaticText"), "StaticText", {
 			ValueGetter = function() return Locale.Lookup("LOC_SETUP_TUTORIAL_DESCRIPTION") end,
@@ -414,15 +425,12 @@ StopMovie = WrapFunc(StopMovie, function(orig)
 end)
 
 OnHide = WrapFunc(OnHide, function(orig)
+	if CAI_Dialog and not CAI_Launching then return end
 	if CAI_Launching and mgr and CAI:GetUIManager() == mgr then
 		mgr:ShutDown()
 	end
 	orig()
-	if CAI_Dialog then
-		mgr:RemoveFromStack(CAI_Dialog:GetId())
-		CAI_Dialog = nil
-	end
-	RemoveMoviePanel()
+	CloseSetup()
 end)
 --#End of accessibility integration
 Initialize();

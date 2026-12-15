@@ -1992,6 +1992,8 @@ OnSubscriptionsTabClick = WrapFunc(OnSubscriptionsTabClick, function(orig, ...)
 end)
 
 OnShow = WrapFunc(OnShow, function(orig)
+	-- Reopening a covered panel would reset the native tab to Installed.
+	if CAI_Panel then return end
 	orig()
 	if CAI_PostInitialized then
 		CAI_OpenPanel()
@@ -2020,9 +2022,6 @@ end)
 
 Initialize = WrapFunc(Initialize, function(orig)
 	orig()
-	ContextPtr:SetHideHandler(function()
-		CAI_ClosePanel()
-	end)
 	ContextPtr:SetInputHandler(function(input)
 		if mgr and mgr:HandleInput(input) then return true end
 		if input:GetMessageType() == KeyEvents.KeyUp and input:GetKey() == Keys.VK_ESCAPE

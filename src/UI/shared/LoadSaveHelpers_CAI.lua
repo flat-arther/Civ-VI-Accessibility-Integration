@@ -1,5 +1,64 @@
 -- shared helpers for the load and save menu screens
 
+-- Native hide discards the file list, selection and outstanding query. A front-end
+-- popup can cover this menu without closing it. Keep both layers alive together.
+function InstallFileMenuLifecycle(openPanel, closePanel, showResults)
+    local frontEndOpen = false
+    local covered = false
+    local pendingResults = false
+    local nativeHide = OnHide
+
+    local function finish()
+        frontEndOpen = false
+        covered = false
+        pendingResults = false
+        closePanel()
+        nativeHide()
+    end
+
+    local function closing(orig, ...)
+        if frontEndOpen then
+            frontEndOpen = false
+            -- A covered menu won't receive another hide when dequeued.
+            if covered then finish() end
+        end
+        return orig(...)
+    end
+
+    OnBack = WrapFunc(OnBack, closing)
+    OnShow = WrapFunc(OnShow, function(orig, ...)
+        if frontEndOpen then
+            covered = false
+            if pendingResults then
+                pendingResults = false
+                showResults()
+            end
+            return
+        end
+        frontEndOpen = GameConfiguration.GetGameState() == GameStateTypes.GAMESTATE_PREGAME
+        orig(...)
+        openPanel()
+    end)
+
+    OnHide = function()
+        if frontEndOpen then
+            covered = true
+        else
+            finish()
+        end
+    end
+
+    OnFileListQueryResults = WrapFunc(OnFileListQueryResults, function(orig, ...)
+        orig(...)
+        if covered then
+            pendingResults = true
+        else
+            showResults()
+        end
+    end)
+    return closing
+end
+
 function SafeText(ctrl)
     if ctrl and ctrl.GetText then
         return ctrl:GetText() or ""

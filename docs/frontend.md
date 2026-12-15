@@ -6,7 +6,11 @@
 
 The main menu's Exit to Desktop confirmation interrupts current speech. FrontEndPopup wraps OnUserRequestClose before Initialize registers the event, matching the in-game top options menu's call to CAI.Silence(). The accessible input handler is installed after native initialization.
 
-Test-UILayering.lua checks the registered exit callback, ordinary popup speech and input handler order. To verify in game, request Exit to Desktop while the menu is speaking and listen for the confirmation immediately, then cancel.
+Options, Mods, Tutorial, Scenarios, Load Game and Save Game keep their accessibility panels mounted when another front-end popup covers them. Returning skips initialization so the current tab, options checkpoint, tutorial movie and setup parameters survive. Back or Cancel removes the panel. Scenario invites and successful launches retain their own cleanup paths.
+
+Both file menus use InstallFileMenuLifecycle in [LoadSaveHelpers_CAI.lua](../src/UI/shared/LoadSaveHelpers_CAI.lua). Native hide clears the selection and closes queries, so it runs on actual closure. Results can arrive while covered, but the file panel waits until the menu is visible again to take focus. Joining a room or loading a configuration also closes Load Game. In-game file menus and Options still clean up on hide.
+
+[Test-UILayering.lua](../scripts/Test-UILayering.lua) checks exit speech interruption, input handler order, focus retention, file results and closure. In game, press Alt+F4 from a noninitial control on each screen. Cancel with Escape and with the Cancel button. Listen for the exit prompt and the previous control without Main Menu in between. Check that unsaved options and a typed save name survive, the tutorial intro resumes only if it was playing, and Back still returns to the parent.
 
 ## My2K
 

@@ -24,7 +24,7 @@
 
 - The World Scanner now lists national parks as named zones under Improvements.
 - Reveal announcements now include barbarian outposts on newly explored tiles.
-- Fixed the main menu exit confirmation so it interrupts speech as soon as it opens.
+- Fixed Alt+F4 in the front end so the exit confirmation interrupts speech without reading the main menu first. Cancelling returns focus to the previous control in Options, Mods, Tutorial, Scenarios, Load Game and Save Game.
 - Fixed focus briefly returning to Main Menu when starting a tutorial.
 - Fixed quick save and quick load bypassing the tutorial restrictions. F5 and F6 now announce that the action is unavailable.
 - Confirming a WMD strike now returns focus directly to the map, including when the game asks you to declare war.

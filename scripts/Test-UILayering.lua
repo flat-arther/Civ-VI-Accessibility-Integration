@@ -711,6 +711,108 @@ fixtureMission:SetHiddenPredicate(function() return m_caiIsDestinationMode end)
             "spy travel announces the surviving world view")
     end
 end
+local function coverWithExit(mgr, env, panel)
+    local before = #Harness.Speech
+    local focus = mgr:GetFocusedWidget()
+    env.OnHide()
+    local exit = mgr:CreateWidget("exit-test", "Panel", { Label = "Exit to Desktop" })
+    mgr:Push(exit, PopupPriority.Current)
+    check(mgr:GetTop() == exit and mgr:GetWidgetById(panel:GetId()) == panel, "exit covers the original panel")
+    mgr:RemoveFromStack(exit:GetId())
+    env.OnShow()
+    check(mgr:GetTop() == panel and mgr:GetFocusedWidget() == focus, "cancel restores the same control")
+    check(not table.concat(Harness.Speech, " ", before + 1):find("Main Menu"), "no intervening main menu speech")
+end
+
+for _, screen in ipairs({"shared/LoadGameMenu", "shared/SaveGameMenu", "shared/Options", "frontEnd/Mods"}) do
+    local mgr = Harness.CreateManager()
+    local menu = mgr:CreateWidget("exit-menu", "Panel", { Label = "Main Menu" })
+    mgr:Push(menu, PopupPriority.Low)
+    local panel = mgr:CreateWidget("covered", "Panel", { Label = screen })
+    panel:AddChild(mgr:CreateWidget("first", "Button", { Label = "First" }))
+    local selected = mgr:CreateWidget("selected", "Button", { Label = "Selected" })
+    panel:AddChild(selected)
+    local noop = function() end
+    local hides, shows = 0, 0
+    local env = setmetatable({
+        include = noop, Initialize = noop, OnCancel = noop, HandleExitRequest = noop,
+        OnShow = function() shows = shows + 1 end, OnHide = function() hides = hides + 1 end,
+        OnFileListQueryResults = noop, IsInGame = function() return false end,
+        GameConfiguration = { GetGameState = function() return 0 end }, GameStateTypes = { GAMESTATE_PREGAME = 0 },
+        ContextPtr = { SetUpdate = noop, SetInputHandler = noop },
+        Controls = { FileName = { DropFocus = noop } }, Input = { GetActionId = noop },
+        UITutorialManager = { AddControlToAlwaysReceiveInput = noop, RemoveControlToAlwaysReceiveInput = noop },
+        PopupDialog = { KeepWidgetThroughButtonActions = noop },
+    }, { __index = _G })
+    env.ContextPtr.SetHideHandler = function(_, fn) env.OnHide = fn end
+    env.OnBack = function() env.OnHide() end
+    env.OnJoiningRoom_Showing = noop
+    env.SaveFileTypes = { GAME_CONFIGURATION = 1 }
+    env.ContextPtr.IsVisible = function() return true end
+    env.OnLoadComplete = function(_, _, _, kind)
+        if kind == 1 then env.OnHide() end
+    end
+    local path = "src/UI/" .. screen .. ".lua"
+    local file = assert(io.open(path, "rb"))
+    local source = assert(file:read("a"):match("%-%-#Accessibility integration(.-)%-%-#End of accessibility integration"))
+    file:close()
+    local isFiles = screen:find("GameMenu")
+    if isFiles then
+        assert(loadfile("src/UI/shared/LoadSaveHelpers_CAI.lua", "t", env))()
+        source = source .. "\nBuildPanel = function() CAI_Panel = fixturePanel end"
+    elseif screen == "shared/Options" then
+        source = source .. "\noptionsRoot = fixturePanel; rootPushed = true"
+    else
+        source = source .. "\nCAI_Panel = fixturePanel; Initialize()"
+    end
+    env.fixturePanel = panel
+    assert(load(source, "@" .. path, "t", env))()
+    if isFiles then
+        env.OnShow()
+        env.OnHide()
+        env.OnFileListQueryResults({}, 1)
+        check(mgr:GetTop() == menu, "late file results cannot take focus while covered")
+        env.OnShow()
+        check(mgr:GetTop() == panel and shows == 1 and hides == 0, "resume keeps the file query and panel")
+    else
+        mgr:Push(panel, PopupPriority.Current)
+    end
+    mgr:SetFocus(selected)
+    coverWithExit(mgr, env, panel)
+    if isFiles then
+        env.OnBack()
+        check(hides == 1 and shows == 1, "file menu closes its native session once")
+    elseif screen == "shared/Options" then
+        env.OnCancel()
+    else
+        env.HandleExitRequest()
+    end
+    check(mgr:GetTop() == menu, screen .. " releases focus on actual close")
+    if isFiles then
+        local function reopen()
+            env.fixturePanel = mgr:CreateWidget("reopened", "Panel", { Label = screen })
+            env.OnShow()
+            env.OnFileListQueryResults({}, 2)
+            check(mgr:GetTop() == env.fixturePanel, "reopening creates a fresh file panel")
+        end
+        if screen == "shared/LoadGameMenu" then
+            reopen()
+            env.OnLoadComplete(nil, nil, nil, 2)
+            env.OnHide()
+            check(mgr:GetTop() == env.fixturePanel, "unrelated load does not close a covered menu")
+            env.OnJoiningRoom_Showing()
+            check(mgr:GetTop() == menu and hides == 2, "joining closes even a covered load menu")
+            reopen()
+            env.OnLoadComplete(nil, nil, nil, 1)
+            check(mgr:GetTop() == menu and hides == 3, "configuration load closes its menu")
+        end
+        env.GameConfiguration.GetGameState = function() return 1 end
+        reopen()
+        env.OnHide()
+        check(mgr:GetTop() == menu, "in-game hide still removes the file panel")
+    end
+end
+
 do
     local mgr = Harness.CreateManager()
     local menu = mgr:CreateWidget("scenario-test-menu", "Panel", { Label = "Main Menu" })
@@ -722,7 +824,7 @@ do
     local noop = function() end
     local env = setmetatable({
         include = noop,
-        Initialize = noop, OnHide = noop,
+        Initialize = noop, OnHide = noop, OnBackButton = noop,
         ContextPtr = { SetInputHandler = noop },
         OnStartButton = function() starts = starts + 1 end,
     }, { __index = _G })
@@ -737,6 +839,8 @@ do
     env.OnStartButton()
     check(starts == 1 and mgr:GetTop() == setup, "scenario Start launches once while native setup is still visible")
     LuaEvents.MainMenu_LaunchError()
+    coverWithExit(mgr, env, setup)
+    env.OnBackButton()
     env.OnHide()
     check(CAI:GetUIManager() == mgr and mgr:GetTop() == menu, "an aborted launch permits ordinary focus restoration")
 
@@ -790,6 +894,7 @@ for leader = 1, 2 do
         mgr:Push(setup, PopupPriority.Current)
     end
     showSetup()
+    coverWithExit(mgr, env, mgr:GetTop())
     clicked[leader]()
     LuaEvents.MainMenu_LaunchError()
     env.OnBackButton()

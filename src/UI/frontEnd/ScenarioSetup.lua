@@ -1576,8 +1576,8 @@ OnStartButton = WrapFunc(OnStartButton, function(orig, ...)
 end)
 
 OnShow = WrapFunc(OnShow, function(orig, ...)
+	if CAI_Panel then return end
 	CAI_ResetLaunch()
-	CAI_ClosePanel()
 	local result = orig(...)
 	CAI_BuildPanel()
 	mgr:Push(CAI_Panel, { priority = PopupPriority.Current })
@@ -1585,6 +1585,8 @@ OnShow = WrapFunc(OnShow, function(orig, ...)
 end)
 
 OnHide = WrapFunc(OnHide, function(orig, ...)
+	-- Back and invites close the panel explicitly. Keep live scenario parameters while covered.
+	if CAI_Panel and not CAI_Launching then return end
 	if CAI_Launching and mgr and CAI:GetUIManager() == mgr then
 		mgr:ShutDown()
 	end
