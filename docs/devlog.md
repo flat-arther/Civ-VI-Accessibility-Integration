@@ -2,6 +2,10 @@
 
 ## 2026-12-15
 
+### Czech language registration
+
+Added Czech to the front-end and in-game localization databases through `UpdateText` at load order `-100`. Full repository verification passed. SQLite checks against the installed game schema and data confirmed Czech plural settings, English fallback, repeat loading and preservation of an existing language name. Display-language menu availability remains unverified in game.
+
 ### Player color descriptions
 
 Advanced Setup and multiplayer staging now name the emblem and background for each numbered color choice in all 13 languages. Both screens share the option builder. Full repository verification passed, including staging tests for color order, approximate shade matching, missing alternates and selection values. In-game speech confirmation is pending.
