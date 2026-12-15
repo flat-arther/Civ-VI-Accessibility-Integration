@@ -2,28 +2,26 @@
 
 ### Added
 
-- Added Czech translations and a **Register unofficial languages** button (Alt+R) in the installer. **Uninstall** removes the Czech registration. The release ZIP includes an optional Czech language file for manual installation.
-- Completed Japanese, Korean, Russian, and Traditional Chinese translations across UI strings, Civilopedia, screen tutorials, advisor callouts, symbol key names, and visual descriptions.
+- Added English audio descriptions to opening, tutorial, victory and defeat cinematics
+- Added Czech translations and a **Register unofficial languages** button in the installer. **Uninstall** removes the Czech registration. The release ZIP includes an optional Czech language file for manual installation.
+- The mod is now fully localized.
 - Added a city management tutorial covering the World Scanner, buying and swapping tiles, locking citizens and assigning specialists.
 - You can now request pause in a multiplayer game (control shift P by default). The online pause dialog shows who paused and lets you request or cancel your own pause. Can't believe I kept forgetting about this one. 
 - Nuclear strikes have combat summaries naming the target and reporting casualties, population losses, pillaged districts and improvements by name, and fallout. I kept forgetting this one too
 - Reward announcements identify the civilization and numbered unit receiving matched tribal village, barbarian outpost and pillage rewards, including local clan raids. Pillage messages also name the visible target and its owner. Matched experience rewards explicitly say how much experience was gained and retain promotion availability.
-- Added English audio descriptions to opening, tutorial, victory and defeat cinematics
 - Coastal raid interface information announces the target's pillage reward type.
 
 ### Changed
 
 - Civilopedia now remembers your reading position for each visit. Alt+Left and Alt+Right return to the last focused item in the article.
-- Audited and refined German, Italian, Japanese, Korean, Russian, and Traditional Chinese translations against official Civilization VI game text, fixing terminology, spoken key names, placeholder formatting, and plural rules.
-- Updated German, Italian, and Japanese translations for recent UI and city management tutorial additions, and refined Italian and Japanese Civ VI terminology and spoken key names.
 - Replaced repeated screen titles with labels that describe each control. For example, the pause menu now announces Actions for its list. The Production panel says "Manage production for" followed by the city name. The City Details tree and Options lists and tree no longer repeat their parent titles.
 - Removed redundant role announcements for the game view and interface modes. You still hear their labels.
 - Message buffer entries introduce locations with "at" or its equivalent in every supported language.
+- The World Scanner now lists national parks as named zones under Improvements.
+- Reveal announcements now include barbarian outposts on newly explored tiles.
 
 ### Fixed
 
-- The World Scanner now lists national parks as named zones under Improvements.
-- Reveal announcements now include barbarian outposts on newly explored tiles.
 - Fixed Alt+F4 in the front end so the exit confirmation interrupts speech without reading the main menu first. Cancelling returns focus to the previous control in Options, Mods, Tutorial, Scenarios, Load Game and Save Game.
 - Fixed focus briefly returning to Main Menu when starting a tutorial.
 - Fixed quick save and quick load bypassing the tutorial restrictions. F5 and F6 now announce that the action is unavailable.
@@ -36,7 +34,6 @@
 - Joining a multiplayer game keeps Please Wait active until the Staging Room is ready. Confirming a district or wonder skips reading the placement controls again.
 - Starting a scenario goes from setup to loading without reading the main menu in between.
 - Play by Cloud join, quit, and delete dialogs keep focus through their transitions instead of briefly reading the lobby or Staging Room.
-- The production panel loads Heroes support only when the Babylon pack and Heroes mode are active.
 - Closing Settings or scanner category management restores usable focus when the original item has been rebuilt or removed.
 - Map tack labels remain available if Detailed Map Tacks fails to supply its extra information.
 - Creating a Play By Cloud game from a save restores accessibility while retaining the save's other content, and waits for loading to finish before opening the player lobby.
