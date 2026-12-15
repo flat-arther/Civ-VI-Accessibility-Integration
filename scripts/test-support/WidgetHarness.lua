@@ -60,6 +60,10 @@ function Harness.CreateManager(ignoredIncludes)
     -- caiUtils is ignored below; its platform helpers take their Windows paths.
     IsMacBuild = function() return false end
     GetMonotonicTime = function() return Automation.GetTime() end
+    IsMacCommandKey = function() return false end
+    TrackCommandKey = function() end
+    IsCommandDown = function() return false end
+    GetGestureDisplayText = function(actionId, slot) return Input.GetGestureDisplayString(actionId, slot) end
     IsExpansion1Active, IsExpansion2Active = function() return false end, function() return false end
 
     local loaded = {}

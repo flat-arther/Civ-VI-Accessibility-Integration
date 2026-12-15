@@ -34,6 +34,7 @@ void CaiInject(lua_State* L);
 std::string PlatformClipboardText();
 bool PlatformIsGameWindowFocused();
 bool PlatformIsVoiceOverRunning();
+bool PlatformIsCommandDown();
 std::string PlatformUserDataDir();
 void PlatformBundleVersion(std::string& shortVersion, std::string& build);
 void PlatformStartUpdateCheck();

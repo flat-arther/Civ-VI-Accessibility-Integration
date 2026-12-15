@@ -6758,6 +6758,12 @@
       <Text>Los privilegios de anfitrión se transferirán al siguiente jugador.</Text>
     </Replace>
     <!-- Mod settings -->
+    <Replace Tag="LOC_CAI_KEY_OPTION" Language="es_ES">
+      <Text>Opción</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_KEY_COMMAND" Language="es_ES">
+      <Text>Comando</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_SETTINGS_TITLE" Language="es_ES">
       <Text>Configuración del mod de accesibilidad</Text>
     </Replace>

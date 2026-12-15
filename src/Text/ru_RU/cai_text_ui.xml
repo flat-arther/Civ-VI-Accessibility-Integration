@@ -6827,6 +6827,12 @@
     </Replace>
 
     <!-- Mod settings -->
+    <Replace Tag="LOC_CAI_KEY_OPTION" Language="ru_RU">
+      <Text>Option</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_KEY_COMMAND" Language="ru_RU">
+      <Text>Command</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_SETTINGS_TITLE" Language="ru_RU">
       <Text>Настройки мода доступности</Text>
     </Replace>

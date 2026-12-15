@@ -6780,6 +6780,12 @@
     </Replace>
 
     <!-- 模组设置 -->
+    <Replace Tag="LOC_CAI_KEY_OPTION" Language="zh_Hans_CN">
+      <Text>Option</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_KEY_COMMAND" Language="zh_Hans_CN">
+      <Text>Command</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_SETTINGS_TITLE" Language="zh_Hans_CN">
       <Text>无障碍模组设置</Text>
     </Replace>

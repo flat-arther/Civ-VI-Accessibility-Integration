@@ -29,6 +29,14 @@ bool PlatformIsGameWindowFocused() {
     }
 }
 
+// Live Command key state. The game reports Command to Lua as a plain key
+// (VK_LWIN) with no modifier flag, so CAI's binding matcher asks here.
+// CGEventSourceFlagsState is a plain C call, safe from the game thread, and
+// cannot get stuck when the window loses focus during a key press.
+bool PlatformIsCommandDown() {
+    return (CGEventSourceFlagsState(kCGEventSourceStateCombinedSessionState) & kCGEventFlagMaskCommand) != 0;
+}
+
 // VoiceOver's process runs exactly while VoiceOver is on.
 bool PlatformIsVoiceOverRunning() {
     @autoreleasepool {

@@ -6827,6 +6827,12 @@
     </Replace>
 
     <!-- Mod settings -->
+    <Replace Tag="LOC_CAI_KEY_OPTION" Language="ko_KR">
+      <Text>Option</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_KEY_COMMAND" Language="ko_KR">
+      <Text>Command</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_SETTINGS_TITLE" Language="ko_KR">
       <Text>접근성 모드 설정</Text>
     </Replace>

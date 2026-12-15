@@ -6778,6 +6778,12 @@
     </Replace>
 
     <!-- Mod settings -->
+    <Replace Tag="LOC_CAI_KEY_OPTION" Language="pl_PL">
+      <Text>Option</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_KEY_COMMAND" Language="pl_PL">
+      <Text>Command</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_SETTINGS_TITLE" Language="pl_PL">
       <Text>Ustawienia moda ułatwień dostępu</Text>
     </Replace>

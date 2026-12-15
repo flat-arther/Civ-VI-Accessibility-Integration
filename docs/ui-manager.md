@@ -806,6 +806,14 @@ widget:AddInputBindings({
 Binding defaults: `IsShift=false`, `IsControl=false`, `IsAlt=false`,
 `MSG=KeyEvents.KeyUp`.
 
+Mac key rule: on the macOS build a binding with `IsControl=true` on one of the
+four arrow keys also matches with Command held (Shift stacking), and key help
+speaks it as Command instead of Control. `UIWidget:OnHandleInput` reads Command
+through `IsCommandDown()` in `caiUtils.lua`, and `FormatBinding` uses
+`IsMacCommandKey(key)`. Command sets no `InputStruct` modifier flag, so no other
+binding changes. Alt is the Option key and is spoken as Option. See
+[macOS](macos.md#keyboard-and-text-input).
+
 Non-common bindings are normally consumed without running their action when the
 focused widget is disabled. Set `BubbleWhenDisabled=true` on navigation
 bindings that should instead continue to an ancestor. Disabled EditBoxes use

@@ -2220,7 +2220,7 @@ end)
 -- ---------------------------------------------------------------------------
 
 local function GestureOrUnbound(actionId, slot)
-    local g = Input.GetGestureDisplayString(actionId, slot)
+    local g = GetGestureDisplayText(actionId, slot)
     if not g or g == "" then return Locale.Lookup("LOC_CAI_KEYBINDS_UNBOUND") end
     return g
 end

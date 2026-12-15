@@ -6826,6 +6826,12 @@
     </Replace>
 
     <!-- Mod settings -->
+    <Replace Tag="LOC_CAI_KEY_OPTION" Language="de_DE">
+      <Text>Wahltaste</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_KEY_COMMAND" Language="de_DE">
+      <Text>Befehlstaste</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_SETTINGS_TITLE" Language="de_DE">
       <Text>Einstellungen der Barrierefreiheits-Mod</Text>
     </Replace>

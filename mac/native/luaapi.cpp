@@ -80,6 +80,7 @@ int l_SetConfigValue(lua_State* L) {
     hks::PushBoolean(L, ok);
     return 1;
 }
+int l_IsCommandDown(lua_State* L) { hks::PushBoolean(L, PlatformIsCommandDown()); return 1; }
 // --- Typed characters (keyboard.mm) ------------------------------------------
 // True while an input method holds marked text in the game window, sampled by
 // the key monitor around each key.
@@ -194,6 +195,7 @@ const Entry kApi[] = {
     { "SetConfigValue", l_SetConfigValue },
     { "IsGameWindowFocused", l_IsGameWindowFocused },
     { "IsImeComposing", l_IsImeComposing },
+    { "IsCommandDown", l_IsCommandDown },
     { "RegisterGlobalCharInputHandler", l_RegisterGlobalCharInputHandler },
     { "UnregisterGlobalCharInputHandler", l_UnregisterGlobalCharInputHandler },
     { "PollCharInput", l_PollCharInput },

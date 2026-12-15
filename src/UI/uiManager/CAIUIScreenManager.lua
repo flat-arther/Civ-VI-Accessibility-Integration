@@ -715,6 +715,7 @@ end
 function UIScreenManager:HandleInput(input)
     local msg = input:GetMessageType()
     local key = input:GetKey()
+    TrackCommandKey(input)
 
     -- Service the audio manager on every key-up as well as per frame.
     -- Front-end update callbacks stop while a popup (game setup, the leader

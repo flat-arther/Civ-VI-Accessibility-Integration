@@ -100,10 +100,11 @@ target_link_options(cai PRIVATE
   "LINKER:-force_load,${PRISM_STATIC_LIB}"
 )
 # IOKit: Prism's power notifier. Carbon: the keyboard input source check.
+# CoreGraphics: the Command key state.
 target_link_libraries(cai PRIVATE
   miniaudio
   "-framework AppKit" "-framework Foundation" "-framework AVFoundation" "-framework IOKit"
-  "-framework Carbon"
+  "-framework Carbon" "-framework CoreGraphics"
 )
 
 # --- steam_launch: native launcher for the Steam launch option ---------------

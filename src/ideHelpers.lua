@@ -86,6 +86,11 @@ function CAI.GetTime() end
 ---@param value string
 function CAI.SetConfigValue(section, key, value) end
 
+---Mac build only. Live Command key state. Prefer the global IsCommandDown(),
+---which falls back to VK_LWIN tracking.
+---@return boolean
+function CAI.IsCommandDown() end
+
 ---Mac build only. The next character typed into the game window and the
 ---GetMonotonicTime() reading at its key-down, or nil when none is queued.
 ---The Mac native layer cannot call into Lua, so it queues typed characters
@@ -320,6 +325,31 @@ function IsMacBuild() end
 ---from this function with each other.
 ---@return number
 function GetMonotonicTime() end
+
+---Mac key rule: true when a Control binding on this key (the four arrow keys)
+---reads and matches as Command on the Mac build. Always false on Windows.
+---@param key Keys
+---@return boolean
+function IsMacCommandKey(key) end
+
+---Records Command (VK_LWIN) key-down and key-up events as the fallback for
+---IsCommandDown() when the native layer is not loaded. The UI manager calls
+---this for every key event.
+---@param input InputStruct
+function TrackCommandKey(input) end
+
+---Live Command key state on the Mac build (CAI.IsCommandDown when available,
+---else the tracked VK_LWIN state). Always false on Windows.
+---@return boolean
+function IsCommandDown() end
+
+---Input.GetGestureDisplayString for speech: on the Mac build the Alt modifier
+---is renamed Option, since the engine still names the Option key Alt.
+---Unchanged on Windows.
+---@param actionId number
+---@param slot integer
+---@return string|nil
+function GetGestureDisplayText(actionId, slot) end
 
 ---Speak each line in turn. When interrupt is true only the first line cuts
 ---ongoing speech; the rest queue so per-widget lines don't trample each other.

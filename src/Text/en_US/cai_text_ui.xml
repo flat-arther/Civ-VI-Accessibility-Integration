@@ -6827,6 +6827,12 @@
     </Row>
 
     <!-- Mod settings -->
+    <Row Tag="LOC_CAI_KEY_OPTION" Language="en_US">
+      <Text>Option</Text>
+    </Row>
+    <Row Tag="LOC_CAI_KEY_COMMAND" Language="en_US">
+      <Text>Command</Text>
+    </Row>
     <Row Tag="LOC_CAI_SETTINGS_TITLE" Language="en_US">
       <Text>Accessibility mod settings</Text>
     </Row>
