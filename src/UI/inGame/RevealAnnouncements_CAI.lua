@@ -19,7 +19,7 @@ local m_PlayerState = PlayerStateManager.Init(function(playerID)
         lastEventTime = nil,
 
         firstRevealPlots = {},
-        nowVisiblePlots = {},
+        pendingImprovementChanges = {},
         knownRevealedPlots = {},
         previousVisibleUnits = {},
         specialImprovementKinds = {},
@@ -63,7 +63,7 @@ local function ResetBufferedPlots(state)
     end
 
     state.firstRevealPlots = {}
-    state.nowVisiblePlots = {}
+    state.pendingImprovementChanges = {}
 end
 
 local function TouchTimer(state)
@@ -267,7 +267,7 @@ local function ShouldSpeakRevealFlush(reason, state)
     return true
 end
 
-local function ShouldSkipRevealPayload(plot)
+local function ShouldSkipRevealPayload(plot, observedKind)
     if plot == nil then
         return true
     end
@@ -276,7 +276,7 @@ local function ShouldSkipRevealPayload(plot)
         return true
     end
 
-    local improvementTypeName = GetImprovementTypeName(plot:GetImprovementType())
+    local improvementTypeName = observedKind or GetImprovementTypeName(plot:GetImprovementType())
     return improvementTypeName == "IMPROVEMENT_GOODY_HUT"
 end
 
@@ -332,7 +332,7 @@ end
 local function GetRevealImprovementLabel(localPlayerID, plot)
     local improvementType = plot:GetImprovementType()
     local row = GetInfoRow(GameInfo.Improvements, improvementType, "improvement")
-    if row == nil or row.Goody then
+    if row == nil or row.Goody or row.ImprovementType == "IMPROVEMENT_BARBARIAN_CAMP" then
         return nil
     end
 
@@ -381,55 +381,25 @@ local function BuildVisibleForeignUnitSnapshot(localPlayerID)
     return current
 end
 
-local function BootstrapKnownRevealedPlots(localPlayerID, state)
-    if state == nil then
-        LogWarn("Reveal announcements BootstrapKnownRevealedPlots called without state for player " .. tostring(localPlayerID))
-        return
+local function GetSpecialImprovement(plot)
+    local row = GetInfoRow(GameInfo.Improvements, plot:GetImprovementType(), "improvement")
+    if row ~= nil and IsTrackedGoneImprovementType(row.ImprovementType) then
+        return row.ImprovementType, row.Name
     end
+end
 
+local function BootstrapPlotSnapshots(localPlayerID, state)
     state.knownRevealedPlots = {}
-
-    local plotCount = Map.GetPlotCount()
-    for plotIndex = 0, plotCount - 1 do
+    state.specialImprovementKinds = {}
+    for plotIndex = 0, Map.GetPlotCount() - 1 do
         local plot = Map.GetPlotByIndex(plotIndex)
         if plot ~= nil and IsPlotCurrentlyRevealed(localPlayerID, plot) then
             state.knownRevealedPlots[plotIndex] = true
+            if IsPlotCurrentlyVisible(localPlayerID, plot) then
+                state.specialImprovementKinds[plotIndex] = GetSpecialImprovement(plot)
+            end
         end
     end
-
-    LogMessage("Reveal announcements bootstrapped revealed plots for player "
-        .. tostring(localPlayerID) .. ", count=" .. tostring(CAICollection.CountEntries(state.knownRevealedPlots)))
-end
-
-local function BootstrapSpecialImprovementSnapshot(localPlayerID, state, visibleOnly)
-    if state == nil then
-        LogWarn("Reveal announcements BootstrapSpecialImprovementSnapshot called without state for player " .. tostring(localPlayerID))
-        return
-    end
-
-    if not visibleOnly then
-        state.specialImprovementKinds = {}
-    end
-
-    local plotCount = Map.GetPlotCount()
-    for plotIndex = 0, plotCount - 1 do
-        local plot = Map.GetPlotByIndex(plotIndex)
-        local shouldRead = plot ~= nil
-            and (
-                (visibleOnly and IsPlotCurrentlyVisible(localPlayerID, plot))
-                or (not visibleOnly and IsPlotCurrentlyRevealed(localPlayerID, plot))
-            )
-
-        if shouldRead then
-            local improvementTypeName = GetImprovementTypeName(plot:GetImprovementType())
-            state.specialImprovementKinds[plotIndex] =
-                IsTrackedGoneImprovementType(improvementTypeName) and improvementTypeName or nil
-        end
-    end
-
-    LogMessage("Reveal announcements bootstrapped special improvements for player "
-        .. tostring(localPlayerID) .. ", visibleOnly=" .. tostring(visibleOnly)
-        .. ", trackedPlots=" .. tostring(CAICollection.CountEntries(state.specialImprovementKinds)))
 end
 
 -- ===========================================================================
@@ -447,9 +417,8 @@ local function EnsurePlayerInitialized(playerID, state)
         return
     end
 
-    BootstrapKnownRevealedPlots(playerID, state)
+    BootstrapPlotSnapshots(playerID, state)
     state.previousVisibleUnits = BuildVisibleForeignUnitSnapshot(playerID)
-    BootstrapSpecialImprovementSnapshot(playerID, state, false)
     ResetBufferedPlots(state)
     state.lastEventTime = nil
     state.initialized = true
@@ -473,7 +442,27 @@ local function ClearState(state)
     state.initialized = false
 end
 
-local function RecordPlotState(localPlayerID, state, plot, shouldTrackVisible)
+local function ObserveImprovement(playerID, state, plot)
+    if plot == nil or not IsPlotCurrentlyVisible(playerID, plot) then return end
+
+    local index = plot:GetIndex()
+    local kind, name = GetSpecialImprovement(plot)
+    local previous = state.specialImprovementKinds[index]
+    if previous == kind then return end
+
+    -- Remember the sighting now, even if the tile returns to fog before speech.
+    -- Both visibility callbacks can report the same change in either order.
+    state.specialImprovementKinds[index] = kind
+    local change = state.pendingImprovementChanges[index] or { previous = previous }
+    if change.previous == kind then
+        state.pendingImprovementChanges[index] = nil
+    else
+        change.name = name
+        state.pendingImprovementChanges[index] = change
+    end
+end
+
+local function RecordPlotState(localPlayerID, state, plot)
     if state == nil or plot == nil then
         return
     end
@@ -488,9 +477,7 @@ local function RecordPlotState(localPlayerID, state, plot, shouldTrackVisible)
         state.firstRevealPlots[plotIndex] = true
     end
 
-    if shouldTrackVisible and IsPlotCurrentlyVisible(localPlayerID, plot) then
-        state.nowVisiblePlots[plotIndex] = true
-    end
+    ObserveImprovement(localPlayerID, state, plot)
 end
 
 local function OnPlotVisibilityChanged(x, y, visibilityType)
@@ -506,7 +493,7 @@ local function OnPlotVisibilityChanged(x, y, visibilityType)
         return
     end
 
-    RecordPlotState(localPlayerID, state, Map.GetPlot(x, y), true)
+    RecordPlotState(localPlayerID, state, Map.GetPlot(x, y))
 end
 
 local function OnUnitVisibilityChanged()
@@ -514,9 +501,13 @@ local function OnUnitVisibilityChanged()
     TouchTimer(state)
 end
 
-local function OnImprovementVisibilityChanged()
-    local state = GetActiveState()
+local function OnImprovementVisibilityChanged(x, y, improvementType, visibilityType)
+    local playerID = GetActivePlayerID()
+    local state = GetState(playerID)
     TouchTimer(state)
+    if state ~= nil and visibilityType == RevealedState.VISIBLE then
+        ObserveImprovement(playerID, state, Map.GetPlot(x, y))
+    end
 end
 
 local function OnImprovementRemovedFromMap(x, y)
@@ -527,9 +518,10 @@ local function OnImprovementRemovedFromMap(x, y)
     if state == nil then return end
 
     local plot = Map.GetPlot(x, y)
-    if plot ~= nil and state.specialImprovementKinds[plot:GetIndex()]
-        and IsPlotCurrentlyVisible(playerID, plot) then
-        state.specialImprovementKinds[plot:GetIndex()] = nil
+    if plot ~= nil and IsPlotCurrentlyVisible(playerID, plot) then
+        local index = plot:GetIndex()
+        state.specialImprovementKinds[index] = nil
+        state.pendingImprovementChanges[index] = nil
     end
 end
 
@@ -560,11 +552,14 @@ local function CollectRevealPayload(localPlayerID, state)
         if plot ~= nil then
             revealedCount = revealedCount + 1
 
-            if not ShouldSkipRevealPayload(plot) then
+            local observedKind = state.specialImprovementKinds[plotIndex]
+            if not ShouldSkipRevealPayload(plot, observedKind) then
                 CAIText.AppendIfNonEmpty(cities, GetForeignCityLabel(localPlayerID, plot))
                 CAIText.AppendIfNonEmpty(resources, GetVisibleResourceLabel(localPlayerID, plot))
                 CAIText.AppendIfNonEmpty(districts, GetForeignDistrictLabel(localPlayerID, plot))
-                CAIText.AppendIfNonEmpty(improvements, GetRevealImprovementLabel(localPlayerID, plot))
+                if observedKind == nil then
+                    CAIText.AppendIfNonEmpty(improvements, GetRevealImprovementLabel(localPlayerID, plot))
+                end
             end
         end
     end
@@ -599,27 +594,14 @@ local function CollectRevealPayload(localPlayerID, state)
 
     state.previousVisibleUnits = currentVisibleUnits
 
-    for plotIndex in pairs(state.nowVisiblePlots) do
-        local plot = Map.GetPlotByIndex(plotIndex)
-
-        if plot ~= nil and IsPlotCurrentlyVisible(localPlayerID, plot) then
-            local nowImprovementTypeName = GetImprovementTypeName(plot:GetImprovementType())
-            if not IsTrackedGoneImprovementType(nowImprovementTypeName) then
-                nowImprovementTypeName = nil
-            end
-
-            local previousImprovementTypeName = state.specialImprovementKinds[plotIndex]
-            if not state.firstRevealPlots[plotIndex]
-                and previousImprovementTypeName ~= nil
-                and previousImprovementTypeName ~= nowImprovementTypeName then
-                if previousImprovementTypeName == "IMPROVEMENT_BARBARIAN_CAMP" then
-                    goneOutposts = goneOutposts + 1
-                elseif previousImprovementTypeName == "IMPROVEMENT_GOODY_HUT" then
-                    goneVillages = goneVillages + 1
-                end
-            end
-
-            state.specialImprovementKinds[plotIndex] = nowImprovementTypeName
+    for index, change in pairs(state.pendingImprovementChanges) do
+        if state.specialImprovementKinds[index] == "IMPROVEMENT_BARBARIAN_CAMP" then
+            CAIText.AppendIfNonEmpty(improvements, Locale.Lookup(change.name))
+        end
+        if change.previous == "IMPROVEMENT_BARBARIAN_CAMP" then
+            goneOutposts = goneOutposts + 1
+        elseif change.previous == "IMPROVEMENT_GOODY_HUT" then
+            goneVillages = goneVillages + 1
         end
     end
 

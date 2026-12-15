@@ -21,10 +21,11 @@
 - Removed redundant role announcements for the game view and interface modes. You still hear their labels.
 - Message buffer entries introduce locations with "at" or its equivalent in every supported language.
 - The World Scanner now lists national parks as named zones under Improvements.
-- Reveal announcements now include barbarian outposts on newly explored tiles.
+- Reveal announcements now include newly spotted barbarian outposts, even on previously explored tiles.
 
 ### Fixed
 
+- Fixed reveal announcements remembering unseen camps and villages when loading a save or forgetting them when they slipped out of sight before speech began.
 - Fixed missing reveal announcements when ending a turn immediately after moving.
 - Fixed delayed “Gone” announcements when revisiting a tribal village or barbarian camp cleared in sight.
 - Fixed movement previews that overstated the cost of entering or leaving a city center by road.

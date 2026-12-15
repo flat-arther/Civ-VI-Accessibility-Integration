@@ -2,6 +2,12 @@
 
 ## 2026-12-15
 
+### Camp and village sightings
+
+Reveal announcements now remember visible camps and villages immediately. New camps on explored tiles are announced on first sight. Loading a save restores explored terrain but seeds improvement memory only from visible tiles. A camp hidden at load can announce again on return.
+
+Full repository verification passed. Map improvement tests covered fog at load, both visibility callback orders, loss of sight before speech, repeat visits and removal before speech. In-game confirmation is pending.
+
 ### Turn-end reveal announcements
 
 Ending a turn during the half-second delay now delivers pending discoveries using the while-moving setting. The new regression test reproduced the dropped announcement before the fix and passed afterward with movement speech enabled and disabled. It also checked for replay at turn start. Full repository verification passed. In-game confirmation is pending.

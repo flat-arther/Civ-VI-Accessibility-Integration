@@ -65,42 +65,90 @@ CAIText = { AppendIfNonEmpty = function(list, value) list[#list + 1] = value end
 local file = assert(io.open("src/UI/inGame/RevealAnnouncements_CAI.lua"))
 local source = file:read("*a")
 file:close()
-local collect, removed, endTurn, startTurn = assert(load(source .. [[
+local collect, reset, removed, endTurn, startTurn, visit, improvement, initialize = assert(load(source .. [[
 
-return CollectRevealPayload, OnImprovementRemovedFromMap, OnLocalPlayerTurnEnd, ResyncTurnStartSnapshots
+return CollectRevealPayload, ResetBufferedPlots, OnImprovementRemovedFromMap, OnLocalPlayerTurnEnd,
+    ResyncTurnStartSnapshots, OnPlotVisibilityChanged, OnImprovementVisibilityChanged, EnsurePlayerInitialized
 ]]))()
 local state = RevealAnnouncements_CAI.GetStateForPlayer(0)
-state.firstRevealPlots[0] = true
-state.nowVisiblePlots[0] = true
-plot.GetImprovementType = zero
-local payload = collect(0, state)
-assert(#payload.RevealSections == 1 and payload.RevealSections[1] == "Outpost")
-state.firstRevealPlots = {}
-assert(#collect(0, state).RevealSections == 0)
-plot.GetImprovementType = none
-assert(#collect(0, state).GoneSections == 1)
-state.firstRevealPlots[0] = true
-plot.GetImprovementType = function() return 1 end
-assert(#collect(0, state).RevealSections == 0)
-state.firstRevealPlots = {}
+RevealedState = { HIDDEN = 0, REVEALED = 1, VISIBLE = 2 }
+GetMonotonicTime = zero
+LogMessage = function() end
+CAICollection = { CountEntries = zero }
+Map.GetPlotCount = function() return 1 end
+local visibility = PlayersVisibility[0]
+local function flush()
+    local payload = collect(0, state)
+    reset(state)
+    return payload
+end
+
+-- A loaded game knows explored terrain, but cannot inspect its hidden improvements.
+visibility.IsVisible = no
+plot.GetImprovementType = function() error("Read an improvement under fog") end
+initialize(0, state)
+assert(state.knownRevealedPlots[0] and not state.specialImprovementKinds[0])
+improvement(0, 0, 0, RevealedState.VISIBLE)
+assert(not next(state.pendingImprovementChanges))
+
 for kind = 0, 1 do
-    for _, visible in ipairs({ true, false }) do
-        plot.GetImprovementType = function() return kind end
-        collect(0, state)
-        state.nowVisiblePlots = {}
-        plot.GetImprovementType = none
-        PlayersVisibility[0].IsVisible = visible and yes or no
-        removed(0, 0, -1)
-        PlayersVisibility[0].IsVisible = yes
-        state.nowVisiblePlots[0] = true
-        assert(#collect(0, state).GoneSections == (visible and 0 or 1))
-        assert(#collect(0, state).GoneSections == 0)
-    end
+    local row = GameInfo.Improvements[kind]
+    local function getKind() return kind end
+    visibility.IsVisible = yes
+    plot.GetImprovementType = getKind
+    RevealAnnouncements_CAI.ClearPlayer(0)
+    initialize(0, state)
+    assert(state.specialImprovementKinds[0] == row.ImprovementType)
+    visit(0, 0, RevealedState.VISIBLE)
+    assert(#flush().RevealSections == 0, "Visible at load")
+
+    -- First exploration, both callbacks, then loss of sight before speech.
+    state.knownRevealedPlots = {}
+    state.specialImprovementKinds = {}
+    visit(0, 0, RevealedState.VISIBLE)
+    assert(state.specialImprovementKinds[0] == row.ImprovementType)
+    improvement(0, 0, kind, RevealedState.VISIBLE)
+    visibility.IsVisible = no
+    plot.GetImprovementType = function() error("Re-read a first sighting under fog") end
+    local first = flush()
+    assert(first.RevealedCount == 1)
+    assert(first.RevealSections[1] == (kind == 0 and "Outpost" or nil))
+    plot.GetImprovementType = none
+    removed(0, 0, -1)
+    visibility.IsVisible = yes
+    visit(0, 0, RevealedState.VISIBLE)
+    assert(#flush().GoneSections == 1)
+    visit(0, 0, RevealedState.VISIBLE)
+    assert(#flush().GoneSections == 0)
+
+    -- New improvement on explored land, with the object callback first.
+    plot.GetImprovementType = getKind
+    improvement(0, 0, kind, RevealedState.VISIBLE)
+    assert(state.specialImprovementKinds[0] == row.ImprovementType)
+    visit(0, 0, RevealedState.VISIBLE)
+    visibility.IsVisible = no
+    plot.GetImprovementType = function() error("Re-read a sighting under fog") end
+    local revisit = flush()
+    assert(revisit.RevealedCount == 0)
+    assert(revisit.RevealSections[1] == (kind == 0 and "Outpost" or nil))
+    visibility.IsVisible = yes
+    plot.GetImprovementType = getKind
+    visit(0, 0, RevealedState.VISIBLE)
+    assert(#flush().RevealSections == 0, "Repeated sighting")
+    plot.GetImprovementType = none
+    removed(0, 0, -1)
+    visit(0, 0, RevealedState.VISIBLE)
+    assert(#flush().GoneSections == 0, "Visible removal")
+
+    plot.GetImprovementType = getKind
+    visit(0, 0, RevealedState.VISIBLE)
+    plot.GetImprovementType = none
+    removed(0, 0, -1)
+    local cleared = flush()
+    assert(#cleared.RevealSections == 0 and #cleared.GoneSections == 0)
 end
 
 -- End the turn before the movement debounce expires.
-LogMessage = function() end
-state.initialized = true
 for _, enabled in ipairs({ true, false }) do
     local lines = {}
     LuaEvents = { CAIAppendToMessageBuffer = function(line, category)
@@ -112,11 +160,10 @@ for _, enabled in ipairs({ true, false }) do
             or (key == "AnnounceVisibilityChangesWhileMoving" and enabled)
     end }
     state.firstRevealPlots[0] = true
-    state.nowVisiblePlots[0] = true
     state.lastEventTime = 1
     endTurn()
     assert(#lines == (enabled and 1 or 0), "Turn end must respect movement speech")
-    assert(state.lastEventTime == nil and not next(state.firstRevealPlots) and not next(state.nowVisiblePlots))
+    assert(state.lastEventTime == nil and not next(state.firstRevealPlots) and not next(state.pendingImprovementChanges))
     startTurn()
     assert(#lines == (enabled and 1 or 0), "Movement discoveries leaked into turn start")
 end
