@@ -18,6 +18,12 @@
 - Front-end buttons should likewise prefer the live control's `DoLeftClick()` path. Dropdown widgets should use `SetValueSetter` to perform their selection logic directly; do not simulate a click on the sighted pulldown.
 - CityStatePicker initializes its native count slider during `ParameterInitialize`, before showing the picker. The accessible panel is built later by the context show handler, so its slider must configure the live parameter minimum, maximum, step sizes, and current value when the widget is created as well as on later parameter initialization. Follow the standard slider order: `SetMin`, `SetMax`, `SetStepSize`, `SetPageStep`, then `SetValue(current, true)`.
 
+## Tutorial Setup
+
+Both leader buttons call the native host callback. The first button registers before `Initialize`, so the accessibility block rebinds it after wrapping both callbacks. As in Scenario Setup, a launch-triggered hide shuts down the frontend manager before removing the dialog. Back and duplicate starts are ignored during launch. A launch error restores normal navigation.
+
+`Test-UILayering.lua` covers both leaders and failed launches. In game, check that choosing either leader goes straight to loading without a Main Menu announcement and that Back before launch still returns to the menu.
+
 ## Frontend Scenario Setup
 
 - `MainMenu.OnScenarioSetup()` resets `GameConfiguration` to defaults, clears `RULESET` so setup logic can choose an eligible default, sets the load-game server type to `SERVER_TYPE_NONE`, and queues the deferred `ScenarioSetup` context. The main-menu Scenarios button is enabled only when configuration data contains an `IsScenario = 1`, `SupportsSinglePlayer = 1` ruleset.

@@ -21,6 +21,7 @@
 
 ### Fixed
 
+- Fixed focus briefly returning to Main Menu when starting a tutorial.
 - Fixed quick save and quick load bypassing the tutorial restrictions. F5 and F6 now announce that the action is unavailable.
 - Confirming a WMD strike now returns focus directly to the map, including when the game asks you to declare war.
 - Fixed city and unit actions that briefly returned focus to the map before opening an interface. The action list now closes underneath the new interface.

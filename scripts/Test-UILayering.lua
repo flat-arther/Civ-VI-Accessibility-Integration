@@ -678,4 +678,48 @@ do
     check(CAI:GetUIManager() == loadingManager, "late Main Menu shutdown leaves the loading manager active")
 end
 
+for leader = 1, 2 do
+    local mgr = Harness.CreateManager()
+    local menu = mgr:CreateWidget("tutorial-menu", "Panel", { Label = "Main Menu" })
+    mgr:Push(menu, PopupPriority.Low)
+    local clicked, started, backs = {}, {}, 0
+    local function button(index)
+        return { RegisterCallback = function(_, _, callback) clicked[index] = callback end }
+    end
+    local env = setmetatable({
+        include = function() end, Mouse = { eLClick = 1 },
+        Controls = { Leader1Start = button(1), Leader2Start = button(2) },
+        OnLeader1 = function() table.insert(started, 1) end,
+        OnLeader2 = function() table.insert(started, 2) end,
+        OnHide = function() end,
+        OnBackButton = function() backs = backs + 1 end,
+    }, { __index = _G })
+    local path = "src/UI/frontEnd/TutorialSetup.lua"
+    local file = assert(io.open(path, "rb"))
+    local source = assert(file:read("a"):match("%-%-#Accessibility integration(.-)%-%-#End of accessibility integration"))
+    file:close()
+    clicked[1] = env.OnLeader1
+    local setDialog = assert(load(source .. "\nreturn function(panel) CAI_Dialog = panel end", "@" .. path, "t", env))()
+    clicked[2] = env.OnLeader2
+    local function showSetup()
+        local setup = mgr:CreateWidget("tutorial-setup", "Panel", { Label = "Tutorial Setup" })
+        setDialog(setup)
+        mgr:Push(setup, PopupPriority.Current)
+    end
+    showSetup()
+    clicked[leader]()
+    LuaEvents.MainMenu_LaunchError()
+    env.OnBackButton()
+    env.OnHide()
+    check(backs == 1 and CAI:GetUIManager() == mgr and mgr:GetTop() == menu, "failed tutorial launch allows Back")
+    showSetup()
+    clicked[leader]()
+    clicked[3 - leader]()
+    env.OnBackButton()
+    check(#started == 2 and started[2] == leader and backs == 1, "tutorial launches selected leader only once")
+    local before = #Harness.Speech
+    env.OnHide()
+    check(CAI:GetUIManager() == nil and #Harness.Speech == before, "tutorial shuts down without speaking Main Menu")
+end
+
 print("UI layering: " .. count .. " assertions passed")

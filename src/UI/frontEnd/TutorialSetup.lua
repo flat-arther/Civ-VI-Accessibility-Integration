@@ -315,6 +315,29 @@ local CAI_MOVIE_PANEL_ID = "CAITutorialSetupMovie"
 local HOVER_SOUND = "Main_Menu_Mouse_Over"
 local CAI_Dialog = nil
 local CAI_Movie = nil
+local CAI_Launching = false
+
+local function ResetLaunch()
+	CAI_Launching = false
+end
+
+local function StartTutorial(orig, ...)
+	if CAI_Launching then return end
+	CAI_Launching = true
+	return orig(...)
+end
+
+OnLeader1 = WrapFunc(OnLeader1, StartTutorial)
+OnLeader2 = WrapFunc(OnLeader2, StartTutorial)
+-- Vanilla registers the first leader before Initialize and the second inside it.
+Controls.Leader1Start:RegisterCallback(Mouse.eLClick, OnLeader1)
+Events.MultiplayerGameLaunchFailed.Add(ResetLaunch)
+LuaEvents.MainMenu_LaunchError.Add(ResetLaunch)
+
+OnBackButton = WrapFunc(OnBackButton, function(orig, ...)
+	if not CAI_Launching then return orig(...) end
+end)
+
 EnsureTutorialIsEnabled = WrapFunc(EnsureTutorialIsEnabled, function(orig)
 	orig()
 	local caiHandle = Modding.GetModHandle(caiId)
@@ -364,6 +387,7 @@ local function RemoveMoviePanel()
 end
 
 OnShow = WrapFunc(OnShow, function(orig)
+	ResetLaunch()
 	orig()
 	if CAI_Dialog then return end
 	local content = {
@@ -390,6 +414,9 @@ StopMovie = WrapFunc(StopMovie, function(orig)
 end)
 
 OnHide = WrapFunc(OnHide, function(orig)
+	if CAI_Launching and mgr and CAI:GetUIManager() == mgr then
+		mgr:ShutDown()
+	end
 	orig()
 	if CAI_Dialog then
 		mgr:RemoveFromStack(CAI_Dialog:GetId())

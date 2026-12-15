@@ -2,6 +2,10 @@
 
 ## 2026-12-15
 
+### Tutorial Setup focus
+
+Both leader choices now shut down the frontend manager when Tutorial Setup hides for launch. Added UI layering tests for both leaders, duplicate starts, failed launches and focus speech. Full repository verification passed, including 175 UI layering assertions. In-game confirmation is pending.
+
 ### Tutorial quick save and quick load
 
 Blocked both CAI and native quick actions during the on-rails tutorial using Civ6Common's IsTutorialRunning(). The shortcuts announce the existing localized failure messages. Added regression tests for tutorial restrictions, normal dispatch and native permission failures. Full repository verification passed. In-game confirmation is pending.
