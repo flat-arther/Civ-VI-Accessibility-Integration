@@ -2288,19 +2288,7 @@ local function BuildAdvPlayerSection()
 		local icons = GetPlayerIcons(leaderParam.Value.Domain, leaderParam.Value.Value)
 		if not icons then return end
 
-		local colorOpts = {}
-		local currentVal = colorParam and colorParam.Value or 0
-		local selIdx = 0
-		for j = 0, 3 do
-			local backColor, frontColor = UI.GetPlayerColorValues(icons.PlayerColor, j)
-			if backColor and frontColor and backColor ~= 0 and frontColor ~= 0 then
-				table.insert(colorOpts, {
-					label = CAISetupParameters.ColorLabel(j, backColor, frontColor),
-					value = j,
-				})
-				if j == currentVal then selIdx = #colorOpts end
-			end
-		end
+		local colorOpts, selIdx = CAISetupParameters.BuildColorOptions(icons.PlayerColor, colorParam)
 		locColorDD:SetOptions(colorOpts)
 		if selIdx > 0 then locColorDD:SetSelectedIndex(selIdx, true) end
 	end

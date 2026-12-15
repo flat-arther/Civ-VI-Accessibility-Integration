@@ -3702,7 +3702,6 @@ end
 local CAI_HasColorConflictForTeam
 local CAI_HasColorConflict
 local CAI_GetColorSelectionColors
-local CAI_GetColorOptionTooltip
 local CAI_GetColorTooltip
 
 local CAI_MissingColorRows = {}
@@ -3730,27 +3729,8 @@ local function CAI_GetPlayerColorType(playerID)
 end
 
 local function CAI_BuildColorOptions(playerID)
-	local options = {}
-	local selectedIndex = 0
 	local colorParam = CAI_GetPlayerParameter(playerID, "PlayerColorAlternate")
-	local colorType = CAI_GetPlayerColorType(playerID)
-	if not colorType then
-		return options, selectedIndex
-	end
-	local currentValue = colorParam and colorParam.Value or 0
-	for j = 0, 3 do
-		local backColor, frontColor = UI.GetPlayerColorValues(colorType, j)
-		if backColor and frontColor and backColor ~= 0 and frontColor ~= 0 then
-			table.insert(options, {
-				label = CAISetupParameters.ColorLabel(j, backColor, frontColor),
-				tooltip = CAI_GetColorOptionTooltip(playerID, j),
-				value = j,
-			})
-			if j == currentValue then
-				selectedIndex = #options
-			end
-		end
-	end
+	local options, selectedIndex = CAISetupParameters.BuildColorOptions(CAI_GetPlayerColorType(playerID), colorParam)
 	if selectedIndex == 0 and #options > 0 then
 		selectedIndex = 1
 	end
@@ -3789,10 +3769,6 @@ CAI_GetColorSelectionColors = function(playerID, value)
 		return { primary, secondary }
 	end
 	return nil
-end
-
-CAI_GetColorOptionTooltip = function(playerID, value)
-	return ""
 end
 
 CAI_GetColorTooltip = function(playerID)

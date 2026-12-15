@@ -74,3 +74,20 @@ end
 function CAISetupParameters.ColorLabel(alternate, background, emblem)
     return Locale.Lookup("LOC_CAI_COLOR_PAIR", alternate + 1, ColorName(emblem), ColorName(background))
 end
+
+function CAISetupParameters.BuildColorOptions(colorType, colorParam)
+    local options, selected = {}, 0
+    if not colorType then return options, selected end
+    local current = colorParam and colorParam.Value or 0
+    for alternate = 0, 3 do
+        local background, emblem = UI.GetPlayerColorValues(colorType, alternate)
+        if background and emblem and background ~= 0 and emblem ~= 0 then
+            options[#options + 1] = {
+                label = CAISetupParameters.ColorLabel(alternate, background, emblem),
+                value = alternate,
+            }
+            if alternate == current then selected = #options end
+        end
+    end
+    return options, selected
+end

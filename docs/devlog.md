@@ -4,7 +4,7 @@
 
 ### Player color descriptions
 
-Advanced Setup and multiplayer staging now name the emblem and background for each numbered color choice in all 13 languages. Full repository verification passed, including the staging test for color order, approximate shade matching and selection values. In-game speech confirmation is pending.
+Advanced Setup and multiplayer staging now name the emblem and background for each numbered color choice in all 13 languages. Both screens share the option builder. Full repository verification passed, including staging tests for color order, approximate shade matching, missing alternates and selection values. In-game speech confirmation is pending.
 
 ### National parks and barbarian outposts
 

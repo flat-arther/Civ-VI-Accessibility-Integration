@@ -254,7 +254,10 @@ local stagingEnv = {
     GetPlayerIcons=function() return {PlayerColor="TEST"} end,
     GetTeamCounts=function() end,
     CachedQuery=function() if failQuery then error("injected query failure") end; return missingColor and {} or {{PlayerColor="TEST"}} end,
-    UI={GetPlayerColorValues=function() return 1,2 end,
+    UI={GetPlayerColorValues=function(colorType, alternate)
+            if colorType == "SPARSE" and alternate == 1 then return 0,2 end
+            return 1,2
+        end,
         GetColorChannels=function(value)
             if value == 1 then return 1,42,108,255 end
             return 248,216,1,255 -- custom shade near gold
@@ -344,6 +347,9 @@ check(#api.color(0)==0 and logs==1, "missing optional colour row must be logged 
 api.color(0); check(logs==1, "repeated missing colour must not flood log")
 api.rebuild(); check(#list.Children==6, "missing colour must not remove slots")
 missingColor=false; check(#api.color(0)==4, "colour must recover from live data")
+local sparse, index = CAISetupParameters.BuildColorOptions("SPARSE", {Value=2})
+check(#sparse == 3 and index == 2 and sparse[index].value == 2 and
+    sparse[index].label:find("LOC_CAI_COLOR_PAIR 3 ", 1, true), "skip unavailable pairs without renumbering")
 local colors, selected = api.color(0)
 check(selected == 1 and colors[2].value == 1 and
     colors[2].label == "LOC_CAI_COLOR_PAIR 2 LOC_CAI_SWATCH_GOLD LOC_CAI_SWATCH_DARK_BLUE",
