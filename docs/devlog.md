@@ -4,7 +4,7 @@
 
 ### Manual installation instructions
 
-Checked the README against the release workflow and separated the Steam and Epic runtime instructions from the shared user-folder steps. The unofficial languages section now explains automatic and manual Czech registration.
+Checked the README against the release workflow and separated the Steam and Epic runtime instructions from the shared user-folder steps. The unofficial languages section now explains registration for all supported languages, lists Czech with its translation link and omits uninstall instructions.
 
 ### Czech registration in the user folder
 

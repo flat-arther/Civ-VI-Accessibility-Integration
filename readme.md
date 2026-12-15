@@ -29,11 +29,13 @@ Close Civilization VI and extract the release ZIP. It contains three folders. `B
 
 ### Unofficial languages
 
-Czech is currently the only unofficial language the mod supports. The installer registers Czech automatically. For a manual installation, copy the `Text` folder along with the `Mods` folder into your Civilization VI user folder.
+The installer automatically registers all supported unofficial languages. If you install the mod manually, copy both `Text` and `Mods` into your Civilization VI user folder.
 
-Select **Čeština** under **Display Language**. For the base game's translated text, install the [unofficial Czech translation](https://hernipreklady.cz/seznam-prekladu/civilization-vi).
+Install the community translation for the base game, then choose your language under **Display Language**.
 
-Before uninstalling Czech support, switch to a built-in language and close the game. The installer removes the unchanged registration it added. For a manual installation, remove only the Czech registration from the user folder's `Text\LocalizationDatabase_Data.sql`. If the file contains only the registration from the ZIP, you can delete it.
+Currently supported unofficial languages
+
+- [Czech (Čeština)](https://hernipreklady.cz/seznam-prekladu/civilization-vi)
 
 ## Supported mods
 
