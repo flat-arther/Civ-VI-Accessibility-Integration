@@ -1776,8 +1776,11 @@ function OnUpdate( fDeltaTime )
 	end
 	end
 
-	if mgr ~= nil then
-		mgr:OnUpdate()
+	-- Resolve the manager at call time: this function precedes the
+	-- accessibility section's `local mgr`, so that local is not in scope here.
+	local uiManager = CAI:GetUIManager()
+	if uiManager ~= nil then
+		uiManager:OnUpdate()
 	end
 end
 
