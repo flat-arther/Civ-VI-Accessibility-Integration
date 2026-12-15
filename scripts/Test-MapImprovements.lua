@@ -56,18 +56,19 @@ plot.IsNationalPark = no
 
 include = function() end
 Events = {}
-PlayerStateManager = { Init = function() end }
+dofile("src/UI/inGame/PlayerStateManager_CAI.lua")
+Game = { GetLocalPlayer = zero }
+Map.GetPlot = Map.GetPlotByIndex
 PlayerManager = { GetAlive = function() return {} end }
 Cities = { GetCityInPlot = function() end }
 CAIText = { AppendIfNonEmpty = function(list, value) list[#list + 1] = value end }
 local file = assert(io.open("src/UI/inGame/RevealAnnouncements_CAI.lua"))
 local source = file:read("*a")
 file:close()
-local collect = assert(load(source .. "\nreturn CollectRevealPayload"))()
-local state = {
-    firstRevealPlots = { [0] = true }, nowVisiblePlots = { [0] = true },
-    previousVisibleUnits = {}, specialImprovementKinds = {},
-}
+local collect, removed = assert(load(source .. "\nreturn CollectRevealPayload, OnImprovementRemovedFromMap"))()
+local state = RevealAnnouncements_CAI.GetStateForPlayer(0)
+state.firstRevealPlots[0] = true
+state.nowVisiblePlots[0] = true
 plot.GetImprovementType = zero
 local payload = collect(0, state)
 assert(#payload.RevealSections == 1 and payload.RevealSections[1] == "Outpost")
@@ -78,4 +79,19 @@ assert(#collect(0, state).GoneSections == 1)
 state.firstRevealPlots[0] = true
 plot.GetImprovementType = function() return 1 end
 assert(#collect(0, state).RevealSections == 0)
+state.firstRevealPlots = {}
+for kind = 0, 1 do
+    for _, visible in ipairs({ true, false }) do
+        plot.GetImprovementType = function() return kind end
+        collect(0, state)
+        state.nowVisiblePlots = {}
+        plot.GetImprovementType = none
+        PlayersVisibility[0].IsVisible = visible and yes or no
+        removed(0, 0, -1)
+        PlayersVisibility[0].IsVisible = yes
+        state.nowVisiblePlots[0] = true
+        assert(#collect(0, state).GoneSections == (visible and 0 or 1))
+        assert(#collect(0, state).GoneSections == 0)
+    end
+end
 print("Map improvement checks passed")

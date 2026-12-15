@@ -2,6 +2,12 @@
 
 ## 2026-12-15
 
+### Stale reveal announcements
+
+Visible village and camp removals now clear the viewing player's remembered entry immediately. Previously, clearing one without a plot visibility change could trigger a delayed “Gone” announcement on a later visit. Removals under fog still announce once when the tile becomes visible again.
+
+Full repository verification passed, including visible and unseen removal tests for both improvements in `Test-MapImprovements.lua`. In-game confirmation is pending.
+
 ### macOS support
 
 Added support for the Aspyr macOS build. A native library under `mac/` replaces the Windows DLL for speech, sounds, settings, typed text, the clipboard and SQLite, and Steam loads it through a launch option. Speech uses VoiceOver when the new Mac-only setting is on, then any installed speech plugin, then the system voice. Option works as Alt, Ctrl+arrow commands use Command, and edit boxes use the Mac editing keys. A Mac-only Civilopedia page lists these differences in every language. The described cinematic audio ships in the Mac game's format. Releases include a macOS zip with signed, notarized binaries that are committed in `mac/bin`. `docs/macos.md` has the details.

@@ -7,7 +7,7 @@
 - `WorldInput_CAI.lua` also drives `RevealAnnouncements_CAI.UpdateVisibility()` through a `ContextPtr:SetUpdate(...)` timer hook so visibility event speech can be throttled without speaking directly inside engine callbacks.
 - `RevealAnnouncements_CAI.lua` subscribes to `PlotVisibilityChanged`, `UnitVisibilityChanged`, `ImprovementVisibilityChanged`, `ResourceVisibilityChanged`, `CityVisibilityChanged`, `DistrictVisibilityChanged`, and `LocalPlayerTurnBegin`.
 - All visibility callbacks refresh the same 0.5 second quiet-period timer. Plot callbacks still own the reveal/revisit plot-state buffer, while the other visibility callbacks exist so late deferred object events can extend the burst instead of letting the queue flush early.
-- Current implementation is a singleton, not a per-player store: `m_firstRevealPlots`, `m_nowVisiblePlots`, `m_knownRevealedPlots`, `m_previousVisibleUnits`, `m_specialImprovementKinds`, and the debounce timer are all shared globals. For hotseat, those buffers must be keyed by the active local player and flush only the active player's queue; otherwise one human can inherit another human's pending reveal speech or visibility snapshot.
+- `PlayerStateManager` keeps the plot buffers, unit and improvement snapshots and timer separate for each viewing player.
 - Reveal announcements now mirror the older Civ V-style split:
   - reveal tracks first-reveal plots separately from revisit-visible plots
   - first reveal is detected from a Lua-side `PlayerVisibility:IsRevealed(plot)` snapshot rather than a custom C++ hook
@@ -38,7 +38,8 @@
   - barbarian outposts are still the `IMPROVEMENT_BARBARIAN_CAMP` improvement with `BarbarianCamp="true"`
   - tribal villages are still the `IMPROVEMENT_GOODY_HUT` improvement with `Goody="true"`
   - both use `RemoveOnEntry="true"` in `decompiled/Assets/Gameplay/Data/Improvements.xml`
-  - CAI keeps a Lua-side last-known per-plot snapshot for visible plots and, on revisit, announces the prior special improvement as gone if that plot no longer has the same special improvement
+  - CAI seeds the snapshot from revealed plots and updates it on visible visits. `ImprovementRemovedFromMap(x, y, owner)` immediately forgets a tracked improvement in the viewing player's sight, even when entering the tile causes no visibility change. A removal under fog stays in memory until the player sees the changed tile again.
+  - `scripts/Test-MapImprovements.lua` checks that visible removals stay silent on revisit and unseen removals produce one Gone announcement for each kind.
   - unlike the older Civ V-style file, this Civ VI version still cannot bootstrap from a revealed-improvement memory API because I did not find a Civ VI Lua equivalent to `GetRevealedImprovementType(...)`
 - Flush grammar is line-oriented rather than queue-category-oriented:
   - reveal speaks either `<N> tiles revealed: ...`, `<N> tiles revealed`, or `Revealed: ...`

@@ -517,6 +517,20 @@ local function OnImprovementVisibilityChanged()
     TouchTimer(state)
 end
 
+local function OnImprovementRemovedFromMap(x, y)
+    -- Entry can remove a village or camp without changing plot visibility.
+    -- Keep unseen removals for the next visit.
+    local playerID = GetActivePlayerID()
+    local state = GetState(playerID)
+    if state == nil then return end
+
+    local plot = Map.GetPlot(x, y)
+    if plot ~= nil and state.specialImprovementKinds[plot:GetIndex()]
+        and IsPlotCurrentlyVisible(playerID, plot) then
+        state.specialImprovementKinds[plot:GetIndex()] = nil
+    end
+end
+
 local function OnResourceVisibilityChanged()
     local state = GetActiveState()
     TouchTimer(state)
@@ -752,6 +766,7 @@ EVENT_BINDINGS = {
     { Event = Events.PlotVisibilityChanged,        Handler = OnPlotVisibilityChanged },
     { Event = Events.UnitVisibilityChanged,        Handler = OnUnitVisibilityChanged },
     { Event = Events.ImprovementVisibilityChanged, Handler = OnImprovementVisibilityChanged },
+    { Event = Events.ImprovementRemovedFromMap,    Handler = OnImprovementRemovedFromMap },
     { Event = Events.ResourceVisibilityChanged,    Handler = OnResourceVisibilityChanged },
     { Event = Events.CityVisibilityChanged,        Handler = OnCityVisibilityChanged },
     { Event = Events.DistrictVisibilityChanged,    Handler = OnDistrictVisibilityChanged },
