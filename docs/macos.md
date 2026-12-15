@@ -8,6 +8,7 @@ Supported: Apple Silicon, macOS 13 or later, Civilization VI 1.4.6 build 376653.
 
 - `mac/native/`: the dylib sources and the CMake build. `cai.h` declares what the units share; `entry.cpp` holds logging, the build guard and the capture of Lua errors; `handshake.cpp` captures the Lua state; `inject.cpp` creates `ExposedMembers.CAI`; `hks.h` and `hks.cpp` are the Havok Script binding; `luaapi.cpp` implements the `CAI.*` functions and the INI configuration; `database.cpp` is the SQLite bridge; `audio.cpp` with `miniaudio_impl.c` is the sound engine; `speechRouter.cpp` chooses what speaks, and `speech.mm` with `speech_samples.h` is the system voice; `keyboard.mm` is the key monitor and the typed-character queue; `platform.mm` is clipboard, window focus, paths and the release check; `steam_launch.c` is the native launcher for Steam's launch option.
 - `mac/steam_launch.sh`: the launch wrapper the native launcher runs.
+- `mac/audio/`: the described cinematic audio in the Mac game's format, which replaces `src/Platforms/Windows/audio/` on the Mac.
 - `mac/dev/`: `build.sh`, `deploy.sh`, `link.sh`, `run.sh` and `kill.sh` for development.
 
 ## How the mod gets into the game
@@ -110,6 +111,14 @@ Everything Mac-specific in `src/`:
 - The native API has functions the Windows DLL lacks, listed in `src/ideHelpers.lua`; Lua checks for them with `CAI.X ~= nil`. So far: `GetTime`, `PlaySoundDelayed`, `PollCharInput` and `IsCommandDown`.
 - `src/data/settings_CAI.sql`: `CAI_Settings.Platform` (`Any`, `Windows` or `Mac`) limits a setting to one build; `CAISettings.GetDefinitions()` lists only the rows for the running build. The Mac-only "Speak through VoiceOver" setting lives in the Speech section.
 
+## Cinematic audio
+
+The described cinematics in `src/Platforms/Windows/audio/` replace the game's Wwise sound banks and media. They are made for the Windows game, which has Wwise 2015: version 113 banks and IMA ADPCM media (codec tag `0x0002`). The Mac game has a newer Wwise, with version 140 banks and PTADPCM media (tag `0x8311`), and cannot play them. The modinfo cannot choose files by platform, and the Mac game's own DLC lists its audio under the same `Platforms/Windows/Audio` paths, so the Mac files must take the Windows files' place under the same names.
+
+`mac/audio/` holds those 40 files, converted from the Windows ones: each WEM was decoded and encoded again as PTADPCM, which, like IMA ADPCM, holds 64 samples per channel in 36 bytes, so length and timing are unchanged; each WEM header comes from the Mac game's own copy of that sound; and each bank is the Mac game's own bank with only its cached or embedded media replaced. File names, media ids, stream types and cached sizes are the same as on Windows. Decoded with vgmstream, the Mac files match the Windows ones in length, at 28 to 34 dB signal-to-noise for the speech tracks and 35 to 47 dB for music and effects. The macOS release ships them in place of `src/Platforms/Windows/audio/`, and `mac/dev/link.sh` does the same for development. When the Windows cinematic audio changes, `mac/audio/` must be converted again.
+
+The two Bink movies in `src/Platforms/Windows/Movies/` carry their own soundtrack and need no conversion: they are Bink 2 version `KB2g`, and the Mac game ships its own `XP2Victory_BlackDeath` and `XP2Victory_WarMachine` movies as `KB2g` under the same `Platforms/Windows/Movies` path.
+
 ## Files on the Mac
 
 - Game: `~/Library/Application Support/Steam/steamapps/common/Sid Meier's Civilization VI/Civ6.app`, Steam app id 289070. Assets under `Contents/Assets/Base/Assets/UI/` and `Contents/Assets/DLC/`, the same layout as Windows.
@@ -123,7 +132,7 @@ Everything Mac-specific in `src/`:
 
 Requirements: Xcode or the Xcode command line tools (clang with C++17), CMake 3.24 or later and Ninja, both from Homebrew. `mac/dev/build.sh` configures with the `default` preset (Ninja, RelWithDebInfo, build tree in `mac/native/build/`, which is gitignored), builds `libcai.dylib` and `steam_launch`, which the linker ad-hoc signs, and runs `mac/dev/deploy.sh` to copy the dylib, the launcher and the wrapper into the CAI folder. The preset pins `CMAKE_OSX_SYSROOT` to `macosx`, the SDK of the toolchain `xcode-select` points at: with both Xcode and the command line tools installed, clang otherwise resolves the SDK on its own and can take the other toolchain's, and an SDK newer than the linker fails every link with `tapi error: malformed file ... unknown architecture` (Xcode 26.6 with the macOS 27 SDK of the command line tools). Select the toolchain that matches the running macOS, so the SDK the dylib is built against is the one the game runs on. The first configure downloads miniaudio 0.11.25, SimpleIni 4.26 and Prism 0.18.2, each pinned by URL and SHA-256 in `CMakeLists.txt`. No binary or vendored header is committed, and the build does not use the Windows submodule.
 
-`mac/dev/link.sh` links the repo's `src/` into the Mods folder as `CivVi-Accessibility-Integration`, as on Windows; edits under `src/` are live. If the repo lives under `~/Documents`, Steam needs the Documents privacy grant in System Settings, because a Steam-launched game is attributed to Steam for privacy checks; without it mod discovery blocks on a permission prompt.
+`mac/dev/link.sh` links the repo into the Mods folder as `CivVi-Accessibility-Integration`; edits under `src/` are live. The Mods entry is a folder of links (`CAI/dev-mod`) to everything in `src/` except the cinematic audio, with a link to `mac/audio/` in its place; run it again when a file or folder is added directly under `src/`. If the repo lives under `~/Documents`, Steam needs the Documents privacy grant in System Settings, because a Steam-launched game is attributed to Steam for privacy checks; without it mod discovery blocks on a permission prompt.
 
 - `mac/dev/run.sh` launches the game with the built dylib as a launchd job in the GUI session, with Steam running. Its plist and `run.log` land next to it and are gitignored. `mac/dev/kill.sh` stops it.
 
