@@ -147,14 +147,14 @@ end
 
 local m_LastShownTimer
 OnShow = WrapFunc(OnShow, function(orig)
-	m_LastShownTimer = Automation.GetTime()
+	m_LastShownTimer = GetMonotonicTime()
 	orig()
 	BuildEulaPanel()
 	mgr:Push(m_eulaPanel, { priority = 99 })
 end)
 
 function OnHandleInput(pInputStruct)
-	if Automation.GetTime() - m_LastShownTimer < 0.25 then return true end
+	if GetMonotonicTime() - m_LastShownTimer < 0.25 then return true end
 	if mgr then
 		return mgr:HandleInput(pInputStruct)
 	end

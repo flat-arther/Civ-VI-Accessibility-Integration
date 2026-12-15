@@ -101,7 +101,7 @@ local function RecordAction(playerID, unitID, kind, source, x, y, targetX, targe
     Trace("actor", source, kind, playerID, unitID, x, y, targetX, targetY, description)
     if playerID < 0 or unitID < 0 then return end -- Native may have no unit component.
     if Game.GetLocalPlayer() == PlayerTypes.NONE then return end
-    local now = Automation.GetTime()
+    local now = GetMonotonicTime()
     if now < blockedUntil then return end
     local plotIndex = Map.GetPlotIndex(x, y)
     local unit = UnitManager.GetUnit(playerID, unitID)
@@ -187,16 +187,16 @@ local function CanSeeMessage(x, y, visibility, targetID)
 end
 
 local function OnWorldText(messageType, delay, x, y, text, visibility, targetID)
-    Trace("text", Automation.GetTime(), messageType, delay, x, y, text, visibility, targetID)
-    if text == "" or Automation.GetTime() < blockedUntil then return end
+    Trace("text", GetMonotonicTime(), messageType, delay, x, y, text, visibility, targetID)
+    if text == "" or GetMonotonicTime() < blockedUntil then return end
     if messageType == EventSubTypes.DAMAGE
         and not MatchDescription("LOC_WORLD_UNIT_DAMAGE_DECREASE_FLOATER", text) then return end
     if not CanSeeMessage(x, y, visibility, targetID) then return end
     messages[#messages + 1] = { x = x, y = y, text = text, visibility = visibility,
-        targetID = targetID, time = Automation.GetTime() }
+        targetID = targetID, time = GetMonotonicTime() }
     if #messages > 64 then
         actions, messages = {}, {}
-        blockedUntil = Automation.GetTime() + LIFETIME
+        blockedUntil = GetMonotonicTime() + LIFETIME
         LogWarn("WorldViewPlotMessages: world text burst exceeded matching capacity")
     end
 end
@@ -289,7 +289,7 @@ local function ReadPillageEvents()
     if state.Sequence == lastSequence then return end
     if state.Sequence - lastSequence > 64 then
         actions, messages = {}, {}
-        blockedUntil = Automation.GetTime() + LIFETIME
+        blockedUntil = GetMonotonicTime() + LIFETIME
         LogWarn("WorldViewPlotMessages: missed pillage records; discarding pending matches")
     end
     for _, record in ipairs(state.Records) do
@@ -309,7 +309,7 @@ local function Update(delta)
     if elapsed < 0.05 then return end
     elapsed = 0
     ReadPillageEvents()
-    local now = Automation.GetTime()
+    local now = GetMonotonicTime()
     local i = 1
     while i <= #messages do
         local message = messages[i]

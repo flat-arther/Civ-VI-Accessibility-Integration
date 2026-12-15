@@ -62,7 +62,8 @@ Whatever goes wrong, the wrapper starts the game, without the mod when the dylib
 
 Everything Mac-specific in `src/`:
 
-- `src/UI/shared/caiUtils.lua`: the handshake and `IsMacBuild()`.
+- `src/UI/shared/caiUtils.lua`: the handshake, `IsMacBuild()` and the clock `GetMonotonicTime()`. `Automation.GetTime()` advances only once per second on the Aspyr build (the native log showed every delayed cursor sound starting at the same fraction of a second, up to a second late), so every CAI timer reads `CAI.GetTime()`, a `steady_clock` reading from the dylib, and `Automation.GetTime()` only on Windows. Timers count seconds, never frames, because the frame rate differs between machines; the map search debounce is 0.33 seconds.
+- The native API has functions the Windows DLL lacks, listed in `src/ideHelpers.lua`; Lua checks for them with `CAI.X ~= nil`. So far: `GetTime`.
 
 ## Files on the Mac
 

@@ -71,6 +71,7 @@ Mouse = { eLClick = 1, eMouseEnter = 2 }
 InputContext = { Shell = 1, World = 2 }
 Input = { SetActiveContext = function() end }
 Automation = { GetTime = function() return 1 end }
+GetMonotonicTime = function() return Automation.GetTime() end
 PopupPriority = { Medium = 50 }
 CAISettings = { GetBool = function() return false end, GetNumber = function() return 1 end }
 local settings = {}

@@ -4,6 +4,7 @@
 #include "cai.h"
 #include "hks.h"
 #include "SimpleIni.h"
+#include <chrono>
 #include <cstdlib>
 #include <cstring>
 #include <string>
@@ -68,6 +69,14 @@ int l_GetClipboardText(lua_State* L) { hks::PushString(L, PlatformClipboardText(
 int l_IsGameWindowFocused(lua_State* L) { hks::PushBoolean(L, PlatformIsGameWindowFocused()); return 1; }
 int l_GetLatestVersion(lua_State* L) { hks::PushString(L, PlatformLatestVersion()); return 1; }
 int l_IsLoaded(lua_State* L) { hks::PushBoolean(L, true); return 1; }
+// Seconds from a monotonic clock, as a double. Automation.GetTime() on the
+// Aspyr build advances only once per second, so every CAI timer that needs
+// sub-second resolution reads this through GetMonotonicTime() in caiUtils.lua.
+int l_GetTime(lua_State* L) {
+    using namespace std::chrono;
+    hks::PushNumber(L, duration<double>(steady_clock::now().time_since_epoch()).count());
+    return 1;
+}
 
 struct Entry { const char* name; lua_CFunction fn; };
 const Entry kApi[] = {
@@ -78,6 +87,7 @@ const Entry kApi[] = {
     { "IsGameWindowFocused", l_IsGameWindowFocused },
     { "IsLoaded", l_IsLoaded },
     { "GetLatestVersion", l_GetLatestVersion },
+    { "GetTime", l_GetTime },
 };
 }
 
