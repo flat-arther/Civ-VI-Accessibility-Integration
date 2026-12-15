@@ -1,5 +1,13 @@
 # Development log
 
+## 2026-12-15
+
+### Czech registration in the installer
+
+Merged PR #12 into beta. The game logged a missing Languages table for UpdateDatabase. UpdateText loaded the SQL but Czech was still absent. The player confirmed that editing the startup SQL made Czech appear. Moved registration into the installer behind Register unofficial languages (Alt+R). Uninstall removes the marked block independently of the settings choice.
+
+Repository verification and the Windows release build passed. Installer tests covered backup, repeat registration, conflicts, encoding and preservation of later edits. Removing the test registration from a copy of the installed file reproduced the original backup byte for byte. The installer UI and full uninstall have not been tested interactively.
+
 ## 2026-12-14
 
 ### Localization review and Czech (`cs_CZ`) translation

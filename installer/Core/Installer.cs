@@ -132,6 +132,9 @@ internal sealed class Installer
 
         var layout = new GameLayout(gameDirectory);
 
+        progress.Report(new ProgressInfo("Removing unofficial language registration...", 100));
+        UnofficialLanguages.Unregister(layout);
+
         progress.Report(new ProgressInfo("Removing the mod...", 250));
         if (Directory.Exists(layout.ModDirectory)) Directory.Delete(layout.ModDirectory, recursive: true);
 

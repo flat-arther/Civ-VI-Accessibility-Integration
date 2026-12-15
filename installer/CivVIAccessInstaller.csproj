@@ -22,4 +22,7 @@
     <DebugType>embedded</DebugType>
     <NoWarn>$(NoWarn);CA1416</NoWarn>
   </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Core/languages.sql" LogicalName="languages.sql" />
+  </ItemGroup>
 </Project>

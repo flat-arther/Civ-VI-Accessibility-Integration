@@ -195,17 +195,30 @@ is already registered for all 12 languages) in three blocks:
 
 ## Unofficial language registration (Czech `cs_CZ`)
 
-Civilization VI does not include Czech in its base localization database. CAI
-treats `cs_CZ` identically to official languages inside `src/Text/cs_CZ/` and
-`src/CivViAccess.modinfo`, and registers `cs_CZ` via `src/data/languages.sql`
-under `FrontEndActions` -> `UpdateDatabase id="FRONTEND_CAI_CONFIG"`.
+The mod loads Czech strings through the usual text actions. Front-end
+`UpdateDatabase` targets the configuration database, which has no `Languages`
+table. Moving the SQL to `UpdateText` loaded it too late for the display list.
+The player confirmed that registration during game startup works.
+
+With the game closed, **Register unofficial languages** (Alt+R) in the installer
+adds a marked block to `Base/Assets/Text/LocalizationDatabase_Data.sql` in the
+selected installation. The installer keeps a first-use `.cai-backup` and skips
+an identical block. **Uninstall** removes only that block, preserving subsequent
+edits outside it. A third-party Czech registration stays untouched. Modified or
+incomplete CAI blocks require manual review.
+
+Run `dotnet run --project scripts/InstallerTests` from the repository root for
+temporary-file tests. To check in game, restart after registration, select
+Čeština under Display Language and check Czech speech and English fallback.
+Switch back to a built-in language before uninstalling and check that the
+entry disappears on restart.
 
 Because Civ VI ships no base `cs_CZ` rows in `LocalizedText`, `src/Text/cs_CZ/hotkey_symbol_names.sql`
 and `src/Text/cs_CZ/tutorial_advisor_text_CAI.sql` use `INSERT OR REPLACE INTO LocalizedText`
 instead of `UPDATE` so all 116 strings are inserted even without a separate
 `cs_CZ` base-game pack.
 
-`src/data/languages.sql` follows `pl_PL` structurally, sets Czech's 3-form
+The embedded `installer/Core/languages.sql` follows `pl_PL` structurally, sets Czech's 3-form
 plural rule (`PluralRule = 9`: `1?`, `2?`, `other?`), uses `en_US` as the
 fallback language (`LanguagePriorities`: `cs_CZ` at 100, `en_US` at 50) and
 default audio language (`English(US)`), and uses `Civ6_FontStyles_EFIGS.xml`

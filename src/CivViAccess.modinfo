@@ -336,7 +336,6 @@
     <File>data/settings_CAI.sql</File>
     <File>data/audioDefinitions_CAI.sql</File>
     <File>data/ModCompatibilityConfig_CAI.sql</File>
-    <File>data/languages.sql</File>
     <File>data/tutorial_civilopedia_CAI.xml</File>
     <File>Text/en_US/cai_text_ui.xml</File>
     <File>Text/en_US/AccessibilityPediaText_CAI.xml</File>
@@ -566,7 +565,6 @@
       <File>data/audioDefinitions_CAI.sql</File>
       <File>data/hotkey_config_CAI.xml</File>
       <File>data/ModCompatibilityConfig_CAI.sql</File>
-      <File>data/languages.sql</File>
     </UpdateDatabase>
 
     <ImportFiles id="CAIFrontEnd">
