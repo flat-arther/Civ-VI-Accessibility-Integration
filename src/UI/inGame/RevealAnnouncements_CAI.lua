@@ -245,12 +245,14 @@ local function IsTrackedGoneImprovementType(improvementTypeName)
         or improvementTypeName == "IMPROVEMENT_GOODY_HUT"
 end
 
-local function ShouldSpeakRevealFlush(reason)
+local function ShouldSpeakRevealFlush(reason, state)
     if reason == REVEAL_FLUSH_TURN_START then
         return CAISettings.GetBool("AnnounceVisibilityChangesTurnStart")
     end
 
-    if reason == REVEAL_FLUSH_ACTIVE_TURN then
+    -- A pending movement batch still belongs to the turn that just ended.
+    if reason == REVEAL_FLUSH_ACTIVE_TURN
+        or (reason == REVEAL_FLUSH_TURN_END and state.lastEventTime ~= nil) then
         return CAISettings.GetBool("AnnounceVisibilityChangesWhileMoving")
     end
 
@@ -693,7 +695,7 @@ local function FlushAnnouncementsForPlayer(localPlayerID, reason)
         return
     end
 
-    local shouldSpeak = ShouldSpeakRevealFlush(reason)
+    local shouldSpeak = ShouldSpeakRevealFlush(reason, state)
 
     -- Between-turn announcements are the only case that can defer.
     -- If outside-turn speech is off, keep the queue for turn-start.

@@ -25,6 +25,7 @@
 
 ### Fixed
 
+- Fixed missing reveal announcements when ending a turn immediately after moving.
 - Fixed delayed “Gone” announcements when revisiting a tribal village or barbarian camp cleared in sight.
 - Fixed movement previews that overstated the cost of entering or leaving a city center by road.
 - Fixed Alt+F4 in the front end so the exit confirmation interrupts speech without reading the main menu first. Cancelling returns focus to the previous control in Options, Mods, Tutorial, Scenarios, Load Game and Save Game.

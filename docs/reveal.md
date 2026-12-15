@@ -7,6 +7,7 @@
 - `WorldInput_CAI.lua` also drives `RevealAnnouncements_CAI.UpdateVisibility()` through a `ContextPtr:SetUpdate(...)` timer hook so visibility event speech can be throttled without speaking directly inside engine callbacks.
 - `RevealAnnouncements_CAI.lua` subscribes to `PlotVisibilityChanged`, `UnitVisibilityChanged`, `ImprovementVisibilityChanged`, `ResourceVisibilityChanged`, `CityVisibilityChanged`, `DistrictVisibilityChanged`, and `LocalPlayerTurnBegin`.
 - All visibility callbacks refresh the same 0.5 second quiet-period timer. Plot callbacks still own the reveal/revisit plot-state buffer, while the other visibility callbacks exist so late deferred object events can extend the burst instead of letting the queue flush early.
+- If `LocalPlayerTurnEnd` fires while the timer is pending, the batch uses the while-moving setting immediately. Turn end still refreshes snapshots silently when idle. `scripts/Test-MapImprovements.lua` checks both movement settings and verifies that turn start never replays the batch.
 - `PlayerStateManager` keeps the plot buffers, unit and improvement snapshots and timer separate for each viewing player.
 - Reveal announcements now mirror the older Civ V-style split:
   - reveal tracks first-reveal plots separately from revisit-visible plots

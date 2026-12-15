@@ -65,7 +65,10 @@ CAIText = { AppendIfNonEmpty = function(list, value) list[#list + 1] = value end
 local file = assert(io.open("src/UI/inGame/RevealAnnouncements_CAI.lua"))
 local source = file:read("*a")
 file:close()
-local collect, removed = assert(load(source .. "\nreturn CollectRevealPayload, OnImprovementRemovedFromMap"))()
+local collect, removed, endTurn, startTurn = assert(load(source .. [[
+
+return CollectRevealPayload, OnImprovementRemovedFromMap, OnLocalPlayerTurnEnd, ResyncTurnStartSnapshots
+]]))()
 local state = RevealAnnouncements_CAI.GetStateForPlayer(0)
 state.firstRevealPlots[0] = true
 state.nowVisiblePlots[0] = true
@@ -93,5 +96,28 @@ for kind = 0, 1 do
         assert(#collect(0, state).GoneSections == (visible and 0 or 1))
         assert(#collect(0, state).GoneSections == 0)
     end
+end
+
+-- End the turn before the movement debounce expires.
+LogMessage = function() end
+state.initialized = true
+for _, enabled in ipairs({ true, false }) do
+    local lines = {}
+    LuaEvents = { CAIAppendToMessageBuffer = function(line, category)
+        assert(category == "reveal")
+        lines[#lines + 1] = line
+    end }
+    CAISettings = { GetBool = function(key)
+        return key == "AnnounceVisibilityChangesTurnStart"
+            or (key == "AnnounceVisibilityChangesWhileMoving" and enabled)
+    end }
+    state.firstRevealPlots[0] = true
+    state.nowVisiblePlots[0] = true
+    state.lastEventTime = 1
+    endTurn()
+    assert(#lines == (enabled and 1 or 0), "Turn end must respect movement speech")
+    assert(state.lastEventTime == nil and not next(state.firstRevealPlots) and not next(state.nowVisiblePlots))
+    startTurn()
+    assert(#lines == (enabled and 1 or 0), "Movement discoveries leaked into turn start")
 end
 print("Map improvement checks passed")

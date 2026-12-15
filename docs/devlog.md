@@ -2,6 +2,10 @@
 
 ## 2026-12-15
 
+### Turn-end reveal announcements
+
+Ending a turn during the half-second delay now delivers pending discoveries using the while-moving setting. The new regression test reproduced the dropped announcement before the fix and passed afterward with movement speech enabled and disabled. It also checked for replay at turn start. Full repository verification passed. In-game confirmation is pending.
+
 ### Stale reveal announcements
 
 Visible village and camp removals now clear the viewing player's remembered entry immediately. Previously, clearing one without a plot visibility change could trigger a delayed “Gone” announcement on a later visit. Removals under fog still announce once when the tile becomes visible again.
