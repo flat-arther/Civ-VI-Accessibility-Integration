@@ -316,7 +316,8 @@ function LoadCAISuspendedFlag() end
 function SaveCAISuspendedFlag(suspended) end
 
 ---True on the Aspyr macOS build of the game, where the native layer is the
----injected dylib instead of the DLL.
+---injected dylib instead of the DLL. Detected from the dylib-only
+---CAI.IsCommandDown; UI.GetAspyrAppVersion exists on Windows too.
 ---@return boolean
 function IsMacBuild() end
 

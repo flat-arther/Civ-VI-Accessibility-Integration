@@ -10,14 +10,14 @@ include("InstanceManager");
 include("PopupDialog");
 include("PlayerSetupLogic");
 
--- Platform compatibility: the Aspyr macOS build exposes UI.GetAspyrAppVersion(); the
--- Windows build does not. Aspyr's Options.lua drops the borderless window mode, and
+-- Platform compatibility: IsMacBuild() from caiUtils, included at the end of this file,
+-- tells the Aspyr macOS build apart (UI.GetAspyrAppVersion cannot: the Windows build
+-- exposes it too). Aspyr's Options.lua drops the borderless window mode, and
 -- their Options.xml omits the tuner, multi-GPU, leader motion blur, touch input, RGB
 -- lighting and mouse capture controls (so those Controls.* entries are nil on Mac).
 -- The affected blocks below are guarded so this one file serves both platforms.
 -- The guarded vanilla blocks keep their original indentation on purpose, so
 -- this full copy still diffs cleanly against the vanilla file.
-local m_isAspyrMacBuild : boolean = (UI.GetAspyrAppVersion ~= nil);
 
 
 -- Quick utility function to determine if Rise and Fall is installed.
@@ -604,7 +604,7 @@ function PopulateGraphicsOptions()
 		{"LOC_OPTIONS_WINDOW_MODE_WINDOWED", WINDOWED_OPTION},
 		{"LOC_OPTIONS_WINDOW_MODE_FULLSCREEN", FULLSCREEN_OPTION},
 	};
-	if not m_isAspyrMacBuild then
+	if not IsMacBuild() then
 		-- The Aspyr macOS build has no borderless window mode.
 		table.insert(windowed_options, {"LOC_OPTIONS_WINDOW_MODE_BORDERLESS", BORDERLESS_OPTION});
 	end
