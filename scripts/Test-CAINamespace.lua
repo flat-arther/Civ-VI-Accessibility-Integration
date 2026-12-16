@@ -90,4 +90,18 @@ end}
 local endHeader=assert(source:find('-- ===========================================================================',1,true))
 assert(load(source:sub(1,endHeader-1),'@caiUtils initialization','t',context))()
 check(context.CAI==api and includeCount==5, 'context alias shares exactly the native table')
+
+-- The Mac build is recognized by the dylib-only native API, not by
+-- UI.GetAspyrAppVersion, which the Windows build exposes too.
+local function platformContext(nativeApi)
+    local env={ExposedMembers={CAI=nativeApi}, include=function() end,
+        UI={GetAspyrAppVersion=function() return '' end}}
+    assert(load(source:sub(1,endHeader-1),'@caiUtils platform','t',env))()
+    return env
+end
+local windows=platformContext({Output=native})
+check(windows.IsMacBuild()==false, 'Windows DLL with UI.GetAspyrAppVersion is not the Mac build')
+check(windows.IsMacCommandKey(Keys and Keys.VK_LEFT or 37)==false, 'no Command remapping on Windows')
+local mac=platformContext({Output=native, IsCommandDown=function() return false end})
+check(mac.IsMacBuild()==true, 'Mac dylib is the Mac build')
 print('CAI namespace: '..count..' assertions passed')

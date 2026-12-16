@@ -4,9 +4,9 @@
 
 include("InstanceManager");
 
--- Platform compatibility: the Aspyr macOS build exposes UI.GetAspyrAppVersion(); the
--- Windows build does not. See ChangeMy2KTexture() for the one Aspyr-specific branch.
-local m_isAspyrMacBuild : boolean = (UI.GetAspyrAppVersion ~= nil);
+-- Platform compatibility: see ChangeMy2KTexture() for the one Aspyr-specific branch. It
+-- checks IsMacBuild() from caiUtils, included at the end of this file; UI.GetAspyrAppVersion
+-- cannot tell the builds apart, because the Windows build exposes it too.
 
 
 
@@ -234,7 +234,7 @@ function ChangeMy2KTexture(control, labelControl, my2KLinked)
 			-- Aspyr macOS (COPPA): when Main Menu is first initialized, FiraxisLive can report a linked
 			-- child account as not linked, so Aspyr only shows the unlinked tooltip for age-restricted
 			-- accounts to avoid a misleading tooltip. Windows keeps the vanilla behavior.
-			if (not m_isAspyrMacBuild) or Network.IsAgeRestricted() then
+			if (not IsMacBuild()) or Network.IsAgeRestricted() then
 				control:SetToolTipString(GetUnlinkedTooltip());
 			end
 			if (labelControl ~= nil and labelControl.LocalizeAndSetText ~= nil) then

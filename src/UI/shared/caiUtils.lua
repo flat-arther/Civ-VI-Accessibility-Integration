@@ -31,11 +31,15 @@ end
 
 function CAI:GetPillageRewards() return self.PillageRewards end
 
--- Read once per context: platform checks can run for every key event.
-local m_isMacBuild = (UI ~= nil and UI.GetAspyrAppVersion ~= nil)
+-- Read once per context: platform checks can run for every key event. The
+-- Mac build is recognized by its native layer: only the dylib has
+-- IsCommandDown, and the handshake above has installed it by now. Do not test
+-- UI.GetAspyrAppVersion, which the Windows build exposes too.
+local m_isMacBuild = (CAI ~= nil and CAI.IsCommandDown ~= nil)
 
 ---True on the Aspyr macOS build of the game, where the native layer is the
----injected dylib instead of the DLL.
+---injected dylib instead of the DLL. Also the platform check of the full-copy
+---vanilla files that carry Aspyr's edits.
 ---@return boolean
 function IsMacBuild()
 	return m_isMacBuild

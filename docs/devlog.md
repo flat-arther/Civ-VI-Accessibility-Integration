@@ -1,5 +1,13 @@
 # Development log
 
+## 2026-12-16
+
+### Mac detection on Windows
+
+Key help on Windows said Option and Command, because `IsMacBuild()` tested `UI.GetAspyrAppVersion`, which the Windows build exposes too. It now tests the dylib-only `CAI.IsCommandDown`. The full copies of `MainMenu.lua`, `Options.lua`, `PopupDialog.lua` and `My2K.lua` had the same test, which also hid crossplay and borderless window mode on Windows; they now call `IsMacBuild()`, and Main Menu adds crossplay in `Initialize()` because `caiUtils` loads at the end of the file.
+
+Full repository verification passed with Lua 5.4.8. `Test-CAINamespace.lua` now covers detection with and without the dylib API and fails against the old check. Windows and Mac in-game confirmation is pending.
+
 ## 2026-12-15
 
 ### Camp and village sightings

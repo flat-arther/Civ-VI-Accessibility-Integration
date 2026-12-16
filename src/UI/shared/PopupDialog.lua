@@ -1,9 +1,9 @@
 include("InstanceManager");
 
--- Platform compatibility: the Aspyr macOS build exposes UI.GetAspyrAppVersion(); the
--- Windows build does not. Aspyr's PopupDialog:Close() clears countdown end callbacks
--- (see the guarded block there); Windows keeps vanilla behavior.
-local m_isAspyrMacBuild : boolean = (UI.GetAspyrAppVersion ~= nil);
+-- Platform compatibility: Aspyr's PopupDialog:Close() clears countdown end callbacks
+-- (see the guarded block there); Windows keeps vanilla behavior. The block checks
+-- IsMacBuild() from caiUtils, included at the end of this file; UI.GetAspyrAppVersion
+-- cannot tell the builds apart, because the Windows build exposes it too.
 
 -- ===========================================================================
 --	PopupDialog
@@ -359,7 +359,7 @@ end
 
 -- ===========================================================================
 function PopupDialog:Close()
-	if m_isAspyrMacBuild then
+	if IsMacBuild() then
 		-- Aspyr macOS edit: clear Options.lua's RevertGraphicsChanges() countdown callback,
 		-- otherwise it is still called when the countdown expires after the dialog closed.
 		if self.CountDownIM then
