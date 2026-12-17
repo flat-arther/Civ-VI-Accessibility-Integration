@@ -2,6 +2,10 @@
 
 Run from PowerShell on Windows. No game deployment or global PATH change is required.
 
+## Windows installer
+
+Run `dotnet run --project scripts/InstallerTests` to check version support, Windows ZIP selection with macOS listed first, and Steam and Epic user folders. Append `-- <path-to-Windows-ZIP>` to check the release package. The release workflow runs this check before publishing the installer. It fails if the installer rejects the packaged mod version or cannot find the ZIP by its release filename.
+
 ## Game testing
 
 On 2026-12-11 the user confirmed that everything works and closed all outstanding game tests. Earlier requests for checks below are historical. Automated checks cover only the behavior exercised by their fixtures.

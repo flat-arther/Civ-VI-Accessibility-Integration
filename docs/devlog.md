@@ -2,6 +2,12 @@
 
 ## 2026-12-17
 
+### Windows installer for 2.0.0
+
+Enabled mod major version 2 at release lookup and again before download. The installer now matches the versioned Windows ZIP by full name. Release tests check that the installer accepts the packaged mod version and recognizes its archive name.
+
+The Windows publish and installer tests passed. A live GitHub lookup accepted v2.0.0 and selected the Windows ZIP with macOS listed first. No game installation was performed.
+
 ### Installer Patreon button
 
 Changed the button label and accessible name to Visit Patreon, widened the button and updated the browser target and fallback message. The Release build passed with no warnings or errors. Browser launch and screen-reader output were not tested.

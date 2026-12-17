@@ -1,10 +1,24 @@
 ﻿using System.IO.Compression;
+using System.Text.Json;
 using CivVIAccessInstaller.Core;
 
 static void Check(bool ok, string message)
 {
     if (!ok) throw new Exception(message);
 }
+
+Check(AppVersion.Supports("2.0.0"), "Installer rejected version 2.0.0");
+Check(!AppVersion.Supports("99.0.0"), "Installer accepted an unsupported major version");
+var assets = JsonSerializer.SerializeToElement(new
+{
+    assets = new[]
+    {
+        new { name = "Civ-VI-Accessibility-Integration-2.0.0-macos.zip", size = 1, browser_download_url = "mac" },
+        new { name = "Civ-VI-Accessibility-Integration-2.0.0.zip", size = 2, browser_download_url = "windows" }
+    }
+});
+Check(GitHubReleaseClient.FindPackageAsset(assets, "2.0.0")?.DownloadUrl == "windows", "Wrong platform");
+Check(GitHubReleaseClient.FindPackageAsset(assets, "2.0.1") == null, "Wrong release version");
 
 var root = Directory.CreateTempSubdirectory("CAI-package-");
 try
@@ -16,7 +30,15 @@ try
         var extracted = Path.Combine(root.FullName, "release");
         ZipFile.ExtractToDirectory(args[0], extracted);
         Check(UserText.ReadPackage(extracted) == sql, "Packaged language SQL differs");
-        Check(File.Exists(Path.Combine(extracted, "Mods", GameLayout.ModFolderName, "CivViAccess.modinfo")), "Missing mod");
+        var version = ModInfoVersion.ReadFromFile(Path.Combine(extracted, "Mods", GameLayout.ModFolderName, "CivViAccess.modinfo"))
+            ?? throw new Exception("Missing mod");
+        Check(AppVersion.Supports(version), $"Installer cannot install packaged version {version}");
+        var package = JsonSerializer.SerializeToElement(new
+        {
+            assets = new[] { new { name = Path.GetFileName(args[0]), size = 1, browser_download_url = "windows" } }
+        });
+        Check(GitHubReleaseClient.FindPackageAsset(package, version) != null,
+            $"Installer cannot find Windows package for {version}");
         Check(File.Exists(Path.Combine(extracted, "Base", "Binaries", "Win64Steam", "LightFX.dll")), "Missing runtime");
         Check(!Directory.Exists(Path.Combine(extracted, "Optional")), "Obsolete optional payload");
     }

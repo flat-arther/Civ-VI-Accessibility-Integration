@@ -36,6 +36,8 @@ internal sealed class Installer
         using var github = new GitHubReleaseClient();
         progress.Report(new ProgressInfo("Checking the latest release...", 0));
         var release = await github.GetLatestAsync(cancellationToken).ConfigureAwait(false);
+        if (!AppVersion.Supports(release.Version))
+            throw new InvalidOperationException($"Release {release.Version} requires a newer installer.");
 
         var tempRoot = Path.Combine(Path.GetTempPath(), "CivVIAccessInstaller", Guid.NewGuid().ToString("N"));
         var zipPath = Path.Combine(tempRoot, release.Asset.Name);

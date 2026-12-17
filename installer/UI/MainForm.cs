@@ -239,8 +239,7 @@ internal sealed class MainForm : Form
             using var github = new GitHubReleaseClient();
             var latest = await github.GetLatestAsync(CancellationToken.None);
 
-            var latestMajor = ModInfoVersion.Parse(latest.Version).Major;
-            if (latestMajor > AppVersion.SupportedMaxModMajor)
+            if (!AppVersion.Supports(latest.Version))
             {
                 _latestVersion = null;
                 _availableStatus.Text =

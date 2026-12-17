@@ -57,8 +57,8 @@ internal sealed class GitHubReleaseClient : IDisposable
         var version = NormalizeTagVersion(tag);
         _ = ModInfoVersion.Parse(version); // Validate the release tag now.
 
-        var asset = FindPackageAsset(root)
-            ?? throw new InvalidDataException("The latest release has no installable ZIP asset.");
+        var asset = FindPackageAsset(root, version)
+            ?? throw new InvalidDataException($"Release {version} has no Windows ZIP package.");
 
         var name = root.GetProperty("name").GetString();
         if (string.IsNullOrWhiteSpace(name)) name = tag;
@@ -184,13 +184,13 @@ internal sealed class GitHubReleaseClient : IDisposable
         return version;
     }
 
-    private static ReleaseAsset? FindPackageAsset(JsonElement root)
+    internal static ReleaseAsset? FindPackageAsset(JsonElement root, string version)
     {
+        var expectedName = $"{AssetPrefix}{version}.zip";
         foreach (var asset in root.GetProperty("assets").EnumerateArray())
         {
             var name = asset.GetProperty("name").GetString() ?? "";
-            if (!name.StartsWith(AssetPrefix, StringComparison.OrdinalIgnoreCase) ||
-                !name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
+            if (!name.Equals(expectedName, StringComparison.OrdinalIgnoreCase))
             {
                 continue;
             }

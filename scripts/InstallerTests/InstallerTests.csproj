@@ -6,6 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../installer/Core/AppVersion.cs" />
+    <Compile Include="../../installer/Core/GitHubReleaseClient.cs" />
+    <Compile Include="../../installer/Core/ModInfoVersion.cs" />
     <Compile Include="../../installer/Core/GameLayout.cs" />
     <Compile Include="../../installer/Core/UserText.cs" />
     <None Include="../../Text/LocalizationDatabase_Data.sql" Link="Text/LocalizationDatabase_Data.sql" CopyToOutputDirectory="PreserveNewest" />

@@ -25,6 +25,7 @@
 
 ### Fixed
 
+- Fixed the Windows installer rejecting version 2.0.0 and selecting the macOS download when it appeared first.
 - Fixed reveal announcements remembering unseen camps and villages when loading a save or forgetting them when they slipped out of sight before speech began.
 - Fixed missing reveal announcements when ending a turn immediately after moving.
 - Fixed delayed “Gone” announcements when revisiting a tribal village or barbarian camp cleared in sight.

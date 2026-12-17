@@ -16,7 +16,10 @@ internal static class AppVersion
     /// breaking mod-release major bump. The mod's major version must be raised
     /// whenever a change ships that older installers cannot handle correctly.
     /// </summary>
-    public const int SupportedMaxModMajor = 1;
+    private const int SupportedMaxModMajor = 2;
+
+    public static bool Supports(string version) =>
+        ModInfoVersion.Parse(version).Major <= SupportedMaxModMajor;
 
     public static Version Self { get; } =
         Assembly.GetExecutingAssembly().GetName().Version ?? new Version(0, 0, 0, 0);
