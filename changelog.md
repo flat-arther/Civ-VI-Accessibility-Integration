@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-17
+
 ### Added
 
 - Added English audio descriptions to opening, tutorial, victory and defeat cinematics. Again, thanks Rashad
