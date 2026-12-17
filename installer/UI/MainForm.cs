@@ -130,10 +130,10 @@ internal sealed class MainForm : Form
 
         var donate = new Button
         {
-            Text = "Donate",
+            Text = "Visit Patreon",
             Location = new Point(16, 565),
-            Size = new Size(100, 30),
-            AccessibleName = "Donate on Ko-fi",
+            Size = new Size(126, 30),
+            AccessibleName = "Visit Patreon",
         };
         donate.Click += DonateClicked;
 
@@ -387,7 +387,7 @@ internal sealed class MainForm : Form
 
     private void DonateClicked(object? sender, EventArgs e)
     {
-        const string url = "https://ko-fi.com/hamadatr";
+        const string url = "https://patreon.com/flatarther";
         try
         {
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url)
@@ -399,7 +399,7 @@ internal sealed class MainForm : Form
         {
             MessageBox.Show(
                 this,
-                $"Could not open the donation page. Visit {url} in your browser.\n\n{ex.Message}",
+                $"Could not open Patreon. Visit {url} in your browser.\n\n{ex.Message}",
                 Text,
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Warning);

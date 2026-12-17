@@ -1,5 +1,11 @@
 # Development log
 
+## 2026-12-17
+
+### Installer Patreon button
+
+Changed the button label and accessible name to Visit Patreon, widened the button and updated the browser target and fallback message. The Release build passed with no warnings or errors. Browser launch and screen-reader output were not tested.
+
 ## 2026-12-16
 
 ### Mac detection on Windows
