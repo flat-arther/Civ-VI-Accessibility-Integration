@@ -2,7 +2,6 @@
 
 ### Added
 
-- Added full mac support. Thanks Rashad
 - Added English audio descriptions to opening, tutorial, victory and defeat cinematics. Again, thanks Rashad
 - The mod is now fully localized.
 - Added a Czech localization.
@@ -16,7 +15,6 @@
 
 ### Changed
 
-- Replaced the installer's Donate button with Visit Patreon. It opens https://patreon.com/flatarther.
 - Reorganized the release ZIP so you can copy `Mods` and `Text` together into your Civilization VI user folder. `Base` still goes in the game installation folder.
 - Civilopedia now remembers your reading position for each visit. Alt+Left and Alt+Right return to the last focused item in the article.
 - Replaced repeated screen titles with labels that describe each control. For example, the pause menu now announces Actions for its list. The Production panel says "Manage production for" followed by the city name. The City Details tree and Options lists and tree no longer repeat their parent titles.
