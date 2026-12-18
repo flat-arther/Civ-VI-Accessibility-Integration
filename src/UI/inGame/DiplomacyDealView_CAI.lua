@@ -836,9 +836,9 @@ end
 -- PopulateAvailableFavor: shown only off non-demand deals (favor is not
 -- demandable) when the side has favor to give; activates the same global
 -- OnClickAvailableOneTimeFavor that vanilla wires, so the lump-sum add behaves
--- identically. Guarded by DealItemTypes.FAVOR so base/XP1 rulesets add nothing.
+-- identically. Only Gathering Storm supplies the native click handler.
 local function PopulateFavorCategory(node, sidePlayer, otherPlayer)
-    if not DealItemTypes.FAVOR then return end
+    if not DealItemTypes.FAVOR or not OnClickAvailableOneTimeFavor then return end
     if m_state.isDemand then return end
     if sidePlayer:GetFavor() <= 0 then return end
     local pForDeal = GetWorkingDeal()

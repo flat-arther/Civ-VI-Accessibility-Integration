@@ -179,12 +179,22 @@ local function BuildDialog()
     mgr:Push(m_dialog, PopupPriority.Low)
 end
 
-local origShowEmergency = ShowEmergency
-ShowEmergency = function(kData)
-    if kData then
+if ShowEmergency then
+    -- Gathering Storm queues the popup from ShowEmergency.
+    local origShowEmergency = ShowEmergency
+    ShowEmergency = function(kData)
         m_cachedKData = kData
+        return origShowEmergency(kData)
     end
-    origShowEmergency(kData)
+elseif FetchData then
+    -- Rise and Fall's registered OnCrisisReceived calls FetchData before
+    -- queuing the popup. Share its result without fetching a second time.
+    local origFetchData = FetchData
+    FetchData = function(emergencyType)
+        local data = origFetchData(emergencyType)
+        if data then m_cachedKData = data end
+        return data
+    end
 end
 
 local origClose = Close

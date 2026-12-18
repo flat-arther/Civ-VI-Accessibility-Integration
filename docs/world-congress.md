@@ -1,6 +1,14 @@
-# World congress
+# Emergencies and World Congress
 
 [Documentation index](index.md)
+
+## Emergency participation
+
+Ctrl+W opens the emergency tracker. Activating an entry raises `WorldCrisisTracker_EmergencyClicked`. In Rise and Fall the tracker, notification click and `Events.EmergencyAvailable` all reach the native `OnCrisisReceived`. It calls `FetchData` and queues the popup only if the lookup succeeds. CAI captures that return value before the popup opens. Gathering Storm passes its data to `ShowEmergency` and delays display. Both paths build the dialog on show and clear the data on close or hide.
+
+Use Tab or the arrow keys to review the details and choose a button. Enter activates the selected button. Join is the default for a pending invitation. The buttons click the native Join, Reject or OK controls.
+
+`scripts/Test-WorldCrisisPopup.lua` exercises both callback paths with the production dialog. In game, check a pending invitation from the tracker and at turn end, confirm the chosen response takes effect, then reopen an ongoing emergency to check OK.
 
 ## World Congress popup
 

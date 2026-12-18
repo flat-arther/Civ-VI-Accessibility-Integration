@@ -87,7 +87,7 @@ The user closed all outstanding game tests on 2026-12-11. Earlier requests in in
 - [City-states](city-states.md)
 - [Diplomacy](diplomacy.md)
 - [Espionage](espionage.md)
-- [World Congress](world-congress.md)
+- [Emergencies and World Congress](world-congress.md)
 - [World Rankings](rankings.md)
 
 ## Help, scenarios and mods

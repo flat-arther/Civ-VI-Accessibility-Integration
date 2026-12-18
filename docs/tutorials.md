@@ -4,6 +4,8 @@ On 2026-12-11 the user confirmed that everything works and closed all outstandin
 
 [Documentation index](index.md)
 
+Both expansions register `TutorialUIRoot_Expansion1`. It loads the base script and extends `IsListenerAbleToProcessOnNonPlayerTurn` for events including emergency requests and era changes. CAI loads this extension before installing its tutorial hooks.
+
 ## Completion and routing
 
 The CAI UI tutorial manager stores profile-global completion directly under configuration section `Tutorials` with keys named `Seen_<stable item id>`. Each key stores the current `Tutorials/ResetGeneration`; incrementing that generation makes every older completion record logically unseen without needing all defining screens to be loaded. These completion keys are intentionally not `CAI_Settings` metadata rows and therefore do not appear individually in Mod Settings. The UI settings section contains the default-enabled `ShowTutorials` checkbox and the `ResetModTutorials` action button. Reset emits `LuaEvents.CAISettingsChanged("ResetModTutorials", "reset")`; the tutorial manager increments the generation, speaks localized reset feedback, and leaves Settings open.

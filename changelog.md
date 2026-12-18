@@ -25,6 +25,10 @@
 
 ### Fixed
 
+- Fixed silent emergency invitations in Rise and Fall. You can now review the emergency and choose Join or Reject from Ctrl+W or at turn end.
+- Restored World Rankings in Rise and Fall and fixed an error when leaving the game.
+- Restored expansion tutorial prompts for events that occur outside your turn.
+
 - Fixed the Windows installer rejecting version 2.0.0 and selecting the macOS download when it appeared first.
 - Fixed reveal announcements remembering unseen camps and villages when loading a save or forgetting them when they slipped out of sight before speech began.
 - Fixed missing reveal announcements when ending a turn immediately after moving.

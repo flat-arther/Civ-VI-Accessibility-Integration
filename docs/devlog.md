@@ -1,5 +1,15 @@
 # Development log
 
+## 2026-12-18
+
+### Rise and Fall emergencies and shared expansion screens
+
+The supplied 2.0.0 log showed the Rise and Fall tracker opening without a corresponding accessible dialog and a World Rankings shutdown error. Captured the native emergency lookup in Rise and Fall and kept Gathering Storm's delayed display path. Restored the base rankings script for Rise and Fall.
+
+Compared expansion UI registrations, function references and shared popup controls against the installed Firaxis scripts. Both expansions now load their off-turn tutorial listener extension. Diplomatic favor inventory requires the native Gathering Storm click handler. The ten shared addition screens with CAI wrappers had no other missing function hook like the emergency popup. The two Gathering Storm victory labels on that popup already have control guards.
+
+The full repository checks passed. The new emergency fixture exercised keyboard responses, failed lookup and cleanup with mocked game callbacks. Rankings passed 169 assertions including Rise and Fall selection and native shutdown. In-game confirmation is pending.
+
 ## 2026-12-17
 
 ### Windows installer for 2.0.0

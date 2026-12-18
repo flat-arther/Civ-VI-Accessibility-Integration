@@ -2,6 +2,8 @@
 
 [Documentation index](index.md)
 
+Rise and Fall uses the base `WorldRankings` script. Only Gathering Storm supplies `WorldRankings_Expansion2`. The rankings test checks script selection and native shutdown for both expansions.
+
 ## Cultural victory World Rankings data
 
 - Vanilla `GatherCultureData()` returns alive major players grouped by team. Each player row contains `PlayerID`, `NumStaycationers` from `PlayerCulture:GetStaycationers()`, `NumVisitingUs` from `GetTouristsTo()`, the required foreign-tourist target derived as one more than the largest opposing domestic-tourist count, and `TurnsTillCulturalVictory` when `GetTurnsUntilVictory()` exists.

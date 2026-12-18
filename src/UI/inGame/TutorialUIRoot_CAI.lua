@@ -1,6 +1,11 @@
 include("caiUtils")
-include("TutorialUIRoot")
 include("Civ6Common")
+if IsExpansion2Active() or IsExpansion1Active() then
+    -- Both expansions extend the base off-turn tutorial listener list.
+    include("TutorialUIRoot_Expansion1")
+else
+    include("TutorialUIRoot")
+end
 
 -- Vanilla uses this private selection lock only for the tutorial Warrior. The
 -- tutorial check runs before the lock's forced deselection, while movement and

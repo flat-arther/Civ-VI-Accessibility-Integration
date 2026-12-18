@@ -35,9 +35,8 @@ elseif CAIModSupport.IsBBGActive() then
     include("WorldRankings_BetterBalancedGame_CAIBase")
 elseif IsExpansion2Active() then
     include("WorldRankings_Expansion2")
-elseif IsExpansion1Active() then
-    include("WorldRankings_Expansion1")
 else
+    -- Rise and Fall uses the base rankings screen.
     include("WorldRankings")
 end
 

@@ -5,7 +5,7 @@ local H=dofile('scripts/test-support/WidgetHarness.lua')
 local count,snapshots=0,{}
 local function check(v,label) count=count+1; assert(v,label) end
 local function run(path) local f=assert(io.open(path,'rb')); local s=f:read('a'); f:close(); assert(load(s,'@'..path))() end
-for _,mode in ipairs({'base','xp2','bbg','warmachine'}) do
+for _,mode in ipairs({'base','xp1','xp2','bbg','warmachine'}) do
  local mgr=H.CreateManager()
  local xp2=mode=='xp2' or mode=='bbg'
  local bbg=mode=='bbg'
@@ -17,6 +17,7 @@ for _,mode in ipairs({'base','xp2','bbg','warmachine'}) do
  CAI.GetConfigValue=function() return setting end; CAI.SetConfigValue=function(_,_,v) setting=v; return true end
  Modding={IsModActive=function(id) return bbg and id=='cb84075d-5007-4207-b662-c35a5f7be240' end}
  IsExpansion2Active=function() return xp2 end
+ IsExpansion1Active=function() return mode=='xp1' end
  GameConfiguration={GetRuleSet=function() return rule end,IsAnyMultiplayer=function() return true end,GetValue=function() return 60 end}
  local playerID=0
  local met=true
@@ -68,7 +69,8 @@ for _,mode in ipairs({'base','xp2','bbg','warmachine'}) do
  local active='ScoreView'
  for _,name in ipairs({'OverallView','ScoreView','ScienceView','CultureView','DominationView','ReligionView','GenericView'}) do local key=name; Controls[key]={IsHidden=function() return active~=key end} end
  local hidden=true
- ContextPtr={IsHidden=function() return hidden end,SetInputHandler=function() end,SetShutdown=function() end}
+ local shutdown, shutdownCount=nil,0
+ ContextPtr={IsHidden=function() return hidden end,SetInputHandler=function() end,SetShutdown=function(_,fn) shutdown=fn end}
  AddTab=function() end; AddExtraTab=nil; BASE_AddTab=nil
  PopulateTabs=function()
   AddTab(Locale.Lookup('LOC_WORLD_RANKINGS_SCORE_TAB'),function() ViewScore() end)
@@ -88,7 +90,8 @@ for _,mode in ipairs({'base','xp2','bbg','warmachine'}) do
   if captureGeneric then PopulateTradDomTeamInstance(instance(),scores()[1],victory); PopulateTradDomInstance(instance(),pd[3],victory,true) end
  end or nil
  ViewDiplomatic=nil
- for _,name in ipairs({'ViewOverall','ViewScience','ViewCulture','ViewDomination','ViewReligion','OpenCulture','OnShutdown','LateInitialize'}) do _G[name]=function() end end
+ for _,name in ipairs({'ViewOverall','ViewScience','ViewCulture','ViewDomination','ViewReligion','OpenCulture','LateInitialize'}) do _G[name]=function() end end
+ OnShutdown=function() shutdownCount=shutdownCount+1 end
  Open=function() hidden=false; PopulateTabs(); ViewScore() end
  Close=function() nativeClose=nativeClose+1; hidden=true end
  local nativeInclude=include; local included
@@ -159,6 +162,7 @@ for _,mode in ipairs({'base','xp2','bbg','warmachine'}) do
   snapshot(diplo,'diplomatic-fallback')
  end
  Close(); check(nativeClose==1 and mgr:GetTop()==nil,'native close and panel cleanup')
+ shutdown(); check(shutdownCount==1,'native shutdown called once')
 end
 if arg[2] then local f=assert(io.open(arg[2],'wb')); f:write(table.concat(snapshots,'\n')); f:close() end
 print('World Rankings: '..count..' assertions passed; '..#snapshots..' snapshot lines')
