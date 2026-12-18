@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-18
+
 ### Fixed
 
 - Fixed silent emergency invitations in Rise and Fall. You can now review the emergency and choose Join or Reject from Ctrl+W or at turn end.
