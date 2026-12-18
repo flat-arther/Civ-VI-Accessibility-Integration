@@ -1,5 +1,14 @@
 ## [Unreleased]
 
+### Fixed
+
+- Fixed silent emergency invitations in Rise and Fall. You can now review the emergency and choose Join or Reject from Ctrl+W or at turn end.
+- Restored World Rankings in Rise and Fall and fixed an error when leaving the game.
+- Restored expansion tutorial prompts for events that occur outside your turn.
+- Fixed the Windows installer rejecting version 2.0.0 and selecting the macOS download when it appeared first.
+
+## [2.0.0] - 2026-12-17
+
 ### Added
 
 - Added English audio descriptions to opening, tutorial, victory and defeat cinematics. Again, thanks Rashad
@@ -25,11 +34,6 @@
 
 ### Fixed
 
-- Fixed silent emergency invitations in Rise and Fall. You can now review the emergency and choose Join or Reject from Ctrl+W or at turn end.
-- Restored World Rankings in Rise and Fall and fixed an error when leaving the game.
-- Restored expansion tutorial prompts for events that occur outside your turn.
-
-- Fixed the Windows installer rejecting version 2.0.0 and selecting the macOS download when it appeared first.
 - Fixed reveal announcements remembering unseen camps and villages when loading a save or forgetting them when they slipped out of sight before speech began.
 - Fixed missing reveal announcements when ending a turn immediately after moving.
 - Fixed delayed “Gone” announcements when revisiting a tribal village or barbarian camp cleared in sight.
