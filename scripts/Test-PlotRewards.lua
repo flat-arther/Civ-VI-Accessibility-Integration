@@ -33,6 +33,7 @@ local native = {
     LOC_WORLD_UNIT_EXPERIENCE_INCREASE_FLOATER = '[COLOR_LIGHTBLUE]+{1_Num}XP[ENDCOLOR]',
     LOC_WORLD_UNIT_EXPERIENCE_INCREASE_LEVEL_FLOATER = '[COLOR_LIGHTBLUE]+{1_Num}XP[NEWLINE]*PROMOTION AVAILABLE*[ENDCOLOR]',
     LOC_GOODYHUT_MILITARY_GRANT_UPGRADE_DESCRIPTION = '[COLOR_FLOAT_MILITARY]Your unit has been upgraded.[ENDCOLOR]',
+    LOC_GOODYHUT_MILITARY_RESOURCES_DESCRIPTION = '[COLOR_FLOAT_MILITARY]+{1_Num} [ICON_{2_Icon}] {3_Resources}[ENDCOLOR]',
     LOC_DIPLOPANEL_UNMET_PLAYER = 'Unmet civilization',
 }
 native.LOC_GOODYHUT_SMALL_GOLD_DESCRIPTION = native.LOC_WORLD_GOLD_INCREASE_FLOATER
@@ -102,6 +103,8 @@ local function setup()
             local count, unit = ...
             return 'You are granted ' .. count .. ' ' .. unit .. (count == 1 and ' unit.' or ' units.')
         end
+        -- The engine returns an empty string when a template lacks an argument.
+        if key == 'LOC_GOODYHUT_MILITARY_RESOURCES_DESCRIPTION' and select('#', ...) < 3 then return '' end
         return localized(localeRows[key] or native[key] or key, ...)
     end }
     Events = {}
@@ -204,6 +207,12 @@ for _, amount in ipairs({1,3}) do
     setup(); unit(1,5,3,4); description='LOC_GOODYHUT_SURVIVORS_GRANT_UNIT_DESCRIPTION'; goody(1)
     text(Locale.Lookup(description,amount,'Builder')); tick(1.1)
     check(speech[1].text:find('Units granted: '..amount..' Builder.',1,true),'plural reward retains count and name')
+end
+for owner, actor in pairs({[0]='English',[1]='Norwegian'}) do
+    setup(); unit(owner,5,3,4); description='LOC_GOODYHUT_MILITARY_RESOURCES_DESCRIPTION'; goody(owner)
+    local reward=Locale.Lookup(description,20,'RESOURCE_HORSES','Horses')
+    text(reward); tick(1.1)
+    check(#speech==1 and speech[1].text==actor..' Scout explored a tribal village. '..reward,'strategic resource village reward '..actor)
 end
 setup(); unit(1,5,3,4); description='LOC_MOD_REWARD'; native[description]='Your secret bonus.'; goody(1); text(Locale.Lookup(description)); tick(1.1)
 check(#speech==0,'unknown foreign first-person descriptions withheld')
