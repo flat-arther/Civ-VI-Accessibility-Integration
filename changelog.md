@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [2.0.2] - 2026-12-28
+
 ### Fixed
 
 - Fixed missing announcements when a tribal village grants strategic resources, such as Horses.
