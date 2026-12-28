@@ -1,5 +1,13 @@
 # Development log
 
+## 2026-12-27
+
+### Strategic resources from tribal villages
+
+A Gathering Storm game on the Mac logged a village granting 20 Horses with a match count of zero, so nothing was announced. `LOC_GOODYHUT_MILITARY_RESOURCES_DESCRIPTION` takes three arguments and `MatchDescription` supplied two, for which the engine returns an empty string. The matcher now supplies a third. The text is marked neutral, so other civilizations' resource villages are announced too, under the existing visibility rules.
+
+Queries in the running game showed the empty string with two arguments and the full sentence with three. The other village and experience templates checked were unchanged by the extra argument. The new reward test failed before the fix and passed after it. In-game confirmation of the announcement is pending.
+
 ## 2026-12-18
 
 ### Rise and Fall emergencies and shared expansion screens
