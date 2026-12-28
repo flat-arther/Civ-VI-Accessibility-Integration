@@ -8,6 +8,12 @@ On 2026-12-11 the user confirmed that everything works and closed all outstandin
 
 - [x] Confirm anti-air interception previews and combat results. Closed by user confirmation on 2026-12-11.
 
+## City capture in results
+
+- A city at zero health still stands until a unit walks in, and it can be attacked again. Zero health alone is therefore no capture. Recorded `Events.Combat` payloads (2026-12-28) of a capital under barbarian attack at zero health had `DEFENDER_CAPTURED = false` throughout and `ATTACKER_ADVANCES = false` for archers, but `ATTACKER_ADVANCES = true` for warriors, although the city stayed ours.
+- `DidCombatTakeCity` in `UnitPanel_CAI.lua` announces a capture when the city has no health left and the attacker advances, except for barbarians against a capital. `DEFENDER_CAPTURED` still counts by itself.
+- No payload of a real city capture has been recorded yet.
+
 ## Preview visibility
 
 - Vanilla shows or refreshes combat preview in these cases:

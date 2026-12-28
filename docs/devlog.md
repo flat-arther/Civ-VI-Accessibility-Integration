@@ -1,5 +1,11 @@
 # Development log
 
+## 2026-12-28
+
+### False city captures in combat results
+
+Combat results said a city was captured whenever its health was at zero. A capital under barbarian attack was announced as captured four times in one turn and never fell. Payloads recorded in the running game showed which fields tell a capture apart; see [combat](combat.md#city-capture-in-results). `DidCombatTakeCity` now requires an attacker that advances and excludes barbarians against a capital. `Test-NuclearCombatResults.lua` covers ranged, melee and barbarian attacks. Hearing the corrected results and a real capture in game is still pending.
+
 ## 2026-12-27
 
 ### Strategic resources from tribal villages
