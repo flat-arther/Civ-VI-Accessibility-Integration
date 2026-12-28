@@ -104,6 +104,7 @@ The user closed all outstanding game tests on 2026-12-11. Earlier requests in in
 ## Descriptions and media
 
 - [Cinematic audio and video](cinematics.md)
+- [Spanish cinematic audio description script](cinematic-descriptions-es.md)
 - [Screen artwork](artwork.md)
 - [Wonder movies - spoken descriptions](wonder-descriptions.md)
 - [Great Works - spoken image descriptions](great-work-descriptions.md)

@@ -6,6 +6,8 @@ On 2026-12-11 the user confirmed that everything works and closed all outstandin
 
 The final Windows mix uses 18 dB effects ducking. Earlier mix settings below document the experiments. Mac bank compatibility remains unknown.
 
+Descriptions exist only in English, but the ducked music and effects tracks are shared by every spoken language. With any other voice language the volume dips without a description. A [Spanish script](cinematic-descriptions-es.md) is drafted; its voice, mix and packaging are not done.
+
 ## Movie/cinematic subtitles (SubtitleContext) — dead end
 
 `decompiled/Assets/UI/SubtitleContext.xml` is a pure-XML context (`Name="SubtitleContext"`, one `Label ID="SubtitleText"`) with no vanilla Lua, and nothing in the UI Lua references it. Attempted a same-base-name companion Lua imported via both `<ImportFiles>` blocks with a debug `Speak` on load: **it never fires**. The context is not instantiated during normal play (intro/menu tested), so a companion Lua cannot bind and this approach is a dead end. Do not retry it. Captions are driven entirely by the native movie player from the `.srt` files under `Assets/UI/Subtitles/<lang>/`.

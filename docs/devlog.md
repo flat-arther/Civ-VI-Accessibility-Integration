@@ -1,5 +1,13 @@
 # Development log
 
+## 2026-12-29
+
+### Spanish cinematic description script
+
+A player using Spanish voices heard the cinematic volume dip without any description. The mod replaces only the English voice tracks, while its ducked music and effects tracks apply to every language. Drafted a [Spanish script](cinematic-descriptions-es.md) of 128 timed lines for all 15 cinematics from the shipped English description.
+
+A script checked every line against the speech measured in the Spanish tracks: no overlaps and at most 16 characters per second. The timing has not been checked against the video or with a voice. No audio, Lua or manifest changed.
+
 ## 2026-12-28
 
 ### Patch 2.0.2 verification
