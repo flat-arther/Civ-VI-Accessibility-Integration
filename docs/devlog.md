@@ -6,6 +6,10 @@
 
 Combat results said a city was captured whenever its health was at zero. A capital under barbarian attack was announced as captured four times in one turn and never fell. Payloads recorded in the running game showed which fields tell a capture apart; see [combat](combat.md#city-capture-in-results). `DidCombatTakeCity` now requires an attacker that advances and excludes barbarians against a capital. `Test-NuclearCombatResults.lua` covers ranged, melee and barbarian attacks. Hearing the corrected results and a real capture in game is still pending.
 
+### Detailed Map Tacks yields
+
+The macOS log showed `dmt_mappinsubjectmanager.lua` failing at every game load with the mod active. Since the shared CAI namespace was introduced it used the `CAI` global of `caiUtils`, which does not exist in the context of DMT's yield calculator. The error stopped the calculator at its include. The file now goes through `ExposedMembers.CAI`. `Test-DetailedMapTacks.lua` loads it without a `CAI` global. A game load without the error, and yields heard on a map tack, are still pending.
+
 ## 2026-12-27
 
 ### Strategic resources from tribal villages
