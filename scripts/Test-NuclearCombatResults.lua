@@ -27,6 +27,7 @@ Events = setmetatable({}, { __index = function(t, k) local e = event(); rawset(t
 dofile("docs/civ6 ide helpers/Enums/GameCore.lua")
 dofile("docs/civ6 ide helpers/Enums/OtherEnums.lua")
 local C = CombatResultParameters
+local BARBARIANS = 63
 local observer, unowned = 0, true
 local units, cities, districts, plots, output = {}, {}, {}, {}, {}
 local function key(owner, id) return owner .. ":" .. id end
@@ -54,7 +55,7 @@ end }
 UnitManager = { GetUnit = function(owner, id) return units[key(owner, id)] end }
 CityManager = { GetCity = function(owner, id) return cities[key(owner, id)] end,
     GetCityAt = function(x) for _, c in pairs(cities) do if c.x == x then return c end end end }
-Players = setmetatable({}, { __index = function(_, owner) return { GetDistricts = function()
+Players = setmetatable({}, { __index = function(_, owner) return { IsBarbarian = function() return owner == BARBARIANS end, GetDistricts = function()
     return { FindID = function(_, id) return districts[key(owner, id)] end,
         Members = function()
             local list = {}
@@ -249,6 +250,29 @@ local text = format.Ordinary(ordinary)
 check(text:find("Roman Bomber versus German Infantry.", 1, true) ~= nil, "ordinary combat intro unchanged")
 check(text:find("German Infantry took 30", 1, true) ~= nil, "ordinary damage unchanged")
 check(format.Ordinary(combat(2)) == nil, "ordinary formatter still excludes nuclear results")
+
+-- A city at zero health is taken only by a unit that walks in.
+local function assault(owner, advances, capital, final)
+    setup()
+    local city = cities["1:10"]
+    function city:IsCapital() return capital == true end
+    function city:IsOriginalCapital() return capital == true end
+    local fight = combat(city.x)
+    fight[C.WMD_TYPE], fight[C.WMD_STATUS] = nil, nil
+    fight[C.ATTACKER] = component(owner, 1, ComponentType.UNIT)
+    fight[C.DEFENDER] = component(1, 20, ComponentType.DISTRICT, 40, final or 230, 200)
+    fight[C.ATTACKER_ADVANCES], fight[C.DEFENDER_CAPTURED] = advances, false
+    local words = format.Ordinary(fight)
+    check(not words:find("killed", 1, true), "a city is never killed")
+    return words:find("captured", 1, true) ~= nil
+end
+check(not assault(0, false), "a ranged attack never captures a city")
+check(assault(0, true), "a unit that walks in captures a city")
+check(assault(0, true, true), "a civilization can capture a capital")
+check(not assault(0, true, false, 150), "a city with health left is not captured")
+check(not assault(BARBARIANS, true, true), "barbarians never capture a capital")
+check(not assault(BARBARIANS, false, false), "barbarian archers never capture a city")
+check(assault(BARBARIANS, true, false), "barbarians can capture another city")
 
 setup()
 plots[4].district = 1

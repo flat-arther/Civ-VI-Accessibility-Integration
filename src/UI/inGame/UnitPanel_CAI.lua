@@ -1717,6 +1717,26 @@ local function IsCombatComponentKilled(componentData)
     return maxHitPoints > 0 and GetCombatFinalDamageValue(componentData) >= maxHitPoints
 end
 
+-- A city at zero health still stands until a unit walks in. Ranged attackers never
+-- do, and barbarians cannot take a capital although the game reports that they advance.
+local function DidCombatTakeCity(results)
+    if results[CombatResultParameters.ATTACKER_ADVANCES] ~= true
+        or not IsCombatComponentKilled(results[CombatResultParameters.DEFENDER]) then
+        return false
+    end
+
+    local attackerData = results[CombatResultParameters.ATTACKER]
+    local attackerId = attackerData ~= nil and attackerData[CombatResultParameters.ID] or nil
+    local attacker = attackerId ~= nil and Players[attackerId.player] or nil
+    if attacker == nil or not attacker:IsBarbarian() then
+        return true
+    end
+
+    local location = results[CombatResultParameters.LOCATION]
+    local city = location ~= nil and CityManager.GetCityAt(location.x, location.y) or nil
+    return city == nil or not (city:IsCapital() or city:IsOriginalCapital())
+end
+
 local function GetCombatWallDamageValue(componentData)
     if componentData == nil then
         return 0
@@ -1881,9 +1901,9 @@ local function BuildCombatResultText(results)
         CAIText.AppendIfNonEmpty(parts, BuildCombatOutcomeClause(attackerName, "LOC_CAI_COMBAT_RESULT_KILLED"))
     end
 
-    if results[CombatResultParameters.DEFENDER_CAPTURED] or (isCityTarget and IsCombatComponentKilled(defenderData)) then
+    if results[CombatResultParameters.DEFENDER_CAPTURED] or (isCityTarget and DidCombatTakeCity(results)) then
         CAIText.AppendIfNonEmpty(parts, BuildCombatOutcomeClause(defenderName, "LOC_CAI_COMBAT_RESULT_CAPTURED"))
-    elseif IsCombatComponentKilled(defenderData) then
+    elseif not isCityTarget and IsCombatComponentKilled(defenderData) then
         CAIText.AppendIfNonEmpty(parts, BuildCombatOutcomeClause(defenderName, "LOC_CAI_COMBAT_RESULT_KILLED"))
     end
 
