@@ -10,6 +10,12 @@ Combat results said a city was captured whenever its health was at zero. A capit
 
 The macOS log showed `dmt_mappinsubjectmanager.lua` failing at every game load with the mod active. Since the shared CAI namespace was introduced it used the `CAI` global of `caiUtils`, which does not exist in the context of DMT's yield calculator. The error stopped the calculator at its include. The file now goes through `ExposedMembers.CAI`. `Test-DetailedMapTacks.lua` loads it without a `CAI` global. A game load without the error, and yields heard on a map tack, are still pending.
 
+### Reveal timer between turns
+
+With announcements outside our turn switched off, which is the default, the reveal timer never stopped once something was revealed or hidden during the other players' turns. It logged the same two lines in every frame until our turn, 11,000 lines in two minutes in one macOS log. It now stops after a deferred batch, which is still kept for the start of the turn, and the next event starts it anew.
+
+`Test-RevealTimer.lua` covers this. The change has not been tried in the game yet.
+
 ## 2026-12-27
 
 ### Strategic resources from tribal villages

@@ -5,6 +5,7 @@
 - Fixed missing announcements when a tribal village grants strategic resources, such as Horses.
 - Fixed combat results that announced a city as captured whenever its health reached zero, including after ranged attacks and when barbarians attacked a capital.
 - Fixed an error at every game load that stopped Detailed Map Tacks from calculating yields.
+- Fixed the mod checking for newly revealed tiles in every frame while other players took their turns.
 
 ## [2.0.1] - 2026-12-18
 
