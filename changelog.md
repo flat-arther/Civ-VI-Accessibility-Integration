@@ -6,6 +6,7 @@
 - Restored World Rankings in Rise and Fall and fixed an error when leaving the game.
 - Restored expansion tutorial prompts for events that occur outside your turn.
 - Fixed the Windows installer rejecting version 2.0.0 and selecting the macOS download when it appeared first.
+- Fixed the mod checking for newly revealed tiles in every frame while other players took their turns.
 
 ## [2.0.0] - 2026-12-17
 

@@ -1,5 +1,13 @@
 # Development log
 
+## 2026-12-28
+
+### Reveal timer between turns
+
+With announcements outside our turn switched off, which is the default, the reveal timer never stopped once something was revealed or hidden during the other players' turns. It logged the same two lines in every frame until our turn, 11,000 lines in two minutes in one macOS log. It now stops after a deferred batch, which is still kept for the start of the turn, and the next event starts it anew.
+
+`Test-RevealTimer.lua` covers this. The change has not been tried in the game yet.
+
 ## 2026-12-18
 
 ### Rise and Fall emergencies and shared expansion screens

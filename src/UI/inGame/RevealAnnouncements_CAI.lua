@@ -683,6 +683,9 @@ local function FlushAnnouncementsForPlayer(localPlayerID, reason)
     -- If outside-turn speech is off, keep the queue for turn-start.
     if reason == REVEAL_FLUSH_BETWEEN_TURNS and not shouldSpeak then
         LogMessage("Reveal announcements deferred between-turn flush for player " .. tostring(localPlayerID))
+        -- The timer has done its work. Left running it would come here again in
+        -- every frame until our turn; the next event starts it anew.
+        state.lastEventTime = nil
         return
     end
 
