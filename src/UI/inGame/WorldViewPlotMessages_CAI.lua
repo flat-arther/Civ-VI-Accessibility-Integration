@@ -30,6 +30,7 @@ local foreignDescriptions = {
 }
 local neutralDescriptions = {
     LOC_GOODYHUT_CULTURE_RELIC_DESCRIPTION = true,
+    LOC_GOODYHUT_MILITARY_RESOURCES_DESCRIPTION = true,
     LOC_GOODYHUT_SCIENCE_ONE_TECH_DESCRIPTION = true,
     LOC_GOODYHUT_SURVIVORS_ADD_POP_DESCRIPTION = true,
 }
@@ -40,17 +41,20 @@ end
 
 -- Compare complete localized templates, including plural forms. Captures retain
 -- vanilla's displayed amount/name; no yield calculation or English parsing.
+-- Lookup returns an empty string when a template has more placeholders than
+-- arguments. Strategic resources take three: amount, icon and resource name.
 local function MatchDescription(description, text)
     if description == nil or description == "" then return false end
     for _, count in ipairs({ 732, 1 }) do
-        local template = Locale.Lookup(description, count, "CAIREWARDUNITTOKEN")
+        local template = Locale.Lookup(description, count, "CAIREWARDUNITTOKEN", "CAIREWARDNAMETOKEN")
         if template ~= description and template ~= "" then
             local pattern = EscapePattern(template)
             local fields = {}
             pattern = pattern:gsub("CAIREWARDUNITTOKEN", "\001")
+            pattern = pattern:gsub("CAIREWARDNAMETOKEN", "\003")
             pattern = pattern:gsub(tostring(count), "\002")
-            pattern = pattern:gsub("[\001\002]", function(token)
-                fields[#fields + 1] = token == "\001" and "unit" or "count"
+            pattern = pattern:gsub("[\001\002\003]", function(token)
+                fields[#fields + 1] = token == "\001" and "unit" or token == "\002" and "count" or "name"
                 return "(.+)"
             end)
             local captures = { text:match("^" .. pattern .. "$") }
