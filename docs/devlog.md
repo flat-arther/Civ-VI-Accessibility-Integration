@@ -1,5 +1,11 @@
 # Development log
 
+## 2026-12-28
+
+### Detailed Map Tacks yields
+
+The macOS log showed `dmt_mappinsubjectmanager.lua` failing at every game load with the mod active. Since the shared CAI namespace was introduced it used the `CAI` global of `caiUtils`, which does not exist in the context of DMT's yield calculator. The error stopped the calculator at its include. The file now goes through `ExposedMembers.CAI`. `Test-DetailedMapTacks.lua` loads it without a `CAI` global. A game load without the error, and yields heard on a map tack, are still pending.
+
 ## 2026-12-18
 
 ### Rise and Fall emergencies and shared expansion screens

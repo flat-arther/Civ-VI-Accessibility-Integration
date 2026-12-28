@@ -220,14 +220,14 @@ function DeepCompare( table1, table2 )
 end
 
 --#Accessibility integration
-local info = CAI:GetInfo() or {}
-CAI.Info = info
-
-local DMT_GetMapPinSubject = GetMapPinSubject;
-
-function GetDMTMapPinSubject(playerID, x, y)
-    return DMT_GetMapPinSubject(playerID, x, y);
+-- Detailed Map Tacks includes this file in contexts of its own, which never load
+-- caiUtils, so neither the CAI alias nor its getters can be relied on here. An
+-- error would also stop the file that includes this one.
+local cai = ExposedMembers.CAI
+if cai ~= nil then
+    local DMT_GetMapPinSubject = GetMapPinSubject;
+    cai.Info = cai.Info or {}
+    cai.Info.GetMapPinSubject = function(playerID, x, y)
+        return DMT_GetMapPinSubject(playerID, x, y);
+    end
 end
-
-info.GetMapPinSubject = GetDMTMapPinSubject
---#End of accessibility integration

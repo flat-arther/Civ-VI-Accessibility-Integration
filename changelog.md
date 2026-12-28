@@ -2,6 +2,7 @@
 
 ### Fixed
 
+- Fixed an error at every game load that stopped Detailed Map Tacks from calculating yields.
 - Fixed silent emergency invitations in Rise and Fall. You can now review the emergency and choose Join or Reject from Ctrl+W or at turn end.
 - Restored World Rankings in Rise and Fall and fixed an error when leaving the game.
 - Restored expansion tutorial prompts for events that occur outside your turn.
