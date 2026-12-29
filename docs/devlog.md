@@ -2,6 +2,10 @@
 
 ## 2026-12-29
 
+### Show handler of the historic moments screen
+
+The macOS log showed an error from the last line of `HistoricMoments_CAI.lua` at every game load. It registered `OnShow`, which neither this file nor vanilla `HistoricMoments.lua` in either expansion defines. The line is gone. The panel opens through the `DisplayTimeline` wrapper and never depended on it. The change has not been tried in the game yet.
+
 ### Levied unit announcements
 
 Shared the native unit flag timer with selection, Ctrl+U, maintenance rows and both Better Report Screen Units views. Detailed speech includes the original owner when available. Compact flags retain promotion levels. The shared Levied column appears last in Ctrl+U and every BRS unit filter. It sorts by remaining turns with permanent units last. Table names stay plain and list labels retain the countdown.
