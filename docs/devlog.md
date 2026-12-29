@@ -10,6 +10,12 @@ Full repository verification passed including the vanilla river fixture and 76 u
 
 ## 2026-12-28
 
+### Keys in the espionage chooser
+
+The macOS log showed "function expected instead of nil" from `EspionageChooser_CAI.lua` at every key that the UI manager left unhandled. The file wrapped `OnInputHandler`, but vanilla `EspionageChooser.lua` and its expansion versions define no such global: they register the handler of their local slide animator. The wrapper now returns false when there is nothing to call, so the key goes on to the game. The other screens that wrap `OnInputHandler` have one in vanilla.
+
+`Test-EspionageInput.lua` failed before the fix and passes after it. The change has not been tried in the game yet.
+
 ### Patch 2.0.2 verification
 
 Merged PRs #15 through #18 and kept both new Lua tests in the repository check list. Full repository verification including the vanilla river fixture and the Windows installer tests passed locally. No in-game tests were run for this release.
