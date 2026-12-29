@@ -116,6 +116,8 @@ end
 
 Events.LoadScreenClose.Add(OnLoadScreenClose)
 ContextPtr:SetInputHandler(OnInput, true)
+-- Vanilla registered its own OnClose at the include, so a click bypassed the wrapper.
+Controls.Close:RegisterCallback(Mouse.eLClick, OnClose);
 Controls.Next:RegisterCallback(Mouse.eLClick, OnNext);
 Controls.Previous:RegisterCallback(Mouse.eLClick, OnPrevious);
 

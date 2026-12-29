@@ -7,6 +7,7 @@
 ### Fixed
 
 - Fixed map cursor speech so levied units still announce their promotion level.
+- Fixed the World Congress introduction, event popups and the expansion introduction staying in front of the map when their button was clicked with the mouse.
 
 ## [2.0.2] - 2026-12-28
 

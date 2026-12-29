@@ -2,6 +2,12 @@
 
 ## 2026-12-29
 
+### Popup buttons clicked with the mouse
+
+The World Congress introduction stayed in front of the map after its Begin Voting button was clicked, and keys went to a window that no longer existed. Vanilla registers its own `OnClose` on the button while the include runs, so a click closed the window without the wrapper that removes the mod's dialog. `WorldCongressIntro_CAI.lua`, `EventPopup_CAI.lua` and `ExpansionIntro_CAI.lua` now register the wrapped function again, as `EraReviewPopup_CAI.lua` does.
+
+`Test-PopupButtons.lua` failed before the fix and passes after it. The macOS log showed the fault for the World Congress introduction; the other two were found by reading the code. The change has not been tried in the game yet.
+
 ### Levied unit announcements
 
 Shared the native unit flag timer with selection, Ctrl+U, maintenance rows and both Better Report Screen Units views. Detailed speech includes the original owner when available. Compact flags retain promotion levels. The shared Levied column appears last in Ctrl+U and every BRS unit filter. It sorts by remaining turns with permanent units last. Table names stay plain and list labels retain the countdown.
