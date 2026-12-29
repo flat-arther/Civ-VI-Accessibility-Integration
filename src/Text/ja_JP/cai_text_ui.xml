@@ -3192,6 +3192,9 @@
     <Replace Tag="LOC_CAI_UNIT_LIST_SORT" Language="ja_JP">
       <Text>ユニットの並べ替え</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_UNIT_LIST_COLUMN_LEVIED" Language="ja_JP">
+      <Text>徴用</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_UNIT_LIST_COLUMN_NAME" Language="ja_JP">
       <Text>名前</Text>
     </Replace>

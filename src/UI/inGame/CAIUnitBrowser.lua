@@ -148,8 +148,7 @@ function CAIUnitBrowser.Create(dependencies)
     end
 
     function CAIUnitList.GetName(record)
-        local unit = CAIUnitList.Resolve(record)
-        return unit ~= nil and GetUnitListName(unit) or ""
+        return GetUnitListName(CAIUnitList.Resolve(record)) or ""
     end
 
     function CAIUnitList.GetSelectedState(record)
@@ -490,6 +489,7 @@ function CAIUnitBrowser.Create(dependencies)
                 sortAscendingDescription = "LOC_CAI_SORT_FEWEST_FIRST",
                 sortDescendingDescription = "LOC_CAI_SORT_MOST_FIRST",
             },
+            MakeUnitLevyColumn(),
         }
         return columns
     end
@@ -561,7 +561,10 @@ function CAIUnitBrowser.Create(dependencies)
     function CAIUnitList.CreateListItem(record)
         local item = mgr:CreateWidget(mgr:GenerateWidgetId("CAIUnitListItem"), "MenuItem", {
             FocusKey = CAIUnitList.RecordKey(record),
-            Label = function() return CAIUnitList.GetName(record) end,
+            Label = function()
+                local unit = CAIUnitList.Resolve(record)
+                return FormatUnitNameWithLevy(unit, GetUnitListName(unit)) or ""
+            end,
             Tooltip = function() return CAIUnitList.GetTooltip(record) end,
             StateGetter = function() return CAIUnitList.GetSelectedState(record) end,
         })

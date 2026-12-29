@@ -1320,6 +1320,30 @@ function GetNumberedUnitName(unit, localizedName)
     return Locale.Lookup("LOC_CAI_UNIT_NUMBER_SUFFIX", localizedName, number)
 end
 
+-- UnitFlagManager owns the native levy calculation, including scenario timers.
+local function UnitLevyTurns(unit)
+    local info = CAI:GetInfo()
+    if unit == nil or info == nil or info.GetLevyTurnsRemaining == nil then return nil end
+    local turns = info.GetLevyTurnsRemaining(unit)
+    return turns and turns >= 0 and turns or nil
+end
+
+function FormatUnitNameWithLevy(unit, name, detailed)
+    local turns = UnitLevyTurns(unit)
+    if name == nil or turns == nil then return name end
+
+    if detailed then
+        local config = PlayerConfigurations[unit:GetOriginalOwner()]
+        local origin = config and config:GetPlayerName()
+        if origin and origin ~= "" then
+            -- The native text already spells out turns. Avoid speaking the icon twice.
+            local levy = Locale.Lookup("LOC_UNITFLAG_LEVY_ACTIVE", origin, turns)
+            return name .. ", " .. levy:gsub("%[ICON_Turn%] *", "")
+        end
+    end
+    return name .. ", " .. Locale.Lookup("LOC_CAI_UNIT_FLAG_LEVIED_SHORT", turns)
+end
+
 ---Formats a unit display name as owner adjective + localized unit name + optional formation suffix.
 ---Uses a CAI localization pattern so translators can reorder the pieces by language.
 ---@param unit Unit
@@ -1444,6 +1468,27 @@ function ResolveUnitRecord(record)
     local player = Players[lookupPlayerID]
     if player == nil then return nil end
     return player:GetUnits():FindID(record.UnitID)
+end
+
+function MakeUnitLevyColumn()
+    return {
+        key = "levied",
+        header = function() return Locale.Lookup("LOC_CAI_UNIT_LIST_COLUMN_LEVIED") end,
+        getCell = function(record)
+            local unit = ResolveUnitRecord(record)
+            if unit == nil then return "" end
+            local turns = UnitLevyTurns(unit)
+            return turns and Locale.Lookup("LOC_CAI_WORLDTRACKER_TURNS_REMAINING", turns) or Locale.Lookup("LOC_NO")
+        end,
+        -- DataTable starts descending. Negate active timers so the first press
+        -- puts expiring levies first. Nil stays last in either direction.
+        sortKey = function(record)
+            local turns = UnitLevyTurns(ResolveUnitRecord(record))
+            return turns and -turns
+        end,
+        sortDescendingDescription = "LOC_CAI_SORT_FEWEST_FIRST",
+        sortAscendingDescription = "LOC_CAI_SORT_MOST_FIRST",
+    }
 end
 
 -- True when the unit has a multi-turn queued movement destination.

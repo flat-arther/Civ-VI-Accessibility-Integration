@@ -3,6 +3,11 @@
 ### Added
 
 - Added Spanish audio descriptions to opening, tutorial, victory and defeat cinematics when the spoken language is Spanish.
+- Added a sortable Levied column at the end of the Ctrl+U and Better Report Screen unit tables. List views and individual unit maintenance entries announce the countdown after the name. Selecting a levied unit or reading its map details also announces the originating city-state when available.
+
+### Fixed
+
+- Fixed map cursor speech so levied units still announce their promotion level.
 
 ## [2.0.2] - 2026-12-28
 

@@ -3192,6 +3192,9 @@
     <Replace Tag="LOC_CAI_UNIT_LIST_SORT" Language="it_IT">
       <Text>Ordina unità</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_UNIT_LIST_COLUMN_LEVIED" Language="it_IT">
+      <Text>Di leva</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_UNIT_LIST_COLUMN_NAME" Language="it_IT">
       <Text>Nome</Text>
     </Replace>

@@ -1259,7 +1259,7 @@ function RebuildYieldsTree(tree)
                                     .. ":unit:" .. capturedInstance.UnitID,
                                 function()
                                     local label = CAIText.JoinLines({
-                                        capturedInstance.Name,
+                                        FormatUnitNameWithLevy(ResolveUnitRecord(capturedInstance), capturedInstance.Name),
                                         Locale.Lookup("LOC_CAI_REPORTS_YIELD_GOLD", -instanceMaintenance)
                                     })
                                     return HexCoordUtils.appendRelativePlotLocation(label,

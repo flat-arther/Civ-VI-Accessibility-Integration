@@ -2877,7 +2877,7 @@
       <Text>No civic selected</Text>
     </Row>
     <Row Tag="LOC_CAI_WORLDTRACKER_TURNS_REMAINING" Language="en_US">
-      <Text>{1_Num} turns remaining</Text>
+      <Text>{1_Num} {1_Num : plural 1?turn; other?turns;} remaining</Text>
     </Row>
     <Row Tag="LOC_CAI_WORLDTRACKER_UNLOCKS" Language="en_US">
       <Text>Unlocks: {1_Items}</Text>
@@ -2922,7 +2922,7 @@
       <Text>{1_Count} promotions</Text>
     </Row>
     <Row Tag="LOC_CAI_UNIT_FLAG_LEVIED_SHORT" Language="en_US">
-      <Text>Levied {1_Turns} turns</Text>
+      <Text>Levied {1_Turns} {1_Turns : plural 1?turn; other?turns;}</Text>
     </Row>
     <Row Tag="LOC_CAI_UNIT_FLAG_RELIGION_SHORT" Language="en_US">
       <Text>Religion {1_Name}</Text>
@@ -3191,6 +3191,9 @@
     </Row>
     <Row Tag="LOC_CAI_UNIT_LIST_SORT" Language="en_US">
       <Text>Sort units</Text>
+    </Row>
+    <Row Tag="LOC_CAI_UNIT_LIST_COLUMN_LEVIED" Language="en_US">
+      <Text>Levied</Text>
     </Row>
     <Row Tag="LOC_CAI_UNIT_LIST_COLUMN_NAME" Language="en_US">
       <Text>Name</Text>

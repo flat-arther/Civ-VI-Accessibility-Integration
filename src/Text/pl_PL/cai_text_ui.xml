@@ -3145,6 +3145,9 @@
     <Replace Tag="LOC_CAI_UNIT_LIST_SORT" Language="pl_PL">
       <Text>Sortuj jednostki</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_UNIT_LIST_COLUMN_LEVIED" Language="pl_PL">
+      <Text>Zaciągnięci</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_UNIT_LIST_COLUMN_NAME" Language="pl_PL">
       <Text>Nazwa</Text>
     </Replace>

@@ -3192,6 +3192,9 @@
     <Replace Tag="LOC_CAI_UNIT_LIST_SORT" Language="zh_Hant_HK">
       <Text>排序單位</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_UNIT_LIST_COLUMN_LEVIED" Language="zh_Hant_HK">
+      <Text>徵集</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_UNIT_LIST_COLUMN_NAME" Language="zh_Hant_HK">
       <Text>名稱</Text>
     </Replace>

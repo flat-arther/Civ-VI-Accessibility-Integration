@@ -3139,6 +3139,9 @@
     <Replace Tag="LOC_CAI_UNIT_LIST_SORT" Language="fr_FR">
       <Text>Trier les unités</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_UNIT_LIST_COLUMN_LEVIED" Language="fr_FR">
+      <Text>Levée</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_UNIT_LIST_COLUMN_NAME" Language="fr_FR">
       <Text>Nom</Text>
     </Replace>

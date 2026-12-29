@@ -3132,6 +3132,9 @@
     <Replace Tag="LOC_CAI_UNIT_LIST_SORT" Language="pt_BR">
       <Text>Ordenar unidades</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_UNIT_LIST_COLUMN_LEVIED" Language="pt_BR">
+      <Text>Arregimentado</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_UNIT_LIST_COLUMN_NAME" Language="pt_BR">
       <Text>Nome</Text>
     </Replace>

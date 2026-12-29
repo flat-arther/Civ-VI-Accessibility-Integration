@@ -3193,6 +3193,9 @@
     <Replace Tag="LOC_CAI_UNIT_LIST_SORT" Language="cs_CZ">
       <Text>Seřadit jednotky</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_UNIT_LIST_COLUMN_LEVIED" Language="cs_CZ">
+      <Text>Odvedena</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_UNIT_LIST_COLUMN_NAME" Language="cs_CZ">
       <Text>Název</Text>
     </Replace>

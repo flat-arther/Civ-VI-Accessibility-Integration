@@ -18,6 +18,12 @@ Converted the Spanish set for the Mac with the new `scripts/Convert-MacCinematic
 
 Checks: the 13 decoded pairs correlate with the approved mixes at 0.995 or better, and the movies at 0.995 and 0.997. Encoding noise is 35 dB or more below the signal for Wwise media. Cached openings match their streams. Every event removed from a shared bank is present and identical in the described English bank and in all the game's language banks. Compressed video is unchanged. `Verify-Repository.ps1 -WithoutVanillaRiverFixture` passed, including 35 movie-selection assertions. Nothing has been heard in the game yet, in Spanish or in English with the changed shared banks.
 
+### Levied unit announcements
+
+Shared the native unit flag timer with selection, Ctrl+U, maintenance rows and both Better Report Screen Units views. Detailed speech includes the original owner when available. Compact flags retain promotion levels. The shared Levied column appears last in Ctrl+U and every BRS unit filter. It sorts by remaining turns with permanent units last. Table names stay plain and list labels retain the countdown.
+
+Full repository verification passed including the vanilla river fixture and 76 unit browser assertions. The tests simulate the native timer. In-game speech remains unverified.
+
 ## 2026-12-28
 
 ### Patch 2.0.2 verification
