@@ -817,13 +817,11 @@ local function FormatRiverFlowChain(plot, perimeter, chain, orderDownstream)
         flowTag = downstream.directionTag
     end
     local fromTag = upstream.status == "continuation" and upstream.directionTag or nil
-    -- A bend can put both cursor steps on one tile. Speak this run's own flow instead.
-    if fromTag ~= nil and fromTag == flowTag then
-        fromTag = nil
-        flowTag = last.flowTag
-    end
     if flowTag ~= nil then
-        if fromTag ~= nil then
+        -- Only verified cursor steps can establish a shared tile at a bend.
+        if fromTag == flowTag and downstream.status == "continuation" then
+            edgeText = Locale.Lookup("LOC_CAI_PLOT_RIVER_SAME_DIRECTION", edgeText, Locale.Lookup(flowTag))
+        elseif fromTag ~= nil and fromTag ~= flowTag then
             edgeText = Locale.Lookup("LOC_CAI_PLOT_RIVER_FLOW_FROM_TO", edgeText,
                 Locale.Lookup(fromTag), Locale.Lookup(flowTag))
         else

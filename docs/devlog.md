@@ -4,9 +4,9 @@
 
 ### River bends on B
 
-Reproduced the Nile and Barada announcement on a mocked map. When the two bearings match, B now reads the final segment's flow for that named run. The Nile fixture now says "SW, flows northwest" in both ordering modes. Barada retains its southeast continuation.
+Reproduced the Nile and Barada announcement on a mocked map. Replaced the initial local flow fallback with a shared cursor direction when both routes are verified. The Nile fixture now says "SW, upstream and downstream both southeast" in both ordering modes. Barada retains its southeast continuation. Added the phrase in all 13 locales.
 
-Full repository verification passed, including 117,075 river assertions with the vanilla fixture. The change awaits in-game confirmation.
+Full repository verification passed, including 117,076 river assertions with the vanilla fixture and a hidden exit check. The change awaits in-game confirmation.
 
 ### Levied unit announcements
 

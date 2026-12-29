@@ -15,7 +15,7 @@ On 2026-12-11 the user confirmed that everything works and closed all outstandin
 - `Map:IsWrapX()` / `Map:IsWrapY()` — return whether the active map wraps on that axis. Check these before manually wrapping absolute coordinates.
 - `plot:IsRiver()` and named-river membership can be true even when the legacy edge booleans `IsNEOfRiver()`, `IsWOfRiver()`, and `IsNWOfRiver()` all report false for that same plot.
 - `plot:IsFreshWater()` is the better coarse helper when CAI wants to announce settlement/fresh-water access. Use `LOC_SETTLEMENT_RECOMMENDATION_FRESH_WATER` for that spoken line rather than inferring fresh water from `IsRiver()`.
-- When B would speak identical from/to directions, it uses the single flow phrase with the named run's final segment bearing in downstream order. The two cursor steps can reach different corners of one tile. The Nile and Barada regression in `scripts/Test-RiverDownstream.lua` covers both edge order settings.
+- When both verified cursor steps lead in the same direction, B says "upstream and downstream both South-East" for a southeast step. The two routes can touch different corners of the same tile. A matching fallback flow alone gets the single flow phrase. The Nile and Barada regression in `scripts/Test-RiverDownstream.lua` covers both edge orders and a hidden exit.
 - CAI's river-edge speech model uses Civ VI's positional ownership flags:
   - this plot's `IsWOfRiver()` means the river is on this plot's `E` edge
   - this plot's `IsNWOfRiver()` means the river is on this plot's `SE` edge

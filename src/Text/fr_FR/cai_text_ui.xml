@@ -3662,6 +3662,9 @@
     <Replace Tag="LOC_CAI_PLOT_RIVER_FLOW" Language="fr_FR">
       <Text>{1_RiverEdges}, coule vers {2_Flow}</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_PLOT_RIVER_SAME_DIRECTION" Language="fr_FR">
+      <Text>{1_RiverEdges}, en amont et en aval vers le {2_Direction}</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_PLOT_RIVER_FLOW_FROM_TO" Language="fr_FR">
       <Text>{1_RiverEdges}, coule de {2_Upstream} vers {3_Downstream}</Text>
     </Replace>

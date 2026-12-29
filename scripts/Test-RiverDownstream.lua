@@ -334,6 +334,7 @@ local function TestRiverReadout()
   if tag=='LOC_CAI_RIVER_DESCRIPTION_WITH_DESTINATION' then return a..', '..b end
   if tag=='LOC_CAI_PLOT_RIVER_WITH_DIRECTIONS' then return a..', '..b end
   if tag=='LOC_CAI_PLOT_RIVER_FLOW' then return a..', flows '..b end
+  if tag=='LOC_CAI_PLOT_RIVER_SAME_DIRECTION' then return a..', upstream and downstream both '..b end
   if tag=='LOC_CAI_PLOT_RIVER_FLOW_FROM_TO' then return a..', flows from '..b..' to '..c end
   error('Unexpected localization '..tag)
  end}
@@ -431,10 +432,12 @@ local function TestRiverReadout()
  riverEdge(0,1,'SW','SOUTHEAST',2)
  riverEdge(0,0,'E','SOUTH',2)
  riverEdge(1,0,'SW','SOUTHEAST',2)
- equal(GetNamedRiverString(data,p),'Rivers: River 1, SW, flows northwest. River 2, W NW NE E, flows southeast')
+ equal(GetNamedRiverString(data,p),'Rivers: River 1, SW, upstream and downstream both southeast. River 2, W NW NE E, flows southeast')
  orderDownstream=false
- equal(GetNamedRiverString(data,p),'Rivers: River 1, SW, flows northwest. River 2, NE E W NW, flows southeast')
+ equal(GetNamedRiverString(data,p),'Rivers: River 1, SW, upstream and downstream both southeast. River 2, NE E W NW, flows southeast')
  orderDownstream=true
+ getPlot(1,0).revealed=false
+ equal(GetNamedRiverString(data,p),'Rivers: River 1, SW, flows from southeast to northwest. River 2, W NW NE E, flows south')
  -- A mouth without an outgoing edge keeps the final game-provided flow.
  reset();p=getPlot(0,0)
  p.flags.E=true;p.flows.E=FlowDirectionTypes.FLOWDIRECTION_NORTH

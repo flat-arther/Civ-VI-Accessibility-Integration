@@ -3716,6 +3716,9 @@
     <Replace Tag="LOC_CAI_PLOT_RIVER_FLOW" Language="ja_JP">
       <Text>{1_RiverEdges}、{2_Flow}へ流れる</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_PLOT_RIVER_SAME_DIRECTION" Language="ja_JP">
+      <Text>{1_RiverEdges}、上流も下流も{2_Direction}</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_PLOT_RIVER_FLOW_FROM_TO" Language="ja_JP">
       <Text>{1_RiverEdges}、{2_Upstream}から{3_Downstream}へ流れる</Text>
     </Replace>

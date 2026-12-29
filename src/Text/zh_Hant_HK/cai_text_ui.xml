@@ -3716,6 +3716,9 @@
     <Replace Tag="LOC_CAI_PLOT_RIVER_FLOW" Language="zh_Hant_HK">
       <Text>{1_RiverEdges}，流向{2_Flow}</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_PLOT_RIVER_SAME_DIRECTION" Language="zh_Hant_HK">
+      <Text>{1_RiverEdges}，上游和下游都在{2_Direction}</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_PLOT_RIVER_FLOW_FROM_TO" Language="zh_Hant_HK">
       <Text>{1_RiverEdges}，從{2_Upstream}流向{3_Downstream}</Text>
     </Replace>

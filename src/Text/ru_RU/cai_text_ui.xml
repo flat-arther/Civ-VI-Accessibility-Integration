@@ -3716,6 +3716,9 @@
     <Replace Tag="LOC_CAI_PLOT_RIVER_FLOW" Language="ru_RU">
       <Text>{1_RiverEdges}, направление течения: {2_Flow}</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_PLOT_RIVER_SAME_DIRECTION" Language="ru_RU">
+      <Text>{1_RiverEdges}, вверх и вниз по течению в одном направлении — {2_Direction}</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_PLOT_RIVER_FLOW_FROM_TO" Language="ru_RU">
       <Text>{1_RiverEdges}, направление течения: от стороны {2_Upstream} к стороне {3_Downstream}</Text>
     </Replace>

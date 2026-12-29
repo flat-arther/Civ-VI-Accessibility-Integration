@@ -3716,6 +3716,9 @@
     <Replace Tag="LOC_CAI_PLOT_RIVER_FLOW" Language="ko_KR">
       <Text>{1_RiverEdges}, {2_Flow} 방향으로 흐름</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_PLOT_RIVER_SAME_DIRECTION" Language="ko_KR">
+      <Text>{1_RiverEdges}, 상류와 하류 모두 {2_Direction}</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_PLOT_RIVER_FLOW_FROM_TO" Language="ko_KR">
       <Text>{1_RiverEdges}, {2_Upstream}에서 {3_Downstream}(으)로 흐름</Text>
     </Replace>

@@ -3716,6 +3716,9 @@
     <Replace Tag="LOC_CAI_PLOT_RIVER_FLOW" Language="it_IT">
       <Text>{1_RiverEdges}, scorre verso {2_Flow}</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_PLOT_RIVER_SAME_DIRECTION" Language="it_IT">
+      <Text>{1_RiverEdges}, a monte e a valle verso {2_Direction}</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_PLOT_RIVER_FLOW_FROM_TO" Language="it_IT">
       <Text>{1_RiverEdges}, scorre da {2_Upstream} a {3_Downstream}</Text>
     </Replace>

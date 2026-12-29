@@ -3717,6 +3717,9 @@
     <Replace Tag="LOC_CAI_PLOT_RIVER_FLOW" Language="cs_CZ">
       <Text>{1_RiverEdges}, teče na {2_Flow}</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_PLOT_RIVER_SAME_DIRECTION" Language="cs_CZ">
+      <Text>{1_RiverEdges}, proti proudu i po proudu směrem na {2_Direction}</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_PLOT_RIVER_FLOW_FROM_TO" Language="cs_CZ">
       <Text>{1_RiverEdges}, teče od {2_Upstream} k {3_Downstream}</Text>
     </Replace>
