@@ -16,7 +16,7 @@ Added the approved descriptions to all 15 cinematics for Spanish voices. The 13 
 
 Converted the Spanish set for the Mac with the new `scripts/Convert-MacCinematicAudio.py` and removed the same events from the Mac shared banks; see [macOS](macos.md#cinematic-audio). Applied to the 14 existing Windows banks, before the event removal, the conversion reproduced the Mac game's own bank structure byte for byte. Decoded Mac audio is 26 to 49 dB above the conversion noise. No one has heard it on a Mac.
 
-Checks: the 13 decoded pairs correlate with the approved mixes at 0.995 or better, and the movies at 0.995 and 0.997. Encoding noise is 35 dB or more below the signal for Wwise media. Cached openings match their streams. Every event removed from a shared bank is present and identical in the described English bank and in all the game's language banks. Compressed video is unchanged. `Verify-Repository.ps1 -WithoutVanillaRiverFixture` passed, including 35 movie-selection assertions. Nothing has been heard in the game yet, in Spanish or in English with the changed shared banks.
+Checks: the 13 decoded pairs correlate with the approved mixes at 0.995 or better, and the movies at 0.995 and 0.997. Encoding noise is 35 dB or more below the signal for Wwise media. Cached openings match their streams. Every event removed from a shared bank is present and identical in the described English bank and in all the game's language banks. Compressed video is unchanged. The full `Verify-Repository.ps1` passed after merging `beta`, including the vanilla river fixture and 35 movie-selection assertions. Nothing has been heard in the game yet, in Spanish or in English with the changed shared banks.
 
 ### Levied unit announcements
 
