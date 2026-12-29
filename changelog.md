@@ -6,6 +6,7 @@
 
 ### Fixed
 
+- Fixed B repeating the same river direction twice. When both directions match, B announces how the water flows along that river's last downstream edge on the tile.
 - Fixed map cursor speech so levied units still announce their promotion level.
 
 ## [2.0.2] - 2026-12-28

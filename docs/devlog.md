@@ -2,6 +2,12 @@
 
 ## 2026-12-29
 
+### River bends on B
+
+Reproduced the Nile and Barada announcement on a mocked map. When the two bearings match, B now reads the final segment's flow for that named run. The Nile fixture now says "SW, flows northwest" in both ordering modes. Barada retains its southeast continuation.
+
+Full repository verification passed, including 117,075 river assertions with the vanilla fixture. The change awaits in-game confirmation.
+
 ### Levied unit announcements
 
 Shared the native unit flag timer with selection, Ctrl+U, maintenance rows and both Better Report Screen Units views. Detailed speech includes the original owner when available. Compact flags retain promotion levels. The shared Levied column appears last in Ctrl+U and every BRS unit filter. It sorts by remaining turns with permanent units last. Table names stay plain and list labels retain the countdown.

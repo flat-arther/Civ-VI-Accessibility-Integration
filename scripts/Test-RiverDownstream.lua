@@ -415,6 +415,26 @@ local function TestRiverReadout()
  orderDownstream=false
  equal(GetNamedRiverString(data,p),'Rivers: River 1, NE E SE NW, flows from southwest to west')
  orderDownstream=true
+ -- Nile joins Barada. Both cursor steps use SE, at opposite ends of the bend.
+ reset();p=getPlot(0,0)
+ local function riverEdge(q,r,edge,flow,id)
+  local owner=getPlot(q,r)
+  owner.flags[edge]=true
+  owner.flows[edge]=FlowDirectionTypes['FLOWDIRECTION_'..flow]
+  owner.riverTypes[edge]=id
+ end
+ riverEdge(0,-1,'E','NORTH',1)
+ riverEdge(0,0,'SW','NORTHWEST',1)
+ riverEdge(-1,0,'SE','NORTHEAST',2)
+ riverEdge(-1,0,'E','NORTH',2)
+ riverEdge(-1,1,'SE','NORTHEAST',2)
+ riverEdge(0,1,'SW','SOUTHEAST',2)
+ riverEdge(0,0,'E','SOUTH',2)
+ riverEdge(1,0,'SW','SOUTHEAST',2)
+ equal(GetNamedRiverString(data,p),'Rivers: River 1, SW, flows northwest. River 2, W NW NE E, flows southeast')
+ orderDownstream=false
+ equal(GetNamedRiverString(data,p),'Rivers: River 1, SW, flows northwest. River 2, NE E W NW, flows southeast')
+ orderDownstream=true
  -- A mouth without an outgoing edge keeps the final game-provided flow.
  reset();p=getPlot(0,0)
  p.flags.E=true;p.flows.E=FlowDirectionTypes.FLOWDIRECTION_NORTH

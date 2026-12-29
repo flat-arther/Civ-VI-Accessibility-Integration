@@ -816,10 +816,16 @@ local function FormatRiverFlowChain(plot, perimeter, chain, orderDownstream)
     if downstream.status == "continuation" then
         flowTag = downstream.directionTag
     end
+    local fromTag = upstream.status == "continuation" and upstream.directionTag or nil
+    -- A bend can put both cursor steps on one tile. Speak this run's own flow instead.
+    if fromTag ~= nil and fromTag == flowTag then
+        fromTag = nil
+        flowTag = last.flowTag
+    end
     if flowTag ~= nil then
-        if upstream.status == "continuation" then
+        if fromTag ~= nil then
             edgeText = Locale.Lookup("LOC_CAI_PLOT_RIVER_FLOW_FROM_TO", edgeText,
-                Locale.Lookup(upstream.directionTag), Locale.Lookup(flowTag))
+                Locale.Lookup(fromTag), Locale.Lookup(flowTag))
         else
             edgeText = Locale.Lookup("LOC_CAI_PLOT_RIVER_FLOW", edgeText, Locale.Lookup(flowTag))
         end
