@@ -6,7 +6,7 @@ On 2026-12-11 the user confirmed that everything works and closed all outstandin
 
 The final Windows mix uses 18 dB effects ducking. Earlier mix settings below document the experiments. Mac bank compatibility remains unknown.
 
-Descriptions exist only in English, but the ducked music and effects tracks are shared by every spoken language. With any other voice language the volume dips without a description. A [Spanish script](cinematic-descriptions-es.md) is drafted; its voice, mix and packaging are not done.
+Descriptions exist only in English, but the ducked music and effects tracks are shared by every spoken language. With any other voice language the volume dips without a description. A [Spanish script](cinematic-descriptions-es.md) and stereo listening mixes exist; game assets and packaging are not done.
 
 ## Movie/cinematic subtitles (SubtitleContext) — dead end
 

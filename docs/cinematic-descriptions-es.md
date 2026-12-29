@@ -2,7 +2,7 @@
 
 [Documentation index](index.md)
 
-Draft for es_ES, written on 2026-12-29. No voice has been recorded, nothing is mixed and the mod does not use this file yet. See [cinematics](cinematics.md) for the audio pipeline.
+Draft for es_ES, written on 2026-12-29. All 15 movies have a synthetic voice and stereo listening mixes, outside the repository. The mod does not use any of it yet. See [cinematics](cinematics.md) for the audio pipeline.
 
 ## How it was made
 
@@ -10,12 +10,13 @@ Draft for es_ES, written on 2026-12-29. No voice has been recorded, nothing is m
 - Lines are adapted, not literal, so that they fit. Each one has a start time and the latest time by which it must end, measured from the start of the movie.
 - The windows avoid the speech measured in the Spanish voice tracks, whose pauses differ from the English ones. Several starts therefore differ from the English description.
 - Battle shouts in the base intro after 1:00 and in the Rise and Fall intro at about 1:20 were not counted as speech. The mix will have to lower them under the description, as the English base intro does.
-- No line needs more than 16 characters per second. That is an estimate of reading speed; only a recording can confirm the fit.
+- The voice is “David Martin 2” from the ElevenLabs library (`y6WtESLj18d0diFRruBs`), model `eleven_v4`, chosen by the user. All 128 lines fit their windows. Six were sped up, by 4 percent at most.
 - Read “VI” as “seis” and “Saturno V” as “Saturno cinco”.
 
 ## To review
 
 - The opening words of the diplomatic victory are unclear in the English audio. Whisper heard “Ham's Reach”; “Hands reach” is the likely reading, translated as “Manos tendidas”.
+- The user has yet to listen to the full set of mixes.
 - The pictures have not been watched. Starts moved away from the English timing, mainly in the victory and defeat movies, need checking against the video.
 
 ## Script
@@ -40,9 +41,9 @@ Times are minutes and seconds: start, then latest end.
 - 1:14.20 a 1:18.60: Ahora es un húsar alado polaco y galopa hacia la batalla.
 - 1:18.70 a 1:24.60: Unos soldados corren junto a él. Lleva armadura, piel de leopardo y alas de plumas.
 - 1:24.80 a 1:29.50: Los cañonazos estallan en la nieve. Él baja la lanza y carga.
-- 1:29.70 a 1:34.80: La nieve da paso a un acantilado con hierba, frente a los de Dover.
-- 1:35.00 a 1:39.50: Con gorra y gafas, el hombre va tumbado en el Wright Flyer.
-- 1:39.70 a 1:44.70: Traquetea por un raíl de madera; a su lado corre un hombre con bombín.
+- 1:29.60 a 1:35.50: La nieve se disipa: un acantilado y, enfrente, los acantilados blancos de Dover.
+- 1:35.60 a 1:39.50: Con gorra y gafas, el hombre va tumbado en el Wright Flyer.
+- 1:39.70 a 1:44.70: El avión traquetea por un raíl. A su lado corre un hombre con bombín.
 - 1:44.90 a 1:47.00: Cae por el borde.
 - 1:47.40 a 1:52.90: En su lugar, un Spitfire ruge hacia un cielo de bombarderos y fuego antiaéreo.
 - 1:53.10 a 1:58.90: En la cabina, con casco de cuero, el hombre persigue y ametralla un bombardero alemán.
@@ -73,9 +74,9 @@ Times are minutes and seconds: start, then latest end.
 - 0:00.20 a 0:02.95: Un palacio de cúpula dorada arde asediado.
 - 0:06.80 a 0:08.20: Cargan los hoplitas.
 - 0:14.85 a 0:18.40: Un templo soleado se alza entre estatuas de faraones.
-- 0:25.20 a 0:29.55: Se reúne la multitud. En Florencia, un hombre predica en un balcón.
+- 0:25.20 a 0:29.55: Se reúne una multitud. En Florencia, un hombre predica.
 - 0:33.90 a 0:36.25: Una colina verde bajo las nubes.
-- 0:40.30 a 0:43.20: Pasa el Wright Flyer. Después, la Tierra.
+- 0:40.30 a 0:43.20: Pasa el Wright Flyer y luego se ve la Tierra.
 - 0:46.95 a 0:48.95: Un cohete suelta su propulsor.
 - 0:49.10 a 0:50.55: Todo se llena de luz.
 
@@ -83,7 +84,7 @@ Times are minutes and seconds: start, then latest end.
 
 - 0:04.20 a 0:06.60: Los Jardines Colgantes de Babilonia.
 - 0:10.90 a 0:14.10: Unos arqueólogos excavan un pozo en el desierto.
-- 0:18.60 a 0:20.85: Un lienzo se convierte en Yosemite.
+- 0:18.60 a 0:20.85: Un cuadro se vuelve Yosemite.
 
 ### Derrota (`Defeat`)
 
@@ -104,7 +105,7 @@ Times are minutes and seconds: start, then latest end.
 
 ### Victoria científica (`Science`)
 
-- 0:10.80 a 0:12.90: Una nave anillada deja la Tierra.
+- 0:10.80 a 0:12.90: Una nave con anillos deja la Tierra.
 - 0:16.40 a 0:18.20: Orbita Marte.
 - 0:23.60 a 0:26.10: Una colonia marciana.
 - 0:27.10 a 0:32.00: Un vehículo de exploración pasa ante unos hábitats blancos.
@@ -122,7 +123,7 @@ Times are minutes and seconds: start, then latest end.
 ### Derrota climática (`GranColombia_Maya_DefeatClimate`)
 
 - 0:00.10 a 0:01.95: Una ciudad en ruinas.
-- 0:11.30 a 0:14.80: Torres en ruinas y coches oxidados en bruma naranja.
+- 0:11.30 a 0:14.80: Torres en ruinas y coches oxidados entre bruma naranja.
 
 ### Victoria en Peste negra (`XP2Victory_BlackDeath`)
 
@@ -139,21 +140,21 @@ Times are minutes and seconds: start, then latest end.
 - 0:00.60 a 0:05.90: A la luz de una vela, una joven de larga trenza morena lee una carta.
 - 0:21.40 a 0:23.80: Sale a la luz cegadora del sol.
 - 0:27.20 a 0:29.55: Un hombre barbudo arrastra piedras.
-- 0:32.70 a 0:36.80: Un bloque de piedra baja y se alza la puerta de una arena.
+- 0:32.70 a 0:36.80: Un bloque de piedra baja y se alza la puerta de un anfiteatro.
 - 0:41.20 a 0:46.70: En el Coliseo abarrotado, la joven observa al barbudo, ahora gladiador.
 - 0:51.00 a 0:55.50: Un gladiador enmascarado lo derriba, pero él se levanta y ataca.
-- 0:55.75 a 0:58.90: El golpe se vuelve un trabuquete que lanza fuego.
+- 0:55.75 a 0:58.90: Su golpe da paso a un trabuquete que lanza fuego.
 - 0:59.05 a 1:03.90: Ahora emperatriz de China, la joven ve pasar bolas de fuego en lo alto.
 - 1:06.65 a 1:09.40: El fuego estalla entre jinetes a la carga.
 - 1:12.40 a 1:18.30: Ahora es arquera mongola a caballo: dispara a un soldado y salva al barbudo.
 - 1:18.50 a 1:20.15: Él ataca una torre.
 - 1:25.30 a 1:28.10: Caen flechas en llamas.
 - 1:30.70 a 1:36.50: La torre explota y su fuego se convierte en un brasero en una oscura calle empedrada.
-- 1:36.70 a 1:43.40: Más allá de un médico de la peste con máscara picuda, la joven halla muerto al barbudo.
-- 1:48.60 a 1:53.35: Llorando, coge el pergamino de él, junto a un astrolabio de latón.
+- 1:36.70 a 1:43.40: Más allá de un médico de la peste con máscara de pico, la joven halla muerto al barbudo.
+- 1:48.60 a 1:53.35: Llorando, coge el pergamino del muerto, junto a un astrolabio de latón.
 - 1:57.60 a 2:04.10: En una tormenta, un rayo alcanza el mástil de un barco, que se escora entre olas enormes.
 - 2:04.30 a 2:07.35: El barco llega a aguas soleadas y en calma.
-- 2:14.90 a 2:23.10: Con un gorro, tira de una cuerda en la corona de la Estatua de la Libertad y la bandera francesa cae de su rostro.
+- 2:14.90 a 2:23.10: Con una cofia, tira de una cuerda en la corona de la Estatua de la Libertad. La bandera francesa cae y descubre su rostro.
 - 2:24.80 a 2:27.40: En un sótano, un hombre espera.
 - 2:35.30 a 2:37.80: Ella empuña un subfusil.
 - 2:38.00 a 2:45.50: Ahora con chaqueta vaquera, golpea con un mazo el Muro de Berlín, lleno de grafitis, ante una multitud con cámaras.
@@ -161,7 +162,7 @@ Times are minutes and seconds: start, then latest end.
 - 2:51.10 a 2:56.20: Una mano deja la carta en un atril, en un gran salón.
 - 2:56.40 a 3:01.80: Ya canosa, ella ocupa el estrado y el público se pone en pie.
 - 3:02.00 a 3:06.20: Sobre ella, la cúpula está pintada con escenas de la historia.
-- 3:06.35 a 3:09.30: Pasa a ser un grabado sepia del globo.
+- 3:06.35 a 3:09.30: Se vuelve un grabado sepia del globo terráqueo.
 - 3:09.50 a 3:17.00: Título: Sid Meier's Civilization VI: Rise and Fall.
 
 ### Introducción de Gathering Storm (`XP2_Opening`)
@@ -171,7 +172,7 @@ Times are minutes and seconds: start, then latest end.
 - 0:14.00 a 0:16.20: El hielo cede bajo sus pies.
 - 0:16.40 a 0:21.20: Un barbudo resbala hacia atrás, arañando la nieve.
 - 0:21.40 a 0:24.50: Una mujer habla desde un estrado.
-- 0:31.45 a 0:34.75: Un fresco del techo se vuelve busto de piedra.
+- 0:31.45 a 0:34.75: Un fresco del techo se vuelve un busto de piedra.
 - 0:39.30 a 0:43.45: En Pompeya, la tierra tiembla y a un niño se le caen las manzanas.
 - 0:43.60 a 0:45.15: Estalla el Vesubio.
 - 0:48.65 a 0:51.35: La ceniza engulle a la multitud que huye.
@@ -185,11 +186,11 @@ Times are minutes and seconds: start, then latest end.
 - 1:30.60 a 1:33.00: Un tronco caído se convierte en canoa.
 - 1:36.90 a 1:40.95: En el mar, un navegante maorí tatuado se protege los ojos.
 - 1:42.90 a 1:44.60: Aparece Nueva Zelanda.
-- 1:44.80 a 1:47.25: La espuma se vuelve humo de un vapor.
+- 1:44.80 a 1:47.25: La espuma se vuelve el humo de un barco.
 - 1:49.25 a 1:52.95: En el canal de Panamá, la multitud saluda entre confeti.
 - 1:53.05 a 1:55.75: Una serpentina amarilla se vuelve huracán.
 - 1:58.20 a 2:00.90: Palmeras dobladas sobre un pueblo inundado.
-- 2:01.00 a 2:04.85: Un chispazo da paso al ocaso tras unos aerogeneradores.
+- 2:01.00 a 2:04.85: Un chispazo eléctrico da paso a un ocaso con aerogeneradores.
 - 2:11.00 a 2:15.15: En las noticias, en directo, una barrera marina frena las olas.
 - 2:21.00 a 2:22.65: Sonríe una niña.
 - 2:35.80 a 2:42.20: Gente de todo el mundo, en la proa de un barco, contempla una ciudad resplandeciente.
