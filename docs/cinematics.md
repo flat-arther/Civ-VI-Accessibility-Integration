@@ -99,7 +99,7 @@ Staging: Downloads/CivVI-cinematic-duck18/remaining and /gs; movie build/verific
 
 ## Spanish descriptions
 
-Added on 2026-12-29 from the [Spanish script](cinematic-descriptions-es.md). On the same day the user reported that the Spanish descriptions sound very good in the Windows game, without naming the cinematics heard. The checks below stay open until each is confirmed.
+Added on 2026-12-29 from the [Spanish script](cinematic-descriptions-es.md). On the same day the user reported that the Spanish descriptions sound very good in the Windows game, without naming the cinematics heard, and then that English voices sound perfect with the changed shared banks. The checks below stay open until each is confirmed.
 
 - `scripts/cinematic-audio/es_ES/` holds the description of each movie as a mono recording at its final level and timing.
 - `scripts/Build-LocalizedCinematicAudio.py --game-root <folder>` builds the 13 Wwise movies. It reads the game's own voice, music and bank files, mixes and ducks, and encodes Wwise IMA ADPCM itself. Lengths and WEM headers are those of the originals. The description goes to the center channel in 5.1 and to every channel otherwise. Voices are ducked only in the base intro after 1:00 and in the Rise and Fall intro from 1:18 to 1:21.6.
