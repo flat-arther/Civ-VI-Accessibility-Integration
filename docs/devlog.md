@@ -1,5 +1,13 @@
 # Development log
 
+## 2026-12-29
+
+### Levied unit announcements
+
+Shared the native unit flag timer with selection, Ctrl+U, maintenance rows and both Better Report Screen Units views. Detailed speech includes the original owner when available. Compact flags retain promotion levels. Name sorting excludes the countdown.
+
+Full repository verification passed including the vanilla river fixture and 62 unit browser assertions. The tests simulate the native timer. In-game speech remains unverified.
+
 ## 2026-12-28
 
 ### Patch 2.0.2 verification

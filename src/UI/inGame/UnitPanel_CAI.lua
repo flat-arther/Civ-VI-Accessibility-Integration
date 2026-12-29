@@ -481,7 +481,7 @@ end
 
 local function GetUnitInfoName(data, unit)
     if unit ~= nil then
-        return FormatOwnedUnitDisplayName(unit)
+        return FormatUnitNameWithLevy(unit, FormatOwnedUnitDisplayName(unit), true)
     end
 
     if data == nil then

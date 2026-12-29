@@ -3,6 +3,11 @@ local harness = dofile("scripts/test-support/WidgetHarness.lua")
 local mgr = harness.CreateManager({ inGameHelpers_CAI = true, hexCoordUtils_CAI = true, MapTacks = true })
 Locale.Lookup = function(tag, ...)
     if tag == "LOC_CAI_UNIT_FLAG_NAME_PATTERN" then return table.concat({ ... }, " ") end
+    if tag == "LOC_CAI_UNIT_FLAG_LEVIED_SHORT" then return "Levied " .. (...) .. " turns" end
+    if tag == "LOC_UNITFLAG_LEVY_ACTIVE" then
+        local origin, turns = ...
+        return "Levied from " .. origin .. " (" .. turns .. " [ICON_Turn] turns remaining)"
+    end
     return tag
 end
 local assertions = 0
@@ -133,6 +138,28 @@ check(nameCell(a):GetLabel() == "Alpha", "name getter uses live unit data")
 a.name = "Renamed"
 check(nameCell(a):GetLabel() == "Renamed", "name is not cached")
 a.name = "Alpha"
+local turns = 12
+local flagEnv = setmetatable({
+    include = function() end,
+    CAIModSupport = { IsCivRoyaleScenarioActive = function() end, IsPiratesScenarioActive = function() end },
+    GameConfiguration = { GetValue = function() end },
+    GetLevyTurnsRemaining = function(u) return u == a and turns or -1 end,
+    FormatOwnedUnitDisplayName = function(u) return u:GetName() end,
+}, { __index = _G })
+assert(loadfile("src/UI/inGame/UnitFlagManager_CAI.lua", "t", flagEnv))()
+function a:GetOriginalOwner() return 2 end
+PlayerConfigurations = { [2] = { GetPlayerName = function() return "Kabul" end } }
+local compact = "Alpha, Levied 12 turns"
+local detailed = "Alpha, Levied from Kabul (12 turns remaining)"
+check(nameCell(a):GetLabel() == compact and nameCell(b):GetLabel() == "Builder", "only active levies marked")
+check(FormatUnitNameWithLevy(a, a.name, true) == detailed, "native origin and countdown without repeated icon")
+local flags = CAI:GetInfo().UnitFlagInfo
+a.GetExperience = function() return { GetLevel = function() return 2 end } end
+check(flags.name(a) == compact and flags.promotion(a):match(" 2$"), "compact flag retains promotion level")
+a.GetExperience = function() end
+turns = 0
+check(nameCell(a):GetLabel() == "Alpha, Levied 0 turns", "native final turn still active")
+turns = 12
 local healthColumn = widget("_Table").Columns[widget("_Table"):GetColumnIndex("health")]
 a.damage = 25
 check(healthColumn.getCell({ PlayerID = 0, UnitID = a.id }) == "75", "health cell reads live damage")
@@ -144,6 +171,9 @@ switchToList()
 check(not widget("_List"):IsHidden() and widget("_Table"):IsHidden(), "list/table visibility")
 check(mgr:GetFocusedWidget().UnitListRecord.UnitID == a.id, "view switch preserves selected row")
 check(mgr:GetFocusedWidget():GetTooltip() == "east[NEWLINE]live summary", "list tooltip omits duplicate name")
+check(mgr:GetFocusedWidget():GetLabel() == compact, "list marks levy once")
+turns = -1
+check(mgr:GetFocusedWidget():GetLabel() == "Alpha", "expired levy disappears")
 widget("_Filter"):Commit(2)
 check(#widget("_List").Children == 2, "military filter hides builder")
 widget("_Filter"):Commit(1)
@@ -252,6 +282,22 @@ local function section(text, first, last)
     local start = assert(text:find(first, 1, true))
     return text:sub(start, assert(text:find(last, start, true)) - 1)
 end
+turns = 12
+local selectedName = assert(load(section(source, "local function GetUnitInfoName", "local function GetUnitTypeDetail")
+    .. "return GetUnitInfoName", "@selected name", "t", flagEnv))()
+check(selectedName(nil, a) == detailed, "selection includes levy origin")
+PlayerConfigurations[2] = nil
+check(selectedName(nil, a) == compact, "missing origin keeps countdown")
+local brsFile = assert(io.open("src/UI/inGame/ReportScreen_BetterReportsScreen_CAI.lua", "rb"))
+local brs = brsFile:read("a"); brsFile:close()
+local listLabel, nameColumn = assert(load(section(brs, "local function UnitListItemLabel", "local function MilitaryColumns")
+    .. "return UnitListItemLabel, CommonColumns()[1]", "@BRS unit names", "t",
+    setmetatable({ TextColumn = function() end, NumberColumn = function() end }, { __index = _G })))()
+roster[a.owner] = { a }
+local record = { PlayerID = a.owner, UnitID = a.id }
+check(listLabel(record) == compact and nameColumn.getCell(record) == compact, "BRS list and table include levy")
+check(nameColumn.sortKey(record) == "Alpha", "BRS sorts by plain name")
+turns = -1
 local worldFile = assert(io.open("src/UI/inGame/WorldInput_CAI.lua", "rb"))
 local world = worldFile:read("a"); worldFile:close()
 local mode, mapFocus = 0, 0

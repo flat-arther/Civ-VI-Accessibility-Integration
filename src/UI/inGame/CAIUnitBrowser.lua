@@ -149,7 +149,7 @@ function CAIUnitBrowser.Create(dependencies)
 
     function CAIUnitList.GetName(record)
         local unit = CAIUnitList.Resolve(record)
-        return unit ~= nil and GetUnitListName(unit) or ""
+        return unit ~= nil and FormatUnitNameWithLevy(unit, GetUnitListName(unit)) or ""
     end
 
     function CAIUnitList.GetSelectedState(record)
@@ -336,7 +336,7 @@ function CAIUnitBrowser.Create(dependencies)
                 key = "name",
                 header = function() return Locale.Lookup("LOC_CAI_UNIT_LIST_COLUMN_NAME") end,
                 getCell = CAIUnitList.GetName,
-                sortKey = CAIUnitList.GetName,
+                sortKey = function(record) return GetUnitListName(CAIUnitList.Resolve(record)) or "" end,
                 sortAscendingDescription = "LOC_CAI_SORT_A_TO_Z",
                 sortDescendingDescription = "LOC_CAI_SORT_Z_TO_A",
             },

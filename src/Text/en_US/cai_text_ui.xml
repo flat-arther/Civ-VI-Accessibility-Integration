@@ -2922,7 +2922,7 @@
       <Text>{1_Count} promotions</Text>
     </Row>
     <Row Tag="LOC_CAI_UNIT_FLAG_LEVIED_SHORT" Language="en_US">
-      <Text>Levied {1_Turns} turns</Text>
+      <Text>Levied {1_Turns} {1_Turns : plural 1?turn; other?turns;}</Text>
     </Row>
     <Row Tag="LOC_CAI_UNIT_FLAG_RELIGION_SHORT" Language="en_US">
       <Text>Religion {1_Name}</Text>

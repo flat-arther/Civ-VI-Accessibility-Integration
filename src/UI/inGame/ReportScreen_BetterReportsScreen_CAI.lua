@@ -655,15 +655,17 @@ local function NumberColumn(key, headerTag, getter)
         LOW_HIGH_ASC, LOW_HIGH_DESC)
 end
 
+local function UnitListItemLabel(record)
+    local unit = ResolveUnitRecord(record)
+    return unit and FormatUnitNameWithLevy(unit, Locale.Lookup(unit:GetName())) or ""
+end
+
 local function CommonColumns()
     return {
         {
             key = "name",
             header = function() return Locale.Lookup("LOC_CAI_REPORTS_SORT_NAME") end,
-            getCell = function(record)
-                local u = ResolveUnitRecord(record)
-                return u and Locale.Lookup(u:GetName()) or ""
-            end,
+            getCell = UnitListItemLabel,
             getTooltip = function(record) return UnitPromotionsTooltip(ResolveUnitRecord(record)) end,
             sortKey = function(record)
                 local u = ResolveUnitRecord(record)
@@ -947,12 +949,6 @@ local function UnitFullTooltip(record)
     return table.concat(parts, "[NEWLINE]")
 end
 
--- List row label is the unit name only; all state lives in the tooltip.
-local function UnitListItemLabel(record)
-    local unit = ResolveUnitRecord(record)
-    return unit and Locale.Lookup(unit:GetName()) or ""
-end
-
 local function ActivateUnitRecordFromReport(record)
     -- The report may be open away from the map; close it first, then select the
     -- unit and look at it.
@@ -1023,10 +1019,7 @@ local function EnsureUnitControls(entry)
     entry.table:SetColumns(GetUnitColumns())
     entry.table:SetRowsProvider(function() return GetFilteredUnitRecords() end)
     entry.table:SetRowKeyGetter(function(record) return UnitRecordFocusKey(record.PlayerID, record.UnitID) end)
-    entry.table:SetRowLabelGetter(function(record)
-        local u = ResolveUnitRecord(record)
-        return u and Locale.Lookup(u:GetName()) or ""
-    end)
+    entry.table:SetRowLabelGetter(UnitListItemLabel)
     entry.table:SetDefaultSort({ column = m_unitSort.column, ascending = m_unitSort.ascending })
     entry.table:On("row_focus_enter", function(_, record, rowIndex)
         if rowIndex and rowIndex > 0 then

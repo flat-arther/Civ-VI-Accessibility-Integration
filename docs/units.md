@@ -2,6 +2,12 @@
 
 [Documentation index](index.md)
 
+## Levied units
+
+Unit selection, Summary and Identity use the native detailed levy wording after the numbered name. Ctrl+U table and list labels use the short countdown. The list tooltip skips the summary name, so the countdown is spoken once. Name sorting uses the plain name. Individual maintenance entries and the Better Report Screen Units tab use the same short format.
+
+`Test-UnitBrowser.lua` checks the live countdown, origin fallback, promotion level, selection and both report labels with a simulated native timer. In game, compare a promoted levy with a permanent unit, advance a turn and check Ctrl+U, selection, map details and both BRS views.
+
 ## Unit action list closure
 
 All action rows, including build improvements and View Abilities, use `RunUnitListAction`. A callback that opens a widget immediately leaves it on top when the list closes. If the list is still on top, `CAISelectionActionDispatched` gives WorldInput its ID. WorldInput retains the original widget and finishes after pushing the new interface. On the next UI update it checks for a live supported mode still awaiting its widget. Otherwise it finishes even if no new interface opened. This does not wait for later game simulation results.

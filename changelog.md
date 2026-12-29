@@ -1,5 +1,13 @@
 ## [Unreleased]
 
+### Added
+
+- Added levy countdowns to the unit list, Better Report Screen Units tab and individual unit maintenance entries. Selecting a levied unit or reading its map details also announces the originating city-state when available.
+
+### Fixed
+
+- Fixed map cursor speech so levied units still announce their promotion level.
+
 ## [2.0.2] - 2026-12-28
 
 ### Fixed

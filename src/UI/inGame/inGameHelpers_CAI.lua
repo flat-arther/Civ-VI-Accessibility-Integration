@@ -1320,6 +1320,27 @@ function GetNumberedUnitName(unit, localizedName)
     return Locale.Lookup("LOC_CAI_UNIT_NUMBER_SUFFIX", localizedName, number)
 end
 
+-- UnitFlagManager owns the native levy calculation, including scenario timers.
+function FormatUnitNameWithLevy(unit, name, detailed)
+    local info = CAI:GetInfo()
+    if unit == nil or name == nil or info == nil or info.GetLevyTurnsRemaining == nil then
+        return name
+    end
+    local turns = info.GetLevyTurnsRemaining(unit)
+    if turns == nil or turns < 0 then return name end
+
+    if detailed then
+        local config = PlayerConfigurations[unit:GetOriginalOwner()]
+        local origin = config and config:GetPlayerName()
+        if origin and origin ~= "" then
+            -- The native text already spells out turns. Avoid speaking the icon twice.
+            local levy = Locale.Lookup("LOC_UNITFLAG_LEVY_ACTIVE", origin, turns)
+            return name .. ", " .. levy:gsub("%[ICON_Turn%] *", "")
+        end
+    end
+    return name .. ", " .. Locale.Lookup("LOC_CAI_UNIT_FLAG_LEVIED_SHORT", turns)
+end
+
 ---Formats a unit display name as owner adjective + localized unit name + optional formation suffix.
 ---Uses a CAI localization pattern so translators can reorder the pieces by language.
 ---@param unit Unit

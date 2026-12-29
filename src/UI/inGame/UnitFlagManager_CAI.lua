@@ -22,13 +22,14 @@ include(GetUnitFlagManagerIncludeName())
 
 local info = CAI:GetInfo() or {}
 CAI.Info = info
+info.GetLevyTurnsRemaining = GetLevyTurnsRemaining
 
 local UNIT_FLAG_INFO_DEFAULT_KEYS = {
     "unitCount",
     "name",
     "queuedMovement",
     "healthPercent",
-    "promotionOrLevy",
+    "promotion",
     "status",
     "religion",
     "archaeology",
@@ -45,12 +46,12 @@ local OWNED_UNIT_PANEL_DETAIL_KEYS = {
     "UpgradeHint",
 }
 
-local function FormatUnitFlagDisplayName(unit, count)
+local function FormatUnitFlagDisplayName(unit, count, detailed)
     if unit == nil then
         return nil
     end
 
-    local name = FormatOwnedUnitDisplayName(unit)
+    local name = FormatUnitNameWithLevy(unit, FormatOwnedUnitDisplayName(unit), detailed)
     if count ~= nil and count > 1 then
         return Locale.Lookup("LOC_CAI_UNIT_FLAG_AGGREGATED_NAME", count, name)
     end
@@ -148,7 +149,7 @@ end
 
 local function GetOwnedUnitFlagDetails(unit, count)
     local results = {
-        FormatUnitFlagDisplayName(unit, count),
+        FormatUnitFlagDisplayName(unit, count, true),
         Locale.Lookup("LOC_CAI_UNIT_FLAG_HEALTH", unit:GetMaxDamage() - unit:GetDamage(), unit:GetMaxDamage()),
         Locale.Lookup("LOC_CAI_UNIT_MOVES", unit:GetMovementMovesRemaining(), unit:GetMaxMoves()),
     }
@@ -187,7 +188,7 @@ local function GetForeignUnitFlagDetails(unit, count)
     if unit:IsEmbarked() then
         CAIText.AppendFragments(results, Locale.Lookup("LOC_CAI_UNIT_EMBARKED"))
     end
-    CAIText.AppendFragments(results, FormatUnitFlagDisplayName(unit, count))
+    CAIText.AppendFragments(results, FormatUnitFlagDisplayName(unit, count, true))
     CAIText.AppendFragments(results, GetUnitFlagPolandInvasion(unit))
     CAIText.AppendFragments(results, GetUnitFlagHealth(unit))
     if not unit:IsEmbarked() and unit:GetFortifyTurns() > 0 then
@@ -205,16 +206,9 @@ local function GetDefaultUnitFlagDetails(unit, count)
     return GetForeignUnitFlagDetails(unit, count)
 end
 
-local function GetUnitFlagPromotionOrLevy(unit)
+local function GetUnitFlagPromotion(unit)
     if unit == nil then
         return nil
-    end
-
-    if GetLevyTurnsRemaining ~= nil then
-        local levyTurnsRemaining = GetLevyTurnsRemaining(unit)
-        if levyTurnsRemaining ~= nil and levyTurnsRemaining >= 0 then
-            return Locale.Lookup("LOC_CAI_UNIT_FLAG_LEVIED_SHORT", levyTurnsRemaining)
-        end
     end
 
     local experience = unit.GetExperience ~= nil and unit:GetExperience() or nil
@@ -487,7 +481,7 @@ local function GetUnitFlagSignature(unit, flag)
     local queuedMovement = GetUnitFlagWaypoint(unit)
     local health = GetUnitFlagHealth(unit)
     local status = GetUnitFlagStatus(unit)
-    local promotionOrLevy = GetUnitFlagPromotionOrLevy(unit)
+    local promotion = GetUnitFlagPromotion(unit)
     local religion = GetUnitFlagReligion(unit, flag)
     local archaeology = GetUnitFlagArchaeology(unit)
     local aircraftCapacity = GetUnitFlagAircraftCapacity(unit, flag)
@@ -501,7 +495,7 @@ local function GetUnitFlagSignature(unit, flag)
     CAIText.AppendFragments(parts, queuedMovement)
     CAIText.AppendFragments(parts, health)
     CAIText.AppendFragments(parts, status)
-    CAIText.AppendFragments(parts, promotionOrLevy)
+    CAIText.AppendFragments(parts, promotion)
     CAIText.AppendFragments(parts, religion)
     CAIText.AppendFragments(parts, archaeology)
     CAIText.AppendFragments(parts, aircraftCapacity)
@@ -570,8 +564,8 @@ info.UnitFlagInfo = {
     status = function(unit)
         return GetUnitFlagStatus(unit)
     end,
-    promotionOrLevy = function(unit, flag)
-        return GetUnitFlagPromotionOrLevy(unit, flag)
+    promotion = function(unit, flag)
+        return GetUnitFlagPromotion(unit, flag)
     end,
     religion = function(unit, flag)
         return GetUnitFlagReligion(unit, flag)
