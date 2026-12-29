@@ -3192,6 +3192,9 @@
     <Replace Tag="LOC_CAI_UNIT_LIST_SORT" Language="de_DE">
       <Text>Einheiten sortieren</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_UNIT_LIST_COLUMN_LEVIED" Language="de_DE">
+      <Text>Ausgehoben</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_UNIT_LIST_COLUMN_NAME" Language="de_DE">
       <Text>Name</Text>
     </Replace>

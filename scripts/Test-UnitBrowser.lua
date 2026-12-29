@@ -8,6 +8,7 @@ Locale.Lookup = function(tag, ...)
         local origin, turns = ...
         return "Levied from " .. origin .. " (" .. turns .. " [ICON_Turn] turns remaining)"
     end
+    if tag == "LOC_CAI_WORLDTRACKER_TURNS_REMAINING" then return (...) .. " turns remaining" end
     return tag
 end
 local assertions = 0
@@ -129,7 +130,7 @@ local function key(value, options)
 end
 local function switchToList() widget("_Switch"):Activate() end
 browser.Open()
-check(widget("_Table"):GetColumnCount() == 15, "all original columns are present")
+check(widget("_Table"):GetColumnCount() == 16, "includes levy column")
 check(row(1).UnitID == b.id and row(2).UnitID == a.id and row(3).UnitID == c.id, "initial distance order")
 check(mgr:GetFocusedWidget() == nameCell(a), "opening focuses the selected unit")
 browser.Open()
@@ -143,7 +144,7 @@ local flagEnv = setmetatable({
     include = function() end,
     CAIModSupport = { IsCivRoyaleScenarioActive = function() end, IsPiratesScenarioActive = function() end },
     GameConfiguration = { GetValue = function() end },
-    GetLevyTurnsRemaining = function(u) return u == a and turns or -1 end,
+    GetLevyTurnsRemaining = function(u) return u == a and turns or u.timer or -1 end,
     FormatOwnedUnitDisplayName = function(u) return u:GetName() end,
 }, { __index = _G })
 assert(loadfile("src/UI/inGame/UnitFlagManager_CAI.lua", "t", flagEnv))()
@@ -151,14 +152,27 @@ function a:GetOriginalOwner() return 2 end
 PlayerConfigurations = { [2] = { GetPlayerName = function() return "Kabul" end } }
 local compact = "Alpha, Levied 12 turns"
 local detailed = "Alpha, Levied from Kabul (12 turns remaining)"
-check(nameCell(a):GetLabel() == compact and nameCell(b):GetLabel() == "Builder", "only active levies marked")
+local grid = widget("_Table")
+local levy = grid.Columns[2]
+check(levy.key == "levied" and nameCell(a):GetLabel() == "Alpha", "levy follows plain name")
+check(levy.getCell(row(2)) == "12 turns remaining" and levy.getCell(row(1)) == "LOC_NO", "levy and permanent cells")
+c.timer = 2
+grid:CycleSort("levied")
+check(row(1).UnitID == c.id and row(2).UnitID == a.id and row(3).UnitID == b.id, "first sort uses fewest turns")
+grid:CycleSort("levied")
+check(row(1).UnitID == a.id and row(2).UnitID == c.id and row(3).UnitID == b.id, "reverse leaves permanent units last")
+c.timer = nil
 check(FormatUnitNameWithLevy(a, a.name, true) == detailed, "native origin and countdown without repeated icon")
 local flags = CAI:GetInfo().UnitFlagInfo
 a.GetExperience = function() return { GetLevel = function() return 2 end } end
 check(flags.name(a) == compact and flags.promotion(a):match(" 2$"), "compact flag retains promotion level")
 a.GetExperience = function() end
 turns = 0
-check(nameCell(a):GetLabel() == "Alpha, Levied 0 turns", "native final turn still active")
+grid:CycleSort("levied")
+grid:CycleSort("levied")
+check(row(1).UnitID == a.id and levy.getCell(row(1)) == "0 turns remaining", "zero stays active before permanent units")
+grid:CycleSort("distance")
+grid:CycleSort("distance")
 turns = 12
 local healthColumn = widget("_Table").Columns[widget("_Table"):GetColumnIndex("health")]
 a.damage = 25
@@ -290,12 +304,15 @@ PlayerConfigurations[2] = nil
 check(selectedName(nil, a) == compact, "missing origin keeps countdown")
 local brsFile = assert(io.open("src/UI/inGame/ReportScreen_BetterReportsScreen_CAI.lua", "rb"))
 local brs = brsFile:read("a"); brsFile:close()
-local listLabel, nameColumn = assert(load(section(brs, "local function UnitListItemLabel", "local function MilitaryColumns")
-    .. "return UnitListItemLabel, CommonColumns()[1]", "@BRS unit names", "t",
+local listLabel, columns = assert(load(section(brs, "local function UnitListItemLabel", "local function MilitaryColumns")
+    .. "return UnitListItemLabel, CommonColumns()", "@BRS unit names", "t",
     setmetatable({ TextColumn = function() end, NumberColumn = function() end }, { __index = _G })))()
 roster[a.owner] = { a }
 local record = { PlayerID = a.owner, UnitID = a.id }
-check(listLabel(record) == compact and nameColumn.getCell(record) == compact, "BRS list and table include levy")
+local nameColumn = columns[1]
+check(listLabel(record) == compact and nameColumn.getCell(record) == "Alpha", "BRS keeps countdown in list only")
+check(columns[2].key == "levied" and columns[2].getCell(record) == "12 turns remaining"
+    and columns[2].sortKey(record) == -12, "BRS shares sortable levy column")
 check(nameColumn.sortKey(record) == "Alpha", "BRS sorts by plain name")
 turns = -1
 local worldFile = assert(io.open("src/UI/inGame/WorldInput_CAI.lua", "rb"))

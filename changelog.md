@@ -2,7 +2,7 @@
 
 ### Added
 
-- Added levy countdowns to the unit list, Better Report Screen Units tab and individual unit maintenance entries. Selecting a levied unit or reading its map details also announces the originating city-state when available.
+- Added a sortable Levied column to Ctrl+U and the Better Report Screen Units tab. List views and individual unit maintenance entries announce the countdown after the name. Selecting a levied unit or reading its map details also announces the originating city-state when available.
 
 ### Fixed
 

@@ -1321,13 +1321,16 @@ function GetNumberedUnitName(unit, localizedName)
 end
 
 -- UnitFlagManager owns the native levy calculation, including scenario timers.
-function FormatUnitNameWithLevy(unit, name, detailed)
+local function UnitLevyTurns(unit)
     local info = CAI:GetInfo()
-    if unit == nil or name == nil or info == nil or info.GetLevyTurnsRemaining == nil then
-        return name
-    end
+    if unit == nil or info == nil or info.GetLevyTurnsRemaining == nil then return nil end
     local turns = info.GetLevyTurnsRemaining(unit)
-    if turns == nil or turns < 0 then return name end
+    return turns and turns >= 0 and turns or nil
+end
+
+function FormatUnitNameWithLevy(unit, name, detailed)
+    local turns = UnitLevyTurns(unit)
+    if name == nil or turns == nil then return name end
 
     if detailed then
         local config = PlayerConfigurations[unit:GetOriginalOwner()]
@@ -1465,6 +1468,27 @@ function ResolveUnitRecord(record)
     local player = Players[lookupPlayerID]
     if player == nil then return nil end
     return player:GetUnits():FindID(record.UnitID)
+end
+
+function MakeUnitLevyColumn()
+    return {
+        key = "levied",
+        header = function() return Locale.Lookup("LOC_CAI_UNIT_LIST_COLUMN_LEVIED") end,
+        getCell = function(record)
+            local unit = ResolveUnitRecord(record)
+            if unit == nil then return "" end
+            local turns = UnitLevyTurns(unit)
+            return turns and Locale.Lookup("LOC_CAI_WORLDTRACKER_TURNS_REMAINING", turns) or Locale.Lookup("LOC_NO")
+        end,
+        -- DataTable starts descending. Negate active timers so the first press
+        -- puts expiring levies first. Nil stays last in either direction.
+        sortKey = function(record)
+            local turns = UnitLevyTurns(ResolveUnitRecord(record))
+            return turns and -turns
+        end,
+        sortDescendingDescription = "LOC_CAI_SORT_FEWEST_FIRST",
+        sortAscendingDescription = "LOC_CAI_SORT_MOST_FIRST",
+    }
 end
 
 -- True when the unit has a multi-turn queued movement destination.

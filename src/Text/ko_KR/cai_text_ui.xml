@@ -3192,6 +3192,9 @@
     <Replace Tag="LOC_CAI_UNIT_LIST_SORT" Language="ko_KR">
       <Text>유닛 정렬</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_UNIT_LIST_COLUMN_LEVIED" Language="ko_KR">
+      <Text>징병</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_UNIT_LIST_COLUMN_NAME" Language="ko_KR">
       <Text>이름</Text>
     </Replace>

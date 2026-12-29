@@ -3145,6 +3145,9 @@
     <Replace Tag="LOC_CAI_UNIT_LIST_SORT" Language="zh_Hans_CN">
       <Text>单位排序方式</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_UNIT_LIST_COLUMN_LEVIED" Language="zh_Hans_CN">
+      <Text>已征用</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_UNIT_LIST_COLUMN_NAME" Language="zh_Hans_CN">
       <Text>名称</Text>
     </Replace>

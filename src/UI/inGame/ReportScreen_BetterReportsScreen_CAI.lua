@@ -660,20 +660,23 @@ local function UnitListItemLabel(record)
     return unit and FormatUnitNameWithLevy(unit, Locale.Lookup(unit:GetName())) or ""
 end
 
+local function UnitTableName(record)
+    local unit = ResolveUnitRecord(record)
+    return unit and Locale.Lookup(unit:GetName()) or ""
+end
+
 local function CommonColumns()
     return {
         {
             key = "name",
             header = function() return Locale.Lookup("LOC_CAI_REPORTS_SORT_NAME") end,
-            getCell = UnitListItemLabel,
+            getCell = UnitTableName,
             getTooltip = function(record) return UnitPromotionsTooltip(ResolveUnitRecord(record)) end,
-            sortKey = function(record)
-                local u = ResolveUnitRecord(record)
-                return u and Locale.Lookup(u:GetName()) or ""
-            end,
+            sortKey = UnitTableName,
             sortAscendingDescription = "LOC_CAI_SORT_A_TO_Z",
             sortDescendingDescription = "LOC_CAI_SORT_Z_TO_A",
         },
+        MakeUnitLevyColumn(),
         TextColumn("status", "LOC_CAI_UNIT_LIST_COLUMN_ACTIVITY", UnitStatusText, UnitStatusText),
         {
             key = "moves",
@@ -1019,7 +1022,7 @@ local function EnsureUnitControls(entry)
     entry.table:SetColumns(GetUnitColumns())
     entry.table:SetRowsProvider(function() return GetFilteredUnitRecords() end)
     entry.table:SetRowKeyGetter(function(record) return UnitRecordFocusKey(record.PlayerID, record.UnitID) end)
-    entry.table:SetRowLabelGetter(UnitListItemLabel)
+    entry.table:SetRowLabelGetter(UnitTableName)
     entry.table:SetDefaultSort({ column = m_unitSort.column, ascending = m_unitSort.ascending })
     entry.table:On("row_focus_enter", function(_, record, rowIndex)
         if rowIndex and rowIndex > 0 then

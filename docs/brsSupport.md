@@ -187,12 +187,12 @@ checkboxes and re-run the view.
   reusing CAI's Ctrl+U unit-list machinery (`CAIUnitList` record/resolve/sort/activate),
   with a dual **table / list** view (persisted view-mode + switch button). NOT BRS's
   separate per-class tables — one table whose columns adapt to the active filter.
-  - The Name cell, table row label and list label include the live levy countdown after the name. The Name sort key excludes it.
+  - The sortable Levied column follows Name in every filter. It shows turns remaining or No. Permanent units sort last in both directions. List labels include the countdown after the name.
   - Filter `Dropdown` by class, using BRS's class groups: All, Military (land/naval/air/
     support), Civilian, Religious, Great People, Spy, Trader.
   - Table view: one `DataTable`, one row per unit, columns driven by the filter:
     - Common columns (always shown): Type (cell icon/name, tooltip = unit name +
-      description + promotions + abilities/effects), Name, Status/activity, Moves
+      description + promotions + abilities/effects), Name, Levied, Status/activity, Moves
       (current/max), Nearest City (name when close), Maintenance (gold after discount; GS
       resource-maintenance indicator).
     - Class-specific columns, shown when that class is filtered: Military → Level,
