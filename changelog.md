@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+### Added
+
+- Added Spanish audio descriptions to opening, tutorial, victory and defeat cinematics when the spoken language is Spanish. On the Mac, only the Black Death and War Machine victories have them for now.
+
 ## [2.0.2] - 2026-12-28
 
 ### Fixed

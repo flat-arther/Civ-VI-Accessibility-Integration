@@ -2,21 +2,21 @@
 
 [Documentation index](index.md)
 
-Draft for es_ES, written on 2026-12-29. All 15 movies have a synthetic voice and stereo listening mixes, outside the repository. The mod does not use any of it yet. See [cinematics](cinematics.md) for the audio pipeline.
+Script for es_ES, written on 2026-12-29. The mod plays it with a synthetic voice in all 15 movies when the spoken language is Spanish. See [cinematics](cinematics.md#spanish-descriptions) for the audio files and how to rebuild them.
 
 ## How it was made
 
 - The source is the shipped English description. Subtracting the installed original English voice tracks from the mod's versions isolated the describer, and local Whisper large-v3 transcribed it. The Black Death and War Machine movies were transcribed from their full soundtrack.
 - Lines are adapted, not literal, so that they fit. Each one has a start time and the latest time by which it must end, measured from the start of the movie.
 - The windows avoid the speech measured in the Spanish voice tracks, whose pauses differ from the English ones. Several starts therefore differ from the English description.
-- Battle shouts in the base intro after 1:00 and in the Rise and Fall intro at about 1:20 were not counted as speech. The mix will have to lower them under the description, as the English base intro does.
+- Battle shouts in the base intro after 1:00 and in the Rise and Fall intro at about 1:20 were not counted as speech. The mix lowers them under the description, as the English base intro does.
 - The voice is “David Martin 2” from the ElevenLabs library (`y6WtESLj18d0diFRruBs`), model `eleven_v4`, chosen by the user. All 128 lines fit their windows. Six were sped up, by 4 percent at most.
 - Read “VI” as “seis” and “Saturno V” as “Saturno cinco”.
 
 ## To review
 
 - The opening words of the diplomatic victory are unclear in the English audio. Whisper heard “Ham's Reach”; “Hands reach” is the likely reading, translated as “Manos tendidas”.
-- The user has yet to listen to the full set of mixes.
+- The user approved the stereo mixes. Playback in the game is pending.
 - The pictures have not been watched. Starts moved away from the English timing, mainly in the victory and defeat movies, need checking against the video.
 
 ## Script

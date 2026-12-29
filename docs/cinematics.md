@@ -97,6 +97,26 @@ Verified all gain floors/unchanged phrase masks, four cached/full M&E entries ag
 
 Staging: Downloads/CivVI-cinematic-duck18/remaining and /gs; movie build/verification reports: obj/cinematic-audio-investigation/consistent18/movies. Listening check: restart and listen for the new effects balance across the existing cinematic checklist. Narration/description volume and language selection behavior are unchanged.
 
+## Spanish descriptions
+
+Added on 2026-12-29 from the [Spanish script](cinematic-descriptions-es.md). In-game playback is pending.
+
+- `scripts/cinematic-audio/es_ES/` holds the description of each movie as a mono recording at its final level and timing.
+- `scripts/Build-LocalizedCinematicAudio.py --game-root <folder>` builds the 13 Wwise movies. It reads the game's own voice, music and bank files, mixes and ducks, and encodes Wwise IMA ADPCM itself. Lengths and WEM headers are those of the originals. The description goes to the center channel in 5.1 and to every channel otherwise. Voices are ducked only in the base intro after 1:00 and in the Rise and Fall intro from 1:18 to 1:21.6.
+- `scripts/Build-LocalizedCinematicMovies.py --game-root <folder>` builds the two Bink movies. It encodes Bink DCT audio, keeps every packet's sample count, stays within the largest compressed audio size per block in the game's own two movies, and copies the video packets unchanged.
+- `EndGameMenu_CAI.lua` picks the Bink copy by the locale of the spoken language.
+
+The music and effects WEMs are shared by all languages and carry the English ducking. A Spanish speech bank therefore has its own music sounds, with new object and media ids and the language flag, and its copy of the events plays those. The game defines each cinematic event identically in the speech bank and in the MusicSFX bank, and an [unofficial reference](https://cru121.github.io/civ6-gamecore-reference/wwise-banks-in-mods.html) reports from a game test that the object loaded first wins. The game lists the MusicSFX bank first for the intros and end movies, so the builder removes the actions and events from the mod's shared MusicSFX banks. The definition in the speech bank is then the only one. Languages without a described bank keep the game's own speech bank, whose events play the shared music as before, with the English dips.
+
+Run `Build-CinematicAudio.py` or `Build-Exp2DescribedIntro.py` first if both sets are rebuilt: they write complete MusicSFX banks, and the localized builder removes the events again.
+
+Game checks, after a restart:
+
+- [ ] Spanish voices: descriptions, dips and synchronization in the three intros, both tutorials and the victory and defeat movies.
+- [ ] Spanish voices: Black Death and War Machine play, skip and replay correctly.
+- [ ] English voices: one intro and one end movie still have voice, description, music and effects.
+- [ ] Another spoken language: one intro still has voice, music and effects.
+
 ## Base intro additional background voices (2026-12-07)
 
 User reports another vocal section around 2:05. Added description-triggered 18 dB original-vocal ducking from 123-149 s, retaining the first 68-94 s region, description volume and effects mix. Full-frame comparison confirms only the added source-vocal attenuation changes, with max normalized error 1.3e-7 and exact unchanged-region samples. Original format/frame count, cached/full decoded opening and installed speech hashes pass; other 40 cinematic files are unchanged. Python compiles and static repository checks pass (389 VFS). No Lua changed.

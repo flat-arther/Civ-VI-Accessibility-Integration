@@ -8,7 +8,15 @@ A player using Spanish voices heard the cinematic volume dip without any descrip
 
 A script checked every line against the speech measured in the Spanish tracks: no overlaps. The timing has not been checked against the video. No audio, Lua or manifest changed.
 
-Listening to the base intro showed that some shortened lines were unclear, so 17 lines were reworded. Generated all 15 movies with the voice the user chose and mixed them with the original Spanish voice, music and effects tracks, ducked 18 dB under each phrase. Local Whisper transcripts match the script apart from spelling variants and text it adds in silence. The mixes are local listening tests; the user has not reviewed them.
+Listening to the base intro showed that some shortened lines were unclear, so 17 lines were reworded. Generated all 15 movies with the voice the user chose and mixed them with the original Spanish voice, music and effects tracks, ducked 18 dB under each phrase. Local Whisper transcripts match the script apart from spelling variants and text it adds in silence. The user listened to the mixes and approved them.
+
+### Spanish cinematic audio in the mod
+
+Added the approved descriptions to all 15 cinematics for Spanish voices. The 13 Wwise movies have a described voice track and their own copy of the music and effects, ducked with the Spanish timing, both in the `Spanish(Spain)` folder. The shared MusicSFX banks lost their duplicate cinematic events so that the spoken language's bank decides which music plays; see [cinematics](cinematics.md#spanish-descriptions). The two Bink movies have `_es_ES` copies, and the end-game wrapper selects them by spoken language. New builders encode IMA ADPCM and Bink audio themselves, without Wwise or RAD Video Tools.
+
+The Mac package omits the Spanish Wwise audio, because the Mac game cannot read it, and its modinfo entries.
+
+Checks: the 13 decoded pairs correlate with the approved mixes at 0.995 or better, and the movies at 0.995 and 0.997. Encoding noise is 35 dB or more below the signal for Wwise media. Cached openings match their streams. Every event removed from a shared bank is present and identical in the described English bank and in all the game's language banks. Compressed video is unchanged. `Verify-Repository.ps1 -WithoutVanillaRiverFixture` passed, including 35 movie-selection assertions. Nothing has been heard in the game yet, in Spanish or in English with the changed shared banks.
 
 ## 2026-12-28
 

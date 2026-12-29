@@ -22,6 +22,7 @@ local function create(language)
             return {
                 { AudioLanguage = 12, Locale = "en_US" },
                 { AudioLanguage = 7, Locale = "de_DE" },
+                { AudioLanguage = "Spanish(Spain)", Locale = "es_ES" },
             }
         end },
         WrapFunc = function(orig, fn) return function(...) return fn(orig, ...) end end,
@@ -46,6 +47,10 @@ for _, movie in ipairs({ "BlackDeath", "WarMachine" }) do
         env.View(data)
         check(captured() == data, "Other/unknown languages retain original data/movie")
     end
+    options.language = "Spanish(Spain)"
+    env.View(data)
+    check(captured().RibbonStyle.Movie == "CAI_" .. movie .. "_es_ES.bk2", "Select described Spanish movie")
+    check(style.Movie == "XP2Victory_" .. movie .. ".bk2", "Original filename intact after Spanish view")
     options.language = 12
     env.View(data)
     check(captured().RibbonStyle.Movie == "CAI_" .. movie .. "_en_US.bk2", "Read language live on next view")

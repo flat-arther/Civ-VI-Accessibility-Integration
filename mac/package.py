@@ -8,7 +8,9 @@ one folder of the same name with:
     CivVi-Accessibility-Integration/   the mod: the tracked files of src/
                                        without ideHelpers.lua and todo.md, as
                                        the Windows package has it, but with
-                                       mac/audio as Platforms/Windows/audio
+                                       mac/audio as Platforms/Windows/audio, and
+                                       without modinfo entries for audio that
+                                       mac/audio does not have
     libcai.dylib, steam_launch         the signed, notarized native layer
                                        from mac/bin
     steam_launch.sh                    the launch wrapper
@@ -63,6 +65,19 @@ def check_binaries():
     if built != native:
         fail("mac/bin was built from mac/native tree " + built + ", but this commit's mac/native is "
              + native + "; run mac/dev/sign-binaries.sh on a Mac and commit mac/bin")
+
+
+def mac_modinfo(audio):
+    # Some described audio exists only for Windows, such as the Spanish set.
+    # The Mac game must not be told about files the package does not have.
+    present = {("Platforms/Windows/Audio/" + p[len("mac/audio/"):]).lower() for p in audio}
+    lines = (ROOT / "src/CivViAccess.modinfo").read_bytes().splitlines(keepends=True)
+
+    def packaged(line):
+        m = re.search(rb"<File>(Platforms/Windows/Audio/[^<]+)</File>", line, re.I)
+        return not m or m.group(1).decode().lower() in present
+
+    return b"".join(line for line in lines if packaged(line))
 
 
 def check_supported_build():
@@ -120,7 +135,7 @@ def main():
     zip_path = out_dir / (name + ".zip")
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
         for arcname, path in sorted(entries):
-            data = (ROOT / path).read_bytes()
+            data = mac_modinfo(audio) if path == "src/CivViAccess.modinfo" else (ROOT / path).read_bytes()
             if path.endswith(".sh") and b"\r\n" in data:
                 fail(path + " has CRLF line endings; .gitattributes must keep shell scripts LF")
             info = zipfile.ZipInfo(name + "/" + arcname, date_time=(2020, 1, 1, 0, 0, 0))
