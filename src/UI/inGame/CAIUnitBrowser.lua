@@ -339,7 +339,6 @@ function CAIUnitBrowser.Create(dependencies)
                 sortAscendingDescription = "LOC_CAI_SORT_A_TO_Z",
                 sortDescendingDescription = "LOC_CAI_SORT_Z_TO_A",
             },
-            MakeUnitLevyColumn(),
             {
                 key = "distance",
                 header = function() return Locale.Lookup("LOC_CAI_REPORTS_DISTANCE") end,
@@ -490,6 +489,7 @@ function CAIUnitBrowser.Create(dependencies)
                 sortAscendingDescription = "LOC_CAI_SORT_FEWEST_FIRST",
                 sortDescendingDescription = "LOC_CAI_SORT_MOST_FIRST",
             },
+            MakeUnitLevyColumn(),
         }
         return columns
     end

@@ -676,7 +676,6 @@ local function CommonColumns()
             sortAscendingDescription = "LOC_CAI_SORT_A_TO_Z",
             sortDescendingDescription = "LOC_CAI_SORT_Z_TO_A",
         },
-        MakeUnitLevyColumn(),
         TextColumn("status", "LOC_CAI_UNIT_LIST_COLUMN_ACTIVITY", UnitStatusText, UnitStatusText),
         {
             key = "moves",
@@ -866,6 +865,7 @@ local function ColumnsForFilter(filterKey)
     for _, c in ipairs(cols) do
         if not seen[c.key] then seen[c.key] = true; unique[#unique + 1] = c end
     end
+    unique[#unique + 1] = MakeUnitLevyColumn()
     return unique
 end
 

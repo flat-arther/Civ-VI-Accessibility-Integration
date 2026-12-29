@@ -153,8 +153,8 @@ PlayerConfigurations = { [2] = { GetPlayerName = function() return "Kabul" end }
 local compact = "Alpha, Levied 12 turns"
 local detailed = "Alpha, Levied from Kabul (12 turns remaining)"
 local grid = widget("_Table")
-local levy = grid.Columns[2]
-check(levy.key == "levied" and nameCell(a):GetLabel() == "Alpha", "levy follows plain name")
+local levy = grid.Columns[grid:GetColumnCount()]
+check(levy.key == "levied" and nameCell(a):GetLabel() == "Alpha", "levy is last and name stays plain")
 check(levy.getCell(row(2)) == "12 turns remaining" and levy.getCell(row(1)) == "LOC_NO", "levy and permanent cells")
 c.timer = 2
 grid:CycleSort("levied")
@@ -304,15 +304,23 @@ PlayerConfigurations[2] = nil
 check(selectedName(nil, a) == compact, "missing origin keeps countdown")
 local brsFile = assert(io.open("src/UI/inGame/ReportScreen_BetterReportsScreen_CAI.lua", "rb"))
 local brs = brsFile:read("a"); brsFile:close()
-local listLabel, columns = assert(load(section(brs, "local function UnitListItemLabel", "local function MilitaryColumns")
-    .. "return UnitListItemLabel, CommonColumns()", "@BRS unit names", "t",
-    setmetatable({ TextColumn = function() end, NumberColumn = function() end }, { __index = _G })))()
+local function stubColumn(key) return { key = key } end
+local listLabel, columnsForFilter = assert(load(section(brs, "local function IsMilitaryFilter", "-- Compute the nearest")
+    .. section(brs, "local function UnitListItemLabel", "local function GetUnitColumns")
+    .. "return UnitListItemLabel, ColumnsForFilter", "@BRS unit names", "t",
+    setmetatable({ TextColumn = stubColumn, NumberColumn = stubColumn }, { __index = _G })))()
+for _, filter in ipairs({ "all", "military", "naval", "air", "support", "civilian", "great_person", "religious", "spy", "trader" }) do
+    local filtered = columnsForFilter(filter)
+    check(filtered[#filtered].key == "levied", "levy is last in BRS " .. filter)
+end
+local columns = columnsForFilter("all")
+local brsLevy = columns[#columns]
 roster[a.owner] = { a }
 local record = { PlayerID = a.owner, UnitID = a.id }
 local nameColumn = columns[1]
 check(listLabel(record) == compact and nameColumn.getCell(record) == "Alpha", "BRS keeps countdown in list only")
-check(columns[2].key == "levied" and columns[2].getCell(record) == "12 turns remaining"
-    and columns[2].sortKey(record) == -12, "BRS shares sortable levy column")
+check(brsLevy.getCell(record) == "12 turns remaining"
+    and brsLevy.sortKey(record) == -12, "BRS shares sortable levy column")
 check(nameColumn.sortKey(record) == "Alpha", "BRS sorts by plain name")
 turns = -1
 local worldFile = assert(io.open("src/UI/inGame/WorldInput_CAI.lua", "rb"))
