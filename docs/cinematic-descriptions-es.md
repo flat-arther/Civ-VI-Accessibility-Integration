@@ -44,7 +44,7 @@ Times are minutes and seconds: start, then latest end.
 - 1:29.60 a 1:35.50: La nieve se disipa: un acantilado y, enfrente, los acantilados blancos de Dover.
 - 1:35.60 a 1:39.50: Con gorra y gafas, el hombre va tumbado en el Wright Flyer.
 - 1:39.70 a 1:44.70: El avión traquetea por un raíl. A su lado corre un hombre con bombín.
-- 1:44.90 a 1:47.00: Cae por el borde.
+- 1:44.90 a 1:47.30: El avión cae por el acantilado.
 - 1:47.40 a 1:52.90: En su lugar, un Spitfire ruge hacia un cielo de bombarderos y fuego antiaéreo.
 - 1:53.10 a 1:58.90: En la cabina, con casco de cuero, el hombre persigue y ametralla un bombardero alemán.
 - 1:59.10 a 2:02.80: Las balas rompen su cabina y el bombardero explota.

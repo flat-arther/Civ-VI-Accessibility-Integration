@@ -8,7 +8,7 @@ A player using Spanish voices heard the cinematic volume dip without any descrip
 
 A script checked every line against the speech measured in the Spanish tracks: no overlaps. The timing has not been checked against the video. No audio, Lua or manifest changed.
 
-Listening to the base intro showed that some shortened lines were unclear, so 16 lines were reworded. Generated all 15 movies with the voice the user chose and mixed them with the original Spanish voice, music and effects tracks, ducked 18 dB under each phrase. Local Whisper transcripts match the script apart from spelling variants and text it adds in silence. The mixes are local listening tests; the user has not reviewed them.
+Listening to the base intro showed that some shortened lines were unclear, so 17 lines were reworded. Generated all 15 movies with the voice the user chose and mixed them with the original Spanish voice, music and effects tracks, ducked 18 dB under each phrase. Local Whisper transcripts match the script apart from spelling variants and text it adds in silence. The mixes are local listening tests; the user has not reviewed them.
 
 ## 2026-12-28
 
