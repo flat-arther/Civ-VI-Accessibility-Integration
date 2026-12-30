@@ -1,10 +1,48 @@
 -- Shared contracts retained by the final audit; optional pre-change source directory.
 local H = dofile('scripts/test-support/WidgetHarness.lua')
 local mgr = H.CreateManager()
-dofile('src/UI/shared/CAISetupParameters.lua')
-dofile('src/UI/inGame/CAIGameState.lua')
 local checks = 0
 local function check(value, message) checks = checks + 1; assert(value, message) end
+-- Diplomacy keeps unavailable submenus readable in the actions list.
+do
+    local list = mgr:CreateWidget('actions', 'List', {})
+    local first = mgr:CreateWidget('first', 'Button', {})
+    local disabled = true
+    local sub = mgr:CreateWidget('casus', 'SubMenu', {
+        DisabledPredicate = function() return disabled end,
+    })
+    local war = mgr:CreateWidget('war', 'Button', {})
+    local last = mgr:CreateWidget('last', 'Button', {})
+    sub:AddChild(war)
+    list:AddChild(first)
+    list:AddChild(sub)
+    list:AddChild(last)
+    mgr:Push(list, 100)
+    local function down(key)
+        mgr:HandleInput(H.Key(key, { Message = KeyEvents.KeyDown }))
+    end
+    for _, key in ipairs({Keys.VK_UP, Keys.VK_DOWN, Keys.VK_HOME, Keys.VK_END, Keys.VK_PRIOR, Keys.VK_NEXT}) do
+        mgr:SetFocus(first)
+        down(Keys.VK_DOWN)
+        check(mgr:GetFocusedWidget() == sub, 'disabled submenu remains reachable')
+        down(key)
+        local backward = key == Keys.VK_UP or key == Keys.VK_HOME or key == Keys.VK_PRIOR
+        check(mgr:GetFocusedWidget() == (backward and first or last), key .. ' leaves disabled submenu')
+    end
+    mgr:SetFocus(sub)
+    down(Keys.VK_RIGHT)
+    down(Keys.VK_RETURN)
+    mgr:HandleInput(H.Key(Keys.VK_RETURN))
+    check(not sub.IsExpanded and mgr:GetFocusedWidget() == sub, 'disabled submenu blocks entry')
+    disabled = false
+    down(Keys.VK_RIGHT)
+    check(mgr:GetFocusedWidget() == war, 'enabled submenu opens')
+    down(Keys.VK_LEFT)
+    check(mgr:GetFocusedWidget() == sub, 'Left returns to submenu')
+    mgr:RemoveFromStack(list.Id)
+end
+dofile('src/UI/shared/CAISetupParameters.lua')
+dofile('src/UI/inGame/CAIGameState.lua')
 Locale.Lookup = function(value) return 'localized:' .. value end
 Locale.ToNumber = function(value, pattern) return pattern .. ':' .. value end
 local P = CAISetupParameters

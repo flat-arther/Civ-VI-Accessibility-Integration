@@ -1,5 +1,11 @@
 # Development log
 
+## 2026-12-30
+
+### Diplomacy submenu navigation
+
+Disabled submenus now pass Up, Down, Home, End, Page Up and Page Down to the parent list. Enter and Right still respect native availability. The widget test reproduced the stuck Up key before the fix and passed afterward. Full repository verification passed. Verified the deployed script matches the source. In-game confirmation on Casus Belli is pending.
+
 ## 2026-12-29
 
 ### River bends on B

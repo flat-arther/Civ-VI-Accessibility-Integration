@@ -52,17 +52,17 @@ function SubMenuWidget.Create(mgr, id, props)
                 return true
             end
         },
-        { Key = Keys.VK_UP,    MSG = KeyEvents.KeyDown, Description = "LOC_CAI_KB_MOVE_UP",       Action = function(self) return
+        { Key = Keys.VK_UP,    MSG = KeyEvents.KeyDown, BubbleWhenDisabled = true, Description = "LOC_CAI_KB_MOVE_UP",       Action = function(self) return
             self.IsExpanded and self:NavigatePrev() or false end },
-        { Key = Keys.VK_DOWN,  MSG = KeyEvents.KeyDown, Description = "LOC_CAI_KB_MOVE_DOWN",     Action = function(self) return
+        { Key = Keys.VK_DOWN,  MSG = KeyEvents.KeyDown, BubbleWhenDisabled = true, Description = "LOC_CAI_KB_MOVE_DOWN",     Action = function(self) return
             self.IsExpanded and self:NavigateNext() or false end },
-        { Key = Keys.VK_HOME,  MSG = KeyEvents.KeyDown, Description = "LOC_CAI_KB_MOVE_TO_FIRST", Action = function(self) return
+        { Key = Keys.VK_HOME,  MSG = KeyEvents.KeyDown, BubbleWhenDisabled = true, Description = "LOC_CAI_KB_MOVE_TO_FIRST", Action = function(self) return
             self.IsExpanded and self:NavigateToFirst() or false end },
-        { Key = Keys.VK_END,   MSG = KeyEvents.KeyDown, Description = "LOC_CAI_KB_MOVE_TO_LAST",  Action = function(self) return
+        { Key = Keys.VK_END,   MSG = KeyEvents.KeyDown, BubbleWhenDisabled = true, Description = "LOC_CAI_KB_MOVE_TO_LAST",  Action = function(self) return
             self.IsExpanded and self:NavigateToLast() or false end },
-        { Key = Keys.VK_PRIOR, MSG = KeyEvents.KeyDown, Description = "LOC_CAI_KB_PAGE_UP",       Action = function(self) return
+        { Key = Keys.VK_PRIOR, MSG = KeyEvents.KeyDown, BubbleWhenDisabled = true, Description = "LOC_CAI_KB_PAGE_UP",       Action = function(self) return
             self.IsExpanded and self:NavigatePage(-1) or false end },
-        { Key = Keys.VK_NEXT,  MSG = KeyEvents.KeyDown, Description = "LOC_CAI_KB_PAGE_DOWN",     Action = function(self) return
+        { Key = Keys.VK_NEXT,  MSG = KeyEvents.KeyDown, BubbleWhenDisabled = true, Description = "LOC_CAI_KB_PAGE_DOWN",     Action = function(self) return
             self.IsExpanded and self:NavigatePage(1) or false end },
     })
 

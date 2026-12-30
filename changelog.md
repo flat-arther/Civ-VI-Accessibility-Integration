@@ -6,6 +6,7 @@
 
 ### Fixed
 
+- Fixed keyboard focus getting stuck on unavailable submenus such as Casus Belli in diplomacy.
 - Fixed B repeating the same river direction twice. When one cursor step follows the river either way, B now says "upstream and downstream both South-East" or the corresponding direction.
 - Fixed map cursor speech so levied units still announce their promotion level.
 
