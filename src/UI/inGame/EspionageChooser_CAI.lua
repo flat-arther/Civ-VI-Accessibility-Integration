@@ -885,13 +885,16 @@ ContextPtr:SetShutdown(OnShutdown)
 -- Input Handling
 -- ============================================================================
 
+-- Vanilla has no global handler here. It registers one that its local slide
+-- animator owns, which handles only Escape. The panel handles that itself.
 OnInputHandler = WrapFunc(OnInputHandler, function(orig, input)
     if mgr and mgr:GetWidgetById(PANEL_ID) then
         if mgr:HandleInput(input) then
             return true
         end
     end
-    return orig(input)
+    if orig then return orig(input) end
+    return false
 end)
 ContextPtr:SetInputHandler(OnInputHandler, true)
 

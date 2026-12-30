@@ -18,6 +18,10 @@ Converted the Spanish set for the Mac with the new `scripts/Convert-MacCinematic
 
 Checks: the 13 decoded pairs correlate with the approved mixes at 0.995 or better, and the movies at 0.995 and 0.997. Encoding noise is 35 dB or more below the signal for Wwise media. Cached openings match their streams. Every event removed from a shared bank is present and identical in the described English bank and in all the game's language banks. Compressed video is unchanged. The full `Verify-Repository.ps1` passed after merging `beta`, including the vanilla river fixture and 35 movie-selection assertions. The user then heard the Spanish descriptions in the Windows game and reported that they sound very good, without naming the cinematics. English voices, tried afterwards with the changed shared banks, sound perfect too. Other spoken languages and the Mac have not been heard yet.
 
+### Show handler of the historic moments screen
+
+The macOS log showed an error from the last line of `HistoricMoments_CAI.lua` at every game load. It registered `OnShow`, which neither this file nor vanilla `HistoricMoments.lua` in either expansion defines. The line is gone. The panel opens through the `DisplayTimeline` wrapper and never depended on it. The change has not been tried in the game yet.
+
 ### Levied unit announcements
 
 Shared the native unit flag timer with selection, Ctrl+U, maintenance rows and both Better Report Screen Units views. Detailed speech includes the original owner when available. Compact flags retain promotion levels. The shared Levied column appears last in Ctrl+U and every BRS unit filter. It sorts by remaining turns with permanent units last. Table names stay plain and list labels retain the countdown.
@@ -25,6 +29,12 @@ Shared the native unit flag timer with selection, Ctrl+U, maintenance rows and b
 Full repository verification passed including the vanilla river fixture and 76 unit browser assertions. The tests simulate the native timer. In-game speech remains unverified.
 
 ## 2026-12-28
+
+### Keys in the espionage chooser
+
+The macOS log showed "function expected instead of nil" from `EspionageChooser_CAI.lua` at every key that the UI manager left unhandled. The file wrapped `OnInputHandler`, but vanilla `EspionageChooser.lua` and its expansion versions define no such global: they register the handler of their local slide animator. The wrapper now returns false when there is nothing to call, so the key goes on to the game. The other screens that wrap `OnInputHandler` have one in vanilla.
+
+`Test-EspionageInput.lua` failed before the fix and passes after it. The change has not been tried in the game yet.
 
 ### Patch 2.0.2 verification
 

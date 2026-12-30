@@ -235,4 +235,3 @@ local function HandleInput(input)
     return false
 end
 ContextPtr:SetInputHandler(HandleInput, true)
-ContextPtr:SetShowHandler(OnShow)
