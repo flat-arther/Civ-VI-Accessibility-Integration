@@ -44,6 +44,7 @@ UIWidget.__index = UIWidget
 ---@field Description? string
 ---@field Common? boolean
 ---@field Global? boolean -- honored even while the mod is suspended (mod-toggle only)
+---@field Activation? boolean -- invokes an action or changes a value
 ---@field BubbleWhenDisabled? boolean
 local baseInputBinding = { IsShift = false, IsControl = false, IsAlt = false, IsCommand = false, MSG = KeyEvents.KeyUp }
 
@@ -461,6 +462,7 @@ end
 
 ---@param event string
 function UIWidget:Emit(event, ...)
+    if event == "activate" and self:IsDisabled() then return end
     if TYPE_TO_FIND_CLEAR_EVENTS[event]
         and self.Manager
         and self.Manager:GetSearchBuffer() ~= "" then
@@ -516,7 +518,7 @@ function UIWidget:OnHandleInput(input, globalOnly)
             and (not globalOnly or b.Global) then
             if b.Action ~= nil then
                 if CAI then CAI.Silence() end
-                if not b.Common and self:IsDisabled() then
+                if (b.Activation or b.BubbleWhenDisabled) and self:IsDisabled() then
                     if b.BubbleWhenDisabled then return false end
                     return true
                 end

@@ -24,7 +24,6 @@ end
 
 ---@return boolean
 function MenuItemWidget:Activate()
-    if self:IsDisabled() then return true end
     self:Emit("activate")
     return true
 end

@@ -44,6 +44,8 @@ function CheckboxWidget:SetChecked(b, silent) self:SetValue(b and true or false,
 ---@return boolean
 function CheckboxWidget:IsChecked() return self._value and true or false end
 
-function CheckboxWidget:Toggle() self:SetValue(not self._value) end
+function CheckboxWidget:Toggle()
+    if not self:IsDisabled() then self:SetValue(not self._value) end
+end
 
 CAIWidgetRegistry.Register("Checkbox", CheckboxWidget.Create)

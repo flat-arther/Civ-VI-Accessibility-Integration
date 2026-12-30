@@ -270,6 +270,7 @@ function EditBoxWidget:BeginEdit(silent)
 end
 
 function EditBoxWidget:Commit()
+    if self:IsDisabled() then return end
     local text = self._buffer or ""
     if self._commitValidator then
         local err = self._commitValidator(text)
@@ -317,7 +318,7 @@ end
 ---@return boolean
 function EditBoxWidget:OnCharInput(char, silent)
     if not self._active then return false end
-    if self._readOnly then return true end
+    if self._readOnly or self:IsDisabled() then return true end
     if not CharAllowed(self._editMode, char) then return true end
     if not E.InsertText(self, char) then return true end
     if not silent then
@@ -361,6 +362,7 @@ function EditBoxWidget._BuildBindings()
     local bindings = {
         {
             Key = Keys.VK_RETURN,
+            Activation = true,
             Description = "LOC_CAI_KB_EDIT_ENTER",
             Action = function(self)
                 if not self._active then
@@ -387,6 +389,7 @@ function EditBoxWidget._BuildBindings()
         -- Char deletion
         {
             Key = Keys.VK_BACK,
+            Activation = true,
             MSG = kd,
             Description = "LOC_CAI_KB_DELETE_BACK",
             Action = function(self)
@@ -406,6 +409,7 @@ function EditBoxWidget._BuildBindings()
         },
         {
             Key = Keys.VK_BACK,
+            Activation = true,
             MSG = kd,
             IsControl = wordCtrl,
             IsAlt = wordAlt,
@@ -427,6 +431,7 @@ function EditBoxWidget._BuildBindings()
         },
         {
             Key = Keys.VK_DELETE,
+            Activation = true,
             MSG = kd,
             Description = "LOC_CAI_KB_DELETE_FORWARD",
             Action = function(self)
@@ -446,6 +451,7 @@ function EditBoxWidget._BuildBindings()
         },
         {
             Key = Keys.VK_DELETE,
+            Activation = true,
             MSG = kd,
             IsControl = wordCtrl,
             IsAlt = wordAlt,
@@ -729,6 +735,7 @@ function EditBoxWidget._BuildBindings()
         },
         {
             Key = Keys.V,
+            Activation = true,
             MSG = kd,
             IsControl = clipCtrl,
             IsCommand = clipCommand,

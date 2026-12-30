@@ -33,6 +33,7 @@ function DialogWidget.Create(mgr, id, props)
         { Key = Keys.VK_END,  MSG = KeyEvents.KeyDown, Description = "LOC_CAI_KB_LAST_CONTROL",     Action = function(self) return self:NavigateToLast() end },
         {
             Key = Keys.VK_RETURN,
+            Activation = true,
             Description = "LOC_CAI_KB_DEFAULT_ACTION",
             Action = function(self)
                 local target = self._defaultActionChild

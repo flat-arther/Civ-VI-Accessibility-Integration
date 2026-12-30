@@ -34,12 +34,12 @@ function SliderWidget.Create(mgr, id, props)
     w:SetValueGetter(function(self) return tostring(self._value) end)
 
     w:AddInputBindings({
-        { Key = Keys.VK_LEFT,  MSG = KeyEvents.KeyDown, Description = "LOC_CAI_KB_DECREASE",      Action = function(self) self:Decrement(); return true end },
-        { Key = Keys.VK_RIGHT, MSG = KeyEvents.KeyDown, Description = "LOC_CAI_KB_INCREASE",      Action = function(self) self:Increment(); return true end },
-        { Key = Keys.VK_PRIOR, MSG = KeyEvents.KeyDown, Description = "LOC_CAI_KB_INCREASE_PAGE", Action = function(self) self:PageIncrement(); return true end },
-        { Key = Keys.VK_NEXT,  MSG = KeyEvents.KeyDown, Description = "LOC_CAI_KB_DECREASE_PAGE", Action = function(self) self:PageDecrement(); return true end },
-        { Key = Keys.VK_HOME,  MSG = KeyEvents.KeyDown, Description = "LOC_CAI_KB_SET_MINIMUM",   Action = function(self) self:SetValue(self._min); return true end },
-        { Key = Keys.VK_END,   MSG = KeyEvents.KeyDown, Description = "LOC_CAI_KB_SET_MAXIMUM",   Action = function(self) self:SetValue(self._max); return true end },
+        { Key = Keys.VK_LEFT,  MSG = KeyEvents.KeyDown, BubbleWhenDisabled = true, Description = "LOC_CAI_KB_DECREASE",      Action = function(self) self:Decrement(); return true end },
+        { Key = Keys.VK_RIGHT, MSG = KeyEvents.KeyDown, BubbleWhenDisabled = true, Description = "LOC_CAI_KB_INCREASE",      Action = function(self) self:Increment(); return true end },
+        { Key = Keys.VK_PRIOR, MSG = KeyEvents.KeyDown, BubbleWhenDisabled = true, Description = "LOC_CAI_KB_INCREASE_PAGE", Action = function(self) self:PageIncrement(); return true end },
+        { Key = Keys.VK_NEXT,  MSG = KeyEvents.KeyDown, BubbleWhenDisabled = true, Description = "LOC_CAI_KB_DECREASE_PAGE", Action = function(self) self:PageDecrement(); return true end },
+        { Key = Keys.VK_HOME,  MSG = KeyEvents.KeyDown, BubbleWhenDisabled = true, Description = "LOC_CAI_KB_SET_MINIMUM",   Action = function(self) self:SetValue(self._min); return true end },
+        { Key = Keys.VK_END,   MSG = KeyEvents.KeyDown, BubbleWhenDisabled = true, Description = "LOC_CAI_KB_SET_MAXIMUM",   Action = function(self) self:SetValue(self._max); return true end },
     })
 
     CAIWidgetRegistry.ApplyProps(w, props)

@@ -181,7 +181,12 @@ for _, domain in ipairs({ "Tech", "Civic" }) do
     check(#clicked == 1 and #operations == 1, "queue activation only inspects")
     g_uiNodes[types[2]].Top.disabled = true
     keypress(Keys.VK_RETURN)
+    keypress(Keys.VK_RETURN, { Control = true })
     check(#clicked == 1 and #operations == 1, "live native disabled state blocks activation")
+    local previousLookups = #encyclopedia
+    keypress(Keys.VK_RETURN, { Shift = true })
+    check(#encyclopedia == previousLookups + 1 and encyclopedia[#encyclopedia] == types[2],
+        "disabled revealed item still opens Civilopedia")
     g_uiNodes[types[2]].Top.disabled = false
     mgr:SetFocus(find(tree, domain:lower() .. ":" .. types[3]))
     g_uiNodes[types[3]].NodeButton.hidden = true

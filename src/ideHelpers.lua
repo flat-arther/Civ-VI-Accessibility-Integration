@@ -402,9 +402,10 @@ EditModes = {}
 ---@field IsAlt? boolean
 ---@field IsCommand? boolean  Mac only: the Command key, for bindings on keys other than the four arrows (those use IsControl, see IsMacCommandKey)
 ---@field Description? string  LOC tag describing the binding for the input help overlay
----@field Common? boolean  Runs even when the widget is disabled
+---@field Common? boolean  Grouped with common commands in input help
 ---@field Global? boolean  Honored even while the mod is suspended (mod-toggle binding only)
----@field BubbleWhenDisabled? boolean  Lets a matching non-common binding bubble instead of being consumed while disabled
+---@field Activation? boolean  Consume without running while disabled
+---@field BubbleWhenDisabled? boolean  Pass this binding to the parent while disabled
 
 ---One option in a Dropdown.
 ---@class DropdownOption

@@ -2,6 +2,10 @@
 
 ## 2026-12-30
 
+### Disabled widget input
+
+The shared dispatcher now allows navigation and inspection by default. Disabled widgets suppress activation events, direct action bindings and value changes. Removed the submenu-specific navigation exceptions. The new disabled widget suite passed 28 assertions. The research tree tests confirmed that revealed disabled items allow Civilopedia lookup and block selection and queuing. Full repository verification passed. All 15 changed source files matched their deployed copies. In-game confirmation is pending.
+
 ### Diplomacy submenu navigation
 
 Disabled submenus now pass Up, Down, Home, End, Page Up and Page Down to the parent list. Enter and Right still respect native availability. The widget test reproduced the stuck Up key before the fix and passed afterward. Full repository verification passed. Verified the deployed script matches the source. In-game confirmation on Casus Belli is pending.

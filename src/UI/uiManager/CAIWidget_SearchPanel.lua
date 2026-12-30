@@ -119,6 +119,7 @@ function SearchPanelWidget.Create(mgr, id, props)
         },
         {
             Key = Keys.VK_RETURN,
+            Activation = true,
             Description = "LOC_CAI_KB_ACTIVATE_FIRST_RESULT",
             Action = function(self)
                 if mgr:GetFocusedWidget() == self._editBox then

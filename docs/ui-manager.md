@@ -816,12 +816,18 @@ any other key, a binding sets `IsCommand=true` (Mac only, added only on the Mac
 build); while Command is held, bindings without it do not match. See
 [macOS](macos.md#keyboard-and-text-input).
 
-Non-common bindings are normally consumed without running their action when the
-focused widget is disabled. Set `BubbleWhenDisabled=true` on navigation
-bindings that should instead continue to an ancestor. Disabled EditBoxes use
-this for unmodified Up/Down and Home/End so an inactive field cannot trap
-navigation belonging to its containing List; editing and activation bindings
-remain blocked.
+Disabled widgets still dispatch ordinary bindings, including navigation,
+reading and information shortcuts. `Common` groups commands in input help.
+The manager checks the live disabled predicate before emitting `activate`.
+Mark custom bindings that perform an action directly or change a value with
+`Activation=true` so the widget consumes them while disabled. Use
+`BubbleWhenDisabled=true` when the parent should handle the key instead,
+as with Home and End on sliders and edit boxes. Guard input outside the
+binding dispatcher too, including typed characters and focus-loss commits.
+
+`scripts/Test-DisabledWidgets.lua` exercises disabled controls and live
+re-enabling. `scripts/Test-ResearchTrees.lua` checks Shift+Enter for a
+revealed disabled item while selection and queuing remain blocked.
 
 ---
 

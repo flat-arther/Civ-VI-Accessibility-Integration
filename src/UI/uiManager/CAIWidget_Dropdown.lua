@@ -51,7 +51,7 @@ local function RebuildList(self)
         local item = mgr:CreateWidget(self.Id .. "_Item" .. i, "MenuItem", props)
         item._dropdownIndex = i
         item:On("activate", function(menuItem)
-            self:Commit(menuItem._dropdownIndex)
+            if not self:IsDisabled() then self:Commit(menuItem._dropdownIndex) end
         end)
         if opt.extraEvents then
             for ev, handler in pairs(opt.extraEvents) do
@@ -103,6 +103,7 @@ function DropdownWidget.Create(mgr, id, props)
     w:AddInputBindings({
         {
             Key = Keys.VK_RETURN,
+            Activation = true,
             Description = "LOC_CAI_KB_OPEN_DROPDOWN",
             Action = function(self)
                 if self._isOpen then return false end
@@ -112,6 +113,7 @@ function DropdownWidget.Create(mgr, id, props)
         },
         {
             Key = Keys.VK_SPACE,
+            Activation = true,
             Description = "LOC_CAI_KB_OPEN_DROPDOWN",
             Action = function(self)
                 if self._isOpen then return false end

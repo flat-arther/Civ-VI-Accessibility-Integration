@@ -810,6 +810,7 @@ local function RebuildFileListAccessibility()
 
 			treeItem:AddInputBinding({
 				Key = Keys.VK_DELETE,
+				Activation = true,
 				Description = "LOC_CAI_KB_DELETE_SAVE",
 				Action = function()
 					SetSelected(idx)

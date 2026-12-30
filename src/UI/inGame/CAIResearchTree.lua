@@ -171,6 +171,7 @@ function CAIResearchTree.Create(mgr, adapter)
                 Key         = Keys.VK_RETURN,
                 IsControl   = true,
                 MSG         = KeyEvents.KeyUp,
+                Activation = true,
                 Description = adapter.Text.QueueAction,
                 Action      = function()
                     if not adapter.CanResearch(itemType) then return true end

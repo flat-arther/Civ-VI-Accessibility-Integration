@@ -33,7 +33,7 @@ DataTableRowWidget.__index = DataTableRowWidget
 
 ---@return boolean
 function DataTableRowWidget:Activate()
-    if self.Row == nil then return true end
+    if self.Row == nil or self:IsDisabled() or self.Table:IsDisabled() then return true end
     self.Table:Emit("row_activate", self.Row, self)
     return true
 end
@@ -196,14 +196,14 @@ end
 
 ---@return boolean
 function DataTableCellWidget:Activate()
+    if self:IsDisabled() or self.Parent:IsDisabled() or self.Table:IsDisabled() then return true end
     if self.RowIndex > 0 then
-        if self.Column.onActivate and not self:IsDisabled() then
+        if self.Column.onActivate then
             self.Column.onActivate(self.Row)
             return true
         end
         return self.Parent and self.Parent:Activate() or true
     end
-    if self:IsDisabled() then return true end
     self:Emit("activate", self.Row, self.Column)
     if not self.Manager then return true end
     if self.Column.sortKey then self.Table:CycleSort(self.Column.key) end
