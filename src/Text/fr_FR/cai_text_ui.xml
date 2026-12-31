@@ -6930,6 +6930,19 @@
       <Text>Énonce automatiquement l'action bloquant le tour actuel lorsqu'elle change. Même désactivé, vous pouvez toujours l'énoncer avec la commande Énoncer les blocages de tour.</Text>
     </Replace>
 
+    <Replace Tag="LOC_CAI_SETTING_MULTIPLAYER_TURNS" Language="fr_FR">
+      <Text>Annoncer les tours en multijoueur</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_MULTIPLAYER_TURNS_TOOLTIP" Language="fr_FR">
+      <Text>Annoncer quand les autres joueurs terminent ou reprennent leur tour.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PLAYER_ENDED_TURN" Language="fr_FR">
+      <Text>{1_Player} a terminé son tour.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PLAYER_RESUMED_TURN" Language="fr_FR">
+      <Text>{1_Player} a repris son tour.</Text>
+    </Replace>
+
     <Replace Tag="LOC_CAI_SETTING_SPEAK_BETWEEN_TURNS_MESSAGE" Language="fr_FR">
       <Text>Annoncer le message entre les tours</Text>
     </Replace>

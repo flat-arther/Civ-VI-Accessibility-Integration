@@ -6940,6 +6940,19 @@
       <Text>Fala automaticamente a ação que bloqueia o turno atual quando ela muda. Mesmo quando desativado, você ainda pode falá-la usando o vínculo de tecla Falar bloqueadores de turno.</Text>
     </Replace>
 
+    <Replace Tag="LOC_CAI_SETTING_MULTIPLAYER_TURNS" Language="pt_BR">
+      <Text>Anunciar turnos no multijogador</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_MULTIPLAYER_TURNS_TOOLTIP" Language="pt_BR">
+      <Text>Anunciar quando outros jogadores encerram ou retomam seus turnos.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PLAYER_ENDED_TURN" Language="pt_BR">
+      <Text>{1_Player} encerrou o turno.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PLAYER_RESUMED_TURN" Language="pt_BR">
+      <Text>{1_Player} retomou o turno.</Text>
+    </Replace>
+
     <Replace Tag="LOC_CAI_SETTING_SPEAK_BETWEEN_TURNS_MESSAGE" Language="pt_BR">
       <Text>Anunciar mensagem entre turnos</Text>
     </Replace>

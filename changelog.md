@@ -2,10 +2,14 @@
 
 ### Added
 
+- Added announcements when other players end or resume their turns. You can turn them off under Events > Announce multiplayer turns.
+
 - Added Shift+M to move a tack with Detailed Map Tacks. Shift+M announces only "Move map tac mode". Move the cursor to hear a preview without the "Map tacks" header. Hovering over another of your tacks previews both sides of a swap. Enter uses the current tacks on both tiles and Escape cancels.
 - Added a sortable Levied column at the end of the Ctrl+U and Better Report Screen unit tables. List views and individual unit maintenance entries announce the countdown after the name. Selecting a levied unit or reading its map details also announces the originating city-state when available.
 
 ### Fixed
+
+- Fixed the multiplayer waiting message repeating when the list of players changes. It now plays only the first time you end your turn each round. Press Shift+Space to hear the current list.
 
 - Fixed disabled controls trapping focus or blocking information shortcuts. You can move past Casus Belli in diplomacy and use Shift+Enter to read Civilopedia entries for revealed technologies and civics that are unavailable.
 - Fixed B repeating the same river direction twice. When one cursor step follows the river either way, B now says "upstream and downstream both South-East" or the corresponding direction.

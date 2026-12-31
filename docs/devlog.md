@@ -2,6 +2,12 @@
 
 ## 2026-12-31
 
+### Multiplayer turn announcements
+
+Limited automatic network waiting speech to the first local end turn each round. Added default-on [Action Panel announcements](turns.md) for other humans ending and resuming, with an independent Events checkbox in all 13 locales.
+
+Full repository verification passed, including the new mocked turn speech test. All 15 deployed files matched. The deployment script could not locate the executable. Live multiplayer callback timing and speech still need player confirmation.
+
 ### Moving Detailed Map Tacks
 
 Added Shift+M to preview a move or swap using normal tack speech. Enter commits the preview and Escape returns to the source. The temporary plan leaves saved pins alone and bookmarks follow committed moves. See [map pins](map-pins.md).

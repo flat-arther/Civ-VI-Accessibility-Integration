@@ -6992,6 +6992,19 @@
       <Text>Automatically speak the current turn blocking action when it changes. Even when disabled, you can still speak it using the Speak turn blockers key binding.</Text>
     </Row>
 
+    <Row Tag="LOC_CAI_SETTING_MULTIPLAYER_TURNS" Language="en_US">
+      <Text>Announce multiplayer turns</Text>
+    </Row>
+    <Row Tag="LOC_CAI_SETTING_MULTIPLAYER_TURNS_TOOLTIP" Language="en_US">
+      <Text>Announce when other players end or resume their turns.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_PLAYER_ENDED_TURN" Language="en_US">
+      <Text>{1_Player} ended their turn.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_PLAYER_RESUMED_TURN" Language="en_US">
+      <Text>{1_Player} resumed their turn.</Text>
+    </Row>
+
     <Row Tag="LOC_CAI_SETTING_SPEAK_BETWEEN_TURNS_MESSAGE" Language="en_US">
       <Text>Announce between turns message</Text>
     </Row>

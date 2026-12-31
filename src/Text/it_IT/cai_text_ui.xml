@@ -6991,6 +6991,19 @@
       <Text>Pronuncia automaticamente l'azione attuale che blocca il turno quando cambia. Anche se disattivato, puoi comunque pronunciarla usando il tasto assegnato a Pronuncia blocchi di turno.</Text>
     </Replace>
 
+    <Replace Tag="LOC_CAI_SETTING_MULTIPLAYER_TURNS" Language="it_IT">
+      <Text>Annuncia i turni in multigiocatore</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_MULTIPLAYER_TURNS_TOOLTIP" Language="it_IT">
+      <Text>Annuncia quando gli altri giocatori terminano o riprendono il turno.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PLAYER_ENDED_TURN" Language="it_IT">
+      <Text>{1_Player} ha terminato il turno.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PLAYER_RESUMED_TURN" Language="it_IT">
+      <Text>{1_Player} ha ripreso il turno.</Text>
+    </Replace>
+
     <Replace Tag="LOC_CAI_SETTING_SPEAK_BETWEEN_TURNS_MESSAGE" Language="it_IT">
       <Text>Annuncia messaggio tra i turni</Text>
     </Replace>

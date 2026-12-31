@@ -85,6 +85,9 @@ VALUES
     ('SpeakBetweenTurnsMessage', 'Events', 20, 'bool', 'checkbox', 'true',
      'LOC_CAI_SETTING_SPEAK_BETWEEN_TURNS_MESSAGE', 'LOC_CAI_SETTING_SPEAK_BETWEEN_TURNS_MESSAGE_TOOLTIP', NULL),
 
+    ('AnnounceMultiplayerTurns', 'Events', 25, 'bool', 'checkbox', 'true',
+     'LOC_CAI_SETTING_MULTIPLAYER_TURNS', 'LOC_CAI_SETTING_MULTIPLAYER_TURNS_TOOLTIP', NULL),
+
     ('AudioTagEnabled_CURSOR', 'Cursor', 10, 'bool', 'checkbox', 'true',
      'LOC_CAI_SETTING_CURSOR_AUDIO_ENABLED', 'LOC_CAI_SETTING_CURSOR_AUDIO_ENABLED_TOOLTIP', NULL),
 

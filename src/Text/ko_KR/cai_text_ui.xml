@@ -6992,6 +6992,19 @@
       <Text>현재 턴 진행을 막는 작업이 바뀔 때 자동으로 읽습니다. 비활성화해도 턴 차단 작업 읽기 단축키로 읽을 수 있습니다.</Text>
     </Replace>
 
+    <Replace Tag="LOC_CAI_SETTING_MULTIPLAYER_TURNS" Language="ko_KR">
+      <Text>멀티플레이어 턴 알림</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_MULTIPLAYER_TURNS_TOOLTIP" Language="ko_KR">
+      <Text>다른 플레이어가 턴을 종료하거나 재개하면 알려줍니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PLAYER_ENDED_TURN" Language="ko_KR">
+      <Text>{1_Player} 님이 턴을 종료했습니다.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PLAYER_RESUMED_TURN" Language="ko_KR">
+      <Text>{1_Player} 님이 턴을 재개했습니다.</Text>
+    </Replace>
+
     <Replace Tag="LOC_CAI_SETTING_SPEAK_BETWEEN_TURNS_MESSAGE" Language="ko_KR">
       <Text>턴 사이 대기 메시지 알림</Text>
     </Replace>

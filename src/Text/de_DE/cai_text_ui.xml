@@ -6991,6 +6991,19 @@
       <Text>Liest die aktuelle rundenblockierende Aktion automatisch vor, sobald sie sich ändert. Selbst wenn dies deaktiviert ist, könnt Ihr sie weiterhin mit der Tastenbelegung 'Rundenblocker vorlesen' abfragen.</Text>
     </Replace>
 
+    <Replace Tag="LOC_CAI_SETTING_MULTIPLAYER_TURNS" Language="de_DE">
+      <Text>Züge im Mehrspielermodus ansagen</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_MULTIPLAYER_TURNS_TOOLTIP" Language="de_DE">
+      <Text>Ansagen, wenn andere Spieler ihren Zug beenden oder fortsetzen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PLAYER_ENDED_TURN" Language="de_DE">
+      <Text>{1_Player} hat den Zug beendet.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PLAYER_RESUMED_TURN" Language="de_DE">
+      <Text>{1_Player} setzt den Zug fort.</Text>
+    </Replace>
+
     <Replace Tag="LOC_CAI_SETTING_SPEAK_BETWEEN_TURNS_MESSAGE" Language="de_DE">
       <Text>Meldung zwischen den Runden ansagen</Text>
     </Replace>

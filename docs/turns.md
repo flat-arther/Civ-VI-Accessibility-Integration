@@ -4,6 +4,10 @@
 
 ## Action Panel and end-turn blockers
 
+In network multiplayer, the first local end turn per game turn requests a refresh. Only that refresh can automatically read the waiting list. Resuming and ending again leaves it silent. Shift+Space always reads the current tooltip. The existing between-turn setting controls the automatic reading.
+
+Events > Announce multiplayer turns defaults to on. Other human players are announced by name during play and while waiting. The Action Panel listens for `RemotePlayerTurnEnd` and repeat activations from `PlayerTurnActivated`. It ignores first activations and duplicate transitions. [Turn speech tests](../scripts/Test-ActionPanel.lua) simulate both settings, roster changes and reactivation. In a network game, check that a second player ending, resuming and ending again produces three short announcements without replaying the list.
+
 - Vanilla `ActionPanel.lua` / `ActionPanel.xml`:
   - CAI always auto-announces the primary `ENDTURN_BLOCKING_UNIT_NEEDS_ORDERS` tooltip during the active turn, independently of `SpeakTurnBlockers`; changed-only deduplication, tutorial/visibility gates, and between-turn settings remain in effect. Ctrl+Space preserves vanilla ready-unit selection and compares selected owner/id before and after the action. An unchanged selection speaks `LOC_CAI_NO_MORE_UNITS`; no selection speaks `LOC_CAI_NO_READY_UNITS`. This covers vanilla's three unit-blocker types and the no-blocker `CheckUnitsHaveMovesState()` fallback, excluding message-processing and multiplayer-unready paths.
   - Main purpose is the bottom-right end-turn/action button plus end-turn blockers. It reads blockers from `NotificationManager.GetFirstEndTurnBlocking(playerID)` and `NotificationManager.GetAllEndTurnBlocking(playerID)`.

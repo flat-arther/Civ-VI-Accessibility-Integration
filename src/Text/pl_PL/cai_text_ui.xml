@@ -6942,6 +6942,19 @@
       <Text>Automatycznie odczytuje bieżące działanie blokujące turę, gdy się zmieni. Nawet po wyłączeniu nadal możesz je odczytać za pomocą przypisania klawisza Odczytaj blokady tury.</Text>
     </Replace>
 
+    <Replace Tag="LOC_CAI_SETTING_MULTIPLAYER_TURNS" Language="pl_PL">
+      <Text>Ogłaszaj tury w grze wieloosobowej</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_MULTIPLAYER_TURNS_TOOLTIP" Language="pl_PL">
+      <Text>Ogłaszaj, gdy inni gracze kończą lub wznawiają swoje tury.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PLAYER_ENDED_TURN" Language="pl_PL">
+      <Text>{1_Player} kończy turę.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PLAYER_RESUMED_TURN" Language="pl_PL">
+      <Text>{1_Player} wznawia turę.</Text>
+    </Replace>
+
     <Replace Tag="LOC_CAI_SETTING_SPEAK_BETWEEN_TURNS_MESSAGE" Language="pl_PL">
       <Text>Ogłaszaj komunikat między turami</Text>
     </Replace>

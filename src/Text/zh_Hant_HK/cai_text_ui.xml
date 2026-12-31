@@ -6992,6 +6992,19 @@
       <Text>當目前的待辦回合行動變更時自動朗讀。即使停用，您仍可使用「朗讀待辦回合行動」快速鍵進行朗讀。</Text>
     </Replace>
 
+    <Replace Tag="LOC_CAI_SETTING_MULTIPLAYER_TURNS" Language="zh_Hant_HK">
+      <Text>播報多人遊戲回合</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_MULTIPLAYER_TURNS_TOOLTIP" Language="zh_Hant_HK">
+      <Text>當其他玩家結束或恢復回合時播報。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PLAYER_ENDED_TURN" Language="zh_Hant_HK">
+      <Text>{1_Player}已結束回合。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PLAYER_RESUMED_TURN" Language="zh_Hant_HK">
+      <Text>{1_Player}已恢復回合。</Text>
+    </Replace>
+
     <Replace Tag="LOC_CAI_SETTING_SPEAK_BETWEEN_TURNS_MESSAGE" Language="zh_Hant_HK">
       <Text>播報回合間訊息</Text>
     </Replace>

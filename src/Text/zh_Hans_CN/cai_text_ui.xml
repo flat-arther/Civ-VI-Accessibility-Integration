@@ -6945,6 +6945,19 @@
       <Text>当前阻止回合结束的操作发生变化时自动朗读。即使关闭此项，仍可使用“朗读回合阻塞事项”按键绑定进行朗读。</Text>
     </Replace>
 
+    <Replace Tag="LOC_CAI_SETTING_MULTIPLAYER_TURNS" Language="zh_Hans_CN">
+      <Text>播报多人游戏回合</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_MULTIPLAYER_TURNS_TOOLTIP" Language="zh_Hans_CN">
+      <Text>当其他玩家结束或恢复回合时播报。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PLAYER_ENDED_TURN" Language="zh_Hans_CN">
+      <Text>{1_Player}已结束回合。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PLAYER_RESUMED_TURN" Language="zh_Hans_CN">
+      <Text>{1_Player}已恢复回合。</Text>
+    </Replace>
+
     <Replace Tag="LOC_CAI_SETTING_SPEAK_BETWEEN_TURNS_MESSAGE" Language="zh_Hans_CN">
       <Text>播报回合间消息</Text>
     </Replace>

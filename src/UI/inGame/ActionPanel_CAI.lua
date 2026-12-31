@@ -30,6 +30,9 @@ local CAI_SPEAK_ERA_AGE_ACTION = Input.GetActionId("ActionPanelSpeakEraAge")
 local CAI_SPEAK_ERA_SCORE_DETAILS_ACTION = Input.GetActionId("ActionPanelSpeakEraScoreDetails")
 local m_caiTutorialActionPanelAllowed = false
 local m_caiLastObservedActionTooltip = nil
+local lastWaitingTurn = nil
+local pendingWaitingTurn = nil
+local remoteTurns = {}
 local IsTutorialActionPanelAllowed = nil
 
 
@@ -48,8 +51,8 @@ local function IsBetweenTurns()
     return player ~= nil and not player:IsTurnActive()
 end
 
-local function ShouldAutoSpeakCurrentAction()
-    if IsBetweenTurns() then
+local function ShouldAutoSpeakCurrentAction(betweenTurns)
+    if betweenTurns then
         return CAISettings.GetBool("SpeakBetweenTurnsMessage")
     end
     if NotificationManager.GetFirstEndTurnBlocking(Game.GetLocalPlayer())
@@ -64,12 +67,44 @@ local function SpeakCurrentActionTooltip(force, onDemand)
 
     local tooltip = CAIControl.Tooltip(Controls.EndTurnButton)
     if tooltip == "" then return end
-    if not force and tooltip == m_caiLastObservedActionTooltip then return end
+    local betweenTurns = IsBetweenTurns()
+    if betweenTurns and GameConfiguration.IsNetworkMultiplayer() then
+        -- The waiting tooltip changes with the roster, even after we end our turn.
+        if not onDemand and pendingWaitingTurn ~= Game.GetCurrentGameTurn() then return end
+        pendingWaitingTurn = nil
+    elseif not force and tooltip == m_caiLastObservedActionTooltip then
+        return
+    end
 
     m_caiLastObservedActionTooltip = tooltip
-    if onDemand or ShouldAutoSpeakCurrentAction() then
+    if onDemand or ShouldAutoSpeakCurrentAction(betweenTurns) then
         Speak(tooltip)
     end
+end
+
+local function OnLocalTurnEnded()
+    if not GameConfiguration.IsNetworkMultiplayer() then return end
+    local turn = Game.GetCurrentGameTurn()
+    if lastWaitingTurn == turn then return end
+    lastWaitingTurn = turn
+    pendingWaitingTurn = turn
+    ContextPtr:RequestRefresh()
+end
+
+local function OnRemoteTurnChanged(playerID, ended)
+    if not GameConfiguration.IsNetworkMultiplayer() or playerID == Game.GetLocalPlayer() then return end
+    local player = Players[playerID]
+    local config = PlayerConfigurations[playerID]
+    if not player or not config or not player:IsHuman() or not player:IsMajor() then return end
+
+    -- Track transitions even when speech is off.
+    local turn = Game.GetCurrentGameTurn()
+    local previous = remoteTurns[playerID]
+    if previous and previous.turn == turn and previous.ended == ended then return end
+    remoteTurns[playerID] = { turn = turn, ended = ended }
+    if not CanSpeakCurrentAction() or not CAISettings.GetBool("AnnounceMultiplayerTurns") then return end
+    local tag = ended and "LOC_CAI_PLAYER_ENDED_TURN" or "LOC_CAI_PLAYER_RESUMED_TURN"
+    Speak(Locale.Lookup(tag, Locale.Lookup(config:GetPlayerName())), false)
 end
 
 IsTutorialActionPanelAllowed = function()
@@ -503,3 +538,8 @@ end)
 ContextPtr:SetRefreshHandler(OnRefresh)
 ContextPtr:SetInputHandler(OnCAIActionPanelInputHandler, true)
 Events.InputActionStarted.Add(OnInputActionStarted)
+Events.LocalPlayerTurnEnd.Add(OnLocalTurnEnded)
+Events.RemotePlayerTurnEnd.Add(function(playerID) OnRemoteTurnChanged(playerID, true) end)
+Events.PlayerTurnActivated.Add(function(playerID, firstTimeThisTurn)
+    if firstTimeThisTurn == false then OnRemoteTurnChanged(playerID, false) end
+end)

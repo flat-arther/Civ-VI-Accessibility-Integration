@@ -6992,6 +6992,19 @@
       <Text>現在のターン終了を妨げるアクションが変化したときに自動で読み上げます。無効にしても、「ターンブロッカーを読み上げ」のキー割り当てでいつでも読み上げられます。</Text>
     </Replace>
 
+    <Replace Tag="LOC_CAI_SETTING_MULTIPLAYER_TURNS" Language="ja_JP">
+      <Text>マルチプレイヤーのターンを読み上げる</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_MULTIPLAYER_TURNS_TOOLTIP" Language="ja_JP">
+      <Text>他のプレイヤーがターンを終了または再開したときに読み上げます。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PLAYER_ENDED_TURN" Language="ja_JP">
+      <Text>{1_Player}がターンを終了しました。</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PLAYER_RESUMED_TURN" Language="ja_JP">
+      <Text>{1_Player}がターンを再開しました。</Text>
+    </Replace>
+
     <Replace Tag="LOC_CAI_SETTING_SPEAK_BETWEEN_TURNS_MESSAGE" Language="ja_JP">
       <Text>ターン間の待機メッセージを通知</Text>
     </Replace>

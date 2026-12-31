@@ -6992,6 +6992,19 @@
       <Text>Автоматически озвучивать текущее действие, блокирующее ход, при его изменении. Даже если параметр отключен, вы можете озвучить его клавишей озвучивания блокировок хода.</Text>
     </Replace>
 
+    <Replace Tag="LOC_CAI_SETTING_MULTIPLAYER_TURNS" Language="ru_RU">
+      <Text>Объявлять ходы в сетевой игре</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_SETTING_MULTIPLAYER_TURNS_TOOLTIP" Language="ru_RU">
+      <Text>Сообщать, когда другие игроки завершают или возобновляют ход.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PLAYER_ENDED_TURN" Language="ru_RU">
+      <Text>{1_Player} завершает ход.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_PLAYER_RESUMED_TURN" Language="ru_RU">
+      <Text>{1_Player} возобновляет ход.</Text>
+    </Replace>
+
     <Replace Tag="LOC_CAI_SETTING_SPEAK_BETWEEN_TURNS_MESSAGE" Language="ru_RU">
       <Text>Озвучивать сообщение между ходами</Text>
     </Replace>
