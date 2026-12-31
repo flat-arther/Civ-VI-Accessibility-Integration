@@ -1668,10 +1668,9 @@ info.PlotInfoHelpers = {
             return nil
         end
 
-        return Locale.Lookup(
-            "LOC_CAI_PLOT_MAP_TACS",
-            table.concat(labels, "[NEWLINE]")
-        )
+        local text = table.concat(labels, "[NEWLINE]")
+        if preview then return text end
+        return Locale.Lookup("LOC_CAI_PLOT_MAP_TACS", text)
     end,
 
     -- World Builder: the plot's start position (Plot Editor field). Nil unless a

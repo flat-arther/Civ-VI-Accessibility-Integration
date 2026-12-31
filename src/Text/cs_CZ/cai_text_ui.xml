@@ -5866,6 +5866,9 @@
     <Replace Tag="LOC_CAI_PLACE_MAP_PIN_TOOLTIP" Language="cs_CZ">
       <Text>Umístí nebo upraví mapovou značku na aktuální pozici kurzoru</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC_MODE" Language="cs_CZ">
+      <Text>Režim přesunu značky na mapě</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_MOVE_MAP_TAC" Language="cs_CZ">
       <Text>Přesunout značku na mapě</Text>
     </Replace>

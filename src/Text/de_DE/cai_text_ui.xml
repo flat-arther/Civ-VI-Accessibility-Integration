@@ -5864,6 +5864,9 @@
     <Replace Tag="LOC_CAI_PLACE_MAP_PIN_TOOLTIP" Language="de_DE">
       <Text>Landkartennadel an aktueller Cursor-Position platzieren oder bearbeiten</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC_MODE" Language="de_DE">
+      <Text>Modus zum Verschieben von Kartenmarkierungen</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_MOVE_MAP_TAC" Language="de_DE">
       <Text>Kartenmarkierung verschieben</Text>
     </Replace>

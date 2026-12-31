@@ -4,7 +4,7 @@
 
 ## Moving a tack with Detailed Map Tacks
 
-Press Shift+M on your own tack in the world view. Use the normal map cursor to hear the tack at each revealed destination, including the usual yield and placement details. Hovering over another of your tacks announces a swap and reads both tacks in their proposed positions. Moving on discards that swap. Other players' shared tacks remain in place.
+Press Shift+M on your own tack in the world view. The title says "Move map tac mode" without reading the tack. Previews omit the "Map tacks" header. Use the normal map cursor to hear the tack at each revealed destination, including the usual yield and placement details. Hovering over another of your tacks announces a swap and reads both tacks in their proposed positions. Moving on discards that swap. Other players' shared tacks remain in place.
 
 Enter commits the current move or swap. Placement warnings are advisory. Escape cancels and returns the cursor to the original tile. A turn end, local player change or native interface mode change also cancels the move.
 

@@ -10,6 +10,8 @@ Full repository verification passed, including 28 Detailed Map Tacks checks. A s
 
 Enter now reads both tiles at confirmation, so edits after a preview carry through and the destination determines whether to move or swap. Repaired characters lost to ASCII conversion in ten translations and checked all 13 deployed locales. Full verification passed with 29 tack checks, including changes to either tack and destinations becoming occupied or empty.
 
+Shift+M now announces only "Move map tac mode". Cursor previews omit the "Map tacks" header while ordinary map speech keeps it. Full verification passed with 31 tack checks. All 15 changed mod files matched deployment, including titles in 13 languages. In-game speech confirmation is pending.
+
 ## 2026-12-30
 
 ### Disabled widget input

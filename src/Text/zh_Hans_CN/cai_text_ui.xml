@@ -5817,6 +5817,9 @@
     <Replace Tag="LOC_CAI_PLACE_MAP_PIN_TOOLTIP" Language="zh_Hans_CN">
       <Text>在当前光标位置放置或编辑地图标记</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC_MODE" Language="zh_Hans_CN">
+      <Text>地图钉移动模式</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_MOVE_MAP_TAC" Language="zh_Hans_CN">
       <Text>移动地图钉</Text>
     </Replace>

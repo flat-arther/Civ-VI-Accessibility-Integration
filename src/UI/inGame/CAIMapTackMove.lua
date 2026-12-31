@@ -117,7 +117,7 @@ function CAIMapTackMove.Create(mgr, cursor, findOwned, transferBookmarks)
         end
 
         widget = mgr:CreateWidget("CAIMapTackMove", "InterfaceMode", {
-            Label = Locale.Lookup("LOC_CAI_MOVE_MAP_TAC") .. "[NEWLINE]" .. BuildMapTacLabelWithDMT(pin, owner, owner),
+            Label = Locale.Lookup("LOC_CAI_MOVE_MAP_TAC_MODE"),
         })
         widget:On("destroy", function() widget = nil end)
         widget:AddInputBinding({

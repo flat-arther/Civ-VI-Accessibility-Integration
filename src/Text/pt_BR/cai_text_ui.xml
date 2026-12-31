@@ -5810,6 +5810,9 @@
     <Replace Tag="LOC_CAI_PLACE_MAP_PIN_TOOLTIP" Language="pt_BR">
       <Text>Coloca ou edita um marcador no local atual do cursor</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC_MODE" Language="pt_BR">
+      <Text>Modo de mover marcador do mapa</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_MOVE_MAP_TAC" Language="pt_BR">
       <Text>Mover marcador do mapa</Text>
     </Replace>

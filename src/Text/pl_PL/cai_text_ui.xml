@@ -5816,6 +5816,9 @@
     <Replace Tag="LOC_CAI_PLACE_MAP_PIN_TOOLTIP" Language="pl_PL">
       <Text>Umieść lub edytuj znacznik mapy w miejscu bieżącego kursora</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC_MODE" Language="pl_PL">
+      <Text>Tryb przenoszenia znacznika mapy</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_MOVE_MAP_TAC" Language="pl_PL">
       <Text>Przenieś znacznik mapy</Text>
     </Replace>

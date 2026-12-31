@@ -5864,6 +5864,9 @@
     <Replace Tag="LOC_CAI_PLACE_MAP_PIN_TOOLTIP" Language="it_IT">
       <Text>Posiziona o modifica uno spillo mappa nella posizione attuale del cursore</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC_MODE" Language="it_IT">
+      <Text>Modalità spostamento indicatore sulla mappa</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_MOVE_MAP_TAC" Language="it_IT">
       <Text>Sposta indicatore sulla mappa</Text>
     </Replace>

@@ -5864,6 +5864,9 @@
     <Row Tag="LOC_CAI_PLACE_MAP_PIN_TOOLTIP" Language="en_US">
       <Text>Place or edit a map tac at the current cursor location</Text>
     </Row>
+    <Row Tag="LOC_CAI_MOVE_MAP_TAC_MODE" Language="en_US">
+      <Text>Move map tac mode</Text>
+    </Row>
     <Row Tag="LOC_CAI_MOVE_MAP_TAC" Language="en_US">
       <Text>Move map tack</Text>
     </Row>

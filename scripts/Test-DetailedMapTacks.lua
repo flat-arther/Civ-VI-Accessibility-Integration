@@ -132,10 +132,12 @@ GetVisibleMapTacsAtPlot=function()
     return {{PlayerID=0, Label="old"}, {PlayerID=1, LabelWithOwner="shared"}}
 end
 Locale.Lookup=function(tag,value)
-    if tag=="LOC_CAI_PLOT_MAP_TACS" then return value end
+    if tag=="LOC_CAI_PLOT_MAP_TACS" then return "Map tacks: "..value end
     return tag
 end
+check(readTacks({IsVisible=true},plot(x))=="Map tacks: old[NEWLINE]shared","normal map keeps header")
 local mode=start()
+check(mode:GetLabel()=="LOC_CAI_MOVE_MAP_TAC_MODE","mode title has no tack details")
 x=4
 check(readTacks({IsVisible=true},plot(x))=="Campus[NEWLINE]empty[NEWLINE]shared","preview replaces only local speech")
 check(readTacks({IsVisible=false},plot(x))==nil,"no hidden plot speech")

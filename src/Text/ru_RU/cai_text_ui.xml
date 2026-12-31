@@ -5864,6 +5864,9 @@
     <Replace Tag="LOC_CAI_PLACE_MAP_PIN_TOOLTIP" Language="ru_RU">
       <Text>Размещает или редактирует метку на карте в текущей позиции курсора</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC_MODE" Language="ru_RU">
+      <Text>Режим перемещения метки на карте</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_MOVE_MAP_TAC" Language="ru_RU">
       <Text>Переместить метку на карте</Text>
     </Replace>

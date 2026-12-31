@@ -5864,6 +5864,9 @@
     <Replace Tag="LOC_CAI_PLACE_MAP_PIN_TOOLTIP" Language="ja_JP">
       <Text>現在のカーソル位置にマップピンを配置または編集します</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC_MODE" Language="ja_JP">
+      <Text>マップピン移動モード</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_MOVE_MAP_TAC" Language="ja_JP">
       <Text>マップピンを移動</Text>
     </Replace>

@@ -5805,6 +5805,9 @@
     <Replace Tag="LOC_CAI_PLACE_MAP_PIN_TOOLTIP" Language="fr_FR">
       <Text>Placer ou modifier un marqueur de carte à l'emplacement actuel du curseur</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC_MODE" Language="fr_FR">
+      <Text>Mode de déplacement de marqueur</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_MOVE_MAP_TAC" Language="fr_FR">
       <Text>Déplacer un marqueur</Text>
     </Replace>

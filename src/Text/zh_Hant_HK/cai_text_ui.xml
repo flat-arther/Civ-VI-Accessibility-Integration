@@ -5864,6 +5864,9 @@
     <Replace Tag="LOC_CAI_PLACE_MAP_PIN_TOOLTIP" Language="zh_Hant_HK">
       <Text>在目前游標位置放置或編輯地圖針</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC_MODE" Language="zh_Hant_HK">
+      <Text>地圖釘移動模式</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_MOVE_MAP_TAC" Language="zh_Hant_HK">
       <Text>移動地圖釘</Text>
     </Replace>
