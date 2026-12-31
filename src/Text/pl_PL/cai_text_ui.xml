@@ -5816,6 +5816,18 @@
     <Replace Tag="LOC_CAI_PLACE_MAP_PIN_TOOLTIP" Language="pl_PL">
       <Text>Umieść lub edytuj znacznik mapy w miejscu bieżącego kursora</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC" Language="pl_PL">
+      <Text>Przenie? znacznik mapy</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC_TOOLTIP" Language="pl_PL">
+      <Text>Przenie? lub zamie? sw?j znacznik za pomoc? Detailed Map Tacks.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MAP_TAC_SWAP" Language="pl_PL">
+      <Text>Zamiana ze znacznikiem {1_Name}.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MAP_TAC_MOVE_FAILED" Language="pl_PL">
+      <Text>Nie mo?na przenie?? tu tego znacznika.</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_DELETE_MAP_TAC" Language="pl_PL">
       <Text>Usuń znacznik mapy</Text>
     </Replace>

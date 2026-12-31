@@ -5805,6 +5805,18 @@
     <Replace Tag="LOC_CAI_PLACE_MAP_PIN_TOOLTIP" Language="fr_FR">
       <Text>Placer ou modifier un marqueur de carte à l'emplacement actuel du curseur</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC" Language="fr_FR">
+      <Text>D?placer un marqueur</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC_TOOLTIP" Language="fr_FR">
+      <Text>D?placez ou ?changez votre marqueur avec Detailed Map Tacks.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MAP_TAC_SWAP" Language="fr_FR">
+      <Text>?change avec {1_Name}.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MAP_TAC_MOVE_FAILED" Language="fr_FR">
+      <Text>Impossible de d?placer ce marqueur ici.</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_DELETE_MAP_TAC" Language="fr_FR">
       <Text>Supprimer un marqueur de carte</Text>
     </Replace>

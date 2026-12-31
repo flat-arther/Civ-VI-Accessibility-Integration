@@ -180,6 +180,7 @@
     <Row ActionId="WorldSelectNextCity_CAI" Name="LOC_CAI_WORLD_SELECT_NEXT_CITY" Description="LOC_CAI_WORLD_SELECT_NEXT_CITY_TOOLTIP" CategoryId="CAI_GLOBAL" ContextId="World" LayoutType="PC"/>
     <Row ActionId="WorldSelectCapitalCity_CAI" Name="LOC_CAI_WORLD_SELECT_CAPITAL_CITY" Description="LOC_CAI_WORLD_SELECT_CAPITAL_CITY_TOOLTIP" CategoryId="CAI_GLOBAL" ContextId="World" LayoutType="PC"/>
     <Row ActionId="CAIPlaceMapPin" Name="LOC_CAI_PLACE_MAP_PIN" Description="LOC_CAI_PLACE_MAP_PIN_TOOLTIP" CategoryId="CAI_GLOBAL" ContextId="World" LayoutType="PC"/>
+    <Row ActionId="CAIMoveMapTac" Name="LOC_CAI_MOVE_MAP_TAC" Description="LOC_CAI_MOVE_MAP_TAC_TOOLTIP" CategoryId="CAI_NAVIGATION_CURSOR" ContextId="World" LayoutType="PC"/>
     <Row ActionId="CAIDeleteMapTac" Name="LOC_CAI_DELETE_MAP_TAC" Description="LOC_CAI_DELETE_MAP_TAC_TOOLTIP" CategoryId="CAI_NAVIGATION_CURSOR" ContextId="World" LayoutType="PC"/>
     <Row ActionId="CAIMapPinBookmarkAssign1" Name="LOC_CAI_BOOKMARK_ASSIGN_1" Description="LOC_CAI_BOOKMARK_ASSIGN_TOOLTIP" CategoryId="CAI_NAVIGATION_CURSOR" ContextId="World" LayoutType="PC"/>
     <Row ActionId="CAIMapPinBookmarkAssign2" Name="LOC_CAI_BOOKMARK_ASSIGN_2" Description="LOC_CAI_BOOKMARK_ASSIGN_TOOLTIP" CategoryId="CAI_NAVIGATION_CURSOR" ContextId="World" LayoutType="PC"/>
@@ -457,6 +458,7 @@
     <Row ActionId="WorldSelectNextCity_CAI" Index="0" GestureType="KBMouse" GestureData="LOC_OPTIONS_KEY_RBRACKET" />
     <Row ActionId="WorldSelectCapitalCity_CAI" Index="0" GestureType="KBMouse" GestureData="LOC_OPTIONS_KEY_BACKSLASH" />
     <Row ActionId="CAIPlaceMapPin" Index="0" GestureType="KBMouse" GestureData="LOC_OPTIONS_KEY_M" />
+    <Row ActionId="CAIMoveMapTac" Index="0" GestureType="KBMouse" GestureData="LOC_OPTIONS_KEY_SHIFT+LOC_OPTIONS_KEY_M" />
     <Row ActionId="CAIDeleteMapTac" Index="0" GestureType="KBMouse" GestureData="LOC_OPTIONS_KEY_DELETE" />
     <Row ActionId="CAIMapPinBookmarkAssign1" Index="0" GestureType="KBMouse" GestureData="LOC_OPTIONS_KEY_CONTROL+LOC_OPTIONS_KEY_SHIFT+LOC_OPTIONS_KEY_1" />
     <Row ActionId="CAIMapPinBookmarkAssign2" Index="0" GestureType="KBMouse" GestureData="LOC_OPTIONS_KEY_CONTROL+LOC_OPTIONS_KEY_SHIFT+LOC_OPTIONS_KEY_2" />

@@ -1077,10 +1077,11 @@ function BuildMapTacLabelWithDMT(mapPinCfg, playerID, localPlayerID)
         return label
     end
 
-    if subject == nil then
-        return label
-    end
+    return FormatMapTackSubject(label, subject)
+end
 
+function FormatMapTackSubject(label, subject)
+    if not label or not subject then return label end
     if subject.YieldToolTip ~= nil
         and subject.YieldToolTip ~= "" then
         label = label

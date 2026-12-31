@@ -1,5 +1,13 @@
 # Development log
 
+## 2026-12-31
+
+### Moving Detailed Map Tacks
+
+Added Shift+M to preview a move or swap using normal tack speech. Enter commits the preview and Escape returns to the source. The temporary plan leaves saved pins alone and bookmarks follow committed moves. See [map pins](map-pins.md).
+
+Full repository verification passed, including 28 Detailed Map Tacks checks. A separate run with DMT?s local UpdatePinYields loop and simulated yield and placement functions passed the same checks. All 21 changed source files matched the deployed copies. The deployment script did not locate the game executable. Live adjacency speech, swaps and multiplayer visibility still need in-game confirmation.
+
 ## 2026-12-30
 
 ### Disabled widget input

@@ -1649,17 +1649,19 @@ info.PlotInfoHelpers = {
         end
 
         local mapTacs = GetVisibleMapTacsAtPlot(plot)
-
-        if #mapTacs == 0 then
-            return nil
+        local labels = {}
+        local manager = CAI:GetUIManager()
+        local top = manager and manager:GetTop()
+        local preview = top and top.PreviewMapTack
+        if preview and CAI:GetCursor():GetPlotId() ~= plot:GetIndex() then preview = nil end
+        if preview then
+            CAIText.AppendIfNonEmpty(labels, preview(plot))
         end
 
-        local labels = {}
-
         for _, entry in ipairs(mapTacs) do
-            local label = entry.LabelWithOwner or entry.Label
-
-            CAIText.AppendIfNonEmpty(labels, label)
+            if not preview or entry.PlayerID ~= Game.GetLocalPlayer() then
+                CAIText.AppendIfNonEmpty(labels, entry.LabelWithOwner or entry.Label)
+            end
         end
 
         if #labels == 0 then

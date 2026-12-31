@@ -5864,6 +5864,18 @@
     <Replace Tag="LOC_CAI_PLACE_MAP_PIN_TOOLTIP" Language="zh_Hant_HK">
       <Text>在目前游標位置放置或編輯地圖針</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC" Language="zh_Hant_HK">
+      <Text>?????</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC_TOOLTIP" Language="zh_Hant_HK">
+      <Text>?? Detailed Map Tacks ????????????</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MAP_TAC_SWAP" Language="zh_Hant_HK">
+      <Text>?{1_Name}?????</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MAP_TAC_MOVE_FAILED" Language="zh_Hant_HK">
+      <Text>????????????</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_DELETE_MAP_TAC" Language="zh_Hant_HK">
       <Text>刪除地圖針</Text>
     </Replace>

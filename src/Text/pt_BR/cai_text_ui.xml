@@ -5810,6 +5810,18 @@
     <Replace Tag="LOC_CAI_PLACE_MAP_PIN_TOOLTIP" Language="pt_BR">
       <Text>Coloca ou edita um marcador no local atual do cursor</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC" Language="pt_BR">
+      <Text>Mover marcador do mapa</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC_TOOLTIP" Language="pt_BR">
+      <Text>Mova ou troque seu marcador com Detailed Map Tacks.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MAP_TAC_SWAP" Language="pt_BR">
+      <Text>Trocar com {1_Name}.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MAP_TAC_MOVE_FAILED" Language="pt_BR">
+      <Text>N?o ? poss?vel mover este marcador para c?.</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_DELETE_MAP_TAC" Language="pt_BR">
       <Text>Excluir marcador</Text>
     </Replace>

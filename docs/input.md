@@ -6,6 +6,8 @@ Check the bindings below before adding shortcuts. See also [world input](world-i
 
 ## Safe Mod Keys
 
+- With Detailed Map Tacks, Shift+M (`CAIMoveMapTac`) starts [moving a map tack](map-pins.md#moving-a-tack-with-detailed-map-tacks). Navigate to preview, press Enter to move or swap, or Escape to cancel.
+
 - `LuaEvents.CAICursorMoved(state)` supplies the wrap-aware hex distance in `state.distance`. WorldInput centers every cursor movement with the instant overload `UI.LookAtPlot(x, y, 0, 0, true)`, so jumps and directional steps share the same snap behavior. When the distance is greater than 10 hexes, it then calls `UI.PlaySound("Camera_Whoosh")`. The event name is the Wwise event declared in the installed `Base/Platforms/Windows/audio/Ambiences.txt` and `Ambiences.xml`; the bank contains four underlying `Camera_Whoosh_0..3` wave variants, but callers use the parent event name.
 
 - World Builder map widget reserves unmodified `Keys.L` on key-up for brush lock (key-up avoids repeat toggles). `LuaEvents.CAICursorMoved` supplies `fromPlotId` and `toPlotId` after coordinates change. While locked and CAI/World Builder are active, WorldInput passes the destination explicitly to `WBEditCursorPlot(true, plotId)`, bypassing M's marked source for automatic painting. The existing placement bridge reads live tool parameters, retains visibility result handling, and closes an undo block per move. Toggling on itself does not paint; jumps also paint their destination. Confirmed against `decompiled/Assets/UI/WorldBuilderPlacement.lua` `OnPlotSelected` and `cursor_CAI.lua` movement dispatch. `docs/Civ6Docs.md` is absent in this checkout.

@@ -25,6 +25,7 @@
     <File>UI/inGame/CAITradeData.lua</File>
     <File>UI/inGame/CAIPlotInteractions.lua</File>
     <File>UI/inGame/CAIWorldInputModes.lua</File>
+    <File>UI/inGame/CAIMapTackMove.lua</File>
     <File>UI/inGame/CAIWorldBuilderInput.lua</File>
     <File>UI/inGame/CAITradeOrigin.lua</File>
     <File>UI/inGame/CAITradeOverview.lua</File>
@@ -879,6 +880,7 @@
       <File>UI/inGame/CAITradeData.lua</File>
       <File>UI/inGame/CAIPlotInteractions.lua</File>
       <File>UI/inGame/CAIWorldInputModes.lua</File>
+      <File>UI/inGame/CAIMapTackMove.lua</File>
       <File>UI/inGame/CAIWorldBuilderInput.lua</File>
       <File>UI/inGame/CAITradeOrigin.lua</File>
       <File>UI/inGame/CAITradeOverview.lua</File>

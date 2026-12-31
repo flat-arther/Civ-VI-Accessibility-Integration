@@ -5864,6 +5864,18 @@
     <Replace Tag="LOC_CAI_PLACE_MAP_PIN_TOOLTIP" Language="ko_KR">
       <Text>현재 커서 위치에 지도 핀을 배치하거나 편집합니다.</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC" Language="ko_KR">
+      <Text>?? ? ??</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC_TOOLTIP" Language="ko_KR">
+      <Text>Detailed Map Tacks? ? ?? ????? ?????.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MAP_TAC_SWAP" Language="ko_KR">
+      <Text>{1_Name} ?? ??.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MAP_TAC_MOVE_FAILED" Language="ko_KR">
+      <Text>? ?? ??? ??? ? ????.</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_DELETE_MAP_TAC" Language="ko_KR">
       <Text>지도 핀 삭제</Text>
     </Replace>

@@ -1,4 +1,6 @@
 include("caiUtils")
+include("CAIModSupport")
+include("CAIMapTackMove")
 include("MapPinListPanel")
 include("inGameHelpers_CAI")
 include("hexCoordUtils_CAI")
@@ -19,6 +21,7 @@ local m_panel                = nil
 local m_list                 = nil
 local m_deleteDialog         = nil
 local RefreshPanelList
+local tackMove
 
 -- ============================================================================
 -- Map-pin bookmarks
@@ -68,6 +71,7 @@ local function ClearBookmarksForPin(playerConfig, pinID)
 end
 
 local function AssignBookmark(slot)
+    if tackMove and tackMove.IsOpen() then return end
     local playerConfig = GetLocalPlayerConfig()
     local cursorX, cursorY = nil, nil
     if CAICursor ~= nil then
@@ -307,7 +311,28 @@ local function FindOwnedMapPinAtCursor()
     return nil
 end
 
+local function TransferBookmarks(config, sourceID, destinationID, swap)
+    for slot = 1, BOOKMARK_SLOT_COUNT do
+        local id = GetBookmarkPinID(config, slot)
+        if id == sourceID then
+            SetBookmarkPinID(config, slot, destinationID)
+        elseif swap and id == destinationID then
+            SetBookmarkPinID(config, slot, sourceID)
+        end
+    end
+end
+
+local moveAction = Input.GetActionId("CAIMoveMapTac")
+if moveAction and CAIModSupport.IsDetailedMapTacksActive() then
+    tackMove = CAIMapTackMove.Create(mgr, CAICursor, FindOwnedMapPinAtCursor, TransferBookmarks)
+    m_mapPinActions[moveAction] = tackMove.Start
+    Events.InterfaceModeChanged.Add(tackMove.Close)
+    Events.LocalPlayerChanged.Add(tackMove.Close)
+    Events.LocalPlayerTurnEnd.Add(tackMove.Close)
+end
+
 local function DeleteMapTacUnderCursor()
+    if tackMove and tackMove.IsOpen() then return end
     -- The focused list row owns raw Delete while the list is open. Do not let
     -- the world action open a second dialog for the navigation-cursor plot.
     if m_panel then return end
@@ -330,7 +355,10 @@ end
 local placeMapPinActionID = Input.GetActionId("CAIPlaceMapPin")
 if placeMapPinActionID ~= nil then
     -- PlaceMapPin is a vanilla WorldInput global; reach it across contexts.
-    m_mapPinActions[placeMapPinActionID] = function() LuaEvents.CAIRequestPlaceMapPin() end
+    m_mapPinActions[placeMapPinActionID] = function()
+        if tackMove and tackMove.IsOpen() then return end
+        LuaEvents.CAIRequestPlaceMapPin()
+    end
 end
 
 local lensListActionID = Input.GetActionId("UI_CAIMinimapOpenLensList")
@@ -496,6 +524,12 @@ LuaEvents.CAIMapPinList_VisibilityChanged.Add(OnVisibilityChanged)
 LuaEvents.CAIMapPinList_Refresh.Add(OnRefreshRequest)
 
 local function OnShutdown()
+    if tackMove then
+        Events.InterfaceModeChanged.Remove(tackMove.Close)
+        Events.LocalPlayerChanged.Remove(tackMove.Close)
+        Events.LocalPlayerTurnEnd.Remove(tackMove.Close)
+        tackMove.Close()
+    end
     Events.InputActionStarted.Remove(OnMapPinInputActionStarted)
     LuaEvents.CAIMapPinList_VisibilityChanged.Remove(OnVisibilityChanged)
     LuaEvents.CAIMapPinList_Refresh.Remove(OnRefreshRequest)

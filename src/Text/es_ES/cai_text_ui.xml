@@ -5799,6 +5799,18 @@
     <Replace Tag="LOC_CAI_PLACE_MAP_PIN_TOOLTIP" Language="es_ES">
       <Text>Coloca o edita un marcador de mapa en la posición actual del cursor</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC" Language="es_ES">
+      <Text>Mover marcador del mapa</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC_TOOLTIP" Language="es_ES">
+      <Text>Mueve o intercambia tu marcador con Detailed Map Tacks.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MAP_TAC_SWAP" Language="es_ES">
+      <Text>Intercambiar con {1_Name}.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MAP_TAC_MOVE_FAILED" Language="es_ES">
+      <Text>No se puede mover este marcador aqu?.</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_DELETE_MAP_TAC" Language="es_ES">
       <Text>Eliminar marcador de mapa</Text>
     </Replace>

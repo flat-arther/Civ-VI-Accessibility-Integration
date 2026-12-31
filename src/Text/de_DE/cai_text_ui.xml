@@ -5864,6 +5864,18 @@
     <Replace Tag="LOC_CAI_PLACE_MAP_PIN_TOOLTIP" Language="de_DE">
       <Text>Landkartennadel an aktueller Cursor-Position platzieren oder bearbeiten</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC" Language="de_DE">
+      <Text>Kartenmarkierung verschieben</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC_TOOLTIP" Language="de_DE">
+      <Text>Eigene Markierung mit Detailed Map Tacks verschieben oder tauschen.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MAP_TAC_SWAP" Language="de_DE">
+      <Text>Tauschen mit {1_Name}.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MAP_TAC_MOVE_FAILED" Language="de_DE">
+      <Text>Diese Markierung kann hierhin nicht verschoben werden.</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_DELETE_MAP_TAC" Language="de_DE">
       <Text>Landkartennadel löschen</Text>
     </Replace>

@@ -5864,6 +5864,18 @@
     <Replace Tag="LOC_CAI_PLACE_MAP_PIN_TOOLTIP" Language="it_IT">
       <Text>Posiziona o modifica uno spillo mappa nella posizione attuale del cursore</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC" Language="it_IT">
+      <Text>Sposta indicatore sulla mappa</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC_TOOLTIP" Language="it_IT">
+      <Text>Sposta o scambia il tuo indicatore con Detailed Map Tacks.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MAP_TAC_SWAP" Language="it_IT">
+      <Text>Scambio con {1_Name}.</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MAP_TAC_MOVE_FAILED" Language="it_IT">
+      <Text>Impossibile spostare qui questo indicatore.</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_DELETE_MAP_TAC" Language="it_IT">
       <Text>Elimina spillo mappa</Text>
     </Replace>

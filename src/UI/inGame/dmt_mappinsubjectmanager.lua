@@ -24,6 +24,8 @@ local MAIN_CACHE_KEY:string = "DMT_MapPinSubjects";
 -- Members
 -- =======================================================================
 local bUnbroadcastedChanges:boolean = false;
+-- Only active inside a synchronous call to DMT's calculator.
+local previewSubjects
 
 -- =======================================================================
 -- Functions
@@ -117,6 +119,7 @@ end
 
 -- Load table from player config and deserialize.
 function LoadMapPinSubjectTable(playerID:number, key:string)
+    if previewSubjects then return previewSubjects end
     -- Get the player configuration
     local playerConfig = PlayerConfigurations[playerID];
     if not playerConfig then
@@ -135,6 +138,7 @@ end
 
 -- Serialize and save table to player config.
 function SaveMapPinSubjectTable(playerID:number, key:string, value:table)
+    if previewSubjects then return end
     -- Get the player configuration
     local playerConfig = PlayerConfigurations[playerID];
     if not playerConfig then
@@ -149,6 +153,7 @@ end
 
 -- Broadcast the map pin subjects to the other clients.
 function BroadcastMapPinSubjects()
+    if previewSubjects then return end
     -- Stop if there are no changes since last broadcast
     if not bUnbroadcastedChanges then
         return;
@@ -230,4 +235,53 @@ if cai ~= nil then
     cai.Info.GetMapPinSubject = function(playerID, x, y)
         return DMT_GetMapPinSubject(playerID, x, y);
     end
+end
+
+-- DMT includes this manager before defining its calculator functions. Publish
+-- only from the calculator context, after the script has finished loading.
+local function CalculateMove(playerID, source, target, x, y, destinationID)
+    local subjects = {}
+    local function place(pin, px, py, id)
+        local item = CreateMapPinSubject(pin)
+        item.X, item.Y, item.Id = px, py, id
+        if item.Type ~= "UNKNOWN" then
+            subjects[GetMapPinSubjectCacheKey(px, py)] = item
+        end
+        return item
+    end
+
+    local sourceID = source:GetID()
+    local targetID = target and target:GetID()
+    for _, pin in pairs(PlayerConfigurations[playerID]:GetMapPins()) do
+        local id = pin:GetID()
+        if id ~= sourceID and id ~= targetID and id ~= destinationID then
+            place(pin, pin:GetHexX(), pin:GetHexY(), id)
+        end
+    end
+    local moved = place(source, x, y, destinationID or targetID or sourceID)
+    local swapped = target and place(target, source:GetHexX(), source:GetHexY(), sourceID)
+    -- Both endpoints must be present before the first adjacency lookup.
+    -- On commit refresh the whole plan, including non-adjacent placement rules.
+    previewSubjects = subjects
+    local ok, err = pcall(function()
+        local pins = destinationID and GetAllMapPinSubjects(playerID) or { moved, swapped }
+        UpdatePinYields(playerID, pins)
+    end)
+    previewSubjects = nil
+    if not ok then error(err) end
+    if destinationID then
+        local serialized = serialize(subjects)
+        return function()
+            PlayerConfigurations[playerID]:SetValue(MAIN_CACHE_KEY, serialized)
+        end
+    end
+    return moved, swapped
+end
+
+if cai and Events then
+    Events.LoadGameViewStateDone.Add(function()
+        if UpdatePinYields and CreateMapPinSubject then
+            cai.Info.CalculateMapTackMove = CalculateMove
+        end
+    end)
 end

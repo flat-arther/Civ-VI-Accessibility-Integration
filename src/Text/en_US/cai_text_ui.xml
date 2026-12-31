@@ -5864,6 +5864,18 @@
     <Row Tag="LOC_CAI_PLACE_MAP_PIN_TOOLTIP" Language="en_US">
       <Text>Place or edit a map tac at the current cursor location</Text>
     </Row>
+    <Row Tag="LOC_CAI_MOVE_MAP_TAC" Language="en_US">
+      <Text>Move map tack</Text>
+    </Row>
+    <Row Tag="LOC_CAI_MOVE_MAP_TAC_TOOLTIP" Language="en_US">
+      <Text>Move or swap your tack with Detailed Map Tacks.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_MAP_TAC_SWAP" Language="en_US">
+      <Text>Swap with {1_Name}.</Text>
+    </Row>
+    <Row Tag="LOC_CAI_MAP_TAC_MOVE_FAILED" Language="en_US">
+      <Text>Cannot move this tack here.</Text>
+    </Row>
     <Row Tag="LOC_CAI_DELETE_MAP_TAC" Language="en_US">
       <Text>Delete map tac</Text>
     </Row>

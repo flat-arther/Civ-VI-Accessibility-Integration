@@ -490,6 +490,15 @@ local SharedInputActions = {
 	[ACTION_INTERFACE_PRIMARY] = {
 		Type = INPUT_ACTION_TRIGGERED,
 		Action = function()
+			local top = mgr:GetTop()
+			if top and top.CommitMapTack then
+				if IsCAITutorialPlotSelectionAllowed(CAICursor:GetPlotId()) then
+					top.CommitMapTack()
+				else
+					Speak(Locale.Lookup("LOC_CAI_PLOT_INTERFACE_INVALID_TARGET"))
+				end
+				return true
+			end
 			if RaiseCurrentInterfaceWidgetAction(LuaEvents.CAIInterfaceWidgetPrimaryAction) then
 				return true
 			end
@@ -499,6 +508,8 @@ local SharedInputActions = {
 	[ACTION_INTERFACE_SECONDARY] = {
 		Type = INPUT_ACTION_TRIGGERED,
 		Action = function()
+			local top = mgr:GetTop()
+			if top and top.CommitMapTack then return true end
 			if RaiseCurrentInterfaceWidgetAction(LuaEvents.CAIInterfaceWidgetSecondaryAction) then
 				return true
 			end

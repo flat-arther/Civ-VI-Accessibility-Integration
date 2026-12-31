@@ -5864,6 +5864,18 @@
     <Replace Tag="LOC_CAI_PLACE_MAP_PIN_TOOLTIP" Language="ja_JP">
       <Text>現在のカーソル位置にマップピンを配置または編集します</Text>
     </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC" Language="ja_JP">
+      <Text>????????</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MOVE_MAP_TAC_TOOLTIP" Language="ja_JP">
+      <Text>Detailed Map Tacks??????????????????</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MAP_TAC_SWAP" Language="ja_JP">
+      <Text>{1_Name}????</Text>
+    </Replace>
+    <Replace Tag="LOC_CAI_MAP_TAC_MOVE_FAILED" Language="ja_JP">
+      <Text>?????????????????</Text>
+    </Replace>
     <Replace Tag="LOC_CAI_DELETE_MAP_TAC" Language="ja_JP">
       <Text>マップピンを削除</Text>
     </Replace>

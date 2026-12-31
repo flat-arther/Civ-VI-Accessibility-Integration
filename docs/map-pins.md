@@ -2,6 +2,18 @@
 
 [Documentation index](index.md)
 
+## Moving a tack with Detailed Map Tacks
+
+Press Shift+M on your own tack in the world view. Use the normal map cursor to hear the tack at each revealed destination, including the usual yield and placement details. Hovering over another of your tacks announces a swap and reads both tacks in their proposed positions. Moving on discards that swap. Other players? shared tacks remain in place.
+
+Enter commits the current move or swap. Placement warnings are advisory. Escape cancels and returns the cursor to the original tile. A turn end, local player change or native interface mode change also cancels the move.
+
+The rebindable World action `CAIMoveMapTac` opens an `InterfaceMode` widget in `CAIMapTackMove.lua`. The plot tooltip substitutes the preview for the local tack in the normal speech request. The DMT subject manager exposes the calculator at game view load, after DMT defines its functions. Each preview builds a fresh local plan from live pins. Both endpoints are set before `UpdatePinYields` runs with temporary subjects and saving and broadcasting suppressed.
+
+On Enter, the mode checks the source and destination against the last preview. A move allocates a new pin before deleting the original. A swap exchanges name, icon and visibility. Bookmark slots follow the tacks. The calculator prepares the full plan with final IDs before the edit, then the mode publishes it with the edited pins in one broadcast.
+
+`Test-DetailedMapTacks.lua` exercises the widget, speech, primary action, cancellation, stale targets, failed calculations, bookmarks and publication with simulated engine and calculator calls. In game, compare a preview with the resulting tack, try adjacent swaps and moving away, and check shared visibility and bookmark jumps after a swap.
+
 ## Pin ownership, bookmarks and search
 
 - Map tacs / map pins are read from `PlayerConfigurations[iPlayer]:GetMapPins()` and filtered with `mapPinCfg:IsVisible(localPlayerID)`. Shared label helpers live in `inGameHelpers_CAI.lua`: `BuildMapTacLabel(mapPinCfg)` returns name + icon, `BuildMapTacLabelWithOwner(mapPinCfg, playerID, localPlayerID)` appends the owner name for non-local tacs, `GetVisibleMapTacsAtPlot(plot)` returns visible tacs on a plot, and `GetMapTacIconLabel(iconName)` mirrors `MapTacks.IconOptions(...)` tooltip resolution plus CAI stock-icon localization fallbacks. The world scanner `mapTacs` category builds dynamic subcategories: `My` first, then one subcategory per other visible pin owner. Scanner groups use the item label as their normal group label. `PlotToolTip_CAI.lua` collects visible tack labels into one owner-aware list and speaks it through `LOC_CAI_PLOT_MAP_TACS` as `Map tacks: {list}`.
