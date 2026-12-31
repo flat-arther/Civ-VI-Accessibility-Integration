@@ -5818,16 +5818,16 @@
       <Text>在当前光标位置放置或编辑地图标记</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MOVE_MAP_TAC" Language="zh_Hans_CN">
-      <Text>?????</Text>
+      <Text>移动地图钉</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MOVE_MAP_TAC_TOOLTIP" Language="zh_Hans_CN">
-      <Text>?? Detailed Map Tacks ????????????</Text>
+      <Text>使用 Detailed Map Tacks 移动或交换自己的地图钉。</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MAP_TAC_SWAP" Language="zh_Hans_CN">
-      <Text>?{1_Name}?????</Text>
+      <Text>与{1_Name}交换位置。</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MAP_TAC_MOVE_FAILED" Language="zh_Hans_CN">
-      <Text>????????????</Text>
+      <Text>无法将此地图钉移至此处。</Text>
     </Replace>
     <Replace Tag="LOC_CAI_DELETE_MAP_TAC" Language="zh_Hans_CN">
       <Text>删除地图标记</Text>

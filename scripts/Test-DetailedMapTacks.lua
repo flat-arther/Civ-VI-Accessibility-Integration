@@ -148,15 +148,12 @@ check(not pins[4] and pins[2].name=="Hub" and broadcasts==0 and writes==0,"previ
 check(mgr:HandleInput(H.Key(Keys.VK_ESCAPE)) and mgr:GetTop()==world and x==1,"Escape restores cursor")
 mode=start()
 hover(2)
-pins[2].name="changed"
-mode.CommitMapTack()
-check(writes==0 and mgr:GetTop()==mode,"reject changed target")
-pins[2].name="Hub"
-hover(2)
+pins[2].name="Market"
+pins[1].visibility=7
 check(primary(),"primary action consumes Enter")
-check(pins[2].name=="Campus" and pins[1].name=="Hub" and pins[1].icon=="icon2" and pins[2].visibility==1,"swap properties")
+check(pins[2].name=="Campus" and pins[1].name=="Market" and pins[1].icon=="icon2" and pins[2].visibility==7,"swap live properties")
 check(values.CAI_MAP_PIN_BOOKMARK_SLOT_1==2 and values.CAI_MAP_PIN_BOOKMARK_SLOT_2==1,"swap bookmarks")
-check(broadcasts==1 and values.DMT_MapPinSubjects["3_0"].YieldToolTip=="Hub","refresh plan once")
+check(broadcasts==1 and values.DMT_MapPinSubjects["3_0"].YieldToolTip=="Market","refresh plan once")
 mode=start()
 hover(4)
 fail=true
@@ -167,12 +164,19 @@ check(calc.GetMapPinSubject(0,2,0).Key=="Campus","failed calculation restores li
 hover(9)
 mode.CommitMapTack()
 check(not pins[4] and broadcasts==1,"unrevealed target rejected")
+pins[4]=pin(4,4,"Temporary")
 hover(4)
+pins[4]=nil
 mode.CommitMapTack()
 check(not pins[2] and pins[4].name=="Campus" and values.CAI_MAP_PIN_BOOKMARK_SLOT_1==4,"move with bookmark")
 check(broadcasts==2 and not values.DMT_MapPinSubjects["2_0"] and values.DMT_MapPinSubjects["4_0"].Id==4,"published destination ID")
 mode=start()
+hover(5)
+pins[5]=pin(5,5,"New")
+mode.CommitMapTack()
+check(pins[4].name=="New" and pins[5].name=="Campus","new destination tack swaps on Enter")
+mode=start()
 hover(3)
 Events.LocalPlayerChanged()
-check(mgr:GetTop()==world and broadcasts==2,"player change cancels")
+check(mgr:GetTop()==world and broadcasts==3,"player change cancels")
 print("Detailed Map Tacks checks passed: " .. checks)

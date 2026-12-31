@@ -6,7 +6,9 @@
 
 Added Shift+M to preview a move or swap using normal tack speech. Enter commits the preview and Escape returns to the source. The temporary plan leaves saved pins alone and bookmarks follow committed moves. See [map pins](map-pins.md).
 
-Full repository verification passed, including 28 Detailed Map Tacks checks. A separate run with DMT?s local UpdatePinYields loop and simulated yield and placement functions passed the same checks. All 21 changed source files matched the deployed copies. The deployment script did not locate the game executable. Live adjacency speech, swaps and multiplayer visibility still need in-game confirmation.
+Full repository verification passed, including 28 Detailed Map Tacks checks. A separate run with DMT's local UpdatePinYields loop and simulated yield and placement functions passed the same checks. All 21 changed source files matched the deployed copies. The deployment script did not locate the game executable. Live adjacency speech, swaps and multiplayer visibility still need in-game confirmation.
+
+Enter now reads both tiles at confirmation, so edits after a preview carry through and the destination determines whether to move or swap. Repaired characters lost to ASCII conversion in ten translations and checked all 13 deployed locales. Full verification passed with 29 tack checks, including changes to either tack and destinations becoming occupied or empty.
 
 ## 2026-12-30
 

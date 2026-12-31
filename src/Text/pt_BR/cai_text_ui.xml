@@ -5820,7 +5820,7 @@
       <Text>Trocar com {1_Name}.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MAP_TAC_MOVE_FAILED" Language="pt_BR">
-      <Text>N?o ? poss?vel mover este marcador para c?.</Text>
+      <Text>Não é possível mover este marcador para cá.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_DELETE_MAP_TAC" Language="pt_BR">
       <Text>Excluir marcador</Text>

@@ -2,7 +2,7 @@
 
 ### Added
 
-- Added Shift+M to move a tack with Detailed Map Tacks. Move the cursor to hear a preview. Hovering over another of your tacks previews both sides of a swap. Enter confirms and Escape cancels.
+- Added Shift+M to move a tack with Detailed Map Tacks. Move the cursor to hear a preview. Hovering over another of your tacks previews both sides of a swap. Enter uses the current tacks on both tiles and Escape cancels.
 - Added a sortable Levied column at the end of the Ctrl+U and Better Report Screen unit tables. List views and individual unit maintenance entries announce the countdown after the name. Selecting a levied unit or reading its map details also announces the originating city-state when available.
 
 ### Fixed

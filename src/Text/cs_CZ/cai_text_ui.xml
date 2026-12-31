@@ -5867,16 +5867,16 @@
       <Text>Umístí nebo upraví mapovou značku na aktuální pozici kurzoru</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MOVE_MAP_TAC" Language="cs_CZ">
-      <Text>P?esunout zna?ku na map?</Text>
+      <Text>Přesunout značku na mapě</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MOVE_MAP_TAC_TOOLTIP" Language="cs_CZ">
-      <Text>P?esunout nebo vym?nit vlastn? zna?ku pomoc? Detailed Map Tacks.</Text>
+      <Text>Přesunout nebo vyměnit vlastní značku pomocí Detailed Map Tacks.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MAP_TAC_SWAP" Language="cs_CZ">
-      <Text>V?m?na se zna?kou {1_Name}.</Text>
+      <Text>Výměna se značkou {1_Name}.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_MAP_TAC_MOVE_FAILED" Language="cs_CZ">
-      <Text>Sem nelze zna?ku p?esunout.</Text>
+      <Text>Sem nelze značku přesunout.</Text>
     </Replace>
     <Replace Tag="LOC_CAI_DELETE_MAP_TAC" Language="cs_CZ">
       <Text>Smazat mapovou značku</Text>
