@@ -47,6 +47,8 @@ OnClose = WrapFunc(OnClose, function(orig)
     RemoveDialog()
     orig()
 end)
+-- Vanilla registered its own OnClose at the include, so a click bypassed the wrapper.
+Controls.AcceptButton:RegisterCallback(Mouse.eLClick, OnClose)
 
 OnInputHandler = WrapFunc(OnInputHandler, function(orig, pInputStruct)
     if mgr and m_dialog and mgr:GetTop() == m_dialog and not ContextPtr:IsHidden() then

@@ -1,5 +1,11 @@
 # Development log
 
+## 2027-01-01
+
+### Popup button verification
+
+Merged the popup button fix from PR #21 and kept all tests added on beta. Full Windows repository verification passed, including all six popup button checks and the vanilla river fixture. In-game behavior remains unconfirmed.
+
 ## 2026-12-31
 
 ### Multiplayer turn announcements
@@ -39,6 +45,12 @@ Full repository verification passed, including 117,076 river assertions with the
 ### Show handler of the historic moments screen
 
 The macOS log showed an error from the last line of `HistoricMoments_CAI.lua` at every game load. It registered `OnShow`, which neither this file nor vanilla `HistoricMoments.lua` in either expansion defines. The line is gone. The panel opens through the `DisplayTimeline` wrapper and never depended on it. The change has not been tried in the game yet.
+
+### Popup buttons clicked with the mouse
+
+The World Congress introduction stayed in front of the map after its Begin Voting button was clicked, and keys went to a window that no longer existed. Vanilla registers its own `OnClose` on the button while the include runs, so a click closed the window without the wrapper that removes the mod's dialog. `WorldCongressIntro_CAI.lua`, `EventPopup_CAI.lua` and `ExpansionIntro_CAI.lua` now register the wrapped function again, as `EraReviewPopup_CAI.lua` does.
+
+`Test-PopupButtons.lua` failed before the fix and passes after it. The macOS log showed the fault for the World Congress introduction; the other two were found by reading the code. The change has not been tried in the game yet.
 
 ### Levied unit announcements
 

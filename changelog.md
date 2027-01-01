@@ -14,6 +14,7 @@
 - Fixed disabled controls trapping focus or blocking information shortcuts. You can move past Casus Belli in diplomacy and use Shift+Enter to read Civilopedia entries for revealed technologies and civics that are unavailable.
 - Fixed B repeating the same river direction twice. When one cursor step follows the river either way, B now says "upstream and downstream both South-East" or the corresponding direction.
 - Fixed map cursor speech so levied units still announce their promotion level.
+- Fixed the World Congress introduction, event popups and the expansion introduction staying in front of the map when their button was clicked with the mouse.
 
 ## [2.0.2] - 2026-12-28
 

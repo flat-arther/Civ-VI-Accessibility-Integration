@@ -167,6 +167,8 @@ OnClose = WrapFunc(OnClose, function(orig)
 	RemoveEventDialog()
 	orig()
 end)
+-- Vanilla registered its own OnClose at the include, so a click bypassed the wrapper.
+Controls.Continue:RegisterCallback(Mouse.eLClick, OnClose)
 
 OnShutdown = WrapFunc(OnShutdown, function(orig)
 	RemoveEventDialog()
