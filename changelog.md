@@ -5,6 +5,7 @@
 - Added announcements when other players end or resume their turns. You can turn them off under Events > Announce multiplayer turns.
 
 - Added Shift+M to move a tack with Detailed Map Tacks. Shift+M announces only "Move map tac mode". Move the cursor to hear a preview without the "Map tacks" header. Hovering over another of your tacks previews both sides of a swap. Enter uses the current tacks on both tiles and Escape cancels.
+- Added Spanish audio descriptions to opening, tutorial, victory and defeat cinematics when the spoken language is Spanish.
 - Added a sortable Levied column at the end of the Ctrl+U and Better Report Screen unit tables. List views and individual unit maintenance entries announce the countdown after the name. Selecting a levied unit or reading its map details also announces the originating city-state when available.
 
 ### Fixed

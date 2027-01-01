@@ -2,6 +2,10 @@
 
 ## 2027-01-01
 
+### Spanish cinematic descriptions
+
+Merged PR #20 into beta after resolving the changelog and devlog conflicts. Full local Windows verification passed, including 35 movie selection assertions and the vanilla river fixture. No new in-game tests were run during the merge.
+
 ### Popup button verification
 
 Merged the popup button fix from PR #21 and kept all tests added on beta. Full Windows repository verification passed, including all six popup button checks and the vanilla river fixture. In-game behavior remains unconfirmed.
@@ -41,6 +45,22 @@ Disabled submenus now pass Up, Down, Home, End, Page Up and Page Down to the par
 Reproduced the Nile and Barada announcement on a mocked map. Replaced the initial local flow fallback with a shared cursor direction when both routes are verified. The Nile fixture now says "SW, upstream and downstream both southeast" in both ordering modes. Barada retains its southeast continuation. Added the phrase in all 13 locales.
 
 Full repository verification passed, including 117,076 river assertions with the vanilla fixture and a hidden exit check. The change awaits in-game confirmation.
+
+### Spanish cinematic description script
+
+A player using Spanish voices heard the cinematic volume dip without any description. The mod replaces only the English voice tracks, while its ducked music and effects tracks apply to every language. Drafted a [Spanish script](cinematic-descriptions-es.md) of 128 timed lines for all 15 cinematics from the shipped English description.
+
+A script checked every line against the speech measured in the Spanish tracks: no overlaps. The timing has not been checked against the video. No audio, Lua or manifest changed.
+
+Listening to the base intro showed that some shortened lines were unclear, so 17 lines were reworded. Generated all 15 movies with the voice the user chose and mixed them with the original Spanish voice, music and effects tracks, ducked 18 dB under each phrase. Local Whisper transcripts match the script apart from spelling variants and text it adds in silence. The user listened to the mixes and approved them.
+
+### Spanish cinematic audio in the mod
+
+Added the approved descriptions to all 15 cinematics for Spanish voices. The 13 Wwise movies have a described voice track and their own copy of the music and effects, ducked with the Spanish timing, both in the `Spanish(Spain)` folder. The shared MusicSFX banks lost their duplicate cinematic events so that the spoken language's bank decides which music plays; see [cinematics](cinematics.md#spanish-descriptions). The two Bink movies have `_es_ES` copies, and the end-game wrapper selects them by spoken language. New builders encode IMA ADPCM and Bink audio themselves, without Wwise or RAD Video Tools.
+
+Converted the Spanish set for the Mac with the new `scripts/Convert-MacCinematicAudio.py` and removed the same events from the Mac shared banks; see [macOS](macos.md#cinematic-audio). Applied to the 14 existing Windows banks, before the event removal, the conversion reproduced the Mac game's own bank structure byte for byte. Decoded Mac audio is 26 to 49 dB above the conversion noise. No one has heard it on a Mac.
+
+Checks: the 13 decoded pairs correlate with the approved mixes at 0.995 or better, and the movies at 0.995 and 0.997. Encoding noise is 35 dB or more below the signal for Wwise media. Cached openings match their streams. Every event removed from a shared bank is present and identical in the described English bank and in all the game's language banks. Compressed video is unchanged. The full `Verify-Repository.ps1` passed after merging `beta`, including the vanilla river fixture and 35 movie-selection assertions. The user then heard the Spanish descriptions in the Windows game and reported that they sound very good, without naming the cinematics. English voices, tried afterwards with the changed shared banks, sound perfect too. Other spoken languages and the Mac have not been heard yet.
 
 ### Show handler of the historic moments screen
 

@@ -71,8 +71,41 @@
     <File>Platforms/Windows/Audio/XP2_Cinematics_Endgame_MusicSFX.bnk</File>
     <File>Platforms/Windows/Audio/English(US)/XP3_DLC1_Cinematics_Endgame_Speech.bnk</File>
     <File>Platforms/Windows/Audio/XP3_DLC1_Cinematics_Endgame_MusicSFX.bnk</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/86570354.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/926251488.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/Cinematic_Intro_Speech.bnk</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/661782760.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/451409421.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/Cinematic_Tutorials_Speech.bnk</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/622765267.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/966536749.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/789796729.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/402750223.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/Cinematics_Endgame_Speech.bnk</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/290351078.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/261153258.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/1029404746.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/540200606.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/74758561.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/9023127.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/815961315.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/601615298.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/772769799.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/648374450.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/347418041.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/809691547.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/XP1_Cinematic_Intro_Speech.bnk</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/1070026399.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/1046441639.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/XP2_Cinematic_Intro_Speech.bnk</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/136610474.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/XP2_Cinematics_Endgame_Speech.bnk</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/574758139.wem</File>
+    <File>Platforms/Windows/Audio/Spanish(Spain)/XP3_DLC1_Cinematics_Endgame_Speech.bnk</File>
     <File>Platforms/Windows/Movies/CAI_BlackDeath_en_US.bk2</File>
     <File>Platforms/Windows/Movies/CAI_WarMachine_en_US.bk2</File>
+    <File>Platforms/Windows/Movies/CAI_BlackDeath_es_ES.bk2</File>
+    <File>Platforms/Windows/Movies/CAI_WarMachine_es_ES.bk2</File>
     <File>version_CAI.lua</File>
     <File>UI/Replacements/BlackDeathScenario/MinimapPanel_BlackDeathScenario.lua</File>
     <File>UI/Replacements/PiratesScenario/MinimapPanel_PiratesScenario_CAIBase.lua</File>
@@ -669,6 +702,11 @@
       <File>Platforms/Windows/Audio/824760546.wem</File>
       <File>Platforms/Windows/Audio/English(US)/XP2_Cinematics_Endgame_Speech.bnk</File>
       <File>Platforms/Windows/Audio/XP2_Cinematics_Endgame_MusicSFX.bnk</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/1070026399.wem</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/1046441639.wem</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/XP2_Cinematic_Intro_Speech.bnk</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/136610474.wem</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/XP2_Cinematics_Endgame_Speech.bnk</File>
     </UpdateAudio>
     <UpdateAudio id="CAIBaseCinematicAudio">
       <File>Platforms/Windows/Audio/English(US)/936544401.wem</File>
@@ -695,18 +733,44 @@
       <File>Platforms/Windows/Audio/Cinematic_Tutorials_MusicSFX.bnk</File>
       <File>Platforms/Windows/Audio/English(US)/Cinematics_Endgame_Speech.bnk</File>
       <File>Platforms/Windows/Audio/Cinematics_Endgame_MusicSFX.bnk</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/86570354.wem</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/926251488.wem</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/Cinematic_Intro_Speech.bnk</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/661782760.wem</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/451409421.wem</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/Cinematic_Tutorials_Speech.bnk</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/622765267.wem</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/966536749.wem</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/789796729.wem</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/402750223.wem</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/Cinematics_Endgame_Speech.bnk</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/290351078.wem</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/261153258.wem</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/1029404746.wem</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/540200606.wem</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/74758561.wem</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/9023127.wem</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/815961315.wem</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/601615298.wem</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/772769799.wem</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/648374450.wem</File>
     </UpdateAudio>
     <UpdateAudio id="CAIRiseAndFallCinematicAudio" criteria="CAICinematicRiseAndFall">
       <File>Platforms/Windows/Audio/English(US)/369144808.wem</File>
       <File>Platforms/Windows/Audio/758215605.wem</File>
       <File>Platforms/Windows/Audio/English(US)/XP1_Cinematic_Intro_Speech.bnk</File>
       <File>Platforms/Windows/Audio/XP1_Cinematic_Intro_MusicSFX.bnk</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/347418041.wem</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/809691547.wem</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/XP1_Cinematic_Intro_Speech.bnk</File>
     </UpdateAudio>
     <UpdateAudio id="CAIClimateDefeatCinematicAudio" criteria="CAICinematicGranColombia">
       <File>Platforms/Windows/Audio/English(US)/207798086.wem</File>
       <File>Platforms/Windows/Audio/850088184.wem</File>
       <File>Platforms/Windows/Audio/English(US)/XP3_DLC1_Cinematics_Endgame_Speech.bnk</File>
       <File>Platforms/Windows/Audio/XP3_DLC1_Cinematics_Endgame_MusicSFX.bnk</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/574758139.wem</File>
+      <File>Platforms/Windows/Audio/Spanish(Spain)/XP3_DLC1_Cinematics_Endgame_Speech.bnk</File>
     </UpdateAudio>
   </FrontEndActions>
 
@@ -1062,6 +1126,8 @@
       <File>UI/inGame/ActionPanel_RealEraTracker_CAI.lua</File>
       <File>Platforms/Windows/Movies/CAI_BlackDeath_en_US.bk2</File>
       <File>Platforms/Windows/Movies/CAI_WarMachine_en_US.bk2</File>
+      <File>Platforms/Windows/Movies/CAI_BlackDeath_es_ES.bk2</File>
+      <File>Platforms/Windows/Movies/CAI_WarMachine_es_ES.bk2</File>
     </ImportFiles>
 
     <ReplaceUIScript id="CAI_RealEraTracker">

@@ -834,16 +834,23 @@ end
 -- ============================================================================
 --#Described movie selection
 local DESCRIBED_MOVIES = {
-    ["XP2Victory_BlackDeath.bk2"] = "CAI_BlackDeath_en_US.bk2",
-    ["XP2Victory_WarMachine.bk2"] = "CAI_WarMachine_en_US.bk2",
+    ["XP2Victory_BlackDeath.bk2"] = {
+        en_US = "CAI_BlackDeath_en_US.bk2",
+        es_ES = "CAI_BlackDeath_es_ES.bk2",
+    },
+    ["XP2Victory_WarMachine.bk2"] = {
+        en_US = "CAI_WarMachine_en_US.bk2",
+        es_ES = "CAI_WarMachine_es_ES.bk2",
+    },
 }
 
 View = WrapFunc(View, function(orig, data)
-    local describedMovie = DESCRIBED_MOVIES[data.RibbonStyle.Movie]
-    if describedMovie then
+    local describedMovies = DESCRIBED_MOVIES[data.RibbonStyle.Movie]
+    if describedMovies then
         local audioLanguage = Options.GetAppOption("Language", "AudioLanguage")
         for _, language in ipairs(Locale.GetAudioLanguages()) do
-            if language.AudioLanguage == audioLanguage and language.Locale == "en_US" then
+            local describedMovie = describedMovies[language.Locale]
+            if language.AudioLanguage == audioLanguage and describedMovie then
                 -- Styles are shared with vanilla/scenario callers. Override this
                 -- view only, leaving their original movie and sound callbacks intact.
                 local viewData = {}
